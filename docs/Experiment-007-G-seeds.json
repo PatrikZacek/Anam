@@ -1,0 +1,161 @@
+{
+  "Version": "ANAM-007G-v1",
+  "Seeds": [
+    {
+      "Index": 0,
+      "Seed": 53885,
+      "Digest": "7dd2a411a99335e8c306e52e939afb965867ef716f3f2de8f8107c68769b001b",
+      "Derivation": "ANAM-007G-v1/confirmatory/0",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/0",
+          "Digest": "7dd2a411a99335e8c306e52e939afb965867ef716f3f2de8f8107c68769b001b",
+          "Seed": 53885
+        }
+      ]
+    },
+    {
+      "Index": 1,
+      "Seed": 40176,
+      "Digest": "f09ca1ddb5323454a7ac91a2f8ab27848bf14c96c8bccc0109b0a32fb758195c",
+      "Derivation": "ANAM-007G-v1/confirmatory/1",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/1",
+          "Digest": "f09ca1ddb5323454a7ac91a2f8ab27848bf14c96c8bccc0109b0a32fb758195c",
+          "Seed": 40176
+        }
+      ]
+    },
+    {
+      "Index": 2,
+      "Seed": 53959,
+      "Digest": "c7d252714b4d89b466a61eea36f24d4e6f8979f595a02d31995fe2261e5b58d6",
+      "Derivation": "ANAM-007G-v1/confirmatory/2",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/2",
+          "Digest": "c7d252714b4d89b466a61eea36f24d4e6f8979f595a02d31995fe2261e5b58d6",
+          "Seed": 53959
+        }
+      ]
+    },
+    {
+      "Index": 3,
+      "Seed": 13244,
+      "Digest": "bc33263a17dedda29b5c011641ca2b070d765f9c7225811765dcaab9f4537722",
+      "Derivation": "ANAM-007G-v1/confirmatory/3",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/3",
+          "Digest": "bc33263a17dedda29b5c011641ca2b070d765f9c7225811765dcaab9f4537722",
+          "Seed": 13244
+        }
+      ]
+    },
+    {
+      "Index": 4,
+      "Seed": 13900,
+      "Digest": "4c36fe7129b5c4ed015701b0b3405bc24332f1cf51946280dba1424229555dcf",
+      "Derivation": "ANAM-007G-v1/confirmatory/4",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/4",
+          "Digest": "4c36fe7129b5c4ed015701b0b3405bc24332f1cf51946280dba1424229555dcf",
+          "Seed": 13900
+        }
+      ]
+    },
+    {
+      "Index": 5,
+      "Seed": 14660,
+      "Digest": "4439dc2bafd7a90da30268d68cd9adcc4a94cc34f4f316e4d4342cbbe4699645",
+      "Derivation": "ANAM-007G-v1/confirmatory/5",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/5",
+          "Digest": "4439dc2bafd7a90da30268d68cd9adcc4a94cc34f4f316e4d4342cbbe4699645",
+          "Seed": 14660
+        }
+      ]
+    },
+    {
+      "Index": 6,
+      "Seed": 21071,
+      "Digest": "4f52fa989d8e09e4249145a5bab34e841c02c5eb4e20fd580f875597135ef56e",
+      "Derivation": "ANAM-007G-v1/confirmatory/6",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/6",
+          "Digest": "4f52fa989d8e09e4249145a5bab34e841c02c5eb4e20fd580f875597135ef56e",
+          "Seed": 21071
+        }
+      ]
+    },
+    {
+      "Index": 7,
+      "Seed": 49638,
+      "Digest": "e6c13340685e28c8e36bb5166b14eaf47c84b85c09e0f2688011cf3c38eb62b6",
+      "Derivation": "ANAM-007G-v1/confirmatory/7",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/7",
+          "Digest": "e6c13340685e28c8e36bb5166b14eaf47c84b85c09e0f2688011cf3c38eb62b6",
+          "Seed": 49638
+        }
+      ]
+    },
+    {
+      "Index": 8,
+      "Seed": 22829,
+      "Digest": "2d590c58df61743c43ac2b78e0cd9da77f1ce54287220afa9b718181284553da",
+      "Derivation": "ANAM-007G-v1/confirmatory/8",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/8",
+          "Digest": "2d590c58df61743c43ac2b78e0cd9da77f1ce54287220afa9b718181284553da",
+          "Seed": 22829
+        }
+      ]
+    },
+    {
+      "Index": 9,
+      "Seed": 14823,
+      "Digest": "e739284c16bad66f1ac2d882653938d88cf851ffbfbdc37683953a863385b2b2",
+      "Derivation": "ANAM-007G-v1/confirmatory/9",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/9",
+          "Digest": "e739284c16bad66f1ac2d882653938d88cf851ffbfbdc37683953a863385b2b2",
+          "Seed": 14823
+        }
+      ]
+    },
+    {
+      "Index": 10,
+      "Seed": 56016,
+      "Digest": "d0dade312364f991719471aaaccb92ad977aa007c00eb54f57cc85198c2108b3",
+      "Derivation": "ANAM-007G-v1/confirmatory/10",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/10",
+          "Digest": "d0dade312364f991719471aaaccb92ad977aa007c00eb54f57cc85198c2108b3",
+          "Seed": 56016
+        }
+      ]
+    },
+    {
+      "Index": 11,
+      "Seed": 15027,
+      "Digest": "b33a0c8a8eb9622d1084b9511e565b32b7f5114bba0998afab218d1b5a817411",
+      "Derivation": "ANAM-007G-v1/confirmatory/11",
+      "Attempts": [
+        {
+          "Text": "ANAM-007G-v1/confirmatory/11",
+          "Digest": "b33a0c8a8eb9622d1084b9511e565b32b7f5114bba0998afab218d1b5a817411",
+          "Seed": 15027
+        }
+      ]
+    }
+  ]
+}

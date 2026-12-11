@@ -1,0 +1,10 @@
+using Anam.Experiments;
+if(args.Length!=1)throw new ArgumentException("Fresh evidence directory required.");
+foreach(int seed in Enumerable.Range(800100,40))Experiment008BSchedule.Verify(seed);
+var model=new Experiment008BStateMachine("SSC");model.Apply(0,0);model.Apply(0,2);for(int i=0;i<4;i++)model.Apply(0,255);if(model.Threshold(0)!=3||model.Threshold(1)!=4)throw new Exception("Local reference independence");
+var expired=new Experiment008BStateMachine("SSC");expired.Apply(0,0);for(int i=0;i<3;i++)expired.Apply(0,255);expired.Apply(0,2);if(expired.Ram(0)[1]!=0)throw new Exception("Expired cue cannot receive credit");
+var reversed=new Experiment008BStateMachine("SSC");reversed.Apply(0,2);reversed.Apply(0,0);if(reversed.Ram(0)[1]!=0)throw new Exception("Outcome-first is not cue-first");
+Experiment008BStudy.RunSeed(17,args[0],preflight:true);
+bool rejected=false;try{Experiment008BStudy.RunSeed(17,args[0],preflight:true);}catch(IOException){rejected=true;}if(!rejected)throw new Exception("Overwrite allowed");
+Console.WriteLine("008-B engineering preflight passed; registered scientific histories NOT executed by this command.");
+return 0;

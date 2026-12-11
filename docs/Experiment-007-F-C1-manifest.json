@@ -1,0 +1,286 @@
+{
+  "Version": "007FC1-engineering-v1",
+  "Status": "GLIAL_INTEGRATION_ENGINEERING_PASS",
+  "ScientificFreeze": false,
+  "Branch": "experiment/007fc-astrocyte-integration",
+  "BaseBranch": "experiment/007fb-generator-comparison",
+  "BaseHead": "dc36c7f74093d92ed2add755907e6184114b73cc",
+  "Sources": [
+    {
+      "Path": "src/Anam.Engine/GlialDomain.cs",
+      "Sha256": "301FB6C864A3C3C0E6CF4FBE5190411FD688E3CE6F9402C2381EF8410944CCA0",
+      "Bytes": 4540
+    },
+    {
+      "Path": "src/Anam.Engine/GlialObservation.cs",
+      "Sha256": "DD51661DEE67FC0C3F7463C9AE6C112A07145ED18F7888BCFE8C7E7CC403CD7A",
+      "Bytes": 327
+    },
+    {
+      "Path": "src/Anam.Engine/GlialSignal.cs",
+      "Sha256": "0FB5C1D2912C190E215619EA6548D51A213D42B66BD43CE5D6DC319DA79EAECB",
+      "Bytes": 849
+    },
+    {
+      "Path": "src/Anam.Engine/GlialTransition.cs",
+      "Sha256": "F6B688F2DAD12DF0C5D419AE46A2703F071F12B64FA0B4B8445FB3FB2D44482D",
+      "Bytes": 1401
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.TrainingRevision.cs",
+      "Sha256": "7E0E01011381FBA760863836A7CEFE86CC2D7DCA071E5E4AB22DEDE71183E5C4",
+      "Bytes": 242
+    },
+    {
+      "Path": "src/Anam.Experiments/GlialMode.cs",
+      "Sha256": "5FB21521D99227BA7B74743ADAB024C97AE93FEEE0F39747BC60FD4D9A2C7868",
+      "Bytes": 228
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007FC1Session.cs",
+      "Sha256": "84907CBFC1769BF13B6D651F49B60CACB72DA63D36478E0A92DD8DBE6F280C7A",
+      "Bytes": 7624
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007FC1Scaffold.cs",
+      "Sha256": "EE1728E4D7BF21F6E9069DFF362F965103F0AE626307C732DCA9E4CF2D5D31C8",
+      "Bytes": 5223
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007FC1Retention.cs",
+      "Sha256": "49B3FE577D9E2BC2DF10DAA283A551A36B807191BCEBEBB0A251E0487A3DC7B2",
+      "Bytes": 3958
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007FC1Network.cs",
+      "Sha256": "06E1F01950B317FAFC88A0530EB7CA23ADF0A5131B6390723A256BE4716DD45A",
+      "Bytes": 2140
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007FC1Operators.cs",
+      "Sha256": "8FA61F112F1A5DB053B74C540CFE9EB236D2224A9778492D04E09CBE1F244873",
+      "Bytes": 570
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007FC1MechanismFixture.cs",
+      "Sha256": "A6B4C7122A7C4BDAB1505F3035340E8529B99C0CDF046E1F923CA4EA3D863478",
+      "Bytes": 2463
+    },
+    {
+      "Path": "tests/Anam.Glial.Tests/Anam.Glial.Tests.csproj",
+      "Sha256": "D5A6658304BABEC9122F17D90D793DA7459A8E896CE5BD2A00CD3A7AD207C858",
+      "Bytes": 367
+    },
+    {
+      "Path": "tests/Anam.Glial.Tests/Program.cs",
+      "Sha256": "CAAD6FE079CB9EC4457DC999712AB9AEFCA434610A9DB8144749E1B5DA331C9D",
+      "Bytes": 16394
+    },
+    {
+      "Path": "tests/Anam.HistoricalReplay/Anam.HistoricalReplay.csproj",
+      "Sha256": "F46E792226D15373D17B08C5A0A578BCE4CD990C7C9B7FF4CF0CD92BB8255CB4",
+      "Bytes": 348
+    },
+    {
+      "Path": "tests/Anam.HistoricalReplay/Program.cs",
+      "Sha256": "4EF71864D1E10D2636A4F032B27A8D4B47F8B2F3D946BB448B1B4826CC521304",
+      "Bytes": 647
+    },
+    {
+      "Path": "scripts/verify-experiment007fc1.cjs",
+      "Sha256": "C837C61A2A0088FE7521DCF98074D9765549D8B9C2697F2C3647C4BFF486E044",
+      "Bytes": 4358
+    },
+    {
+      "Path": "scripts/package-experiment007fc1.cjs",
+      "Sha256": "364EB2C903E96576F34075698FA0F4963A6DDD5A74183A0600DFC3CE31773B03",
+      "Bytes": 6323
+    }
+  ],
+  "Artifacts": [
+    {
+      "Path": "docs/Experiment-007-F-C1-architecture.md",
+      "Sha256": "CE89CD8190D9D5A32F75363574E617DFE2331564A8C946B9CC7604EFA85EA529",
+      "Bytes": 12412
+    },
+    {
+      "Path": "docs/Experiment-007-F-C1-engineering.md",
+      "Sha256": "D53AC02B1E9250222DE0AB5F69A740C349C702C81051F80557F9B0F714B5DFFD",
+      "Bytes": 6014
+    },
+    {
+      "Path": "docs/Experiment-007-F-C1-results.json",
+      "Sha256": "BB71CA93792C6CD0F494E58F7A2A1319FF4329A5FBB60FFA2FBEA7F7FEB932D8",
+      "Bytes": 100958
+    },
+    {
+      "Path": "docs/Experiment-007-F-C1-traces.json.gz",
+      "Sha256": "A1309FFCCF3F58C0B334CEC5F564A1100E9C3A8214941FE2DC2E2CE19034E1E6",
+      "Bytes": 348669
+    },
+    {
+      "Path": "docs/Experiment-007-F-C2-proposal.md",
+      "Sha256": "5C0E2DC9432C688D4CEBBF42F3675C620CF503C4B7E33840894BE8B3FC88F0DB",
+      "Bytes": 6057
+    }
+  ],
+  "HistoricalManifestFiles": [
+    {
+      "Path": "docs/Experiment-007-E-manifest.json",
+      "Sha256": "1EC930CD406EFF03B35074683AC7E3D7CA4806263078549DCAC955EC8D6FFAAB",
+      "Bytes": 157737
+    },
+    {
+      "Path": "docs/Experiment-007-F-A-manifest.json",
+      "Sha256": "95016AF4AD25B90942BF30FAC3D52844F7EAE253AA709B0D8820265ABB87892B",
+      "Bytes": 127899
+    },
+    {
+      "Path": "docs/Experiment-007-F-B-manifest.json",
+      "Sha256": "1D54601DC522DB8FFED871B5EE00E51154E5A4E5F9CB855FAA129E390E28701F",
+      "Bytes": 194361
+    }
+  ],
+  "HistoricalHashesRecheckedAfterExecution": true,
+  "IndependentTraceSha256": "A1309FFCCF3F58C0B334CEC5F564A1100E9C3A8214941FE2DC2E2CE19034E1E6",
+  "ValidationEvidence": [
+    {
+      "Path": "results/007fc1-validation-v4/validation.json",
+      "Sha256": "AC304DB07D282B688DD8AAB81B7C7F49716DE81B14C13754DE25F515A9D64A4F",
+      "Bytes": 6582
+    },
+    {
+      "Path": "results/007fc1-validation-v4/primary/results.json",
+      "Sha256": "13B0DAFB5DFC00242FA3FF83C0059588F7726333B6041CCBBFAD2E8E63B29284",
+      "Bytes": 92845
+    },
+    {
+      "Path": "results/007fc1-validation-v4/replay/results.json",
+      "Sha256": "0BD706BFC4EAAB5BF0827A4C1C8006D1ED0DFF201F2315D22B039447B558AA73",
+      "Bytes": 92846
+    },
+    {
+      "Path": "results/007fc1-validation-v4/build-historical.log",
+      "Sha256": "3E6DB41018C1FCA421D960D4CC8F62349BEA92AD1ACF43DF530CBFD41C40B3DF",
+      "Bytes": 640
+    },
+    {
+      "Path": "results/007fc1-validation-v4/AnamTests.log",
+      "Sha256": "20AEDC6263DD5CE82E61F421119D0D3B396835CD908B02D3E0C6D2434D5F39DE",
+      "Bytes": 265
+    },
+    {
+      "Path": "results/007fc1-validation-v4/CoreTests.log",
+      "Sha256": "339F47FA3951F6E9C14EDF70CEA1EBB1DE8B574FE3F34D6DE33D9BA861A0FABE",
+      "Bytes": 614
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment003Tests.log",
+      "Sha256": "9230DDE49E725291399E2FDA345085ABC2485B573A66BD25C01ABD0C71F833AD",
+      "Bytes": 442
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment003BTests.log",
+      "Sha256": "6A59C6CBBF7A31A60395BE4F6E07DEDE01BFD5212FFE8D398FDD92932693B6BD",
+      "Bytes": 493
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment004Tests.log",
+      "Sha256": "A88EB756EF34E76F86FF1D403C5F547EB946C209F27DAE179BE6A0E96DEA4CF9",
+      "Bytes": 756
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment004TeacherTests.log",
+      "Sha256": "ACB3A9A04CDF45E721B66B52F34AF9A16DABD80F55BE9A6AF45FDB6C94E81A74",
+      "Bytes": 340
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment005Tests.log",
+      "Sha256": "B9C8176F31EAC91B49089FAF2E8737365B819F9493DE6FA9565A830E7669648B",
+      "Bytes": 170
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment006Tests.log",
+      "Sha256": "D2C1F7DEFF373BD72F2A5324BE575CF4AF839BEE5090B2144D91C5D9FB83C9B5",
+      "Bytes": 164
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment006CircuitTests.log",
+      "Sha256": "9A0C7537B5498CDE76DEEB9A422E185A0D73EFD5E229A264340AD58B23DEFB24",
+      "Bytes": 185
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment006SynthesisTests.log",
+      "Sha256": "3C7DF87894749D870EDC4D20FD34208C0996F85E3F6921675190541B789E0A05",
+      "Bytes": 181
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment006DTests.log",
+      "Sha256": "C161090F67F5C8B9D4C93ECE6FA531437A7AB57281813A1AFA9B77BBCCB313E0",
+      "Bytes": 168
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment006ETests.log",
+      "Sha256": "7D250AF454482A1E349DD98B7CED345F828C1C276E73F6A66C02EA6DC8B9D733",
+      "Bytes": 145
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment006FTests.log",
+      "Sha256": "7217D046E908D462F8540F941DB7F15ED1A43A39EC1BA0A49C63756C58BEAE78",
+      "Bytes": 2505
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment007FeasibilityTests.log",
+      "Sha256": "DED2349CFB07E3D0229F94D2AC3F99BFE390278442F476B28BAFD3B3C2C6D63B",
+      "Bytes": 84
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment007BTests.log",
+      "Sha256": "69059513908FEBED49E8D394F2357FF67A7874174874538222AADCDB3B7BA0C6",
+      "Bytes": 139
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment007CTests.log",
+      "Sha256": "ED1E6C588689FBD8F9CEC60D61D0BC45E394FE896976FC4D20E70871497CD8F7",
+      "Bytes": 164
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment007DTests.log",
+      "Sha256": "924A49E7FE9517B5CE75464C8D2C29565966AA937C7DC201EBAC79796554ED7D",
+      "Bytes": 175
+    },
+    {
+      "Path": "results/007fc1-validation-v4/Experiment007ETests.log",
+      "Sha256": "705AFA6BDC9637E7EF846D6F895ACA3EA06DDF4D2017FB18FC8D850FB912D886",
+      "Bytes": 214
+    },
+    {
+      "Path": "results/007fc1-validation-v4/007FB-frozen-preflight.log",
+      "Sha256": "F6FE6700DA5CF5DE6C3B46A2920ACD57D8BDE59F49C5A19B095DE0906A9D2AAC",
+      "Bytes": 516
+    },
+    {
+      "Path": "results/007fc1-validation-v4/007FA-frozen-coverage.log",
+      "Sha256": "26F016A97797E677545EA9272E54D52F971A29A52B6A89A237E4E85278ABC93B",
+      "Bytes": 520
+    },
+    {
+      "Path": "results/007fc1-validation-v4/build-glial.log",
+      "Sha256": "5038AAA9535AF9E5B9500126C72C89234CEB3114D62858BAC10BF61C5C46C5DC",
+      "Bytes": 539
+    },
+    {
+      "Path": "results/007fc1-validation-v4/glial-primary.log",
+      "Sha256": "E61D7F8C44FF5C809C8BA8F2BD936251F63B2128B2E6CF2D21FEED8971F6E5C8",
+      "Bytes": 93
+    },
+    {
+      "Path": "results/007fc1-validation-v4/glial-independent-replay.log",
+      "Sha256": "4BEFB06DEDB50F1A6BB2CC02713059AA5667ECC51576898013B93E76787597CF",
+      "Bytes": 94
+    }
+  ],
+  "Reproduction": "node scripts/verify-experiment007fc1.cjs results/007fc1-reproduction-fresh",
+  "Packaging": "node scripts/package-experiment007fc1.cjs <validated-output-directory> (refuses existing deliverables)",
+  "PriorWorkingTree": "Pre-existing tracked modifications and untracked historical work preserved; no reset, stash or commit performed."
+}

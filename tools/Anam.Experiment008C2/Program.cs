@@ -1,0 +1,11 @@
+using System.Text.Json;
+using Anam.Experiments;
+if(args.Length!=4||args[0] is not ("engineering" or "scientific"))throw new ArgumentException("engineering|scientific index condition fresh-directory");
+bool development=args[0]=="engineering";int index=int.Parse(args[1]);string condition=args[2],output=args[3];
+if(!development&&!File.Exists("docs/Experiment-008-C2-freeze.json"))throw new InvalidOperationException("Prospective freeze required before scientific execution");
+if(index<0||index>=(development?4:40)||!new[]{"S0","SC","SSC","DATA","SHUFFLED","FSM"}.Contains(condition))throw new ArgumentException("Unregistered case");
+if(Directory.Exists(output))throw new IOException("Existing output");Directory.CreateDirectory(output);
+using var trace=new Experiment008C1BTrace(Path.Combine(output,"traces.jsonl.gz"));
+var result=new Experiment008C2Case(index,condition,development,trace).Run();
+using(var file=new FileStream(Path.Combine(output,"results.json"),FileMode.CreateNew))JsonSerializer.Serialize(file,result);
+return JsonSerializer.SerializeToElement(result).GetProperty("status").GetString()=="COMPLETE"?0:1;

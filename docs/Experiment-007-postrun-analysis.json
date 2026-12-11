@@ -1,0 +1,65 @@
+{
+  "Version": "007-feasibility-v1",
+  "Scope": "ENGINEERING_ONLY_NO_SCIENTIFIC_POSTRUN",
+  "Status": {
+    "MULTI_OUTPUT_REPRESENTATION": "REPRESENTABLE_UNCHANGED_SERIALIZED_HOST_BASELINE",
+    "JOINT_SYNTHESIS": "NOT_RUN",
+    "DISTRIBUTED_COMPUTATION": "INDEPENDENT_HOST_COMPONENTS_ONLY",
+    "AUTONOMOUS_TOPOLOGY_DISCOVERY": "NOT_RUN",
+    "SCIENTIFIC_FREEZE": "NOT_FROZEN",
+    "ConfigurationS": "BLOCKED_ON_UNIMPLEMENTED_VERSIONED_CONTRACTS",
+    "ConfigurationD": "BLOCKED_ON_UNIMPLEMENTED_ATOMIC_STRUCTURAL_CONTRACT",
+    "SealedTransfer": "NOT_RUN_GATE_NOT_MET",
+    "Completion": "INCOMPLETE_ENGINEERING_CHECKPOINT"
+  },
+  "Controls": [
+    {
+      "Condition": "neutral-sum",
+      "JointCorrect": 0,
+      "Total": 20
+    },
+    {
+      "Condition": "neutral-carry",
+      "JointCorrect": 0,
+      "Total": 20
+    },
+    {
+      "Condition": "route-sum",
+      "JointCorrect": 0,
+      "Total": 20
+    },
+    {
+      "Condition": "route-carry",
+      "JointCorrect": 0,
+      "Total": 20
+    },
+    {
+      "Condition": "swapped",
+      "JointCorrect": 5,
+      "Total": 20
+    }
+  ],
+  "WitnessProgramHashes": [
+    "90F7D87624375704FCDF589F15429798B3863805544A6DB219BE4E3123A993C9",
+    "E1263D659A6EEB153907E3BA405984A6D03A043A6C5D8995D1F6C6E537E1CB24"
+  ],
+  "JointFunctionalNovelty": null,
+  "CompositionalSuccess": null,
+  "StructuralAuthorship": null,
+  "IndependentlyNecessaryBaselineComputationalNeurons": 2,
+  "UsefulIntermediateComputations": 0,
+  "NecessaryBaselineRoutesTested": 2,
+  "LearnerAuthoredPrograms": 0,
+  "LearnerAuthoredLinks": 0,
+  "RamFinding": {
+    "FrameBytes": 132,
+    "TwoUnchangedFrames": 264,
+    "StageMaximum": 255,
+    "PhysicalRamBytes": 2048,
+    "CompactEncodingFeasibility": "NOT_INVESTIGATED"
+  },
+  "ProtocolFinding": "Newer epochs supersede incomplete older epochs in v2; observed missing correlation 1 after overlap.",
+  "TransactionFinding": "One program target; scalar scoring; execution validity alone permits committing a circuit with missing output.",
+  "MajorIsaRedesignRequired": "NOT_ESTABLISHED",
+  "IsaStabilizationMilestone": "NOT_MET"
+}

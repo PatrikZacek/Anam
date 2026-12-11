@@ -1,0 +1,148 @@
+{
+  "version": "008C-C1-v1",
+  "status": "C1_FAIL",
+  "decision": "C2_NOT_RUN",
+  "blocker": "RESOURCE_EXHAUSTION: whole-case audit ledger exceeds 100000 at first final endpoint probe. Other endpoints and causal/robustness diagnostics are not yet charged.",
+  "mechanics": {
+    "version": "008C-C1-v1",
+    "status": "MECHANICS_PASS_PENDING_PRESERVATION_AND_RESOURCES",
+    "failed": 0,
+    "tests": [
+      {
+        "name": "local-context-expiry-and-missing-signals",
+        "status": "PASS"
+      },
+      {
+        "name": "independent-local-memory-selective-reversal-and-retention",
+        "status": "PASS"
+      },
+      {
+        "name": "frozen-missing-outcome-and-decorrelated-controls",
+        "status": "PASS"
+      },
+      {
+        "name": "causal-clone-resets-paths-and-owner-removal",
+        "status": "PASS"
+      },
+      {
+        "name": "capacity-exhaustion-no-hidden-association-alias",
+        "status": "PASS"
+      },
+      {
+        "name": "checkpoint-pending-events-and-delivery-order",
+        "status": "PASS"
+      },
+      {
+        "name": "frozen-core-and-owner-allowlist",
+        "status": "PASS"
+      }
+    ]
+  },
+  "feasibility": {
+    "version": "008C-C1-v1",
+    "status": "C1_RESOURCE_FEASIBILITY_FAIL",
+    "stage": "F-endpoint",
+    "operation": "endpoint-probe",
+    "completedOpportunities": 40,
+    "completedProbes": 160,
+    "plannedOpportunities": 40,
+    "plannedTrajectoryProbes": 160,
+    "plannedFinalEndpointProbes": 4,
+    "note": "Lower-bound workload: other endpoints, robustness and causal probes not yet charged; no scientific seeds or targets.",
+    "Deliveries": 5169,
+    "Instructions": 73600,
+    "AuditRecords": 100451,
+    "limits": {
+      "deliveries": 8192,
+      "instructions": 2000000,
+      "auditRecords": 100000
+    },
+    "error": "System.InvalidOperationException: Whole-case training plus diagnostic budget exceeded.\r\n   at Anam.Experiments.Experiment008BWork.Add(MachineStatistics before, MachineStatistics after, Int32 records) in D:\\02_DEV\\GIT\\Anam\\src\\Anam.Experiments\\Experiment008BWork.cs:line 13\r\n   at Anam.Experiments.Experiment008CNetwork.Probe(NeuralMachine m, Int32 context, Int32 cue, String condition, Int32 gap, Int32 outcomeGap, Experiment008BWork work) in D:\\02_DEV\\GIT\\Anam\\src\\Anam.Experiments\\Experiment008CNetwork.cs:line 62\r\n   at Anam.ContextLearning.Tests.ContextBudgetValidation.Run(String output) in D:\\02_DEV\\GIT\\Anam\\tests\\Anam.ContextLearning.Tests\\ContextBudgetValidation.cs:line 50"
+  },
+  "interpretations": {
+    "LOCAL_CONTEXT_ACQUISITION": "DEMONSTRATED_IN_ENGINEERING_FIXTURES_ONLY",
+    "SIMULTANEOUS_ASSOCIATION_RETENTION": "THREE_LOCAL_PARAMETERS_COEXIST_IN_FIXTURE; SCIENTIFIC_CROSSED_TASK_NOT_EVALUATED",
+    "SELECTIVE_CONTEXTUAL_REVERSAL": "ONE_PARAMETER_REVERSED_WITH_OTHERS_PRESERVED_IN_FIXTURE_ONLY",
+    "TEMPORAL_ASSOCIATION_DEPENDENCE": "MISSING_AND_LATE_OUTCOME_CONTROLS_PASS; REGISTERED_CONTRAST_NOT_EVALUATED",
+    "CODE_MODIFICATION_CAUSALITY": "FIXTURE_CODE_RESET_REMOVES_SC_SSC_RESPONSE; DATA_RESET_REMOVES_DATA_RESPONSE",
+    "SYNAPTIC_PLASTICITY_ADDITIONAL_BENEFIT": "NOT_ESTABLISHED",
+    "CODE_VS_DATA_ADVANTAGE": "NOT_ESTABLISHED",
+    "MULTI_NEURON_CAUSAL_NECESSITY": "PATHS_AND_OWNERS_CAUSAL_IN_THIS_TOPOLOGY; MULTIPLE_NEURONS_NOT_SHOWN_NECESSARY",
+    "CONVENTIONAL_FSM_EQUIVALENCE": "NOT_EVALUATED_FOR_008C; AUTHORED_RULE_IS_FINITE_STATE",
+    "WITHIN_FAMILY_ROBUSTNESS": "LIMITED_ENGINEERING_DELAY_AND_ORDER_CHECKS_ONLY",
+    "RESOURCE_COMPLIANCE": "FAIL_WHOLE_CASE_AUDIT_BUDGET; MEASURED_PROCESS_SUM_AND_BUILD_GUARDS_PASS",
+    "EXACT_REPLAY": "C1_MECHANICS_AND_FAILED_GATE_EXACT; C2_NOT_RUN",
+    "AUTONOMOUS_RULE_DISCOVERY": "NOT_DEMONSTRATED_DEVELOPER_AUTHORED_RULE",
+    "META_LEARNING": "NOT_DEMONSTRATED",
+    "AUTONOMOUS_TOPOLOGY_DISCOVERY": "NOT_DEMONSTRATED_FIXED_TOPOLOGY"
+  },
+  "historical008A": {
+    "status": "IMPLEMENTED_TESTS_PASS",
+    "traceSha256": "30b0be1abbde9f5206cd6d4d2d6fa5b15f75fc5c128a18c0dc49ccbe8528fe1b"
+  },
+  "historical008B": "ENGINEERING_PREFLIGHT_PASS_NO_SCIENTIFIC_MATRIX_RERUN",
+  "replay": [
+    {
+      "name": "results.json",
+      "primary": "afeb83643b68838fbbb0bf766e881764960902c3dac8b98eb5daaa48c233878b",
+      "replay": "afeb83643b68838fbbb0bf766e881764960902c3dac8b98eb5daaa48c233878b"
+    },
+    {
+      "name": "traces.jsonl.gz",
+      "primary": "173ce8785e5d9be02d4abb58d48ca389d34ad4ae8fa292db85df4bcda0b75739",
+      "replay": "173ce8785e5d9be02d4abb58d48ca389d34ad4ae8fa292db85df4bcda0b75739"
+    }
+  ],
+  "gateReplay": [
+    {
+      "name": "results.json",
+      "primary": "d0999ecb5740a401bc450c2c3c9469eaf8ec37a2c22313bacb907058f5107b82",
+      "replay": "d0999ecb5740a401bc450c2c3c9469eaf8ec37a2c22313bacb907058f5107b82"
+    },
+    {
+      "name": "progress.jsonl",
+      "primary": "76ae60124d6e791da3c0258aaede5ae01581eac8d23c2bbae4bb9ffd57a7d214",
+      "replay": "76ae60124d6e791da3c0258aaede5ae01581eac8d23c2bbae4bb9ffd57a7d214"
+    }
+  ],
+  "regressions": [
+    {
+      "path": "results/experiment-008-c1/history-AnamTests.resources.json",
+      "exitCode": 0
+    },
+    {
+      "path": "results/experiment-008-c1/history-CoreTests.resources.json",
+      "exitCode": 0
+    },
+    {
+      "path": "results/experiment-008-c1/history-Experiment003BTests.resources.json",
+      "exitCode": 0
+    },
+    {
+      "path": "results/experiment-008-c1/history-Experiment003Tests.resources.json",
+      "exitCode": 0
+    },
+    {
+      "path": "results/experiment-008-c1/history-Experiment004TeacherTests.resources.json",
+      "exitCode": 0
+    },
+    {
+      "path": "results/experiment-008-c1/history-Experiment004Tests.resources.json",
+      "exitCode": 0
+    },
+    {
+      "path": "results/experiment-008-c1/history-Experiment005Tests.resources.json",
+      "exitCode": 0
+    },
+    {
+      "path": "results/experiment-008-c1/history-Experiment007BTests.resources.json",
+      "exitCode": 0
+    },
+    {
+      "path": "results/experiment-008-c1/history-Experiment007CTests.resources.json",
+      "exitCode": 0
+    }
+  ],
+  "preservationRecords": 405,
+  "sourceMutation": "Existing tracked source and artifacts unchanged; new opt-in files only. No commit or C2 freeze."
+}

@@ -1,0 +1,82 @@
+{
+  "advantage": [
+    true,
+    true,
+    false,
+    true
+  ],
+  "adaptation": [
+    {
+      "condition": "L",
+      "endpointNonadapted": 10,
+      "totalAssociations": 80,
+      "threeCheckpointPersistence": 72,
+      "alreadyNewAtBaseline": 15,
+      "confidentExceptionCells": 0,
+      "confidentRetained": 0,
+      "notConfidentCells": 160,
+      "positiveMajorityRetained": 0,
+      "negativeMajorityRetained": 0
+    },
+    {
+      "condition": "C",
+      "endpointNonadapted": 4,
+      "totalAssociations": 80,
+      "threeCheckpointPersistence": 70,
+      "alreadyNewAtBaseline": 0,
+      "confidentExceptionCells": 156,
+      "confidentRetained": 156,
+      "notConfidentCells": 4,
+      "positiveMajorityRetained": 0.9625,
+      "negativeMajorityRetained": 1
+    },
+    {
+      "condition": "D",
+      "endpointNonadapted": 4,
+      "totalAssociations": 80,
+      "threeCheckpointPersistence": 70,
+      "alreadyNewAtBaseline": 0,
+      "confidentExceptionCells": 156,
+      "confidentRetained": 156,
+      "notConfidentCells": 4,
+      "positiveMajorityRetained": 0.9625,
+      "negativeMajorityRetained": 1
+    },
+    {
+      "condition": "F",
+      "endpointNonadapted": 4,
+      "totalAssociations": 80,
+      "threeCheckpointPersistence": 70,
+      "alreadyNewAtBaseline": 0,
+      "confidentExceptionCells": 156,
+      "confidentRetained": 156,
+      "notConfidentCells": 4,
+      "positiveMajorityRetained": 0.9625,
+      "negativeMajorityRetained": 1
+    },
+    {
+      "condition": "N",
+      "endpointNonadapted": 40,
+      "totalAssociations": 80,
+      "threeCheckpointPersistence": 40,
+      "alreadyNewAtBaseline": 40,
+      "confidentExceptionCells": 0,
+      "confidentRetained": 0,
+      "notConfidentCells": 160,
+      "positiveMajorityRetained": 0,
+      "negativeMajorityRetained": 0
+    },
+    {
+      "condition": "S",
+      "endpointNonadapted": 40,
+      "totalAssociations": 80,
+      "threeCheckpointPersistence": 40,
+      "alreadyNewAtBaseline": 40,
+      "confidentExceptionCells": 80,
+      "confidentRetained": 80,
+      "notConfidentCells": 80,
+      "positiveMajorityRetained": 0,
+      "negativeMajorityRetained": 1
+    }
+  ]
+}

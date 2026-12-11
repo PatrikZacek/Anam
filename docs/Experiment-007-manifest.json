@@ -1,0 +1,299 @@
+{
+  "Version": "007-feasibility-v1",
+  "Status": {
+    "MULTI_OUTPUT_REPRESENTATION": "REPRESENTABLE_UNCHANGED_SERIALIZED_HOST_BASELINE",
+    "JOINT_SYNTHESIS": "NOT_RUN",
+    "DISTRIBUTED_COMPUTATION": "INDEPENDENT_HOST_COMPONENTS_ONLY",
+    "AUTONOMOUS_TOPOLOGY_DISCOVERY": "NOT_RUN",
+    "SCIENTIFIC_FREEZE": "NOT_FROZEN",
+    "ConfigurationS": "BLOCKED_ON_UNIMPLEMENTED_VERSIONED_CONTRACTS",
+    "ConfigurationD": "BLOCKED_ON_UNIMPLEMENTED_ATOMIC_STRUCTURAL_CONTRACT",
+    "SealedTransfer": "NOT_RUN_GATE_NOT_MET",
+    "Completion": "INCOMPLETE_ENGINEERING_CHECKPOINT"
+  },
+  "BaseCommit": "b00c04dc8fd5cb580d1eee6b1ff40cf9fe680f41",
+  "EngineAndCoreUnchanged": true,
+  "PriorFilesVerified": 240,
+  "IntegrationChanges": [
+    {
+      "Path": "tests/Anam.Tests/Program.cs",
+      "BeforeSha256": "9F7770AF282CF0381AA0E621DC0E41F5D56AB7C546E6F35C1A829A7FCA3D7F7B",
+      "AfterSha256": "D55F950E096A36A4779EFB96944E55145E915540278740CF4B5E3A35D059F6E4",
+      "PreservedAt": "docs/Experiment-007-preserved/Program.cs.txt"
+    }
+  ],
+  "Files": [
+    {
+      "Path": "docs/Experiment-007-feasibility.md",
+      "Sha256": "2E5C364DADEA328DD4B56F59B992A8B51A5F1DA321579468DA6F9FDC1963036B"
+    },
+    {
+      "Path": "docs/Experiment-007-preregistration.md",
+      "Sha256": "6C68669595094716EE9A6F1BA8CD83B460309DA3878D66B14EC5B19EE6EB734A"
+    },
+    {
+      "Path": "docs/Experiment-007-freeze.json",
+      "Sha256": "F2841B085025BDAAE3A1078791B4669E579065D0F5FC8896220F4F8A51D35FFD"
+    },
+    {
+      "Path": "docs/Experiment-007.md",
+      "Sha256": "056E58BC2CA6384F3A2C5DC3D8CF776084EA02D3133F49BBD60CD2ED3F08FB94"
+    },
+    {
+      "Path": "docs/Experiment-007-results.json",
+      "Sha256": "0ED19B95EDAF41AC884A2B5F0FCADA34D01D1152B8E4A609360DE32299A9ECD6"
+    },
+    {
+      "Path": "docs/Experiment-007-postrun-analysis.json",
+      "Sha256": "7CA459D56EFC04A1C9E3C641AA35D0742BC7EEF30A0A09B4AA180BE99A06DE84"
+    },
+    {
+      "Path": "docs/Experiment-007-traces.json.gz",
+      "Sha256": "E3E56CB11B263A04544D611E7F371C6D4437840A8FE79BBA0D6107043A448697"
+    },
+    {
+      "Path": "docs/Experiment-007-traces.json.gz.resources.json",
+      "Sha256": "FC37DACFCE82E298C5BB6D10E260F28233A19963B6660B9CBD6FB3D46EFB56D1"
+    },
+    {
+      "Path": "docs/Experiment-007-preserved/Program.cs.txt",
+      "Sha256": "9F7770AF282CF0381AA0E621DC0E41F5D56AB7C546E6F35C1A829A7FCA3D7F7B"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007FeasibilityTests.cs",
+      "Sha256": "D8DE91F9A44A57166903642D26FECBDEB98259D9B38B76150F3CA4670231DA7A"
+    },
+    {
+      "Path": "tests/Anam.Tests/Program.cs",
+      "Sha256": "D55F950E096A36A4779EFB96944E55145E915540278740CF4B5E3A35D059F6E4"
+    },
+    {
+      "Path": "scripts/verify-experiment007.cjs",
+      "Sha256": "9AAA8ADFCAE6FF63FF1A2EC2818386B79470C2944456954680889767404F3D52"
+    }
+  ],
+  "PreservedEvidence": [
+    {
+      "Path": "docs/Experiment-003A.md",
+      "Sha256": "C63F6D136147656F74B3067352421E1ABC5516BA1153DEBCB7141D6735BD6E52",
+      "PreservedAt": "docs/Experiment-003A.md"
+    },
+    {
+      "Path": "docs/Experiment-003B.md",
+      "Sha256": "6F817B30F826AA7ABAA1D3A6685E9338A2D5513607FDE3FC940529F9B07248A3",
+      "PreservedAt": "docs/Experiment-003B.md"
+    },
+    {
+      "Path": "docs/Experiment-004-results.json",
+      "Sha256": "3D30EF64C3059B13B641B9D8721F1996A6A0EEA43F271637CD08DB68CF0A3738",
+      "PreservedAt": "docs/Experiment-004-results.json"
+    },
+    {
+      "Path": "docs/Experiment-004.md",
+      "Sha256": "031A7DB13F1CC1F14A79BC24B9AF43C1FD572A9DFF36EDFC39A3929AFC7847E4",
+      "PreservedAt": "docs/Experiment-004.md"
+    },
+    {
+      "Path": "docs/Experiment-005-lesson.json",
+      "Sha256": "5DE74BFCA9BE2B3B643FF8C9478BFB8F23F7D44A818DC8D3A591A74E491510AF",
+      "PreservedAt": "docs/Experiment-005-lesson.json"
+    },
+    {
+      "Path": "docs/Experiment-005-manifest.json",
+      "Sha256": "C19662C7CC16DD132A71F608D18E40C6C99FA127B7FDC421DC68FD1C81E48EA0",
+      "PreservedAt": "docs/Experiment-005-manifest.json"
+    },
+    {
+      "Path": "docs/Experiment-005-results.json",
+      "Sha256": "AA7C9CAF62F3EFE41B7BB75B1718FD02A081D8611E1049561636ED3CDC334B4A",
+      "PreservedAt": "docs/Experiment-005-results.json"
+    },
+    {
+      "Path": "docs/Experiment-005-traces.json.gz",
+      "Sha256": "12A179C8E4F7430754BA5C88BEC1575C130DEFEB078A6EFB791FE591713CC518",
+      "PreservedAt": "docs/Experiment-005-traces.json.gz"
+    },
+    {
+      "Path": "docs/Experiment-005.md",
+      "Sha256": "4D0F8369FF9EBD5A897DF39042188225851E53C0B7232530FEE057509F714B62",
+      "PreservedAt": "docs/Experiment-005.md"
+    },
+    {
+      "Path": "docs/Experiment-006-manifest.json",
+      "Sha256": "0F370FAADEDAAAF32CEC488D2AD19330BAE6D322098F1D259B4CA22835BBC423",
+      "PreservedAt": "docs/Experiment-006-manifest.json"
+    },
+    {
+      "Path": "docs/Experiment-006-results.json",
+      "Sha256": "964860E5B5E9A5F29A88ADDFFE3EAAEF5384B8F2B8B5A5C0811D7DA51A384209",
+      "PreservedAt": "docs/Experiment-006-results.json"
+    },
+    {
+      "Path": "docs/Experiment-006-traces.json.gz",
+      "Sha256": "2331B1EA0C33C1E40748BB24D592EEF1697DE9A124CF2599BDC1B50B6AADB7B9",
+      "PreservedAt": "docs/Experiment-006-traces.json.gz"
+    },
+    {
+      "Path": "docs/Experiment-006.md",
+      "Sha256": "AEFC59E76816E3CE2590B2B583695D819D89366649B5BDC1B9669F56E07AEB21",
+      "PreservedAt": "docs/Experiment-006.md"
+    },
+    {
+      "Path": "docs/Experiment-006A-original-manifest.json",
+      "Sha256": "A17FEE7F2E57A21388E26A7C7DE96DB1EA5DE3DB7621076EE6632A231F70D9DF",
+      "PreservedAt": "docs/Experiment-006A-original-manifest.json"
+    },
+    {
+      "Path": "docs/Experiment-006A-original-results.json",
+      "Sha256": "3E1D5F4B0220C811FC0FDA9C0E1295CAC4E425F2C765682243D204E4ED2AE298",
+      "PreservedAt": "docs/Experiment-006A-original-results.json"
+    },
+    {
+      "Path": "docs/Experiment-006A-original-traces.json.gz",
+      "Sha256": "D3C6AE930092E6DE16622F1069A1ABD760882E70C9CE7C9630711B518F8F167E",
+      "PreservedAt": "docs/Experiment-006A-original-traces.json.gz"
+    },
+    {
+      "Path": "docs/Experiment-006A-original.md",
+      "Sha256": "9C5B67E8F954C1A1A03EFE7433EB9FD9BBE159529D434C4BD6D51F31247C2F21",
+      "PreservedAt": "docs/Experiment-006A-original.md"
+    },
+    {
+      "Path": "docs/Experiment-006C-first-pilot-results.json",
+      "Sha256": "B2BDD78F67816461885FE29D6C7CEBE24429DB95946877809FA9BE2D83F57E48",
+      "PreservedAt": "docs/Experiment-006C-first-pilot-results.json"
+    },
+    {
+      "Path": "docs/Experiment-006C-first-pilot-traces.json.gz",
+      "Sha256": "93C6ABE868FB848A4B4CA685F00D1B8896FB2F2D17E5DA9BACC7307EBDC280E2",
+      "PreservedAt": "docs/Experiment-006C-first-pilot-traces.json.gz"
+    },
+    {
+      "Path": "docs/Experiment-006C-preregistration.md",
+      "Sha256": "BB2B8A5B54CB92EF2460DE94D259E2DA536C717D364DA06BF08892AA6F979D27",
+      "PreservedAt": "docs/Experiment-006C-preregistration.md"
+    },
+    {
+      "Path": "docs/Experiment-006D-integrity.json",
+      "Sha256": "FE29CD1A878DF8EF1DBF034A8355E59CBFC085411BE2F85721ED4FF1CE026243",
+      "PreservedAt": "docs/Experiment-006D-integrity.json"
+    },
+    {
+      "Path": "docs/Experiment-006D-manifest.json",
+      "Sha256": "F134C9AC36FA19F0CDD954B0F218971F8607C0F31803997B099525D51692DAD3",
+      "PreservedAt": "docs/Experiment-006D-manifest.json"
+    },
+    {
+      "Path": "docs/Experiment-006D-postrun-analysis.json",
+      "Sha256": "8E3F0EFCD3D8A597B829AAE0169002A82FFF2105D32579F25859D8EB26FBEA46",
+      "PreservedAt": "docs/Experiment-006D-postrun-analysis.json"
+    },
+    {
+      "Path": "docs/Experiment-006D-preregistration.md",
+      "Sha256": "7549F6149A712BF86E1F1D8307BE0C644ED05FE5ECAFC58D1F945F13908D94D8",
+      "PreservedAt": "docs/Experiment-006D-preregistration.md"
+    },
+    {
+      "Path": "docs/Experiment-006D-preserved-inputs.json",
+      "Sha256": "7E90F4B1F6120B3BDA0B745569500F78D1BFB6F4CAD1E8D22FB00C91DE6C2A6C",
+      "PreservedAt": "docs/Experiment-006D-preserved-inputs.json"
+    },
+    {
+      "Path": "docs/Experiment-006D-results.json",
+      "Sha256": "4BAFDEC5E833DC579FD150C4ADCFC032B49DA1B4780B9E8E28DA2BFD71263F09",
+      "PreservedAt": "docs/Experiment-006D-results.json"
+    },
+    {
+      "Path": "docs/Experiment-006D-traces.json.gz",
+      "Sha256": "6C79A729F30526802B39192AFAB9CB9F15C2D6EE16DB3D2AF9A0D19B33355B4D",
+      "PreservedAt": "docs/Experiment-006D-traces.json.gz"
+    },
+    {
+      "Path": "docs/Experiment-006D.md",
+      "Sha256": "AEAB18483E6FB7E52F0FCCC4B17743F35A3433B76963EFFA202821B9A554806F",
+      "PreservedAt": "docs/Experiment-006D.md"
+    },
+    {
+      "Path": "docs/Experiment-006E-freeze.json",
+      "Sha256": "80516BB75490DE35598CC24DA6F146B72231F8D52527B39C9C91F719C6C1899D",
+      "PreservedAt": "docs/Experiment-006E-freeze.json"
+    },
+    {
+      "Path": "docs/Experiment-006E-manifest.json",
+      "Sha256": "F1311476591D103557234DE38931FD34BE7F873BA7BDCDBAD49E8EC19C548D68",
+      "PreservedAt": "docs/Experiment-006E-manifest.json"
+    },
+    {
+      "Path": "docs/Experiment-006E-postrun-analysis.json",
+      "Sha256": "ABB459BFBB7CA1A8C83069F73E8192D9FD92A2B79871A524B69833D21277CA1E",
+      "PreservedAt": "docs/Experiment-006E-postrun-analysis.json"
+    },
+    {
+      "Path": "docs/Experiment-006E-preregistration.md",
+      "Sha256": "697413B123614D88BA5FE11FA35FAA19D8CA1983BEF52E9C0C6D3C10D07F283C",
+      "PreservedAt": "docs/Experiment-006E-preregistration.md"
+    },
+    {
+      "Path": "docs/Experiment-006E-results.json",
+      "Sha256": "5025CB13D660E9129D18950FBA85A97F506C73AB65C8705E8C0075EED3A87528",
+      "PreservedAt": "docs/Experiment-006E-results.json"
+    },
+    {
+      "Path": "docs/Experiment-006E-traces.json.gz",
+      "Sha256": "E5B041A43BF20C03F2B19F7210354ACE7438E01AF9C428674634FCF57E824CF0",
+      "PreservedAt": "docs/Experiment-006E-traces.json.gz"
+    },
+    {
+      "Path": "docs/Experiment-006E.md",
+      "Sha256": "00F09A00908F0EBAE55741687362F8E69E29513B720E7FD90A5A97A2FFF58918",
+      "PreservedAt": "docs/Experiment-006E.md"
+    },
+    {
+      "Path": "docs/Experiment-006F-engineering-audit.json",
+      "Sha256": "C3EFE674A76E0C154B38226899E2674924CA451D3E027A19AAC22287E54BFF07",
+      "PreservedAt": "docs/Experiment-006F-engineering-audit.json"
+    },
+    {
+      "Path": "docs/Experiment-006F-freeze.json",
+      "Sha256": "EB2BE754329D0AA5C24E9B8639D124DCFF3CBC31D0E22E6A01216096916D05ED",
+      "PreservedAt": "docs/Experiment-006F-freeze.json"
+    },
+    {
+      "Path": "docs/Experiment-006F-manifest.json",
+      "Sha256": "A871A2B27458472B13672BA3EFC99B55E5BD8880708852FD1E5644F33836280E",
+      "PreservedAt": "docs/Experiment-006F-manifest.json"
+    },
+    {
+      "Path": "docs/Experiment-006F-postrun-analysis.json",
+      "Sha256": "22BAEF660A9B741377DC829067D93CC228EA7C2728E1618F49B7C9B8F933ABA2",
+      "PreservedAt": "docs/Experiment-006F-postrun-analysis.json"
+    },
+    {
+      "Path": "docs/Experiment-006F-preregistration.md",
+      "Sha256": "A8C9ABCD596037A321F8E5D1403FDF5F9022F58CC1130951F83548F8544AAED1",
+      "PreservedAt": "docs/Experiment-006F-preregistration.md"
+    },
+    {
+      "Path": "docs/Experiment-006F-results.json",
+      "Sha256": "DEFC252554447760B5FD0AE456252C36F8D2840EB33585820C38A11A93175458",
+      "PreservedAt": "docs/Experiment-006F-results.json"
+    },
+    {
+      "Path": "docs/Experiment-006F-seeds.json",
+      "Sha256": "3F79C1F687DC51B9B349842689D6C2C17A9B39EE8F8AB29A3F624374A452F5F4",
+      "PreservedAt": "docs/Experiment-006F-seeds.json"
+    },
+    {
+      "Path": "docs/Experiment-006F-traces.json.gz",
+      "Sha256": "A4A31086C1F9465E054A3746731AF4C3F45EA86DF7D33FD17DD2D37A1D30094C",
+      "PreservedAt": "docs/Experiment-006F-traces.json.gz"
+    },
+    {
+      "Path": "docs/Experiment-006F.md",
+      "Sha256": "5B04B698F9435087F95A595E649A1574586D1C96E4A4364177A3C125B492EAF6",
+      "PreservedAt": "docs/Experiment-006F.md"
+    }
+  ],
+  "ReplaySha256": "E3E56CB11B263A04544D611E7F371C6D4437840A8FE79BBA0D6107043A448697",
+  "Note": "Manifest excludes its own hash. Engineering-only trace; no learner candidate trace exists."
+}

@@ -1,0 +1,27 @@
+using Anam.Tests;
+
+var initial = AnamTests.RunAll();
+if (initial != 0) return initial;
+var core = await CoreTests.RunAllAsync();
+if (core != 0) return core;
+var experiment3a = Experiment003Tests.RunAll();
+if (experiment3a != 0) return experiment3a;
+var experiment3b = await Experiment003BTests.RunAllAsync();
+if (experiment3b != 0) return experiment3b;
+var experiment4a = Experiment004Tests.RunAll();
+if (experiment4a != 0) return experiment4a;
+var experiment4b = await Experiment004TeacherTests.RunAllAsync();
+if (experiment4b != 0) return experiment4b;
+var experiment5 = Experiment005Tests.RunAll();
+if (experiment5 != 0) return experiment5;
+var experiment6a = Experiment006Tests.RunAll();
+if (experiment6a != 0) return experiment6a;
+var experiment6b = Experiment006CircuitTests.RunAll();
+if (experiment6b != 0) return experiment6b;
+var experiment6c = Experiment006SynthesisTests.RunAll();
+if (experiment6c != 0) return experiment6c;
+var experiment6d = Experiment006DTests.RunAll();
+if (experiment6d != 0) return experiment6d;
+var experiment6e = Experiment006ETests.RunAll();
+return experiment6e != 0 ? experiment6e : Experiment006FTests.RunAll();
+

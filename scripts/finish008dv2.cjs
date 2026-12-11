@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs'),cp=require('child_process'),{hash}=require('./analyze008c2.cjs');
+const read=p=>JSON.parse(fs.readFileSync(p)),artifact=p=>({path:p,sha256:hash(p),bytes:fs.statSync(p).size});
+const freeze=read('docs/Experiment-008-D2-v2-freeze.json');for(const a of freeze.inputs)if(hash(a.path)!==a.sha256)throw Error('Frozen input change '+a.path);
+for(const a of read('docs/Experiment-008-D1B-preimages.json')){const p=a.path==='src/Anam.Engine/SimulationOptions.cs'?'results/experiment-008-d1b-v2/SimulationOptions.cs.a100k-preimage':a.path;if(hash(p)!==a.sha256)throw Error('Historical preimage change '+a.path);}
+for(const name of ['docs/Experiment-008-D1-manifest.json','docs/Experiment-008-C2-manifest.json','docs/Experiment-008-D1B-manifest.json'])for(const a of read(name).artifacts)if(hash(a.path)!==a.sha256)throw Error('Historical artifact change '+a.path);
+const measurements=['analysis','publication'].map(name=>{const p='results/experiment-008-d2-v2-'+name+'.resources.json',r=read(p);if(r.status!=='PASS'||r.exitCode!==0||r.conservativeSumWithWatchdogLifetimePeakBytes>536870912)throw Error('Final phase resource failure');return{name,...r};});
+fs.writeFileSync('docs/Experiment-008-D2-v2-analysis-export-resources.json',JSON.stringify(measurements,null,2),{flag:'wx'});
+const commit=cp.execFileSync('git',['log','-1','--format=%H','--','docs/Experiment-008-D2-v2-freeze.json'],{encoding:'utf8'}).trim();
+for(const name of ['report.md','manifest.json'])fs.copyFileSync('docs/Experiment-008-D2-v2-'+name,'results/experiment-008-d2-v2-analysis/generated-'+name+'.preimage',fs.constants.COPYFILE_EXCL);
+fs.appendFileSync('docs/Experiment-008-D2-v2-report.md',`\nProspective freeze commit: ${commit}. Final hash verification preserved all frozen inputs, all historical manifest artifacts and all632 original file preimages (one authorized validation edit has a retained exact preimage). Scientific analysis process-sum peak ${measurements[0].conservativeSumWithWatchdogLifetimePeakBytes} B; publication ${measurements[1].conservativeSumWithWatchdogLifetimePeakBytes} B. Finalization monitor is results/experiment-008-d2-v2-finalization.resources.json.\n`);
+fs.writeFileSync('docs/Experiment-008-D2-v2-manifest.json',JSON.stringify({version:'ANAM-008D-v2',status:'SCIENCE_COMPLETE_EXACT_REPLAY',freezeCommit:commit,verifiedFrozenInputs:freeze.inputs.length,preservedPreimages:632,artifacts:fs.readdirSync('docs').filter(n=>n.startsWith('Experiment-008-D2-v2-')&&n!=='Experiment-008-D2-v2-manifest.json').map(n=>artifact('docs/'+n)),finalizationSidecar:'results/experiment-008-d2-v2-finalization.resources.json'},null,2));
+console.log(JSON.stringify({status:'FINAL_VERIFICATION_PASS',freezeCommit:commit,inputs:freeze.inputs.length}));

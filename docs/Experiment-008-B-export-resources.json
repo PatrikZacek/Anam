@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "exitCode": 1,
+  "samplePeriodMs": 25,
+  "maximumObservedGapMs": 62.078399999999874,
+  "samples": 134,
+  "processPeakSampledBytes": {
+    "25472:node": 109162496,
+    "32224:pwsh": 115396608
+  },
+  "sumPeakSampledBytes": 224559104,
+  "conservativeSumWithWatchdogLifetimePeakBytes": 224632832,
+  "watchdogLifetimePeakBytes": 115470336,
+  "seconds": 6.3381489,
+  "limitMiB": 512,
+  "trackChildren": false,
+  "file": "node",
+  "arguments": [
+    "work008b/scripts/package-experiment008b.cjs",
+    "work008b/results/registered",
+    "work008b/results/analysis"
+  ],
+  "error": null,
+  "CLR": {
+    "DOTNET_GCHeapHardLimit": null,
+    "DOTNET_GCConserveMemory": null,
+    "DOTNET_gcServer": null
+  },
+  "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+}

@@ -1,0 +1,39 @@
+# Experiment 007-F-B preregistration version 1
+
+This document and all execution/analysis source hashes are frozen before any new scientific case. Domain ANAM-007FB-v1. User authorization: continue with 007-F-B, 2026-11-06. Engineering prerequisite: frozen 007-F-A GENERATOR_COVERAGE_ENGINEERING_PASS. This is a candidate-generator comparison, not the separate component-preservation study. No tuning, seed replacement, budget extension or unregistered scientific panels after outcomes.
+
+## Design and hypotheses
+
+2 generators (Original 007-E and Revised 007FA-rotadd6-v1) x 3 unchanged retention policies (Recency, Fitness, Behavior) x 3 existing tasks (half-adder masks 6/8, half-subtractor 6/2, OR+XNOR 14/9) x 12 fresh paired seeds = 216 primary cases. No Systematic arm, sealed panel, archive transfer or additional search conditions. All six generator/policy conditions share each seed/task pair. Candidate streams may diverge through retention; paired seeds do not imply independent or identical draws across generators.
+
+H1: revised generation changes installed joint success averaged over all three policies/tasks. H2: the effect differs by retention policy. H3: revised generation changes charged work, duplication and validity; these are secondary process outcomes, not substitutes for installed success. Absence of significant differences does not establish equivalence. Discovery of isolated endpoint functions is diagnostic, not joint success.
+
+The primary outcome is a VM-installed joint circuit with training 4/4, detached held-out 16/16, exact replay, atomic publication, isolation and construction provenance. Retain the existing four detached installed-circuit necessity checks when a solution exists; these validate success and do not constitute a component-preservation intervention or new search arm. Labels use index 2*A+B, training raw values {0,128}, held-out values {1,127,129,255}. All Boolean rows are represented in training; held-out success is raw-input robustness, not generalization to unseen truth-table rows.
+
+## Frozen mechanisms and resources
+
+Original means exactly Experiment007ENetwork/Scaffold/RandomEmitter. Revised means exactly the frozen Experiment007FANetwork/Scaffold/RandomEmitter, including demand evaluation of domains. Canonical 149-token decoder, three cells/endpoint, four mutation operators, two 17-byte archive entries, retention, observation contracts, publication rule, topology and evaluator are unchanged. Initial endpoints are HALT. No host-selected runtime candidate, program library, target-dependent generator input or external random service. Original arithmetic actually maps episode high-byte nonzero to 0x3700; do not substitute the broader posthoc internal-word census or rewrite the historical formula.
+
+Every attempt, including duplicate/invalid/no-op constructions, counts toward 256. Stop early only on installed training score four, then evaluate held-out and necessity. Failures are right-censored at 256; report training-stop/held-out disagreements explicitly. Limits stay 256-byte neuron RAM (eight neurons), 4096-byte policy, 8192 instructions/live activation, 4096/isolated trial, two staged programs/264 bytes, 32 pending events, 128 events/run, 100000 live audit records and 256 trial audit records. CPU only. No Ollama, GPU or cloud models. Equal attempt budgets do not equal computational work: report actual VM instructions and wall/CPU/memory separately.
+
+Each scientific case runs in its own process with an independent second-process exact replay. Per-case cancellation 45 seconds, process timeout 60 seconds (includes startup/serialization), sampled working-set cap 512 MiB. This is stricter process isolation than 007-E, not a larger per-case scientific budget. Sequential execution avoids CPU contention. Fixed order: seed, task as listed, policy Recency/Fitness/Behavior, generator Original/Revised, first/replay. A resource limit, VM fault, provenance failure, source-hash mismatch or replay mismatch terminates scientific execution immediately. Preserve partial traces and report remaining cases NOT_RUN. Never repair and continue this frozen version; an amendment would require separate authorization and preregistration.
+
+## Seeds and freeze
+
+Derive candidate seed i from the first two bytes, unsigned little-endian, of SHA256(ASCII `ANAM-007FB-v1/confirmatory/<i>`), i increasing from zero. Accept the first twelve unique seeds not present in the frozen 007-E public/sealed lists, 007-F-A engineering seeds {0,1,12345,65535}, or the 006F seed artifact when present. Rejected collisions are recorded and skipped without evaluating outcomes. Store full input, digest and seed in the seed artifact. All seeds are fixed before any target evaluation.
+
+Freeze SHA256 of historical preservation manifests, preregistration, seeds, new runner/orchestration/analysis source, all inherited frozen source dependencies, and the built DLLs used by execution. Verify before/after every process. No frozen 007-D, 007-E or 007-F-A file may be regenerated or overwritten. New outputs use exclusive creation and a separate branch/directory. Existing dirty historical working tree is preserved.
+
+## Analysis fixed in advance
+
+Unit of clustering is the seed (12), preserving all three tasks and policies. Primary tests: (1) revised-minus-original success averaged over nine task/policy cells; (2-4) revised-minus-original separately for each policy averaged over three tasks; (5-7) interactions in that generator effect for Fitness-minus-Recency, Behavior-minus-Fitness, Behavior-minus-Recency. Exact two-sided sign-flip tests enumerate all 4096 sign patterns of the twelve seed-cluster differences. Holm correction covers these seven tests at alpha .05. Report effects, raw/adjusted p, and percentile 95% bootstrap intervals from 20000 seed-cluster resamples using analysis-only xorshift32 initialized to 2043. No analysis PRNG enters a learner. These intervals can be degenerate at zero success and do not prove equivalence.
+
+Per-task/policy generator comparisons use exact McNemar tests as descriptive secondary results, unadjusted and labeled accordingly. Within-generator retention comparisons and generator-by-retention interactions are reported without conflating generator coverage with intelligent experience reuse. Report per-case attempts/censoring, survival median only if reached, restricted mean attempts capped at 256, summed VM/trial work, invalid/staging-rejected attempts, candidate/behavior diversity, duplicates, archive turnover, mutation/recombination counts and unchanged recombinations. Preserve success origins and exact parent/donor construction diagnostics. Comparisons concern this fixed three-task panel and deterministic seed procedure, not a universal synthesis claim.
+
+No confirmatory p-values or complete-panel claims if any registered case is missing or execution stops. Publish partial descriptive results, exact blocking reason and frozen hashes instead.
+
+## Evidence and delivery
+
+Write Experiment-007-F-B-preregistration.md, seeds.json, freeze.json, results.json, analysis.json, report.md, traces.json.gz and manifest.json under docs. Results include all 216 case rows if complete, process resources and exact replay verification. Traces retain before/after RAM, VM writes, staged code, actual behavior/score, parent/donor identity, publication, communication snapshots and costs. Consolidate one compressed case at a time; do not load the full historical or new scientific corpus in RAM. Record failure evidence separately if interrupted.
+
+Final classifications: engineering validity; VM-native joint synthesis; generator effect on success; retention-dependent generator effect; observed functional recombination; cross-task robustness. Meta-learning and autonomous topology discovery are NOT_TESTED. 007-F-C remains NOT_RUN. Do not automatically transmit results to another chat or execute follow-up studies.

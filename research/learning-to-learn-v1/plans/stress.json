@@ -1,0 +1,152 @@
+{
+  "panel": "development-stress",
+  "histories": [
+    {
+      "id": "stress-001",
+      "seed": "162359eaa6a883d1ef892c10d76a2c3b1dbaf36c9548fee0f17861017330c7cd",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "stress-002",
+      "seed": "fcefc4a0cdd33d694248580d691965353816693c44f597e31d97e6dc55ab732e",
+      "axis": 1,
+      "mismatch": false
+    }
+  ],
+  "configurations": [
+    {
+      "id": "last",
+      "mode": "last",
+      "bound": 1,
+      "branches": [
+        {
+          "id": "last",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "historical3",
+      "mode": "accumulator",
+      "bound": 3,
+      "branches": [
+        {
+          "id": "historical3",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "axis0",
+      "mode": "axis0",
+      "bound": 12,
+      "branches": [
+        {
+          "id": "axis0",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "axis1",
+      "mode": "axis1",
+      "bound": 12,
+      "branches": [
+        {
+          "id": "axis1",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "pooled",
+      "mode": "symmetric",
+      "bound": 12,
+      "branches": [
+        {
+          "id": "pooled",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "prior0-1",
+      "mode": "fixed0",
+      "bound": 1,
+      "branches": [
+        {
+          "id": "prior0-1",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "prior1-1",
+      "mode": "fixed1",
+      "bound": 1,
+      "branches": [
+        {
+          "id": "prior1-1",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "prior0-4",
+      "mode": "fixed0",
+      "bound": 4,
+      "branches": [
+        {
+          "id": "prior0-4",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "prior1-4",
+      "mode": "fixed1",
+      "bound": 4,
+      "branches": [
+        {
+          "id": "prior1-4",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "adapt1",
+      "mode": "adaptive",
+      "bound": 1,
+      "branches": [
+        {
+          "id": "adapt1",
+          "retainRegulator": true
+        },
+        {
+          "id": "adapt1-reset",
+          "retainRegulator": false
+        }
+      ]
+    },
+    {
+      "id": "adapt4",
+      "mode": "adaptive",
+      "bound": 4,
+      "branches": [
+        {
+          "id": "adapt4",
+          "retainRegulator": true
+        },
+        {
+          "id": "adapt4-reset",
+          "retainRegulator": false
+        }
+      ]
+    }
+  ],
+  "instructionCap": 2000000,
+  "deliveryCap": 8192,
+  "traceCap": 320000,
+  "vmAuditCap": 160000
+}

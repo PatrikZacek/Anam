@@ -1,0 +1,373 @@
+{
+  "status": "POSTRUN_DESCRIPTIVE_EXPORT",
+  "doesNotChangeRegisteredInference": true,
+  "physicalSwapOrder": "First four per-case observations before retraining; final four after eight B-only swap-training opportunities. Both carry the same frozen intervention label; order disambiguates them.",
+  "conditions": [
+    {
+      "condition": "S0",
+      "physicalSwapBefore": 0.5,
+      "physicalSwapAfterBOnlyRelearning": 0.5,
+      "physicalSwapAfterBOnlyRelearning_A": 0.5,
+      "physicalSwapAfterBOnlyRelearning_B": 0.5,
+      "semanticRename": 0.5,
+      "reordered": 0.5,
+      "recoveryRetained": 0.5,
+      "recoveryFresh": 0.5,
+      "mechanismRanges": {
+        "changedCommits": [
+          0,
+          0
+        ],
+        "modifiedOperandExecutions": [
+          0,
+          0
+        ],
+        "changedSynapseOperations": [
+          0,
+          0
+        ],
+        "configurationChangedBytes": [
+          0,
+          0
+        ]
+      },
+      "categoryMeans": {
+        "causal": [
+          1762,
+          25210,
+          34354,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1086,
+          15248,
+          20853,
+          42
+        ],
+        "robustness": [
+          2030,
+          29970,
+          40584,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      }
+    },
+    {
+      "condition": "SC",
+      "physicalSwapBefore": 0,
+      "physicalSwapAfterBOnlyRelearning": 0.5,
+      "physicalSwapAfterBOnlyRelearning_A": 0,
+      "physicalSwapAfterBOnlyRelearning_B": 1,
+      "semanticRename": 1,
+      "reordered": 0.5,
+      "recoveryRetained": 1,
+      "recoveryFresh": 0.75,
+      "mechanismRanges": {
+        "changedCommits": [
+          120,
+          122
+        ],
+        "modifiedOperandExecutions": [
+          4211,
+          4441
+        ],
+        "changedSynapseOperations": [
+          0,
+          0
+        ],
+        "configurationChangedBytes": [
+          0,
+          0
+        ]
+      },
+      "categoryMeans": {
+        "causal": [
+          1784,
+          25479,
+          34733,
+          118
+        ],
+        "endpoint": [
+          323,
+          5256,
+          6967,
+          25
+        ],
+        "live": [
+          1104,
+          15458,
+          21153,
+          42
+        ],
+        "robustness": [
+          2088,
+          30662,
+          41566,
+          120
+        ],
+        "trajectory": [
+          806.5,
+          13128,
+          17400.5,
+          60
+        ]
+      }
+    },
+    {
+      "condition": "SSC",
+      "physicalSwapBefore": 0,
+      "physicalSwapAfterBOnlyRelearning": 0.5,
+      "physicalSwapAfterBOnlyRelearning_A": 0,
+      "physicalSwapAfterBOnlyRelearning_B": 1,
+      "semanticRename": 1,
+      "reordered": 0.5,
+      "recoveryRetained": 1,
+      "recoveryFresh": 0.75,
+      "mechanismRanges": {
+        "changedCommits": [
+          120,
+          122
+        ],
+        "modifiedOperandExecutions": [
+          4211,
+          4441
+        ],
+        "changedSynapseOperations": [
+          240,
+          240
+        ],
+        "configurationChangedBytes": [
+          0,
+          0
+        ]
+      },
+      "categoryMeans": {
+        "causal": [
+          1784,
+          25479,
+          34733,
+          118
+        ],
+        "endpoint": [
+          323,
+          5256,
+          6967,
+          25
+        ],
+        "live": [
+          1104,
+          15458,
+          21153,
+          42
+        ],
+        "robustness": [
+          2088,
+          30662,
+          41566,
+          120
+        ],
+        "trajectory": [
+          806.5,
+          13128,
+          17400.5,
+          60
+        ]
+      }
+    },
+    {
+      "condition": "DATA",
+      "physicalSwapBefore": 0,
+      "physicalSwapAfterBOnlyRelearning": 0.5,
+      "physicalSwapAfterBOnlyRelearning_A": 0,
+      "physicalSwapAfterBOnlyRelearning_B": 1,
+      "semanticRename": 1,
+      "reordered": 0.5,
+      "recoveryRetained": 1,
+      "recoveryFresh": 0.75,
+      "mechanismRanges": {
+        "changedCommits": [
+          0,
+          0
+        ],
+        "modifiedOperandExecutions": [
+          0,
+          0
+        ],
+        "changedSynapseOperations": [
+          0,
+          0
+        ],
+        "configurationChangedBytes": [
+          120,
+          122
+        ]
+      },
+      "categoryMeans": {
+        "causal": [
+          1784,
+          25403,
+          34429,
+          118
+        ],
+        "endpoint": [
+          323,
+          5232,
+          6871,
+          25
+        ],
+        "live": [
+          1104,
+          15418,
+          20993,
+          42
+        ],
+        "robustness": [
+          2088,
+          30546,
+          41102,
+          120
+        ],
+        "trajectory": [
+          806.5,
+          13068,
+          17160.5,
+          60
+        ]
+      }
+    },
+    {
+      "condition": "SHUFFLED",
+      "physicalSwapBefore": 0.5,
+      "physicalSwapAfterBOnlyRelearning": 0.5,
+      "physicalSwapAfterBOnlyRelearning_A": 0.5,
+      "physicalSwapAfterBOnlyRelearning_B": 0.5,
+      "semanticRename": 0.5,
+      "reordered": 0.5,
+      "recoveryRetained": 0.5,
+      "recoveryFresh": 0.5,
+      "mechanismRanges": {
+        "changedCommits": [
+          0,
+          0
+        ],
+        "modifiedOperandExecutions": [
+          0,
+          0
+        ],
+        "changedSynapseOperations": [
+          0,
+          0
+        ],
+        "configurationChangedBytes": [
+          0,
+          0
+        ]
+      },
+      "categoryMeans": {
+        "causal": [
+          1762,
+          25242,
+          34386,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1086,
+          15328,
+          20933,
+          42
+        ],
+        "robustness": [
+          2030,
+          29986,
+          40600,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      }
+    },
+    {
+      "condition": "FSM",
+      "physicalSwapBefore": 0,
+      "physicalSwapAfterBOnlyRelearning": 0.5,
+      "physicalSwapAfterBOnlyRelearning_A": 0,
+      "physicalSwapAfterBOnlyRelearning_B": 1,
+      "semanticRename": 1,
+      "reordered": 0.5,
+      "recoveryRetained": 1,
+      "recoveryFresh": 0.75,
+      "mechanismRanges": {
+        "changedCommits": [
+          0,
+          0
+        ],
+        "modifiedOperandExecutions": [
+          0,
+          0
+        ],
+        "changedSynapseOperations": [
+          0,
+          0
+        ],
+        "configurationChangedBytes": [
+          0,
+          0
+        ]
+      },
+      "categoryMeans": {
+        "causal": [
+          1784,
+          1784,
+          1784,
+          118
+        ],
+        "endpoint": [
+          323,
+          323,
+          323,
+          25
+        ],
+        "live": [
+          1104,
+          1104,
+          1104,
+          42
+        ],
+        "robustness": [
+          2088,
+          2088,
+          2088,
+          120
+        ],
+        "trajectory": [
+          806.5,
+          806.5,
+          806.5,
+          60
+        ]
+      }
+    }
+  ]
+}

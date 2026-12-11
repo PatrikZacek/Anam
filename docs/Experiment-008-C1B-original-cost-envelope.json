@@ -1,0 +1,32 @@
+{
+  "initial": {
+    "operations": 29,
+    "maxAudit": 16,
+    "maxInstructions": 0,
+    "maxDeliveries": 0
+  },
+  "training": {
+    "operations": 818,
+    "maxAudit": 562,
+    "maxInstructions": 407,
+    "maxDeliveries": 30
+  },
+  "probe": {
+    "operations": 5402,
+    "maxAudit": 411,
+    "maxInstructions": 301,
+    "maxDeliveries": 21
+  },
+  "retention": {
+    "operations": 20,
+    "maxAudit": 273,
+    "maxInstructions": 192,
+    "maxDeliveries": 16
+  },
+  "case-end": {
+    "operations": 20,
+    "maxAudit": 1,
+    "maxInstructions": 0,
+    "maxDeliveries": 0
+  }
+}

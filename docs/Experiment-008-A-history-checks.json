@@ -1,0 +1,952 @@
+{
+  "inventory": [
+    {
+      "path": "docs/Experiment-003A.md",
+      "bytes": 3332,
+      "sha256": "C63F6D136147656F74B3067352421E1ABC5516BA1153DEBCB7141D6735BD6E52",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-003B.md",
+      "bytes": 6406,
+      "sha256": "6F817B30F826AA7ABAA1D3A6685E9338A2D5513607FDE3FC940529F9B07248A3",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-004-results.json",
+      "bytes": 97075,
+      "sha256": "3D30EF64C3059B13B641B9D8721F1996A6A0EEA43F271637CD08DB68CF0A3738",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-004.md",
+      "bytes": 17696,
+      "sha256": "031A7DB13F1CC1F14A79BC24B9AF43C1FD572A9DFF36EDFC39A3929AFC7847E4",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-005-lesson.json",
+      "bytes": 15500,
+      "sha256": "5DE74BFCA9BE2B3B643FF8C9478BFB8F23F7D44A818DC8D3A591A74E491510AF",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-005-manifest.json",
+      "bytes": 20982,
+      "sha256": "C19662C7CC16DD132A71F608D18E40C6C99FA127B7FDC421DC68FD1C81E48EA0",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-005-results.json",
+      "bytes": 88028,
+      "sha256": "AA7C9CAF62F3EFE41B7BB75B1718FD02A081D8611E1049561636ED3CDC334B4A",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-005-traces.json.gz",
+      "bytes": 1966559,
+      "sha256": "12A179C8E4F7430754BA5C88BEC1575C130DEFEB078A6EFB791FE591713CC518",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-005.md",
+      "bytes": 22591,
+      "sha256": "4D0F8369FF9EBD5A897DF39042188225851E53C0B7232530FEE057509F714B62",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006-manifest.json",
+      "bytes": 26790,
+      "sha256": "0F370FAADEDAAAF32CEC488D2AD19330BAE6D322098F1D259B4CA22835BBC423",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006-results.json",
+      "bytes": 32517,
+      "sha256": "964860E5B5E9A5F29A88ADDFFE3EAAEF5384B8F2B8B5A5C0811D7DA51A384209",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006-traces.json.gz",
+      "bytes": 471416,
+      "sha256": "2331B1EA0C33C1E40748BB24D592EEF1697DE9A124CF2599BDC1B50B6AADB7B9",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006.md",
+      "bytes": 24700,
+      "sha256": "AEFC59E76816E3CE2590B2B583695D819D89366649B5BDC1B9669F56E07AEB21",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006A-original-manifest.json",
+      "bytes": 19142,
+      "sha256": "A17FEE7F2E57A21388E26A7C7DE96DB1EA5DE3DB7621076EE6632A231F70D9DF",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006A-original-results.json",
+      "bytes": 16617,
+      "sha256": "3E1D5F4B0220C811FC0FDA9C0E1295CAC4E425F2C765682243D204E4ED2AE298",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006A-original-traces.json.gz",
+      "bytes": 5185,
+      "sha256": "D3C6AE930092E6DE16622F1069A1ABD760882E70C9CE7C9630711B518F8F167E",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006A-original.md",
+      "bytes": 15064,
+      "sha256": "9C5B67E8F954C1A1A03EFE7433EB9FD9BBE159529D434C4BD6D51F31247C2F21",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006C-first-pilot-results.json",
+      "bytes": 29628,
+      "sha256": "B2BDD78F67816461885FE29D6C7CEBE24429DB95946877809FA9BE2D83F57E48",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006C-first-pilot-traces.json.gz",
+      "bytes": 465344,
+      "sha256": "93C6ABE868FB848A4B4CA685F00D1B8896FB2F2D17E5DA9BACC7307EBDC280E2",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006C-preregistration.md",
+      "bytes": 3270,
+      "sha256": "BB2B8A5B54CB92EF2460DE94D259E2DA536C717D364DA06BF08892AA6F979D27",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006D-integrity.json",
+      "bytes": 4851,
+      "sha256": "FE29CD1A878DF8EF1DBF034A8355E59CBFC085411BE2F85721ED4FF1CE026243",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006D-manifest.json",
+      "bytes": 33045,
+      "sha256": "F134C9AC36FA19F0CDD954B0F218971F8607C0F31803997B099525D51692DAD3",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006D-postrun-analysis.json",
+      "bytes": 5369,
+      "sha256": "8E3F0EFCD3D8A597B829AAE0169002A82FFF2105D32579F25859D8EB26FBEA46",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006D-preregistration.md",
+      "bytes": 5323,
+      "sha256": "7549F6149A712BF86E1F1D8307BE0C644ED05FE5ECAFC58D1F945F13908D94D8",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006D-preserved-inputs.json",
+      "bytes": 2870,
+      "sha256": "7E90F4B1F6120B3BDA0B745569500F78D1BFB6F4CAD1E8D22FB00C91DE6C2A6C",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006D-results.json",
+      "bytes": 43655,
+      "sha256": "4BAFDEC5E833DC579FD150C4ADCFC032B49DA1B4780B9E8E28DA2BFD71263F09",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006D-traces.json.gz",
+      "bytes": 3621748,
+      "sha256": "6C79A729F30526802B39192AFAB9CB9F15C2D6EE16DB3D2AF9A0D19B33355B4D",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006D.md",
+      "bytes": 18762,
+      "sha256": "AEAB18483E6FB7E52F0FCCC4B17743F35A3433B76963EFFA202821B9A554806F",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006E-freeze.json",
+      "bytes": 27947,
+      "sha256": "80516BB75490DE35598CC24DA6F146B72231F8D52527B39C9C91F719C6C1899D",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006E-manifest.json",
+      "bytes": 33776,
+      "sha256": "F1311476591D103557234DE38931FD34BE7F873BA7BDCDBAD49E8EC19C548D68",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006E-postrun-analysis.json",
+      "bytes": 147241,
+      "sha256": "ABB459BFBB7CA1A8C83069F73E8192D9FD92A2B79871A524B69833D21277CA1E",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006E-preregistration.md",
+      "bytes": 10484,
+      "sha256": "697413B123614D88BA5FE11FA35FAA19D8CA1983BEF52E9C0C6D3C10D07F283C",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006E-results.json",
+      "bytes": 230157,
+      "sha256": "5025CB13D660E9129D18950FBA85A97F506C73AB65C8705E8C0075EED3A87528",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006E-traces.json.gz",
+      "bytes": 23371250,
+      "sha256": "E5B041A43BF20C03F2B19F7210354ACE7438E01AF9C428674634FCF57E824CF0",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006E.md",
+      "bytes": 18063,
+      "sha256": "00F09A00908F0EBAE55741687362F8E69E29513B720E7FD90A5A97A2FFF58918",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F-engineering-audit.json",
+      "bytes": 9933,
+      "sha256": "C3EFE674A76E0C154B38226899E2674924CA451D3E027A19AAC22287E54BFF07",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F-freeze.json",
+      "bytes": 29189,
+      "sha256": "EB2BE754329D0AA5C24E9B8639D124DCFF3CBC31D0E22E6A01216096916D05ED",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F-manifest.json",
+      "bytes": 82331,
+      "sha256": "A871A2B27458472B13672BA3EFC99B55E5BD8880708852FD1E5644F33836280E",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F-postrun-analysis.json",
+      "bytes": 203212,
+      "sha256": "22BAEF660A9B741377DC829067D93CC228EA7C2728E1618F49B7C9B8F933ABA2",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F-preregistration.md",
+      "bytes": 12484,
+      "sha256": "A8C9ABCD596037A321F8E5D1403FDF5F9022F58CC1130951F83548F8544AAED1",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F-results.json",
+      "bytes": 18381935,
+      "sha256": "DEFC252554447760B5FD0AE456252C36F8D2840EB33585820C38A11A93175458",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F-seeds.json",
+      "bytes": 180,
+      "sha256": "3F79C1F687DC51B9B349842689D6C2C17A9B39EE8F8AB29A3F624374A452F5F4",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F-traces.json.gz",
+      "bytes": 250873471,
+      "sha256": "A4A31086C1F9465E054A3746731AF4C3F45EA86DF7D33FD17DD2D37A1D30094C",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-006F.md",
+      "bytes": 19848,
+      "sha256": "5B04B698F9435087F95A595E649A1574586D1C96E4A4364177A3C125B492EAF6",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-B-engineering.md",
+      "bytes": 15142,
+      "sha256": "9B50FFCF4C772A28D8377BF8CB2FE0E44CC194877B01E935722D9FB985DDF285",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-B-manifest.json",
+      "bytes": 45908,
+      "sha256": "72B6255AB7C7350C9283C70E01BA6EEB0BAB258D35356BDD89222AC4B62740A5",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-B-results.json",
+      "bytes": 5072,
+      "sha256": "3EE5620467F97AE6275275362F4384AF1CD371F2D4BCA2FA4203B7480D079D44",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-B-traces.json.gz",
+      "bytes": 15067,
+      "sha256": "946A2407AE089F36ABB36D98E58A3A8944998098CC3264AC395D49AA91D65EB2",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-C-engineering.md",
+      "bytes": 13359,
+      "sha256": "6782E7968D2C2F24DEF8688EDC4116055DB34E032639FC6AFC8F073891569CB4",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-C-manifest.json",
+      "bytes": 44563,
+      "sha256": "E5B3C4BB6EF839ABB541144B530073B3DD8B07F71011C69065E682396044AF44",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-C-results.json",
+      "bytes": 20148,
+      "sha256": "B6520286C05B96318EC6E5CA7D1B2B708D59501894DCEF3691CB40E6DDE3E59C",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-C-traces.json.gz",
+      "bytes": 29273,
+      "sha256": "A9F72E8579ADC25C41063F77065105E321907A562CFCCAB3D774C59859AAC98C",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-D-engineering.md",
+      "bytes": 14265,
+      "sha256": "F735024F69161259487E9587073FB872B2237E55E4D8333C1466F55C5358CD9E",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-D-manifest.json",
+      "bytes": 44474,
+      "sha256": "B06E78E9FF124C1F4E7CA60512591D9D27E55DDC29F2593997BFD5F8DB5AA1BB",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-D-results.json",
+      "bytes": 47605,
+      "sha256": "D6E9AA9D13762CFCA0B29B5362D1324D2524EAD234431E6CFBC4597EC84CFFFC",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-D-traces.json.gz",
+      "bytes": 320760,
+      "sha256": "312F5D97F75F732F5A3D46B263C2D05E2E17556A0A44B73C95934BEEF631DD1E",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E-feasibility.md",
+      "bytes": 4458,
+      "sha256": "5FFF702FAC2A97A43DADA2C0FB081FA625FD6E5DA2898F9223C89340E7E7FB9A",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E-freeze.json",
+      "bytes": 38472,
+      "sha256": "CDEA24CCB6B2A04FA3A16B731C2E04436C80A38FE2642717EEBB81552AF48012",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E-manifest.json",
+      "bytes": 157737,
+      "sha256": "1EC930CD406EFF03B35074683AC7E3D7CA4806263078549DCAC955EC8D6FFAAB",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E-postrun-analysis.json",
+      "bytes": 152159,
+      "sha256": "2AB302CCC6D48E8BBFED7ACA8A93CC6740BA305EE33F446338F5867821C36937",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E-preregistration.md",
+      "bytes": 7792,
+      "sha256": "7F5CF520ED147CA59C38C4D5D69F332CA5C48373F44772AC6ADE94DBD46FD804",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E-results.json",
+      "bytes": 125746,
+      "sha256": "D3192A26A93E21EC8CF78D57887A3B1BD74CCD423DC6429B7AD1B276FBB2CEAC",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E-traces.json.gz",
+      "bytes": 79254435,
+      "sha256": "F3E42C945B6F5512EA14394C15776B22B78D4A1F50BDD9433FD0C002986AF079",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E-validation.json",
+      "bytes": 17266,
+      "sha256": "D54CCC609849AE0435FDE5AEF86637C46F5C56C7C78B8491A2C5091E43A00B1B",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-E.md",
+      "bytes": 13840,
+      "sha256": "418ED3386E423DBF2271EF69E26B17D0BA1418E48F78028128D0593A742E7A44",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-A-coverage.json",
+      "bytes": 5646916,
+      "sha256": "555564C339B976F1F1C7E1E6DCB0CAD943D10CCB06F67B6B2330B828632D72D9",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-A-engineering.md",
+      "bytes": 15551,
+      "sha256": "21B6A54563E6E362EB6F5FBFE588A505BDDDE807F9B7DC04F7236EF044F0F136",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-A-manifest.json",
+      "bytes": 127899,
+      "sha256": "95016AF4AD25B90942BF30FAC3D52844F7EAE253AA709B0D8820265ABB87892B",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-A-preregistration.md",
+      "bytes": 1858,
+      "sha256": "BC7E157F48F881364340213B1E7C90A4200520035E59C476DAC5C94585F281BB",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-A-results.json",
+      "bytes": 442124,
+      "sha256": "F1CEFED7C047E193B7178FD0B2E99271324D05662919C9453715BC969B12190F",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-A-traces.json.gz",
+      "bytes": 7050699,
+      "sha256": "7FBA39D403841848A9D730BA93673AB5E03E89FF419F1D4CE5D4754C0659DB68",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-B-analysis.json",
+      "bytes": 198050,
+      "sha256": "9A26ACD1DE8FF1C9D0C36F3271B93CD2354280150B5A8F813C6D87A0B2A05604",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-B-freeze.json",
+      "bytes": 133153,
+      "sha256": "A5C471753FFFA60E70CCDC0FC9E83652EFE9CA817748679076B67499C4A62EB2",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-B-manifest.json",
+      "bytes": 194361,
+      "sha256": "1D54601DC522DB8FFED871B5EE00E51154E5A4E5F9CB855FAA129E390E28701F",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-B-preregistration.md",
+      "bytes": 7922,
+      "sha256": "A2F2130964DA8BBD13D3551D6DC2F136A55E127758959C263C4F49749CB832DE",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-B-report.md",
+      "bytes": 5677,
+      "sha256": "9A75525DB2B82D15C0AFEDFBE079C7EB7BB278123403204EAA20CF7C7B6F713B",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-B-results.json",
+      "bytes": 266859,
+      "sha256": "741B44F8F5648E6B5EB1F0BFA0492CC26344924A6DD8B1EC41B3FA5845A75A96",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-B-seeds.json",
+      "bytes": 2259,
+      "sha256": "00C7B7724E0E995A55FD513B2881B6D46B6F11C6068A42A9CD53FA6B1F0B357C",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-B-traces.json.gz",
+      "bytes": 119763174,
+      "sha256": "73FFB277E2CC3D0DB1BF9998C96A1E21F333D92363C64FAFB88F42F6DE17BC4E",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C1-architecture.md",
+      "bytes": 12412,
+      "sha256": "CE89CD8190D9D5A32F75363574E617DFE2331564A8C946B9CC7604EFA85EA529",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C1-engineering.md",
+      "bytes": 6014,
+      "sha256": "D53AC02B1E9250222DE0AB5F69A740C349C702C81051F80557F9B0F714B5DFFD",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C1-manifest.json",
+      "bytes": 10469,
+      "sha256": "5BA9F60198DCDDA0891C557F0937ACB6FA3AAD4BF8F66DDDD986381C2B303E45",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C1-results.json",
+      "bytes": 100958,
+      "sha256": "BB71CA93792C6CD0F494E58F7A2A1319FF4329A5FBB60FFA2FBEA7F7FEB932D8",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C1-traces.json.gz",
+      "bytes": 348669,
+      "sha256": "A1309FFCCF3F58C0B334CEC5F564A1100E9C3A8214941FE2DC2E2CE19034E1E6",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-freeze.json",
+      "bytes": 109269,
+      "sha256": "80D4A66761F9F48066450EDBFAB71E8A260295BB1D1594EA744534B06BF0E8C3",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-manifest.json",
+      "bytes": 405686,
+      "sha256": "82A1FBBE81D40B05B7C83CACD9633BB9BD60F822E4F185C35ABED59079FD0E24",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-postrun-analysis.json",
+      "bytes": 41466107,
+      "sha256": "2C55A8DC945FC602B3FA9D1BD9ED5EAE1D3784F66E381FB74E1B05F06175BBFE",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-preregistration.md",
+      "bytes": 12381,
+      "sha256": "1EFADD0610CF25983DA400723954319174F1A3712075C658C405A9736FF9A2B3",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-proposal.md",
+      "bytes": 6057,
+      "sha256": "5C0E2DC9432C688D4CEBBF42F3675C620CF503C4B7E33840894BE8B3FC88F0DB",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-report-audit.json",
+      "bytes": 268701,
+      "sha256": "1B3B8829F8DBF84D20BCF46C691A632F5830DEBC372D24A0E7E801D1E0365DB3",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-results.json",
+      "bytes": 1516696,
+      "sha256": "D016867C2D46BC7F5CE411C077898EF0BE94FD46C65E1FFED96D3866AD77E30E",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-seeds.json",
+      "bytes": 5348,
+      "sha256": "43D8DEA46223B28C6B3735B5B492A8E15A490C202B8029AFD8AD733255C9E0C1",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2-traces.json.gz",
+      "bytes": 243733921,
+      "sha256": "7733178F552604AB69957C254C4E10FA1F6BE5C1A0C9084E74AEDA9CB652BECA",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-F-C2.md",
+      "bytes": 13002,
+      "sha256": "1D3EBE497BC97226140D07F814DFB4BAF6ABAF9EEB92232535AE3A4B394E2258",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-feasibility.md",
+      "bytes": 7389,
+      "sha256": "2E5C364DADEA328DD4B56F59B992A8B51A5F1DA321579468DA6F9FDC1963036B",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-freeze.json",
+      "bytes": 53128,
+      "sha256": "F2841B085025BDAAE3A1078791B4669E579065D0F5FC8896220F4F8A51D35FFD",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-analysis.json",
+      "bytes": 12448356,
+      "sha256": "724BA2EB39072EB5C61A019CB92A74B9A0F578DE41E0DAB4812A11D1CB128825",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-engine.patch",
+      "bytes": 6829,
+      "sha256": "DBE4B4C13B0C231FB82D6DC0632A255952AE8515520EA83D66BCEF9698343860",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-feasibility.md",
+      "bytes": 5953,
+      "sha256": "F2C8AF052DA9988010A9B1FF5DD77EF95380AF62BC1105A4E64E2E93E1508A03",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-freeze.json",
+      "bytes": 52192,
+      "sha256": "85A15E5871CEBBA6EB02879A83F05451B5B6F2575CB190E726C2F5C6802E10C0",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-manifest.json",
+      "bytes": 125514,
+      "sha256": "7C3621E96D464A11F064F9B19A1CC0FD8111A6FA0BA8D329D948F23511A2BE40",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-preregistration.md",
+      "bytes": 10598,
+      "sha256": "FA11E9E152621BB331BE5E686FFC56301068057FF8B4CF2F334965C8CAF1B1D5",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-results.json",
+      "bytes": 243235,
+      "sha256": "28C2267F8E0BCEDEF9A325C5B7FF31BA441407CE8774DBBB82CDD0DE32E73E9C",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-seeds.json",
+      "bytes": 4806,
+      "sha256": "C1394F14A11A1CB5F3E9A5AB11518C9F916028A080F0EA0EF48113FC242B18D6",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-source.json.gz",
+      "bytes": 845882,
+      "sha256": "7E5E4AE61D978C9D12AC06D8C925CCD4B67B9208C77C40B2255C949E3E1FD96C",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-traces.json.gz",
+      "bytes": 59467881,
+      "sha256": "6D1C66D2816E0DE04D7369E90F69567C3FAC4FC9D96A4EFBE24AD972720C9681",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G.md",
+      "bytes": 10767,
+      "sha256": "38FD34FE34309A3E57A4C26ABA8BBFAC3554AA100A566D2BB55CFA83B2251C3A",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-manifest.json",
+      "bytes": 12186,
+      "sha256": "E2554D4B7E599773E0FF6D40FCFF8F5C9873CE416E1B431221C7D557D5C4B925",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-postrun-analysis.json",
+      "bytes": 2107,
+      "sha256": "7CA459D56EFC04A1C9E3C641AA35D0742BC7EEF30A0A09B4AA180BE99A06DE84",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-preregistration.md",
+      "bytes": 2097,
+      "sha256": "6C68669595094716EE9A6F1BA8CD83B460309DA3878D66B14EC5B19EE6EB734A",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-results.json",
+      "bytes": 3562,
+      "sha256": "0ED19B95EDAF41AC884A2B5F0FCADA34D01D1152B8E4A609360DE32299A9ECD6",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-traces.json.gz",
+      "bytes": 50922,
+      "sha256": "E3E56CB11B263A04544D611E7F371C6D4437840A8FE79BBA0D6107043A448697",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-traces.json.gz.resources.json",
+      "bytes": 227,
+      "sha256": "FC37DACFCE82E298C5BB6D10E260F28233A19963B6660B9CBD6FB3D46EFB56D1",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007.md",
+      "bytes": 4121,
+      "sha256": "056E58BC2CA6384F3A2C5DC3D8CF776084EA02D3133F49BBD60CD2ED3F08FB94",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-preserved/before.json",
+      "bytes": 60725,
+      "sha256": "80690486856B6B6BA52C429EF19064D375798D96FFBBBFB4729AE050023D0348",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-preserved/CircuitAttempt.cs",
+      "bytes": 1022,
+      "sha256": "3819F8B8D5A7677E3A55DE774A0447B48F1196DAF6F2C23B86B6B4A647746D46",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-preserved/CircuitTrialLimits.cs",
+      "bytes": 6206,
+      "sha256": "880C03A05E247605CA3170C85DA543648F63D7BEEA2CCE294A9CD8062A611996",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-G-preserved/NeuralMachine.CircuitTrials.cs",
+      "bytes": 6249,
+      "sha256": "64FF722EBB7AB15E69C550FDC10F32FD3CD2979EBF147F5CC7C7A1F912730B5E",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    },
+    {
+      "path": "docs/Experiment-007-preserved/Program.cs.txt",
+      "bytes": 1178,
+      "sha256": "9F7770AF282CF0381AA0E621DC0E41F5D56AB7C546E6F35C1A829A7FCA3D7F7B",
+      "classification": "HASH_INVENTORIED_NOT_REEXECUTED"
+    }
+  ],
+  "checks": [
+    {
+      "manifest": "docs/Experiment-005-manifest.json",
+      "path": "docs/Experiment-005-lesson.json",
+      "expected": "5DE74BFCA9BE2B3B643FF8C9478BFB8F23F7D44A818DC8D3A591A74E491510AF",
+      "actual": "5DE74BFCA9BE2B3B643FF8C9478BFB8F23F7D44A818DC8D3A591A74E491510AF",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-005-manifest.json",
+      "path": "docs/Experiment-005-results.json",
+      "expected": "AA7C9CAF62F3EFE41B7BB75B1718FD02A081D8611E1049561636ED3CDC334B4A",
+      "actual": "AA7C9CAF62F3EFE41B7BB75B1718FD02A081D8611E1049561636ED3CDC334B4A",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-005-manifest.json",
+      "path": "docs/Experiment-005-traces.json.gz",
+      "expected": "12A179C8E4F7430754BA5C88BEC1575C130DEFEB078A6EFB791FE591713CC518",
+      "actual": "12A179C8E4F7430754BA5C88BEC1575C130DEFEB078A6EFB791FE591713CC518",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-B-manifest.json",
+      "path": "docs/Experiment-007-B-engineering.md",
+      "expected": "9B50FFCF4C772A28D8377BF8CB2FE0E44CC194877B01E935722D9FB985DDF285",
+      "actual": "9B50FFCF4C772A28D8377BF8CB2FE0E44CC194877B01E935722D9FB985DDF285",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-B-manifest.json",
+      "path": "docs/Experiment-007-B-results.json",
+      "expected": "3EE5620467F97AE6275275362F4384AF1CD371F2D4BCA2FA4203B7480D079D44",
+      "actual": "3EE5620467F97AE6275275362F4384AF1CD371F2D4BCA2FA4203B7480D079D44",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-B-manifest.json",
+      "path": "docs/Experiment-007-B-traces.json.gz",
+      "expected": "946A2407AE089F36ABB36D98E58A3A8944998098CC3264AC395D49AA91D65EB2",
+      "actual": "946A2407AE089F36ABB36D98E58A3A8944998098CC3264AC395D49AA91D65EB2",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-C-manifest.json",
+      "path": "docs/Experiment-007-C-engineering.md",
+      "expected": "6782E7968D2C2F24DEF8688EDC4116055DB34E032639FC6AFC8F073891569CB4",
+      "actual": "6782E7968D2C2F24DEF8688EDC4116055DB34E032639FC6AFC8F073891569CB4",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-C-manifest.json",
+      "path": "docs/Experiment-007-C-results.json",
+      "expected": "B6520286C05B96318EC6E5CA7D1B2B708D59501894DCEF3691CB40E6DDE3E59C",
+      "actual": "B6520286C05B96318EC6E5CA7D1B2B708D59501894DCEF3691CB40E6DDE3E59C",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-C-manifest.json",
+      "path": "docs/Experiment-007-C-traces.json.gz",
+      "expected": "A9F72E8579ADC25C41063F77065105E321907A562CFCCAB3D774C59859AAC98C",
+      "actual": "A9F72E8579ADC25C41063F77065105E321907A562CFCCAB3D774C59859AAC98C",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C1-manifest.json",
+      "path": "docs/Experiment-007-F-C1-architecture.md",
+      "expected": "CE89CD8190D9D5A32F75363574E617DFE2331564A8C946B9CC7604EFA85EA529",
+      "actual": "CE89CD8190D9D5A32F75363574E617DFE2331564A8C946B9CC7604EFA85EA529",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C1-manifest.json",
+      "path": "docs/Experiment-007-F-C1-engineering.md",
+      "expected": "D53AC02B1E9250222DE0AB5F69A740C349C702C81051F80557F9B0F714B5DFFD",
+      "actual": "D53AC02B1E9250222DE0AB5F69A740C349C702C81051F80557F9B0F714B5DFFD",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C1-manifest.json",
+      "path": "docs/Experiment-007-F-C1-results.json",
+      "expected": "BB71CA93792C6CD0F494E58F7A2A1319FF4329A5FBB60FFA2FBEA7F7FEB932D8",
+      "actual": "BB71CA93792C6CD0F494E58F7A2A1319FF4329A5FBB60FFA2FBEA7F7FEB932D8",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C1-manifest.json",
+      "path": "docs/Experiment-007-F-C1-traces.json.gz",
+      "expected": "A1309FFCCF3F58C0B334CEC5F564A1100E9C3A8214941FE2DC2E2CE19034E1E6",
+      "actual": "A1309FFCCF3F58C0B334CEC5F564A1100E9C3A8214941FE2DC2E2CE19034E1E6",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C1-manifest.json",
+      "path": "docs/Experiment-007-F-C2-proposal.md",
+      "expected": "5C0E2DC9432C688D4CEBBF42F3675C620CF503C4B7E33840894BE8B3FC88F0DB",
+      "actual": "5C0E2DC9432C688D4CEBBF42F3675C620CF503C4B7E33840894BE8B3FC88F0DB",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2-freeze.json",
+      "expected": "80D4A66761F9F48066450EDBFAB71E8A260295BB1D1594EA744534B06BF0E8C3",
+      "actual": "80D4A66761F9F48066450EDBFAB71E8A260295BB1D1594EA744534B06BF0E8C3",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2-postrun-analysis.json",
+      "expected": "2C55A8DC945FC602B3FA9D1BD9ED5EAE1D3784F66E381FB74E1B05F06175BBFE",
+      "actual": "2C55A8DC945FC602B3FA9D1BD9ED5EAE1D3784F66E381FB74E1B05F06175BBFE",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2-preregistration.md",
+      "expected": "1EFADD0610CF25983DA400723954319174F1A3712075C658C405A9736FF9A2B3",
+      "actual": "1EFADD0610CF25983DA400723954319174F1A3712075C658C405A9736FF9A2B3",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2-proposal.md",
+      "expected": "5C0E2DC9432C688D4CEBBF42F3675C620CF503C4B7E33840894BE8B3FC88F0DB",
+      "actual": "5C0E2DC9432C688D4CEBBF42F3675C620CF503C4B7E33840894BE8B3FC88F0DB",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2-report-audit.json",
+      "expected": "1B3B8829F8DBF84D20BCF46C691A632F5830DEBC372D24A0E7E801D1E0365DB3",
+      "actual": "1B3B8829F8DBF84D20BCF46C691A632F5830DEBC372D24A0E7E801D1E0365DB3",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2-results.json",
+      "expected": "D016867C2D46BC7F5CE411C077898EF0BE94FD46C65E1FFED96D3866AD77E30E",
+      "actual": "D016867C2D46BC7F5CE411C077898EF0BE94FD46C65E1FFED96D3866AD77E30E",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2-seeds.json",
+      "expected": "43D8DEA46223B28C6B3735B5B492A8E15A490C202B8029AFD8AD733255C9E0C1",
+      "actual": "43D8DEA46223B28C6B3735B5B492A8E15A490C202B8029AFD8AD733255C9E0C1",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2-traces.json.gz",
+      "expected": "7733178F552604AB69957C254C4E10FA1F6BE5C1A0C9084E74AEDA9CB652BECA",
+      "actual": "7733178F552604AB69957C254C4E10FA1F6BE5C1A0C9084E74AEDA9CB652BECA",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-F-C2-manifest.json",
+      "path": "docs/Experiment-007-F-C2.md",
+      "expected": "1D3EBE497BC97226140D07F814DFB4BAF6ABAF9EEB92232535AE3A4B394E2258",
+      "actual": "1D3EBE497BC97226140D07F814DFB4BAF6ABAF9EEB92232535AE3A4B394E2258",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G.md",
+      "expected": "38FD34FE34309A3E57A4C26ABA8BBFAC3554AA100A566D2BB55CFA83B2251C3A",
+      "actual": "38FD34FE34309A3E57A4C26ABA8BBFAC3554AA100A566D2BB55CFA83B2251C3A",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-results.json",
+      "expected": "28C2267F8E0BCEDEF9A325C5B7FF31BA441407CE8774DBBB82CDD0DE32E73E9C",
+      "actual": "28C2267F8E0BCEDEF9A325C5B7FF31BA441407CE8774DBBB82CDD0DE32E73E9C",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-analysis.json",
+      "expected": "724BA2EB39072EB5C61A019CB92A74B9A0F578DE41E0DAB4812A11D1CB128825",
+      "actual": "724BA2EB39072EB5C61A019CB92A74B9A0F578DE41E0DAB4812A11D1CB128825",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-traces.json.gz",
+      "expected": "6D1C66D2816E0DE04D7369E90F69567C3FAC4FC9D96A4EFBE24AD972720C9681",
+      "actual": "6D1C66D2816E0DE04D7369E90F69567C3FAC4FC9D96A4EFBE24AD972720C9681",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-engine.patch",
+      "expected": "DBE4B4C13B0C231FB82D6DC0632A255952AE8515520EA83D66BCEF9698343860",
+      "actual": "DBE4B4C13B0C231FB82D6DC0632A255952AE8515520EA83D66BCEF9698343860",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-feasibility.md",
+      "expected": "F2C8AF052DA9988010A9B1FF5DD77EF95380AF62BC1105A4E64E2E93E1508A03",
+      "actual": "F2C8AF052DA9988010A9B1FF5DD77EF95380AF62BC1105A4E64E2E93E1508A03",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-preregistration.md",
+      "expected": "FA11E9E152621BB331BE5E686FFC56301068057FF8B4CF2F334965C8CAF1B1D5",
+      "actual": "FA11E9E152621BB331BE5E686FFC56301068057FF8B4CF2F334965C8CAF1B1D5",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-seeds.json",
+      "expected": "C1394F14A11A1CB5F3E9A5AB11518C9F916028A080F0EA0EF48113FC242B18D6",
+      "actual": "C1394F14A11A1CB5F3E9A5AB11518C9F916028A080F0EA0EF48113FC242B18D6",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-freeze.json",
+      "expected": "85A15E5871CEBBA6EB02879A83F05451B5B6F2575CB190E726C2F5C6802E10C0",
+      "actual": "85A15E5871CEBBA6EB02879A83F05451B5B6F2575CB190E726C2F5C6802E10C0",
+      "status": "HASH_VERIFIED"
+    },
+    {
+      "manifest": "docs/Experiment-007-G-manifest.json",
+      "path": "docs/Experiment-007-G-source.json.gz",
+      "expected": "7E5E4AE61D978C9D12AC06D8C925CCD4B67B9208C77C40B2255C949E3E1FD96C",
+      "actual": "7E5E4AE61D978C9D12AC06D8C925CCD4B67B9208C77C40B2255C949E3E1FD96C",
+      "status": "HASH_VERIFIED"
+    }
+  ],
+  "scientificMatricesReexecuted": 0
+}

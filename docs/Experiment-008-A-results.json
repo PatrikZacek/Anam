@@ -1,0 +1,3354 @@
+{
+  "status": "008_A_LOCAL_PLASTICITY_ENGINEERING_PASS",
+  "scope": "Declared bounded engineering fixtures only; no general learning advantage",
+  "classifications": {
+    "LOCAL_STATE_DYNAMICS": "PASS",
+    "NEURON_OWNED_PARAMETER_PLASTICITY": "PASS",
+    "NEURON_OWNED_STRUCTURAL_SELF_EDIT": "PASS",
+    "LOCAL_SYNAPTIC_PLASTICITY": "PASS",
+    "MULTI_NEURON_LOCAL_ADAPTATION": "PASS",
+    "CAUSAL_STATE_CODE_SYNAPSE_ATTRIBUTION": "PASS",
+    "ENGINEERING_SEQUENCE_RESPONSE": "PASS",
+    "EXACT_REPLAY": "PASS",
+    "RESOURCE_COMPLIANCE": "PASS",
+    "CONFIRMATORY_LEARNING_ADVANTAGE": "NOT_RUN",
+    "AUTONOMOUS_LEARNING_RULE_DISCOVERY": "NOT_TESTED",
+    "AUTONOMOUS_TOPOLOGY_DISCOVERY": "NOT_TESTED",
+    "GLIAL_ADVANTAGE": "NOT_TESTED"
+  },
+  "tests": [
+    {
+      "name": "004-self-commit-RAM-and-safe-boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "A-common-checkpoint-history-retention-reversal",
+      "status": "PASS"
+    },
+    {
+      "name": "B-paired-unpaired-reversal-and-two-owners",
+      "status": "PASS"
+    },
+    {
+      "name": "S0-SS-SC-SSC-same-physical-model",
+      "status": "PASS"
+    },
+    {
+      "name": "synaptic-channel-independent-functional-effect",
+      "status": "PASS"
+    },
+    {
+      "name": "causal-code-synapse-state-path-neuron-interventions",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-code-data-parameter-reference",
+      "status": "PASS"
+    },
+    {
+      "name": "independent-local-oracle",
+      "status": "PASS"
+    },
+    {
+      "name": "renamed-neuron-IDs",
+      "status": "PASS"
+    },
+    {
+      "name": "checkpoint-pending-events-cancellation-and-diagnostics",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate-expired-zero-and-silence",
+      "status": "PASS"
+    },
+    {
+      "name": "Core-freeze-and-configuration-copy",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid-protected-forbidden-and-branch-candidates",
+      "status": "PASS"
+    },
+    {
+      "name": "forbidden-runtime-and-foreign-link-ownership",
+      "status": "PASS"
+    },
+    {
+      "name": "commit-limit-retained-through-checkpoint",
+      "status": "PASS"
+    },
+    {
+      "name": "candidate-buffer-checkpoint",
+      "status": "PASS"
+    },
+    {
+      "name": "instruction-budget-no-commit-reset",
+      "status": "PASS"
+    },
+    {
+      "name": "saturated-stimulation-and-bounded-queue",
+      "status": "PASS"
+    },
+    {
+      "name": "A-two-independent-homeostatic-owners",
+      "status": "PASS"
+    },
+    {
+      "name": "whole-exposure-budgets-survive-batches-and-restore",
+      "status": "PASS"
+    },
+    {
+      "name": "audit-cap-explicit-stop-and-no-silent-drop",
+      "status": "PASS"
+    },
+    {
+      "name": "valid-shape-forbidden-candidate-and-denied-link-do-not-erase-RAM",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate-and-expired-outcome-never-double-learn",
+      "status": "PASS"
+    },
+    {
+      "name": "event-storm-stops-at-scheduler-boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "audit-reservation-prevents-partial-unaccounted-activation",
+      "status": "PASS"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "structural",
+      "statistics": {
+        "CurrentTick": 12,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 3,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 42,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 1
+      },
+      "auditRecords": 63,
+      "changedCommits": 1,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 56,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "A-high",
+      "statistics": {
+        "CurrentTick": 131,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 128,
+        "TransmittedSpikes": 48,
+        "ExecutedInstructions": 1594,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 2249,
+      "changedCommits": 4,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 145,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "A-low",
+      "statistics": {
+        "CurrentTick": 67,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 16,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 220,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 2
+      },
+      "auditRecords": 309,
+      "changedCommits": 2,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 145,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "A-diagnostic-high",
+      "statistics": {
+        "CurrentTick": 71,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 113,
+        "TransmittedSpikes": 48,
+        "ExecutedInstructions": 1381,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 2
+      },
+      "auditRecords": 1955,
+      "changedCommits": 2,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 145,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "A-diagnostic-low",
+      "statistics": {
+        "CurrentTick": 71,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 18,
+        "TransmittedSpikes": 1,
+        "ExecutedInstructions": 244,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 2
+      },
+      "auditRecords": 343,
+      "changedCommits": 2,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 145,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "B-paired",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "B-unpaired",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 4,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 184,
+        "TransmittedSpikes": 32,
+        "ExecutedInstructions": 2984,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 3980,
+      "changedCommits": 0,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "B-reversed",
+      "statistics": {
+        "CurrentTick": 512,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 383,
+        "TransmittedSpikes": 79,
+        "ExecutedInstructions": 6124,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 12
+      },
+      "auditRecords": 8179,
+      "changedCommits": 12,
+      "synapseRequests": 32,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "S0",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 184,
+        "TransmittedSpikes": 32,
+        "ExecutedInstructions": 2975,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 3971,
+      "changedCommits": 0,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "SS",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 184,
+        "TransmittedSpikes": 32,
+        "ExecutedInstructions": 2975,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 3971,
+      "changedCommits": 0,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "SC",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "SSC",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "synapse",
+      "statistics": {
+        "CurrentTick": 8,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 0,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 3,
+        "TransmittedSpikes": 1,
+        "ExecutedInstructions": 22,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 42,
+      "changedCommits": 0,
+      "synapseRequests": 2,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 14,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "reset-state",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "reset-code",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "reset-synapse",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "reset-both",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "cut",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 4,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 1,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "reference-probe-0",
+      "statistics": {
+        "CurrentTick": 260,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 193,
+        "TransmittedSpikes": 40,
+        "ExecutedInstructions": 3543,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 4536,
+      "changedCommits": 0,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 214,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 214,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "reference-probe-1",
+      "statistics": {
+        "CurrentTick": 260,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 192,
+        "TransmittedSpikes": 39,
+        "ExecutedInstructions": 3532,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 4520,
+      "changedCommits": 0,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 214,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 214,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "reference-data",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3511,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 4489,
+      "changedCommits": 0,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 214,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 214,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "oracle",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "renamed",
+      "statistics": {
+        "CurrentTick": 256,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 190,
+        "TransmittedSpikes": 38,
+        "ExecutedInstructions": 3041,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 4067,
+      "changedCommits": 4,
+      "synapseRequests": 16,
+      "buffers": [
+        {
+          "Id": 2,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 6,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 7,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "checkpoint",
+      "statistics": {
+        "CurrentTick": 69,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 5,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 48,
+        "TransmittedSpikes": 9,
+        "ExecutedInstructions": 763,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 2
+      },
+      "auditRecords": 1031,
+      "changedCommits": 2,
+      "synapseRequests": 4,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "duplicate-zero",
+      "statistics": {
+        "CurrentTick": 9,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 2,
+        "TransmittedSpikes": 1,
+        "ExecutedInstructions": 13,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 28,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "expired",
+      "statistics": {
+        "CurrentTick": 3,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 1,
+        "ExecutedInstructions": 3,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 13,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "invalid-0-255",
+      "statistics": {
+        "CurrentTick": 4,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 6,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 17,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 17,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "invalid-0-22",
+      "statistics": {
+        "CurrentTick": 4,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 6,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 17,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 17,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "invalid-1-7",
+      "statistics": {
+        "CurrentTick": 4,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 6,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 17,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 17,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "invalid-99-1",
+      "statistics": {
+        "CurrentTick": 4,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 5,
+        "Faults": 1,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 14,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 17,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "ownership",
+      "statistics": {
+        "CurrentTick": 4,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 4,
+        "Faults": 1,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 13,
+      "changedCommits": 0,
+      "synapseRequests": 1,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 12,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "commit-limit",
+      "statistics": {
+        "CurrentTick": 8,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 2,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 12,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 1
+      },
+      "auditRecords": 31,
+      "changedCommits": 1,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 16,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "candidate",
+      "statistics": {
+        "CurrentTick": 4,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 4,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 14,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 9,
+          "candidateBytes": 9,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "instruction-limit",
+      "statistics": {
+        "CurrentTick": 4,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 8192,
+        "Faults": 1,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 8200,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 3,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "saturation",
+      "statistics": {
+        "CurrentTick": 1200,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 32,
+        "DeliveredSpikes": 300,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 2865,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 4400,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "A-two-owners",
+      "statistics": {
+        "CurrentTick": 67,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 3,
+        "ActiveSynapses": 2,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 128,
+        "TransmittedSpikes": 48,
+        "ExecutedInstructions": 1594,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 4
+      },
+      "auditRecords": 2251,
+      "changedCommits": 4,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 145,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 145,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "event-budget",
+      "statistics": {
+        "CurrentTick": 32768,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 1,
+        "DeliveredSpikes": 8192,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 8192,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 49156,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 1,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "total-instruction-budget",
+      "statistics": {
+        "CurrentTick": 980,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 1,
+        "ActiveSynapses": 0,
+        "PendingSpikes": 1,
+        "DeliveredSpikes": 245,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 2000000,
+        "Faults": 245,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 0,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 3,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "audit-limit",
+      "statistics": {
+        "CurrentTick": 44,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 1,
+        "DeliveredSpikes": 11,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 90112,
+        "Faults": 11,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 90171,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 3,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "forbidden-candidate",
+      "statistics": {
+        "CurrentTick": 4,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 1,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 1,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 7,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 18,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 18,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "duplicate-learning",
+      "statistics": {
+        "CurrentTick": 8,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 5,
+        "TransmittedSpikes": 3,
+        "ExecutedInstructions": 55,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 94,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "expired-learning",
+      "statistics": {
+        "CurrentTick": 8,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 6,
+        "ActiveSynapses": 6,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 3,
+        "TransmittedSpikes": 3,
+        "ExecutedInstructions": 21,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 52,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 0,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 1,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 2,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 3,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 4,
+          "activeBytes": 195,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 29,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "storm",
+      "statistics": {
+        "CurrentTick": 1000,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 2,
+        "ActiveSynapses": 2,
+        "PendingSpikes": 0,
+        "DeliveredSpikes": 3,
+        "TransmittedSpikes": 3,
+        "ExecutedInstructions": 9,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 30,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        },
+        {
+          "Id": 5,
+          "activeBytes": 5,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    },
+    {
+      "name": "audit-reservation",
+      "statistics": {
+        "CurrentTick": 0,
+        "NeuronCount": 8,
+        "ProgrammedNeurons": 1,
+        "ActiveSynapses": 0,
+        "PendingSpikes": 1,
+        "DeliveredSpikes": 0,
+        "TransmittedSpikes": 0,
+        "ExecutedInstructions": 0,
+        "Faults": 0,
+        "ForgottenPrograms": 0,
+        "ProgramWrites": 0
+      },
+      "auditRecords": 2,
+      "changedCommits": 0,
+      "synapseRequests": 0,
+      "buffers": [
+        {
+          "Id": 3,
+          "activeBytes": 4,
+          "candidateBytes": 0,
+          "savedBytes": 0
+        }
+      ]
+    }
+  ],
+  "replay": {
+    "independentProcesses": 2,
+    "uncompressedSha256": "30b0be1abbde9f5206cd6d4d2d6fa5b15f75fc5c128a18c0dc49ccbe8528fe1b",
+    "resultsSha256": "ddb0758138c7dbdaba439bf9e73d2f79cb0384f57f0e85b0fe436f1cdf47911b",
+    "exact": true
+  },
+  "resources": [
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 276.9413,
+      "samples": 18,
+      "processPeakSampledBytes": {
+        "44584:csc": 116912128,
+        "12088:dotnet": 151306240,
+        "40604:conhost": 8593408,
+        "1888:pwsh": 133844992,
+        "1132:conhost": 7876608
+      },
+      "sumPeakSampledBytes": 406614016,
+      "seconds": 4.382249,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/tests/Anam.HistoricalReplay",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 297.6266999999998,
+      "samples": 18,
+      "processPeakSampledBytes": {
+        "20764:conhost": 7884800,
+        "44284:csc": 141950976,
+        "38788:pwsh": 145039360,
+        "12920:conhost": 8159232,
+        "30196:dotnet": 158806016
+      },
+      "sumPeakSampledBytes": 458297344,
+      "seconds": 4.6688832,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/Anam.sln",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 334.5713999999998,
+      "samples": 47,
+      "processPeakSampledBytes": {
+        "14304:conhost": 7876608,
+        "34892:csc": 158625792,
+        "13828:conhost": 7880704,
+        "35584:conhost": 7876608,
+        "26668:conhost": 7884800,
+        "47368:csc": 176144384,
+        "23192:csc": 169508864,
+        "45380:dotnet": 168706048,
+        "24288:csc": 218173440,
+        "27108:conhost": 8159232,
+        "20320:pwsh": 146960384
+      },
+      "sumPeakSampledBytes": 537681920,
+      "seconds": 11.5456775,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/Anam.sln",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 387.71550000000025,
+      "samples": 45,
+      "processPeakSampledBytes": {
+        "34192:conhost": 7888896,
+        "6352:conhost": 8159232,
+        "33524:conhost": 7872512,
+        "24120:conhost": 7880704,
+        "1112:dotnet": 162816000,
+        "41648:csc": 162320384,
+        "17208:csc": 159232000,
+        "47144:csc": 159977472,
+        "46712:conhost": 7880704,
+        "1888:pwsh": 143085568,
+        "44868:csc": 162586624
+      },
+      "sumPeakSampledBytes": 472195072,
+      "seconds": 13.1520618,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/historical-verification/005/tests/Anam.Tests",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 413.0446000000011,
+      "samples": 51,
+      "processPeakSampledBytes": {
+        "41680:csc": 162734080,
+        "33516:dotnet": 159948800,
+        "46172:csc": 158490624,
+        "19164:csc": 234307584,
+        "27652:conhost": 7876608,
+        "33316:conhost": 7872512,
+        "12248:conhost": 8159232,
+        "17032:conhost": 7876608,
+        "1888:pwsh": 131362816,
+        "30808:conhost": 7876608,
+        "23628:csc": 173195264
+      },
+      "sumPeakSampledBytes": 530530304,
+      "seconds": 15.3588688,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/historical-verification/007B/tests/Anam.Tests",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 384.0131000000001,
+      "samples": 52,
+      "processPeakSampledBytes": {
+        "40240:conhost": 7872512,
+        "36108:conhost": 7876608,
+        "18960:dotnet": 161075200,
+        "34792:conhost": 7872512,
+        "38424:csc": 154804224,
+        "30384:csc": 166223872,
+        "40624:conhost": 7872512,
+        "37480:csc": 196431872,
+        "1888:pwsh": 131846144,
+        "27292:csc": 206049280,
+        "32180:conhost": 8171520
+      },
+      "sumPeakSampledBytes": 509931520,
+      "seconds": 14.4546725,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/historical-verification/007C/tests/Anam.Tests",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 367.68060000000014,
+      "samples": 18,
+      "processPeakSampledBytes": {
+        "6944:pwsh": 145121280,
+        "30840:conhost": 8609792,
+        "39908:conhost": 7876608,
+        "45864:csc": 123461632,
+        "25720:dotnet": 144617472
+      },
+      "sumPeakSampledBytes": 418656256,
+      "seconds": 4.7394482,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/tests/Anam.HistoricalReplay",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 307.8954000000001,
+      "samples": 30,
+      "processPeakSampledBytes": {
+        "6944:pwsh": 144384000,
+        "19360:dotnet": 157978624,
+        "45284:conhost": 7872512,
+        "39972:conhost": 8155136,
+        "45260:conhost": 7868416,
+        "47408:csc": 156078080,
+        "8636:csc": 177557504
+      },
+      "sumPeakSampledBytes": 472199168,
+      "seconds": 7.5337963,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/Anam.sln",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 300.23070000000007,
+      "samples": 19,
+      "processPeakSampledBytes": {
+        "23172:pwsh": 146329600,
+        "13504:csc": 234659840,
+        "28660:dotnet": 166805504,
+        "22036:conhost": 10952704,
+        "39184:conhost": 7876608
+      },
+      "sumPeakSampledBytes": 543592448,
+      "seconds": 4.8174041,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/Anam.sln",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "RESOURCE_MONITORING_BLOCKED",
+      "exitCode": -1,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 0,
+      "samples": 0,
+      "processPeakSampledBytes": {},
+      "sumPeakSampledBytes": 0,
+      "seconds": 0.1514224,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008a/Anam.sln",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": "Access denied ",
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 70.9092,
+      "samples": 6,
+      "processPeakSampledBytes": {
+        "14416:pwsh": 89243648,
+        "37280:dotnet": 39026688
+      },
+      "sumPeakSampledBytes": 127086592,
+      "seconds": 0.3452963,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/src/Anam.Cli/bin/Debug/net10.0/Anam.Cli.dll",
+        "008a",
+        "work008a/results/byte-maps-demo"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 48.1566,
+      "samples": 3,
+      "processPeakSampledBytes": {
+        "10820:pwsh": 115204096,
+        "17932:dotnet": 27455488
+      },
+      "sumPeakSampledBytes": 142659584,
+      "seconds": 0.1499065,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "AnamTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 51.04299999999989,
+      "samples": 95,
+      "processPeakSampledBytes": {
+        "19848:dotnet": 257064960,
+        "15152:pwsh": 113631232
+      },
+      "sumPeakSampledBytes": 370053120,
+      "seconds": 4.502699,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.Glial.Tests/bin/Debug/net10.0/Anam.Glial.Tests.dll",
+        "work008a/results/compatibility-C1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": "0"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 49.35780000000001,
+      "samples": 9,
+      "processPeakSampledBytes": {
+        "39256:dotnet": 42663936,
+        "10820:pwsh": 102023168
+      },
+      "sumPeakSampledBytes": 144687104,
+      "seconds": 0.4313184,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment003BTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 47.455600000000004,
+      "samples": 5,
+      "processPeakSampledBytes": {
+        "10820:pwsh": 115621888,
+        "39424:dotnet": 37437440
+      },
+      "sumPeakSampledBytes": 153059328,
+      "seconds": 0.2411287,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment003Tests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 86.57360000000062,
+      "samples": 154,
+      "processPeakSampledBytes": {
+        "2664:dotnet": 56119296,
+        "10820:pwsh": 103026688
+      },
+      "sumPeakSampledBytes": 157724672,
+      "seconds": 7.3354662,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment004TeacherTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 48.01049999999999,
+      "samples": 6,
+      "processPeakSampledBytes": {
+        "10820:pwsh": 102146048,
+        "43840:dotnet": 40570880
+      },
+      "sumPeakSampledBytes": 142716928,
+      "seconds": 0.2929808,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment004Tests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 51.38190000000009,
+      "samples": 60,
+      "processPeakSampledBytes": {
+        "17116:dotnet": 117833728,
+        "10820:pwsh": 102125568
+      },
+      "sumPeakSampledBytes": 219787264,
+      "seconds": 2.8178951,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment005Tests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 48.23739999999998,
+      "samples": 13,
+      "processPeakSampledBytes": {
+        "10820:pwsh": 102006784,
+        "19304:dotnet": 61345792
+      },
+      "sumPeakSampledBytes": 163332096,
+      "seconds": 0.6074527,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment007BTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 48.47810000000001,
+      "samples": 11,
+      "processPeakSampledBytes": {
+        "10820:pwsh": 104509440,
+        "10316:dotnet": 58683392
+      },
+      "sumPeakSampledBytes": 163192832,
+      "seconds": 0.5187577,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment007CTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "results/experiment-008-a-engineering/dev01.resources.json",
+      "status": "PASS",
+      "samplingPeriodMs": 50,
+      "maximumObservedGapMs": 110.89000000000001,
+      "samples": 8,
+      "workerPeakSampledBytes": 54816768,
+      "watchdogPeakSampledBytes": 103645184,
+      "sumPeakSampledBytes": 157085696,
+      "elapsedSeconds": 0.7307577,
+      "exitCode": 1,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_gcServer": "0"
+      },
+      "scope": "worker plus outer PowerShell watchdog; worker spawns no children",
+      "limitation": "sampled working-set sum, not an OS-enforced hard allocation cap",
+      "executedStagingFile": "results/dev01.resources.json"
+    },
+    {
+      "file": "results/experiment-008-a-engineering/dev02.resources.json",
+      "status": "PASS",
+      "samplingPeriodMs": 50,
+      "maximumObservedGapMs": 91.7014999999999,
+      "samples": 20,
+      "workerPeakSampledBytes": 125235200,
+      "watchdogPeakSampledBytes": 107970560,
+      "sumPeakSampledBytes": 233205760,
+      "elapsedSeconds": 1.6456938,
+      "exitCode": 0,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_gcServer": "0"
+      },
+      "scope": "worker plus outer PowerShell watchdog; worker spawns no children",
+      "limitation": "sampled working-set sum, not an OS-enforced hard allocation cap",
+      "executedStagingFile": "results/dev02.resources.json"
+    },
+    {
+      "file": "results/experiment-008-a-engineering/dev03.resources.json",
+      "status": "PASS",
+      "samplingPeriodMs": 25,
+      "maximumObservedGapMs": 68.61109999999996,
+      "samples": 28,
+      "workerPeakSampledBytes": 127594496,
+      "watchdogPeakSampledBytes": 105091072,
+      "sumPeakSampledBytes": 231608320,
+      "elapsedSeconds": 1.3519254,
+      "exitCode": 0,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "scope": "worker plus outer PowerShell watchdog; worker spawns no children",
+      "limitation": "sampled working-set sum, not an OS-enforced hard allocation cap",
+      "executedStagingFile": "results/dev03.resources.json"
+    },
+    {
+      "file": "results/experiment-008-a-engineering/final-primary.resources.json",
+      "status": "PASS",
+      "samplingPeriodMs": 25,
+      "maximumObservedGapMs": 51.004699999999985,
+      "samples": 31,
+      "workerPeakSampledBytes": 128995328,
+      "watchdogPeakSampledBytes": 115302400,
+      "sumPeakSampledBytes": 244297728,
+      "elapsedSeconds": 1.4764412,
+      "exitCode": 0,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "scope": "worker plus outer PowerShell watchdog; worker spawns no children",
+      "limitation": "sampled working-set sum, not an OS-enforced hard allocation cap",
+      "executedStagingFile": "results/final-primary.resources.json"
+    },
+    {
+      "file": "results/experiment-008-a-engineering/final-replay.resources.json",
+      "status": "PASS",
+      "samplingPeriodMs": 25,
+      "maximumObservedGapMs": 50.38470000000001,
+      "samples": 25,
+      "workerPeakSampledBytes": 128802816,
+      "watchdogPeakSampledBytes": 117493760,
+      "sumPeakSampledBytes": 246296576,
+      "elapsedSeconds": 1.1883473,
+      "exitCode": 0,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "scope": "worker plus outer PowerShell watchdog; worker spawns no children",
+      "limitation": "sampled working-set sum, not an OS-enforced hard allocation cap",
+      "executedStagingFile": "results/final-replay.resources.json"
+    },
+    {
+      "file": "node",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 62.69579999999999,
+      "samples": 21,
+      "processPeakSampledBytes": {
+        "21796:node": 61648896,
+        "25840:pwsh": 107200512
+      },
+      "sumPeakSampledBytes": 168849408,
+      "seconds": 1.0495896,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "freeze008a.cjs"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "node"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 62.5605,
+      "samples": 175,
+      "processPeakSampledBytes": {
+        "29808:dotnet": 123666432,
+        "10820:pwsh": 113426432
+      },
+      "sumPeakSampledBytes": 237092864,
+      "seconds": 8.2753682,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/historical-verification/005/tests/Anam.Tests/bin/Debug/net10.0/Anam.Tests.dll",
+        "unused"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 49.822900000000004,
+      "samples": 11,
+      "processPeakSampledBytes": {
+        "10820:pwsh": 114966528,
+        "42484:dotnet": 55734272
+      },
+      "sumPeakSampledBytes": 170700800,
+      "seconds": 0.5306108,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/historical-verification/007B/tests/Anam.Tests/bin/Debug/net10.0/Anam.Tests.dll",
+        "007b"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 48.007799999999975,
+      "samples": 10,
+      "processPeakSampledBytes": {
+        "7052:dotnet": 49459200,
+        "10820:pwsh": 115200000
+      },
+      "sumPeakSampledBytes": 164659200,
+      "seconds": 0.4739278,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/historical-verification/007C/tests/Anam.Tests/bin/Debug/net10.0/Anam.Tests.dll",
+        "007c"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "node",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 69.80359999999999,
+      "samples": 62,
+      "processPeakSampledBytes": {
+        "37588:pwsh": 112451584,
+        "20108:node": 62627840
+      },
+      "sumPeakSampledBytes": 175071232,
+      "seconds": 2.9798212,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/scripts/hash-history008a.cjs",
+        "D:/02_DEV/GIT/Anam",
+        "work008a/docs/Experiment-008-A-history-checks.json"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_gcServer": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "node"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 63.31379999999999,
+      "samples": 2,
+      "processPeakSampledBytes": {
+        "18088:dotnet": 25665536,
+        "40128:pwsh": 87973888
+      },
+      "sumPeakSampledBytes": 113639424,
+      "seconds": 0.15133,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "AnamTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 49.16149999999999,
+      "samples": 7,
+      "processPeakSampledBytes": {
+        "24568:dotnet": 42225664,
+        "40128:pwsh": 92528640
+      },
+      "sumPeakSampledBytes": 134754304,
+      "seconds": 0.3331785,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment003BTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 48.7084,
+      "samples": 5,
+      "processPeakSampledBytes": {
+        "43044:dotnet": 38785024,
+        "40128:pwsh": 90931200
+      },
+      "sumPeakSampledBytes": 129716224,
+      "seconds": 0.2418919,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment003Tests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 53.76369999999997,
+      "samples": 130,
+      "processPeakSampledBytes": {
+        "40128:pwsh": 114130944,
+        "21356:dotnet": 55906304
+      },
+      "sumPeakSampledBytes": 170037248,
+      "seconds": 6.1267937,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment004TeacherTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 47.904799999999994,
+      "samples": 6,
+      "processPeakSampledBytes": {
+        "40128:pwsh": 106655744,
+        "45444:dotnet": 41000960
+      },
+      "sumPeakSampledBytes": 147656704,
+      "seconds": 0.2864697,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment004Tests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 50.75209999999993,
+      "samples": 58,
+      "processPeakSampledBytes": {
+        "40128:pwsh": 102809600,
+        "34952:dotnet": 118034432
+      },
+      "sumPeakSampledBytes": 220844032,
+      "seconds": 2.718101,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment005Tests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 56.47470000000004,
+      "samples": 12,
+      "processPeakSampledBytes": {
+        "29548:dotnet": 61153280,
+        "40128:pwsh": 103137280
+      },
+      "sumPeakSampledBytes": 164290560,
+      "seconds": 0.5807979,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment007BTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 48.0813,
+      "samples": 10,
+      "processPeakSampledBytes": {
+        "46880:dotnet": 58179584,
+        "40128:pwsh": 103170048
+      },
+      "sumPeakSampledBytes": 161349632,
+      "seconds": 0.4736189,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008a/tests/Anam.HistoricalReplay/bin/Debug/net10.0/Anam.HistoricalReplay.dll",
+        "Experiment007CTests"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap.",
+      "executedStagingFile": "dotnet"
+    },
+    {
+      "file": "results/experiment-008-a-engineering/release-primary.resources.json",
+      "status": "PASS",
+      "samplingPeriodMs": 25,
+      "maximumObservedGapMs": 52.46209999999999,
+      "samples": 28,
+      "workerPeakSampledBytes": 128385024,
+      "watchdogPeakSampledBytes": 98025472,
+      "sumPeakSampledBytes": 226410496,
+      "elapsedSeconds": 1.3482589,
+      "exitCode": 0,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "scope": "worker plus outer PowerShell watchdog; worker spawns no children",
+      "limitation": "sampled working-set sum, not an OS-enforced hard allocation cap",
+      "executedStagingFile": "results/release-primary.resources.json"
+    },
+    {
+      "file": "results/experiment-008-a-engineering/release-replay.resources.json",
+      "status": "PASS",
+      "samplingPeriodMs": 25,
+      "maximumObservedGapMs": 50.21719999999999,
+      "samples": 26,
+      "workerPeakSampledBytes": 127696896,
+      "watchdogPeakSampledBytes": 101634048,
+      "sumPeakSampledBytes": 229326848,
+      "elapsedSeconds": 1.2361138,
+      "exitCode": 0,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "scope": "worker plus outer PowerShell watchdog; worker spawns no children",
+      "limitation": "sampled working-set sum, not an OS-enforced hard allocation cap",
+      "executedStagingFile": "results/release-replay.resources.json"
+    }
+  ],
+  "historical": {
+    "artifactsVerified": 33,
+    "filesInventoried": 119,
+    "scientificMatricesReexecuted": 0,
+    "originalSourceRegressions": [
+      "007B:198/198 source hashes",
+      "007C:204/204 source hashes"
+    ],
+    "compatibilityOnly": [
+      "consolidated step3 legacy assertions, not original 005 source",
+      "current Engine: 001,003A,003B,004,004Teacher,005,007B,007C",
+      "C1 neutral engineering assertions"
+    ],
+    "notReexecuted": [
+      "003A/003B/004/005 original scientific traces",
+      "007-F-C2 scientific matrix",
+      "007-G scientific matrix"
+    ],
+    "C1ExactCompressedTraceSha256": "a1309ffccf3f58c0b334cec5f564a1100e9c3a8214941fe2dc2e2ce19034e1e6",
+    "C1ExactHistoricalTraceReexecuted": true
+  },
+  "limitations": [
+    "Developer-authored rules, fixed topology and protected handler; no autonomous rule discovery.",
+    "Archived original 005 full source closure unavailable: 15 later shared source differences; its compatibility tests are not labeled original replay.",
+    "Resource sampling is not an OS-enforced allocation cap; early uninstrumented development compilations have no claimed peak.",
+    "Initial compilation monitoring attempt was RESOURCE_MONITORING_BLOCKED and remains preserved; measured retry succeeded.",
+    "First 18-group development run failed SC permission mapping; preserved dev01.",
+    "Pre-hardening successful 24-group runs retained; release has additional audit-reservation safety test."
+  ],
+  "externalPackagingMonitor": "docs/Experiment-008-A-packaging-resources.json",
+  "packagingResources": {
+    "status": "PASS",
+    "exitCode": 0,
+    "samplePeriodMs": 25,
+    "maximumObservedGapMs": 75.67750000000001,
+    "samples": 11,
+    "processPeakSampledBytes": {
+      "46484:node": 74354688,
+      "27512:pwsh": 91541504
+    },
+    "sumPeakSampledBytes": 165531648,
+    "seconds": 0.6075878,
+    "limitMiB": 512,
+    "trackChildren": false,
+    "file": "node",
+    "arguments": [
+      "work008a/scripts/package-experiment008a.cjs"
+    ],
+    "error": null,
+    "CLR": {
+      "DOTNET_GCConserveMemory": null,
+      "DOTNET_gcServer": null,
+      "DOTNET_GCHeapHardLimit": null
+    },
+    "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+  },
+  "sourceBundlingResources": {
+    "status": "PASS",
+    "exitCode": 0,
+    "samplePeriodMs": 25,
+    "maximumObservedGapMs": 76.39609999999999,
+    "samples": 9,
+    "processPeakSampledBytes": {
+      "41416:node": 65388544,
+      "42512:pwsh": 91418624
+    },
+    "sumPeakSampledBytes": 156807168,
+    "seconds": 0.4897855,
+    "limitMiB": 512,
+    "trackChildren": false,
+    "file": "node",
+    "arguments": [
+      "work008a/scripts/bundle-experiment008a.cjs"
+    ],
+    "error": null,
+    "CLR": {
+      "DOTNET_GCHeapHardLimit": null,
+      "DOTNET_GCConserveMemory": null,
+      "DOTNET_gcServer": null
+    },
+    "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+  }
+}

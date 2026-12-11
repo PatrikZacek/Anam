@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "pidBirthSamples": {
+    "20224:134401658412223868": 23474176,
+    "28852:134401658412304231": 8298496
+  },
+  "sumPeakSampledBytes": 56676352,
+  "conservativeSumPeakBytes": 56696832,
+  "samples": 705,
+  "maxGapMs": 32.0,
+  "workerExitCode": 0,
+  "jobProcessesStarted": 2,
+  "jobCpuNs": 17421875000,
+  "watchdogCpuNs": 234375000,
+  "workerPid": 20224,
+  "workerBirthFiletime": 134401658412223868,
+  "watchdogLifetimePeakBytes": 24936448,
+  "jobProcessesStillActive": 0,
+  "wallSeconds": 17.938,
+  "version": "L2L-job-pid-birth-v1",
+  "id": "122be408c5fe4dd78f326c134fc861f0",
+  "phase": "analysis",
+  "command": [
+    "C:/Users/Patri/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+    "-B",
+    "l2l/research/verify_run.py",
+    "l2l/plans/confirmation-v1.json",
+    "l2l/runs/confirmation-main",
+    "--replay",
+    "l2l/runs/confirmation-replay",
+    "--out",
+    "l2l/evidence/confirmation-verified.json"
+  ],
+  "cwd": "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam",
+  "timeoutSeconds": 300.0,
+  "limitMiB": 512,
+  "experimentCpuBeforeNs": 47700000000,
+  "experimentCpuCapNs": 21600000000000,
+  "ledger": "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\l2l\\engineering\\resource-ledger",
+  "memoryMethod": "25 ms sampled job working-set sum plus watchdog lifetime peak; OS membership and aggregate job CPU include terminated descendants. Working set is not OS hard-capped.",
+  "chargedCpuNs": 17800000000,
+  "experimentCpuAfterNs": 47700000000
+}

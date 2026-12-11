@@ -1,0 +1,52 @@
+[
+  {
+    "path": "src/Anam.Cli/Program.cs",
+    "before": "41c94c987be42079ea4d1fb9bc7b6f09708fb4e8ee4a3dfa4b7790bc09353697",
+    "after": "b0c1cd3352890114906ef33249d6343a6de63fd2ffaf633443dec7fa2ffa1f2b"
+  },
+  {
+    "path": "src/Anam.Engine/BytecodeVerifier.cs",
+    "before": "4bd64da40f73d88723789513a69ba16752f16338f7080fb94485ab567ae6a89d",
+    "after": "6d3b791c24927321d35edff4eebe631a1206781b99fc0100c146dea9b44e4730"
+  },
+  {
+    "path": "src/Anam.Engine/CorePort.cs",
+    "before": "89696c4cecc55fda96954484e33c223867909cba917d0a76902ae9b6020e8464",
+    "after": "5c73552525d57f8629a125563159afbd9673e9cbeabdbaecb12b9c847c1cf9c7"
+  },
+  {
+    "path": "src/Anam.Engine/LocalHardware.cs",
+    "before": "e84c805e25fdc28aa326215638a0d1bb348a0bd0925c5068bf1ddac90fb8c5f9",
+    "after": "a5aba1ce03774ca6f9270ef0aaa97c68fffebdfd96e19bea0c55b5347f6d8174"
+  },
+  {
+    "path": "src/Anam.Engine/NeuralMachine.cs",
+    "before": "bb30e271373cf2b399f1b168f89c08a1eae5bc805eebb6026668636098e768bd",
+    "after": "a308d32b5dae97c90108a48c7ca520507bd0359c1568f89012539b73fae484ac"
+  },
+  {
+    "path": "src/Anam.Engine/NeuralMachine.ProtocolV2.cs",
+    "before": "39e49c6a88e21b5ead338a91ddf16ea7410664847e6908a0d44dc782c9338f79",
+    "after": "805e32e8b421b7882a480c6c9320e3b7053a868eeaf3ec9d9c6997e76ce72bff"
+  },
+  {
+    "path": "src/Anam.Engine/NeuralMachine.ProtocolV3.cs",
+    "before": "d37fd5d7059f8be964922ef7f05a51ecfdaa64c83e37615430c8df7a95a26783",
+    "after": "4f6e905870fbfb79366e3f20e99514344621e4612543783ae415d4bb30e19ca0"
+  },
+  {
+    "path": "src/Anam.Engine/SimulationOptions.cs",
+    "before": "93641bbe821324ca0419bd845f307c5b398f5de8841bb3e91e51e2c3f42c35d6",
+    "after": "51351247a2ffdf26d0e2096c1cefb752d7b901461258dce129ef8cc73d474256"
+  },
+  {
+    "path": "src/Anam.Engine/VirtualMachine.cs",
+    "before": "f44cd122fa62e5f92541fb9e8ef851acb62bae2ad941a9108f487034ed2bfb1a",
+    "after": "4db049b27084b62eec111f13f941e9a9e952ce9982bfd4dba4fc5552b54daebb"
+  },
+  {
+    "path": "Anam.sln",
+    "before": "670dca8571b3d4c628182a1af30ab446a205f332c5dab6de8dd9495683c2fc68",
+    "after": "f211b8fd9d3471f0ba115df698d360daa1531293dbba5e2c012b24853516442f"
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "observedUtc": "2026-11-07T21:13:32.7408722Z",
+  "workerPid": 15632,
+  "workerTraceCreationUtc": "2026-11-07T21:11:33.0250558Z",
+  "failureSidecarCreationUtc": "2026-11-07T21:11:33.2156735Z",
+  "stillPresentProcesses": [
+    {
+      "ProcessId": 32780,
+      "ParentProcessId": 33076,
+      "Name": "olk.exe",
+      "CreationTimeUtc": "2026-10-20T09:19:04.7785660Z"
+    },
+    {
+      "ProcessId": 35940,
+      "ParentProcessId": 32780,
+      "Name": "msedgewebview2.exe",
+      "CreationTimeUtc": "2026-10-20T09:19:05.2242440Z"
+    },
+    {
+      "ProcessId": 7156,
+      "ParentProcessId": 35940,
+      "Name": "msedgewebview2.exe",
+      "CreationTimeUtc": "2026-10-20T09:19:05.2509250Z"
+    },
+    {
+      "ProcessId": 27088,
+      "ParentProcessId": 35940,
+      "Name": "msedgewebview2.exe",
+      "CreationTimeUtc": "2026-10-20T09:19:05.3612390Z"
+    },
+    {
+      "ProcessId": 32168,
+      "ParentProcessId": 35940,
+      "Name": "msedgewebview2.exe",
+      "CreationTimeUtc": "2026-10-20T09:19:05.3645630Z"
+    },
+    {
+      "ProcessId": 11968,
+      "ParentProcessId": 35940,
+      "Name": "msedgewebview2.exe",
+      "CreationTimeUtc": "2026-10-20T09:19:05.4382960Z"
+    },
+    {
+      "ProcessId": 7840,
+      "ParentProcessId": 35940,
+      "Name": "msedgewebview2.exe",
+      "CreationTimeUtc": "2026-10-20T09:19:05.5022030Z"
+    },
+    {
+      "ProcessId": 7824,
+      "ParentProcessId": 35940,
+      "Name": "msedgewebview2.exe",
+      "CreationTimeUtc": "2026-10-20T09:19:05.6812880Z"
+    },
+    {
+      "ProcessId": 33540,
+      "ParentProcessId": 33076,
+      "Name": "SnippingTool.exe",
+      "CreationTimeUtc": "2026-10-20T14:43:12.6895390Z"
+    },
+    {
+      "ProcessId": 31108,
+      "ParentProcessId": 33076,
+      "Name": "SnippingTool.exe",
+      "CreationTimeUtc": "2026-10-20T14:43:59.2695070Z"
+    },
+    {
+      "ProcessId": 9972,
+      "ParentProcessId": 33076,
+      "Name": "SnippingTool.exe",
+      "CreationTimeUtc": "2026-10-20T14:44:06.7198620Z"
+    },
+    {
+      "ProcessId": 37552,
+      "ParentProcessId": 33076,
+      "Name": "SnippingTool.exe",
+      "CreationTimeUtc": "2026-10-20T14:44:17.4969270Z"
+    },
+    {
+      "ProcessId": 19416,
+      "ParentProcessId": 33076,
+      "Name": "SnippingTool.exe",
+      "CreationTimeUtc": "2026-10-20T14:44:34.9839230Z"
+    },
+    {
+      "ProcessId": 38904,
+      "ParentProcessId": 35940,
+      "Name": "msedgewebview2.exe",
+      "CreationTimeUtc": "2026-11-05T09:12:50.7161770Z"
+    }
+  ],
+  "note": "Postmortem OS process identities only. PIDs may be reused. This does not retroactively change the frozen monitor or resource decision."
+}

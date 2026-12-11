@@ -1,0 +1,569 @@
+{
+  "planSha256": "b15808ce6311835d61d59d28e0c20ce40714e5b7fdaa885211ec5d7f36e9aade",
+  "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+  "candidates": [
+    {
+      "id": "last",
+      "mode": "last",
+      "bound": 1,
+      "configDigest": "646f18c34206c2d164b7cc9fbcb19df6b165e02341d9a044d1740385a18b2f8a",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "last",
+          "matched": 0.27734375,
+          "mismatched": 0.26302083333333337,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 108,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 105,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 53,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 48,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "historical3",
+      "mode": "accumulator",
+      "bound": 3,
+      "configDigest": "753941e53a9250695d8f737512b896f838cd606139219a19a3d6f1f5adc0693d",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "historical3",
+          "matched": 0.27213541666666663,
+          "mismatched": 0.26822916666666663,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 107,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 102,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 52,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 51,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axis0",
+      "mode": "axis0",
+      "bound": 12,
+      "configDigest": "327390d27e0191045eacf391e269c3ed8b0cbcb3c070fad72b0ad00553a0f579",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "axis0",
+          "matched": 0.2994791666666667,
+          "mismatched": 0.3203125,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 52,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 178,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 101,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 22,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axis1",
+      "mode": "axis1",
+      "bound": 12,
+      "configDigest": "005009cacc655934de48ef44534d0144f9926403db6bf5f867406dbb15c73290",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "axis1",
+          "matched": 0.3203125,
+          "mismatched": 0.2526041666666667,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 205,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 41,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 14,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 83,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pooled",
+      "mode": "symmetric",
+      "bound": 12,
+      "configDigest": "e5423d488e43054ef0c8821d2c13205b75e7b424d91550b4fd20515091aa8100",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "pooled",
+          "matched": 0.1875,
+          "mismatched": 0.15885416666666666,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 56,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 88,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 38,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 23,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prior0-1",
+      "mode": "fixed0",
+      "bound": 1,
+      "configDigest": "8be87cfa0a6a8083bca87b86a773268ab87e16bcf1a3996c7662f49fac4a20cb",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "prior0-1",
+          "matched": 0.1875,
+          "mismatched": 0.15885416666666666,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 56,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 88,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 38,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 23,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prior1-1",
+      "mode": "fixed1",
+      "bound": 1,
+      "configDigest": "e1f57ee051951eb9e7460366b749bfd221ad222a326a9b91a67b5d670a067c36",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "prior1-1",
+          "matched": 0.1875,
+          "mismatched": 0.16145833333333334,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 98,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 46,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 16,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 46,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prior0-4",
+      "mode": "fixed0",
+      "bound": 4,
+      "configDigest": "6ad4973d18823ee3d2403a7181b4bb1e5b8fab8b310bcebfbb51e56cdadc2220",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "prior0-4",
+          "matched": 0.2838541666666667,
+          "mismatched": 0.2864583333333333,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 52,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 166,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 88,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 22,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prior1-4",
+      "mode": "fixed1",
+      "bound": 4,
+      "configDigest": "e367d67db5f133736b90b211b8581c446f7975be6c32777d53b2f4f53ba2f409",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "prior1-4",
+          "matched": 0.25,
+          "mismatched": 0.20572916666666669,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 151,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 41,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 14,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 65,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adapt1",
+      "mode": "adaptive",
+      "bound": 1,
+      "configDigest": "971d9cb0057d1e4b8e59f0a4f58ce7ec4578bdc0920d25bae726c52475e9e880",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "adapt1",
+          "matched": 0.13802083333333334,
+          "mismatched": 0.21354166666666666,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 56,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 50,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 38,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 44,
+              "targetTrials": 192
+            }
+          ]
+        },
+        {
+          "id": "adapt1-reset",
+          "matched": 0.19010416666666669,
+          "mismatched": 0.15885416666666666,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 57,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 89,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 38,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 23,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ],
+      "relativeVsReset": 0.273972602739726,
+      "relativeVsFixed": 0.26388888888888884
+    },
+    {
+      "id": "adapt4",
+      "mode": "adaptive",
+      "bound": 4,
+      "configDigest": "081e0647818f1c9e191f5ea0d39c1311f6ae63cf393cf824af06954b07271c4e",
+      "closureSha256": "7f82e810515a9711265d9402ea821e19aa999787667ea5d12898f02f76e201bd",
+      "arms": [
+        {
+          "id": "adapt4",
+          "matched": 0.12239583333333333,
+          "mismatched": 0.3359375,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 52,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 42,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 66,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 63,
+              "targetTrials": 192
+            }
+          ]
+        },
+        {
+          "id": "adapt4-reset",
+          "matched": 0.19010416666666669,
+          "mismatched": 0.16145833333333331,
+          "strata": [
+            {
+              "axis": 0,
+              "mismatch": false,
+              "n": 12,
+              "errors": 57,
+              "targetTrials": 384
+            },
+            {
+              "axis": 1,
+              "mismatch": false,
+              "n": 12,
+              "errors": 89,
+              "targetTrials": 384
+            },
+            {
+              "axis": 0,
+              "mismatch": true,
+              "n": 6,
+              "errors": 38,
+              "targetTrials": 192
+            },
+            {
+              "axis": 1,
+              "mismatch": true,
+              "n": 6,
+              "errors": 24,
+              "targetTrials": 192
+            }
+          ]
+        }
+      ],
+      "relativeVsReset": 0.3561643835616439,
+      "relativeVsFixed": 0.3472222222222222
+    }
+  ],
+  "selection": {
+    "candidate": "adapt4",
+    "reference": "pooled",
+    "meetsDevPointGate": true
+  }
+}

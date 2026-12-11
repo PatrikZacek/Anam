@@ -1,0 +1,515 @@
+{
+  "status": "008_D3_ENGINEERING_PASS",
+  "cases": 72,
+  "independentReplays": 72,
+  "monitorVersion": "008D-v3-PID-BIRTH",
+  "identityTests": {
+    "checks": [
+      "Reject stale parent chain but retain true grandchild",
+      "Stale descendants excluded transitively",
+      "Reused root PID not adopted",
+      "Previously observed orphan remains owned without adopting reused parent",
+      "New legitimate child generation gets distinct identity",
+      "CPU and memory identities cannot merge PID generations",
+      "Live generation opens",
+      "Live PID with wrong birth rejected before use or kill",
+      "CIM and managed creation-time normalization agree",
+      "Actual v2 stale Outlook SnippingTool WebView process graph rejected"
+    ],
+    "historicalFixture": "Actual v2 process attribution snapshot; synthetic fresh worker/conhost generations",
+    "status": "PASS"
+  },
+  "maxima": [
+    {
+      "condition": "L",
+      "audit": 89803,
+      "aggregate": 116750,
+      "deliveries": 5952,
+      "work": 85948
+    },
+    {
+      "condition": "C",
+      "audit": 89828,
+      "aggregate": 116914,
+      "deliveries": 5956,
+      "work": 86092
+    },
+    {
+      "condition": "D",
+      "audit": 101291,
+      "aggregate": 131286,
+      "deliveries": 5956,
+      "work": 101172
+    },
+    {
+      "condition": "F",
+      "audit": 0,
+      "aggregate": 6275,
+      "deliveries": 5956,
+      "work": 5956
+    },
+    {
+      "condition": "N",
+      "audit": 83670,
+      "aggregate": 108201,
+      "deliveries": 5740,
+      "work": 79167
+    },
+    {
+      "condition": "S",
+      "audit": 87892,
+      "aggregate": 113986,
+      "deliveries": 5740,
+      "work": 84244
+    }
+  ],
+  "resources": 338214912,
+  "monitors": [
+    {
+      "name": "identity-final",
+      "monitorVersion": "008D-v3-PID-BIRTH",
+      "status": "PASS",
+      "exitCode": 0,
+      "workerCpuMs": 859.375,
+      "sampledProcessCpuMs": {
+        "30420:639298105172593780": 703.125,
+        "35596:639298105172845160": 15.625,
+        "25012:639298105167127470": 828.125
+      },
+      "processIdentities": {
+        "30420:639298105172593780": {
+          "Role": "worker",
+          "Id": 30420,
+          "BirthTicks": 639298105172593800,
+          "ParentId": 25012,
+          "Name": "pwsh.exe"
+        },
+        "35596:639298105172845160": {
+          "Role": "verified descendant",
+          "Id": 35596,
+          "BirthTicks": 639298105172845200,
+          "ParentId": 30420,
+          "Name": "conhost.exe"
+        },
+        "25012:639298105167127470": {
+          "Id": 25012,
+          "BirthTicks": 639298105167127400,
+          "Role": "orchestrator/watchdog",
+          "Name": "pwsh"
+        }
+      },
+      "processPeakSampledBytes": {
+        "30420:639298105172593780": 98689024,
+        "35596:639298105172845160": 8065024,
+        "25012:639298105167127470": 115826688
+      },
+      "excludedStaleParentGenerations": [],
+      "sumPeakSampledBytes": 219099136,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 219099136,
+      "watchdogLifetimePeakBytes": 115929088,
+      "samples": 2,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 401.41599999999994,
+      "seconds": 1.0558526,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "C:\\Users\\Patri\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+      "arguments": [
+        "-NoProfile",
+        "-File",
+        "tests/Anam.ProcessIdentity.Tests/test-process-identity008dv3.ps1",
+        "-Output",
+        "results/experiment-008-d3-engineering/identity-final.json"
+      ],
+      "error": null,
+      "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+    },
+    {
+      "name": "build",
+      "monitorVersion": "008D-v3-PID-BIRTH",
+      "status": "PASS",
+      "exitCode": 0,
+      "workerCpuMs": 7687.5,
+      "sampledProcessCpuMs": {
+        "36308:639298100493010090": 31.25,
+        "5028:639298100462399470": 15.625,
+        "11780:639298100544482610": 15.625,
+        "25576:639298100543936720": 2125,
+        "10500:639298100462071290": 4406.25,
+        "34132:639298100440388600": 7515.625,
+        "18804:639298100515749400": 15.625,
+        "18680:639298100492773270": 3593.75,
+        "424:639298100440598800": 15.625,
+        "36328:639298100515537760": 7921.875,
+        "27236:639298100436099370": 8171.875
+      },
+      "processIdentities": {
+        "36308:639298100493010090": {
+          "Id": 36308,
+          "BirthTicks": 639298100493010000,
+          "Name": "conhost.exe",
+          "ParentId": 18680,
+          "Role": "verified descendant"
+        },
+        "5028:639298100462399470": {
+          "Id": 5028,
+          "BirthTicks": 639298100462399500,
+          "Name": "conhost.exe",
+          "ParentId": 10500,
+          "Role": "verified descendant"
+        },
+        "11780:639298100544482610": {
+          "Id": 11780,
+          "BirthTicks": 639298100544482600,
+          "Name": "conhost.exe",
+          "ParentId": 25576,
+          "Role": "verified descendant"
+        },
+        "25576:639298100543936720": {
+          "Id": 25576,
+          "BirthTicks": 639298100543936800,
+          "Name": "csc.exe",
+          "ParentId": 34132,
+          "Role": "verified descendant"
+        },
+        "10500:639298100462071290": {
+          "Id": 10500,
+          "BirthTicks": 639298100462071300,
+          "Name": "csc.exe",
+          "ParentId": 34132,
+          "Role": "verified descendant"
+        },
+        "34132:639298100440388600": {
+          "Id": 34132,
+          "BirthTicks": 639298100440388600,
+          "Name": "dotnet.exe",
+          "ParentId": 27236,
+          "Role": "worker"
+        },
+        "18804:639298100515749400": {
+          "Id": 18804,
+          "BirthTicks": 639298100515749400,
+          "Name": "conhost.exe",
+          "ParentId": 36328,
+          "Role": "verified descendant"
+        },
+        "18680:639298100492773270": {
+          "Id": 18680,
+          "BirthTicks": 639298100492773200,
+          "Name": "csc.exe",
+          "ParentId": 34132,
+          "Role": "verified descendant"
+        },
+        "424:639298100440598800": {
+          "Id": 424,
+          "BirthTicks": 639298100440598800,
+          "Name": "conhost.exe",
+          "ParentId": 34132,
+          "Role": "verified descendant"
+        },
+        "36328:639298100515537760": {
+          "Id": 36328,
+          "BirthTicks": 639298100515537800,
+          "Name": "csc.exe",
+          "ParentId": 34132,
+          "Role": "verified descendant"
+        },
+        "27236:639298100436099370": {
+          "Id": 27236,
+          "BirthTicks": 639298100436099300,
+          "Name": "pwsh",
+          "Role": "orchestrator/watchdog"
+        }
+      },
+      "processPeakSampledBytes": {
+        "36308:639298100493010090": 7872512,
+        "5028:639298100462399470": 7872512,
+        "11780:639298100544482610": 7868416,
+        "25576:639298100543936720": 122929152,
+        "10500:639298100462071290": 171311104,
+        "34132:639298100440388600": 172519424,
+        "18804:639298100515749400": 7872512,
+        "18680:639298100492773270": 160366592,
+        "424:639298100440598800": 8032256,
+        "36328:639298100515537760": 258252800,
+        "27236:639298100436099370": 143409152
+      },
+      "excludedStaleParentGenerations": [],
+      "sumPeakSampledBytes": 578838528,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 597028864,
+      "watchdogLifetimePeakBytes": 153780224,
+      "samples": 39,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 416.6277000000009,
+      "seconds": 12.4875953,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "build",
+        "tools/Anam.Experiment008D3",
+        "--configfile",
+        "NuGet.Config",
+        "-m:1",
+        "-p:UseSharedCompilation=false"
+      ],
+      "error": null,
+      "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+    },
+    {
+      "name": "statistics",
+      "monitorVersion": "008D-v3-PID-BIRTH",
+      "status": "PASS",
+      "exitCode": 0,
+      "workerCpuMs": 234.375,
+      "sampledProcessCpuMs": {
+        "31740:639298103521363230": 328.125
+      },
+      "processIdentities": {
+        "31740:639298103521363230": {
+          "Name": "pwsh",
+          "BirthTicks": 639298103521363200,
+          "Role": "orchestrator/watchdog",
+          "Id": 31740
+        }
+      },
+      "processPeakSampledBytes": {
+        "31740:639298103521363230": 111869952
+      },
+      "excludedStaleParentGenerations": [],
+      "sumPeakSampledBytes": 111869952,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 111869952,
+      "watchdogLifetimePeakBytes": 111869952,
+      "samples": 1,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 0,
+      "seconds": 0.4928876,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "node",
+      "arguments": [
+        "scripts/test-statistics008dv3.cjs"
+      ],
+      "error": null,
+      "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+    },
+    {
+      "name": "export",
+      "monitorVersion": "008D-v3-PID-BIRTH",
+      "status": "PASS",
+      "exitCode": 0,
+      "workerCpuMs": 125,
+      "sampledProcessCpuMs": {
+        "31740:639298103521363230": 281.25
+      },
+      "processIdentities": {
+        "31740:639298103521363230": {
+          "Name": "pwsh",
+          "BirthTicks": 639298103521363200,
+          "Role": "orchestrator/watchdog",
+          "Id": 31740
+        }
+      },
+      "processPeakSampledBytes": {
+        "31740:639298103521363230": 117215232
+      },
+      "excludedStaleParentGenerations": [],
+      "sumPeakSampledBytes": 117215232,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 117215232,
+      "watchdogLifetimePeakBytes": 117215232,
+      "samples": 1,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 0,
+      "seconds": 0.3873903,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "node",
+      "arguments": [
+        "scripts/test-export008dv3.cjs"
+      ],
+      "error": null,
+      "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+    },
+    {
+      "name": "final-analysis",
+      "monitorVersion": "008D-v3-PID-BIRTH",
+      "status": "PASS",
+      "exitCode": 0,
+      "workerCpuMs": 13765.625,
+      "sampledProcessCpuMs": {
+        "45920:639298107510017190": 13609.375,
+        "23412:639298107510142550": 31.25,
+        "28424:639298107505544800": 7687.5
+      },
+      "processIdentities": {
+        "45920:639298107510017190": {
+          "ParentId": 28424,
+          "BirthTicks": 639298107510017200,
+          "Role": "worker",
+          "Name": "node.exe",
+          "Id": 45920
+        },
+        "23412:639298107510142550": {
+          "ParentId": 45920,
+          "BirthTicks": 639298107510142600,
+          "Role": "verified descendant",
+          "Name": "conhost.exe",
+          "Id": 23412
+        },
+        "28424:639298107505544800": {
+          "Role": "orchestrator/watchdog",
+          "BirthTicks": 639298107505544800,
+          "Name": "pwsh",
+          "Id": 28424
+        }
+      },
+      "processPeakSampledBytes": {
+        "45920:639298107510017190": 145690624,
+        "23412:639298107510142550": 8073216,
+        "28424:639298107505544800": 141139968
+      },
+      "excludedStaleParentGenerations": [],
+      "sumPeakSampledBytes": 290430976,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 302374912,
+      "watchdogLifetimePeakBytes": 148611072,
+      "samples": 49,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 385.09090000000003,
+      "seconds": 13.3785597,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "node",
+      "arguments": [
+        "scripts/analyze008dv3.cjs",
+        "results/experiment-008-d3-engineering/final-cases",
+        "results/experiment-008-d3-engineering/final-analysis",
+        "engineering"
+      ],
+      "error": null,
+      "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+    },
+    {
+      "name": "final-analysis-load",
+      "monitorVersion": "008D-v3-PID-BIRTH",
+      "status": "PASS",
+      "exitCode": 0,
+      "workerCpuMs": 43093.75,
+      "sampledProcessCpuMs": {
+        "43776:639298107644014140": 15.625,
+        "9512:639298107643901620": 42812.5,
+        "28424:639298107505544800": 16437.5
+      },
+      "processIdentities": {
+        "43776:639298107644014140": {
+          "ParentId": 9512,
+          "BirthTicks": 639298107644014100,
+          "Role": "verified descendant",
+          "Name": "conhost.exe",
+          "Id": 43776
+        },
+        "9512:639298107643901620": {
+          "ParentId": 28424,
+          "BirthTicks": 639298107643901600,
+          "Role": "worker",
+          "Name": "node.exe",
+          "Id": 9512
+        },
+        "28424:639298107505544800": {
+          "Role": "orchestrator/watchdog",
+          "BirthTicks": 639298107505544800,
+          "Name": "pwsh",
+          "Id": 28424
+        }
+      },
+      "processPeakSampledBytes": {
+        "43776:639298107644014140": 8065024,
+        "9512:639298107643901620": 229306368,
+        "28424:639298107505544800": 144596992
+      },
+      "excludedStaleParentGenerations": [],
+      "sumPeakSampledBytes": 378204160,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 385966080,
+      "watchdogLifetimePeakBytes": 148611072,
+      "samples": 155,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 377.206299999998,
+      "seconds": 42.0925284,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "node",
+      "arguments": [
+        "scripts/analyze008dv3.cjs",
+        "results/experiment-008-d3-engineering/final-cases",
+        "results/experiment-008-d3-engineering/final-analysis-load",
+        "engineering-load"
+      ],
+      "error": null,
+      "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+    },
+    {
+      "name": "legacy-fixtures",
+      "monitorVersion": "008D-v3-PID-BIRTH",
+      "status": "PASS",
+      "exitCode": 0,
+      "workerCpuMs": 3562.5,
+      "sampledProcessCpuMs": {
+        "2948:639298103575603040": 15.625,
+        "31740:639298103521363230": 2468.75,
+        "1872:639298103575506770": 3515.625
+      },
+      "processIdentities": {
+        "2948:639298103575603040": {
+          "ParentId": 1872,
+          "BirthTicks": 639298103575603100,
+          "Role": "verified descendant",
+          "Id": 2948,
+          "Name": "conhost.exe"
+        },
+        "31740:639298103521363230": {
+          "Name": "pwsh",
+          "BirthTicks": 639298103521363200,
+          "Role": "orchestrator/watchdog",
+          "Id": 31740
+        },
+        "1872:639298103575506770": {
+          "ParentId": 31740,
+          "BirthTicks": 639298103575506800,
+          "Role": "worker",
+          "Id": 1872,
+          "Name": "dotnet.exe"
+        }
+      },
+      "processPeakSampledBytes": {
+        "2948:639298103575603040": 8044544,
+        "31740:639298103521363230": 150429696,
+        "1872:639298103575506770": 56020992
+      },
+      "excludedStaleParentGenerations": [],
+      "sumPeakSampledBytes": 210821120,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 217776128,
+      "watchdogLifetimePeakBytes": 153710592,
+      "samples": 12,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 328.7509,
+      "seconds": 3.4131672,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "tests/Anam.ResourceSafeEvidence.Tests/bin/Debug/net10.0/Anam.ResourceSafeEvidence.Tests.dll",
+        "results/experiment-008-d3-engineering/legacy-fixtures"
+      ],
+      "error": null,
+      "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+    }
+  ],
+  "behaviorComparison": {
+    "D": {
+      "differentHistories": []
+    },
+    "F": {
+      "differentHistories": []
+    }
+  },
+  "sourcePreservation": "All 679 starting file preimages and every v2 frozen input unchanged"
+}

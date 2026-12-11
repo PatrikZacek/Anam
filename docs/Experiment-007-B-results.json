@@ -1,0 +1,136 @@
+{
+  "Version": "007-B-v1",
+  "Status": "007_B_ENGINEERING_PASS",
+  "Scientific": {
+    "JOINT_SYNTHESIS": "NOT_RUN",
+    "AUTONOMOUS_TOPOLOGY_DISCOVERY": "NOT_RUN",
+    "SEALED_TRANSFER": "NOT_RUN",
+    "SCIENTIFIC_FREEZE": "NOT_FROZEN"
+  },
+  "Reference": {
+    "Authorship": "PRIVATE_HOST_ASSEMBLED_ENGINEERING_WITNESS",
+    "TrainingJointCorrect": 4,
+    "TrainingTotal": 4,
+    "HeldOutJointCorrect": 16,
+    "HeldOutTotal": 16,
+    "SerializedProtocols": [
+      2,
+      3
+    ],
+    "BytecodeChanged": false,
+    "TopologyChanged": false,
+    "NeuronCount": 8,
+    "NeuronRamBytes": 256
+  },
+  "Validation": {
+    "Build": "PASS_ZERO_WARNINGS_ZERO_ERRORS",
+    "FullRegression": "PASS_001_THROUGH_006F_AND_007_FEASIBILITY_AND_007_B",
+    "AssertionsIncludingRepeatedReservations": 6484,
+    "FreshVmExactReplay": true,
+    "SeparateProcessCompressedReplay": true,
+    "Original007CompressedReplayUnchanged": true,
+    "PendingSnapshotRestore": true,
+    "OverlapCapacities": [
+      2,
+      3
+    ],
+    "ReversedSensorAndOutputOrders": true,
+    "MissingZeroDistinction": true,
+    "JointScoringControls": true,
+    "InformationIsolation": true,
+    "HistoricalEvidencePreserved": true,
+    "DiffWhitespaceCheck": "PASS_WITH_EXISTING_CRLF_CONVENTION"
+  },
+  "Contracts": {
+    "ObservationVersion": 1,
+    "ConcurrentTransportVersion": 3,
+    "CircuitTrialVersion": 4,
+    "BehaviorResponseVersion": 2,
+    "LegacyDefaultsUnchanged": true,
+    "PublicationDescriptorVersion": 1,
+    "ProgramReplacementsPerTransaction": 1
+  },
+  "Memory": {
+    "RamPerNeuron": 256,
+    "AllocatedNeurons": 8,
+    "ReceiverCapacityMaximum": 32,
+    "ReceiverSourcesMaximum": 8,
+    "ReceiverLogicalBudgetFormula": "48 + sources + capacity * (13 + sources)",
+    "ReferenceReceiverCount": 4,
+    "ReferenceCapacity": 3,
+    "ReferenceReceiversLogicalBytes": 372,
+    "ObserverCapacity": 32,
+    "ObserverEndpoints": 2,
+    "ObserverLogicalBytes": 728,
+    "SharedCommunicationCounterBytes": 20,
+    "MaximumTransientEnvelopeLogicalBytes": 120,
+    "ReferenceCommunicationLogicalBudgetBytes": 1240,
+    "BehaviorResponseBytes": 44,
+    "BehaviorAddress": 200,
+    "DescriptorAddress": 192,
+    "DescriptorBytes": 8,
+    "FrameScratchAddress": 0,
+    "FrameScratchBytes": 8,
+    "IsaChanges": 0,
+    "Note": "Logical field accounting excludes CLR object headers, references, alignment, dictionary/array backing overhead and detached diagnostic copies. Managed allocation and process working set are measured separately. Trial budget conservatively charges both snapshot and working communication copies, plus the pre-existing v2 allowance."
+  },
+  "Resources": {
+    "CpuMilliseconds": 359.375,
+    "WallMilliseconds": 378.2225,
+    "AllocatedBytes": 49555552,
+    "PeakWorkingSetBytes": 58900480,
+    "Measurements": [
+      {
+        "Protocol": 2,
+        "Cases": 1000,
+        "Instructions": 126000,
+        "Events": 6000,
+        "Spikes": 4000,
+        "QueuePeak": 4,
+        "PendingPeak": 0,
+        "CpuMilliseconds": 31.25,
+        "WallMilliseconds": 23.8837,
+        "AllocatedBytes": 11344824,
+        "WorkingSetBytes": 50266112
+      },
+      {
+        "Protocol": 3,
+        "Cases": 1000,
+        "Instructions": 126012,
+        "Events": 6000,
+        "Spikes": 4000,
+        "QueuePeak": 4,
+        "PendingPeak": 1,
+        "CpuMilliseconds": 31.25,
+        "WallMilliseconds": 34.5135,
+        "AllocatedBytes": 12736040,
+        "WorkingSetBytes": 55058432
+      }
+    ]
+  },
+  "Overhead": {
+    "ComparableCases": 1000,
+    "AdditionalVmInstructions": 12,
+    "AdditionalDeliveredEvents": 0,
+    "AdditionalTransmittedSpikes": 0,
+    "AdditionalAllocatedBytes": 1391216,
+    "AdditionalWallMilliseconds": 10.6298,
+    "AdditionalCpuMilliseconds": 0,
+    "Interpretation": "Single local ordered measurements, not a performance improvement claim. Additional instructions occur at low-byte-zero correlation boundaries due to explicit scratch reset."
+  },
+  "Replay": {
+    "UncompressedSha256": "7F87946CD10C0340CFCE3CE27746C2B4AA331D85CC6881A435227C932757C7B2",
+    "CompressedSha256": "946A2407AE089F36ABB36D98E58A3A8944998098CC3264AC395D49AA91D65EB2",
+    "SeparateProcessCompressedSha256": "946A2407AE089F36ABB36D98E58A3A8944998098CC3264AC395D49AA91D65EB2",
+    "CrossMachine": "NOT_RUN"
+  },
+  "Limits": [
+    "One configured complete source group per correlation; all configured sources share an inclusive deadline.",
+    "Completed tombstones occupy capacity until deadline cleanup; reuse requires the old deadline to pass.",
+    "Scheduler interruptions invalidate observations; restore a prior checkpoint to retry an interrupted group.",
+    "Checkpoint is opaque and in-process; separate-process replay re-executes the input schedule, not checkpoint deserialization.",
+    "Output completion and fault validity conservatively cover the entire observation batch/scheduler.",
+    "Multi-program staging/publication and learner synthesis are not implemented."
+  ],
+  "NextCheckpoint": "Experiment 007-C — Atomic Multi-Program Circuit Transactions"
+}

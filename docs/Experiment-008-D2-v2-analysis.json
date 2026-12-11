@@ -1,0 +1,8 @@
+{
+  "version": "ANAM-008D-v2",
+  "status": "NOT_RUN_INCOMPLETE_MATRIX",
+  "primaryContrasts": null,
+  "confidenceIntervals": null,
+  "pValues": null,
+  "reason": "Frozen study stopped on resource-monitor failure. No efficacy hypothesis was evaluated, no histories replaced, no corrected run started."
+}

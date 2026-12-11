@@ -1,0 +1,3043 @@
+{
+  "Experiment": "004",
+  "ResearchDate": "2026-11-05",
+  "Branch": "experiment/004-learning-to-learn",
+  "Seed": 4004,
+  "Status": "completed narrow pilot; meta-learning not demonstrated",
+  "Build": {
+    "Warnings": 0,
+    "Errors": 0,
+    "TestsPassed": 48,
+    "LegacyTestsPassed": 31
+  },
+  "Claims": {
+    "Hardware": "Tested generalized transactional rewriting and limited recruitment",
+    "SelfModification": "004A opcode/sequence editing; 004B teacher-authored POKE coefficient search",
+    "AutonomousAdaptation": "6/6 fresh sealed tasks, 0/6 in each control",
+    "Generalization": "Narrow input generalization; decision holdouts do not distinguish thresholds",
+    "MetaLearning": "Not established; warm state takes 36 episodes vs 30 cold"
+  },
+  "TeacherFrozen": true,
+  "SealedTasksGeneratedUtc": "2026-11-05T15:37:29.437756+00:00",
+  "LessonOrigin": "Live codex exec, ChatGPT subscription; offline replay has no new teacher calls",
+  "Lesson": {
+    "Protocol": "anam-teacher-v1",
+    "Demonstrations": [
+      {
+        "Family": "arithmetic",
+        "Assembly": "KIND R0\nJZ R0 data\nREAD R0\nJZ R0 advance\nHALT\nadvance:\nPEEK R1 offset\nCONST R2 1\nADD R1 R2\nCONST R2 7\nGT R3 R1 R2\nJZ R3 store\nCONST R1 0\nstore:\nPOKE offset R1\nHALT\ndata:\nREAD R0\noffset:\nCONST R1 0\nADD R0 R1\nSTR 0 R0\nHALT",
+        "Explanation": "Each data event adds the stored offset to the input with byte wraparound and writes the result to RAM[0]. Every input distinguishes all eight offsets, so any nonempty batch provides decisive feedback. A failed batch updates the offset in place, and the next data event uses the new value."
+      },
+      {
+        "Family": "decision",
+        "Assembly": "KIND R0\nJZ R0 data\nREAD R0\nJZ R0 advance\nHALT\nadvance:\nPEEK R1 threshold\nCONST R2 1\nADD R1 R2\nCONST R2 7\nGT R3 R1 R2\nJZ R3 store\nCONST R1 0\nstore:\nPOKE threshold R1\nHALT\ndata:\nREAD R0\nthreshold:\nCONST R1 0\nGT R2 R0 R1\nSTR 0 R2\nHALT",
+        "Explanation": "Each data event writes 1 if the unsigned input exceeds the stored threshold and 0 otherwise. A failed batch advances the threshold, including after a transfer. A batch containing inputs 1 through 7 distinguishes all eight thresholds because adjacent thresholds j and j+1 disagree at input j+1."
+      }
+    ],
+    "Strategy": "Each neuron starts with candidate k=0 stored in a CONST immediate. A successful batch preserves the candidate. A failed batch advances it cyclically through 0..7 using POKE. The search resumes from the stored candidate when the neuron moves to another task. For a fixed target, at most seven failed batches can occur before the true candidate is reached, and the true candidate always passes. If every batch distinguishes the true candidate from all wrong candidates, convergence takes at most eight feedback episodes, including after transfer. Without that coverage, a wrong candidate can pass a batch, especially for the decision family. The protocol requires preserving it on success, so exact identification within 16 total feedback episodes cannot be guaranteed for arbitrary batches."
+  },
+  "TeacherInteractions": [
+    {
+      "Id": "c476f356e8354d169f2c278cf0205d8e",
+      "Phase": "A",
+      "Provider": "codex exec / ChatGPT subscription",
+      "StartedUtc": "2026-11-05T15:37:08.0036629+00:00",
+      "Request": "You are a teacher for a bounded virtual-neuron research experiment. Return only the requested JSON.\r\nUse no tools, files, network searches, agents, or shell. Everything needed is in this message.\r\nProduce exactly two runnable Anam ISA programs (one per family) and explanatory text.\r\nEach is a reusable neuron-local learning routine, NOT a single fixed solution.\r\nFamily arithmetic: output (input + unknown k) modulo 256. Family decision: output 1 if input > unknown k, else 0.\r\nPublic initial demonstration: k=0 for both. Related development k=1. Possible k range 0..7.\r\nNo sealed tasks exist yet; you will be disconnected before they are generated. Do not request them.\r\nLocal learning may use finite parameter search, but do not call it meta-learning. Explain how local search and reuse work.\r\nEnvironment sends KIND=0 data events; on each, write output to RAM[0]. Every data activation starts at byte 0 with eight zeroed byte registers.\r\nRAM persists across events. After a batch of inputs, KIND=1 carries READ value 1 if ALL outputs were correct, else 0.\r\nOn a successful batch preserve your current program. On failure choose your own next candidate. No expected answers are sent.\r\nNeed convergence within 16 feedback episodes, including when a previously successful routine is moved to another task.\r\nInput is unsigned byte. Arithmetic wraps modulo 256. <=512 code bytes, RAM[0..255], <=256 instructions per event.\r\nAssembly supports comments beginning semicolon, labels on their own line or before an instruction; decimal byte literals only.\r\nISA: READ Rn; KIND Rn; CONST Rn byte; MOV Rd Rs; ADD Rd Rs; SUB Rd Rs; GT Rd Ra Rb (unsigned >);\r\nJZ Rn label; JMP label; LDR Rn address; STR address Rn; HALT; YIELD; NOP.\r\nPEEK Rn label reads the immediate byte of labeled CONST (numeric address also allowed).\r\nPOKE label Rn changes only that CONST immediate; a local operation, not a host algorithm.\r\nGeneralized code update: BEGIN clones current program to candidate; PATCH address Rn changes a candidate byte.\r\nPATCH label targets the OPCODE at label (unlike PEEK/POKE, which target CONST value label+2).\r\nCOMMIT Rn validates all candidate code and atomically replaces active code for NEXT event; it ends this event even on failure.\r\nABORT discards candidate. SAVE saves current code; RESTORE Rn restores saved code and ends activation.\r\nOptional STAGE Rn copies RAM prefix of length Rn (1..255) into candidate; TRIAL Rin Rout Rstatus runs candidate in zeroed scratch RAM,\r\nsharing the instruction budget, with no editing/real communication; output is scratch RAM[0], status indicates execution validity only.\r\nRECRUIT Rn installs valid candidate in a blank local neuron (result byte ID or 255); LINK Rtarget Rstrength (0 deletes,255 unit);\r\nSEND Rn sends through links, but this pilot scores your neuron's RAM[0], so use no recruitment unless essential.\r\nUse valid exact ISA only; no host code, multiplication, bitwise operations, or imagined instructions.\r\nInclude one arithmetic and one decision demonstration, each starting with k=0 and able to adapt by its own executed instructions.\r\nExplanations are logged for humans; the VM receives only the compiled assembly. Strategy text cannot itself teach the VM.",
+      "Response": "{\n  \"protocol\": \"anam-teacher-v1\",\n  \"strategy\": \"Each neuron starts with candidate k=0 stored in a CONST immediate. A successful batch preserves the candidate. A failed batch advances it cyclically through 0..7 using POKE. The search resumes from the stored candidate when the neuron moves to another task. For a fixed target, at most seven failed batches can occur before the true candidate is reached, and the true candidate always passes. If every batch distinguishes the true candidate from all wrong candidates, convergence takes at most eight feedback episodes, including after transfer. Without that coverage, a wrong candidate can pass a batch, especially for the decision family. The protocol requires preserving it on success, so exact identification within 16 total feedback episodes cannot be guaranteed for arbitrary batches.\",\n  \"demonstrations\": [\n    {\n      \"family\": \"arithmetic\",\n      \"assembly\": \"KIND R0\\nJZ R0 data\\nREAD R0\\nJZ R0 advance\\nHALT\\nadvance:\\nPEEK R1 offset\\nCONST R2 1\\nADD R1 R2\\nCONST R2 7\\nGT R3 R1 R2\\nJZ R3 store\\nCONST R1 0\\nstore:\\nPOKE offset R1\\nHALT\\ndata:\\nREAD R0\\noffset:\\nCONST R1 0\\nADD R0 R1\\nSTR 0 R0\\nHALT\",\n      \"explanation\": \"Each data event adds the stored offset to the input with byte wraparound and writes the result to RAM[0]. Every input distinguishes all eight offsets, so any nonempty batch provides decisive feedback. A failed batch updates the offset in place, and the next data event uses the new value.\"\n    },\n    {\n      \"family\": \"decision\",\n      \"assembly\": \"KIND R0\\nJZ R0 data\\nREAD R0\\nJZ R0 advance\\nHALT\\nadvance:\\nPEEK R1 threshold\\nCONST R2 1\\nADD R1 R2\\nCONST R2 7\\nGT R3 R1 R2\\nJZ R3 store\\nCONST R1 0\\nstore:\\nPOKE threshold R1\\nHALT\\ndata:\\nREAD R0\\nthreshold:\\nCONST R1 0\\nGT R2 R0 R1\\nSTR 0 R2\\nHALT\",\n      \"explanation\": \"Each data event writes 1 if the unsigned input exceeds the stored threshold and 0 otherwise. A failed batch advances the threshold, including after a transfer. A batch containing inputs 1 through 7 distinguishes all eight thresholds because adjacent thresholds j and j+1 disagree at input j+1.\"\n    }\n  ]\n}",
+      "Events": "{\"type\":\"thread.started\",\"thread_id\":\"01a1ac5b-5319-7692-a6ad-b2b5863d1afa\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"{\\n  \\\"protocol\\\": \\\"anam-teacher-v1\\\",\\n  \\\"strategy\\\": \\\"Each neuron starts with candidate k=0 stored in a CONST immediate. A successful batch preserves the candidate. A failed batch advances it cyclically through 0..7 using POKE. The search resumes from the stored candidate when the neuron moves to another task. For a fixed target, at most seven failed batches can occur before the true candidate is reached, and the true candidate always passes. If every batch distinguishes the true candidate from all wrong candidates, convergence takes at most eight feedback episodes, including after transfer. Without that coverage, a wrong candidate can pass a batch, especially for the decision family. The protocol requires preserving it on success, so exact identification within 16 total feedback episodes cannot be guaranteed for arbitrary batches.\\\",\\n  \\\"demonstrations\\\": [\\n    {\\n      \\\"family\\\": \\\"arithmetic\\\",\\n      \\\"assembly\\\": \\\"KIND R0\\\\nJZ R0 data\\\\nREAD R0\\\\nJZ R0 advance\\\\nHALT\\\\nadvance:\\\\nPEEK R1 offset\\\\nCONST R2 1\\\\nADD R1 R2\\\\nCONST R2 7\\\\nGT R3 R1 R2\\\\nJZ R3 store\\\\nCONST R1 0\\\\nstore:\\\\nPOKE offset R1\\\\nHALT\\\\ndata:\\\\nREAD R0\\\\noffset:\\\\nCONST R1 0\\\\nADD R0 R1\\\\nSTR 0 R0\\\\nHALT\\\",\\n      \\\"explanation\\\": \\\"Each data event adds the stored offset to the input with byte wraparound and writes the result to RAM[0]. Every input distinguishes all eight offsets, so any nonempty batch provides decisive feedback. A failed batch updates the offset in place, and the next data event uses the new value.\\\"\\n    },\\n    {\\n      \\\"family\\\": \\\"decision\\\",\\n      \\\"assembly\\\": \\\"KIND R0\\\\nJZ R0 data\\\\nREAD R0\\\\nJZ R0 advance\\\\nHALT\\\\nadvance:\\\\nPEEK R1 threshold\\\\nCONST R2 1\\\\nADD R1 R2\\\\nCONST R2 7\\\\nGT R3 R1 R2\\\\nJZ R3 store\\\\nCONST R1 0\\\\nstore:\\\\nPOKE threshold R1\\\\nHALT\\\\ndata:\\\\nREAD R0\\\\nthreshold:\\\\nCONST R1 0\\\\nGT R2 R0 R1\\\\nSTR 0 R2\\\\nHALT\\\",\\n      \\\"explanation\\\": \\\"Each data event writes 1 if the unsigned input exceeds the stored threshold and 0 otherwise. A failed batch advances the threshold, including after a transfer. A batch containing inputs 1 through 7 distinguishes all eight thresholds because adjacent thresholds j and j+1 disagree at input j+1.\\\"\\n    }\\n  ]\\n}\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":11967,\"cached_input_tokens\":0,\"cache_write_input_tokens\":0,\"output_tokens\":630,\"reasoning_output_tokens\":54}}\n",
+      "Diagnostics": "Logged in using ChatGPT\n2026-11-05T15:37:08.641121Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell\n",
+      "Accepted": true,
+      "Outcome": "Validated ISA; functional success not assumed"
+    }
+  ],
+  "LiveReplayMetricsMatch": true,
+  "Hardware": {
+    "Passed": true,
+    "CpuMilliseconds": 31.25,
+    "PeakWorkingSetBytes": 34324480,
+    "Cases": [
+      {
+        "Name": "opcode replacement",
+        "Passed": true,
+        "Statistics": {
+          "CurrentTick": 2,
+          "NeuronCount": 1000,
+          "ProgrammedNeurons": 1,
+          "ActiveSynapses": 0,
+          "PendingSpikes": 0,
+          "DeliveredSpikes": 2,
+          "TransmittedSpikes": 0,
+          "ExecutedInstructions": 16,
+          "Faults": 0,
+          "ForgottenPrograms": 0,
+          "ProgramWrites": 1
+        },
+        "ActivatedNeurons": 1
+      },
+      {
+        "Name": "frozen programs",
+        "Passed": true,
+        "Statistics": {
+          "CurrentTick": 2,
+          "NeuronCount": 1000,
+          "ProgrammedNeurons": 1,
+          "ActiveSynapses": 0,
+          "PendingSpikes": 0,
+          "DeliveredSpikes": 2,
+          "TransmittedSpikes": 0,
+          "ExecutedInstructions": 16,
+          "Faults": 0,
+          "ForgottenPrograms": 0,
+          "ProgramWrites": 0
+        },
+        "ActivatedNeurons": 1
+      },
+      {
+        "Name": "invalid candidate rollback",
+        "Passed": true,
+        "Statistics": {
+          "CurrentTick": 2,
+          "NeuronCount": 1000,
+          "ProgrammedNeurons": 1,
+          "ActiveSynapses": 0,
+          "PendingSpikes": 0,
+          "DeliveredSpikes": 2,
+          "TransmittedSpikes": 0,
+          "ExecutedInstructions": 16,
+          "Faults": 0,
+          "ForgottenPrograms": 0,
+          "ProgramWrites": 0
+        },
+        "ActivatedNeurons": 1
+      },
+      {
+        "Name": "explicit discard",
+        "Passed": true,
+        "Statistics": {
+          "CurrentTick": 2,
+          "NeuronCount": 1000,
+          "ProgrammedNeurons": 1,
+          "ActiveSynapses": 0,
+          "PendingSpikes": 0,
+          "DeliveredSpikes": 2,
+          "TransmittedSpikes": 0,
+          "ExecutedInstructions": 18,
+          "Faults": 0,
+          "ForgottenPrograms": 0,
+          "ProgramWrites": 0
+        },
+        "ActivatedNeurons": 1
+      },
+      {
+        "Name": "construct, trial, recruit, delegate",
+        "Passed": true,
+        "Statistics": {
+          "CurrentTick": 2,
+          "NeuronCount": 1000,
+          "ProgrammedNeurons": 2,
+          "ActiveSynapses": 1,
+          "PendingSpikes": 0,
+          "DeliveredSpikes": 2,
+          "TransmittedSpikes": 1,
+          "ExecutedInstructions": 45,
+          "Faults": 0,
+          "ForgottenPrograms": 0,
+          "ProgramWrites": 0
+        },
+        "ActivatedNeurons": 2
+      }
+    ]
+  },
+  "Resources": {
+    "LiveCpuMilliseconds": 5640.625,
+    "LivePeakWorkingSetBytes": 56438784,
+    "ReplayCpuMilliseconds": 4531.25,
+    "ReplayPeakWorkingSetBytes": 89108480,
+    "SeparateTeacherProcessIncluded": false
+  },
+  "Controls": [
+    {
+      "Condition": "frozen-programs",
+      "Adapted": 0,
+      "Total": 6,
+      "HoldoutCorrect": 24,
+      "HoldoutTotal": 48,
+      "CodeChanges": 0,
+      "Instructions": 12240
+    },
+    {
+      "Condition": "no-feedback",
+      "Adapted": 0,
+      "Total": 6,
+      "HoldoutCorrect": 24,
+      "HoldoutTotal": 48,
+      "CodeChanges": 0,
+      "Instructions": 11088
+    },
+    {
+      "Condition": "no-teacher",
+      "Adapted": 0,
+      "Total": 6,
+      "HoldoutCorrect": 0,
+      "HoldoutTotal": 48,
+      "CodeChanges": 0,
+      "Instructions": 0
+    },
+    {
+      "Condition": "teacher-only",
+      "Adapted": 0,
+      "Total": 6,
+      "HoldoutCorrect": 24,
+      "HoldoutTotal": 48,
+      "CodeChanges": 0,
+      "Instructions": 11088
+    },
+    {
+      "Condition": "full",
+      "Adapted": 6,
+      "Total": 6,
+      "HoldoutCorrect": 48,
+      "HoldoutTotal": 48,
+      "CodeChanges": 24,
+      "Instructions": 4014
+    }
+  ],
+  "Tasks": [
+    {
+      "Phase": "A",
+      "Condition": "full",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 0,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 1,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 173,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 15.625,
+      "WorkingSetBytes": 75812864,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "B",
+      "Condition": "full",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 1,
+      "RetainedState": true,
+      "Converged": true,
+      "EpisodesRequired": 2,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 297,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 1,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 0,
+      "WorkingSetBytes": 75952128,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ISIjJCUmJyg=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "24aba722ed363d2b5af7d763ac6604094757b69d1e37393c2300823dec4efa80"
+        }
+      ]
+    },
+    {
+      "Phase": "A",
+      "Condition": "full",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 0,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 1,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 173,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 0,
+      "WorkingSetBytes": 76505088,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "B",
+      "Condition": "full",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 1,
+      "RetainedState": true,
+      "Converged": true,
+      "EpisodesRequired": 2,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 297,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 1,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 15.625,
+      "WorkingSetBytes": 76693504,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "f44d2be421ec93b7a61476eb0d710460ec21dd69731a670b254f24f2dd171115"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "frozen-programs",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 77926400,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "frozen-programs",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 78331904,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "frozen-programs",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86323200,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "frozen-programs",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86306816,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "frozen-programs",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 86306816,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "frozen-programs",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 109.375,
+      "WorkingSetBytes": 87318528,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "frozen-programs",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 93.75,
+      "WorkingSetBytes": 87994368,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "frozen-programs",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 87973888,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "frozen-programs",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 88502272,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "frozen-programs",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 88506368,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "frozen-programs",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 109.375,
+      "WorkingSetBytes": 88616960,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "frozen-programs",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 2040,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 88629248,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-feedback",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 93.75,
+      "WorkingSetBytes": 88653824,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-feedback",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 93.75,
+      "WorkingSetBytes": 88678400,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-feedback",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 88678400,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-feedback",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 109.375,
+      "WorkingSetBytes": 88678400,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-feedback",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 88698880,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-feedback",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 88702976,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-feedback",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 88707072,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-feedback",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 88727552,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-feedback",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 93.75,
+      "WorkingSetBytes": 88866816,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-feedback",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 88879104,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-feedback",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 89083904,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-feedback",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 89083904,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-teacher",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 93.75,
+      "WorkingSetBytes": 89083904,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-teacher",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 89096192,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-teacher",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 89096192,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-teacher",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 89100288,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-teacher",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 89100288,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-teacher",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 93.75,
+      "WorkingSetBytes": 89100288,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-teacher",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 89038848,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-teacher",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 93.75,
+      "WorkingSetBytes": 86192128,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-teacher",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86200320,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-teacher",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86200320,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "no-teacher",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 86249472,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "no-teacher",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 0,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 0,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 93.75,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AAAAAAAAAAA=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "teacher-only",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 86429696,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "teacher-only",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 86429696,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "teacher-only",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 62.5,
+      "WorkingSetBytes": 86429696,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "teacher-only",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86429696,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "teacher-only",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86388736,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "teacher-only",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 0,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86388736,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "ICEiIyQlJic=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "teacher-only",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "teacher-only",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "teacher-only",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "teacher-only",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "teacher-only",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "teacher-only",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": false,
+      "EpisodesRequired": 16,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1848,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 0,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 78.125,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "full",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 6,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 793,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 5,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 31.25,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "JSYnKCkqKyw=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "8e463527539c0d3df5df730bb150da956319630386c8c68bae254afc7205bcb7"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "full",
+      "Family": "arithmetic",
+      "TaskIndex": 0,
+      "Target": 5,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 6,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 793,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 5,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 31.25,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "JSYnKCkqKyw=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "8e463527539c0d3df5df730bb150da956319630386c8c68bae254afc7205bcb7"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "full",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 5,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 669,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 4,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 15.625,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "JCUmJygpKis=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "0c1558375eaa7ea974d14abd4806948a3aa47ffffa22fd3b08c77dfdfe31f84c"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "full",
+      "Family": "arithmetic",
+      "TaskIndex": 1,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": true,
+      "EpisodesRequired": 8,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 1042,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 7,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 46.875,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "JCUmJygpKis=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "8e463527539c0d3df5df730bb150da956319630386c8c68bae254afc7205bcb7"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "0c1558375eaa7ea974d14abd4806948a3aa47ffffa22fd3b08c77dfdfe31f84c"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "full",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 3,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 421,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 2,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 15.625,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "IiMkJSYnKCk=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "2dfbefcabe1bcf8e8aa5b042263b1717109cd61f632b44d6acf7daff88d683bb"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "5b073f00df4de52158b012391a99d5e07fbe8417bbde08989577208c9b3a7872"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "full",
+      "Family": "arithmetic",
+      "TaskIndex": 2,
+      "Target": 2,
+      "RetainedState": true,
+      "Converged": true,
+      "EpisodesRequired": 7,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 918,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 6,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 31.25,
+      "WorkingSetBytes": 86392832,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "IiMkJSYnKCk=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "0c1558375eaa7ea974d14abd4806948a3aa47ffffa22fd3b08c77dfdfe31f84c"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "5b073f00df4de52158b012391a99d5e07fbe8417bbde08989577208c9b3a7872"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "full",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 7,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 917,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 6,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 46.875,
+      "WorkingSetBytes": 86470656,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "5435442a3509beef47c1ff5da03d59d7d258370ca7515fd4d30c3271aea15113"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "full",
+      "Family": "decision",
+      "TaskIndex": 0,
+      "Target": 6,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 7,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 917,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 6,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 31.25,
+      "WorkingSetBytes": 86466560,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "5435442a3509beef47c1ff5da03d59d7d258370ca7515fd4d30c3271aea15113"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "full",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 4,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 545,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 3,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 31.25,
+      "WorkingSetBytes": 86544384,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "f8c292b39728e49ba854e3311a78cf6ca3302675ef1127d9af7198fdf75ccda7"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "full",
+      "Family": "decision",
+      "TaskIndex": 1,
+      "Target": 3,
+      "RetainedState": true,
+      "Converged": true,
+      "EpisodesRequired": 6,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 794,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 5,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 15.625,
+      "WorkingSetBytes": 86544384,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "5435442a3509beef47c1ff5da03d59d7d258370ca7515fd4d30c3271aea15113"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "f8c292b39728e49ba854e3311a78cf6ca3302675ef1127d9af7198fdf75ccda7"
+        }
+      ]
+    },
+    {
+      "Phase": "C",
+      "Condition": "full",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": false,
+      "Converged": true,
+      "EpisodesRequired": 5,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 669,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 4,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 15.625,
+      "WorkingSetBytes": 86544384,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "afe16827b6c37a575e1095cad7e37bf2c71f47004d0c281bcfa2e6aa87705d6d"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "49f721921d8e175a49a8f1b5484cf0e3210e364932c398f323d06281a5622342"
+        }
+      ]
+    },
+    {
+      "Phase": "D",
+      "Condition": "full",
+      "Family": "decision",
+      "TaskIndex": 2,
+      "Target": 4,
+      "RetainedState": true,
+      "Converged": true,
+      "EpisodesRequired": 2,
+      "HoldoutPassed": 8,
+      "HoldoutTotal": 8,
+      "ChangedDuringHoldout": false,
+      "Instructions": 297,
+      "Faults": 0,
+      "ActivatedNeurons": 1,
+      "ProgrammedNeurons": 1,
+      "SynapsesCreated": 0,
+      "SynapsesRemoved": 0,
+      "SelfModifications": 1,
+      "ValidCandidates": 0,
+      "InvalidCandidates": 0,
+      "SuccessfulReuse": false,
+      "CpuMilliseconds": 15.625,
+      "WorkingSetBytes": 86544384,
+      "HoldoutInputs": "ICEiIyQlJic=",
+      "HoldoutOutputs": "AQEBAQEBAQE=",
+      "InitialProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "f8c292b39728e49ba854e3311a78cf6ca3302675ef1127d9af7198fdf75ccda7"
+        }
+      ],
+      "FinalProgramHashes": [
+        {
+          "Id": 0,
+          "Sha256": "49f721921d8e175a49a8f1b5484cf0e3210e364932c398f323d06281a5622342"
+        }
+      ]
+    }
+  ],
+  "Artifacts": [
+    {
+      "Path": "results/experiment-004a.json",
+      "Sha256": "209ba3165b0013bd2393abf386563c85a0d6b4ec200121fb901fdd6de650c716",
+      "Bytes": 28083
+    },
+    {
+      "Path": "results/experiment-004b-live.json",
+      "Sha256": "be567124968f0c8b7f23be4497f13dcac2f0320e65222816fad81563f7b0ffdb",
+      "Bytes": 5442379
+    },
+    {
+      "Path": "results/experiment-004b-replay.json",
+      "Sha256": "f790e4d3d39791621c0defe758c5e2f9cccdd3c86d3af3e780b21a9a09002f6c",
+      "Bytes": 5373657
+    },
+    {
+      "Path": "results/experiment-004b-preflight-failure.json",
+      "Sha256": "b7f16baaf69784e6068a261d67ecef670b622cf422ac76384c3cf116bcdbb9e5",
+      "Bytes": 5441
+    }
+  ],
+  "SourceManifest": [
+    {
+      "Path": "Anam.sln",
+      "Sha256": "670dca8571b3d4c628182a1af30ab446a205f332c5dab6de8dd9495683c2fc68"
+    },
+    {
+      "Path": "README.md",
+      "Sha256": "639249ca583205a3214f1c3c3afe03f7ce5e9e3a0f7f3b247173b0c8974f477d"
+    },
+    {
+      "Path": "docs/Experiment-004.md",
+      "Sha256": "031a7db13f1cc1f14a79bc24b9af43c1fd572a9dff36edfc39a3929afc7847e4"
+    },
+    {
+      "Path": "src/Anam.Cli/Anam.Cli.csproj",
+      "Sha256": "940f38e6dd98a4e2134499f8d0a6a41846f372a1cab79a8b343393e5767f1d4e"
+    },
+    {
+      "Path": "src/Anam.Cli/CliOptions.cs",
+      "Sha256": "55604c3baa65240d7b42179b42bff67445f3133026d30b2e16e2be98cd242a0b"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment003BCommand.cs",
+      "Sha256": "945ea621fd6334772a0165d43b72855b236749d75905710d6fecbcb8bf02747c"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment004Command.cs",
+      "Sha256": "f91a8638e8844f6a7ed5ca52fce3aac3d2542e8964ad1437f9309fb5cdad1b89"
+    },
+    {
+      "Path": "src/Anam.Cli/Program.cs",
+      "Sha256": "13e13e48c8bdbc51ad5d9b3f6962de850e8157dee02aadd3fc2027c261d029f6"
+    },
+    {
+      "Path": "src/Anam.Core/AdaptiveStageBootstrapper.cs",
+      "Sha256": "6f7cc971392c085755aecba4f88cf4385444403e96db27564d03e299b23e765b"
+    },
+    {
+      "Path": "src/Anam.Core/AdaptiveStageProgram.cs",
+      "Sha256": "01fefd538af5893b9dd045e502a4ee1e42e013ee5c827280f70b392239ccdfdc"
+    },
+    {
+      "Path": "src/Anam.Core/Anam.Core.csproj",
+      "Sha256": "05ce3ca7b4502c93b1bcc87307b264072830b43d239f0c362743e93bb6912c80"
+    },
+    {
+      "Path": "src/Anam.Core/CodexTeacher.cs",
+      "Sha256": "588dad8f97d49da292f49c99dac003163c1e1a2b9f76b022f7733edcc5e4ea09"
+    },
+    {
+      "Path": "src/Anam.Core/CompiledCorePlan.cs",
+      "Sha256": "348265747eaba9a838f1fe7071e6052623cb2fd299770fb0f85a4d54afe4d8e3"
+    },
+    {
+      "Path": "src/Anam.Core/CompiledLearningPolicy.cs",
+      "Sha256": "f0d85382156bee8081e562e64e2ff69c8001c19360fc21225d106f39b95dc01c"
+    },
+    {
+      "Path": "src/Anam.Core/CorePlan.cs",
+      "Sha256": "0fc96f978ea88aae1821b548d7c60a5566aa014c7c1baa904b70f705b3877744"
+    },
+    {
+      "Path": "src/Anam.Core/CorePlanCompiler.cs",
+      "Sha256": "9b76200c7f748654f5fd429e0853b649aa7ef61e0123c3d1b96a966b28e55388"
+    },
+    {
+      "Path": "src/Anam.Core/CoreRequest.cs",
+      "Sha256": "c8e23b7a9b185732c10a06db872ec9b4be58edc0178a1c1379e40bbb3866e514"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BCase.cs",
+      "Sha256": "488c0b18b44509861b0284ed80e30ff5678940738ad4670d1254397f4dd66971"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BEpisode.cs",
+      "Sha256": "12ed217a9a9f9dd5e4832e369dfb949423e74c5cd251d6e5d9b0e99032b67a9d"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BReport.cs",
+      "Sha256": "db24cb2a7c2cb800d803a1c0a9e70a2b932563173b924e6d47bc01fadc978c2b"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BRunner.cs",
+      "Sha256": "d9bb5a7b16e203ce655225df122575c1857a9d9072feb97c3a40f11ab0183f03"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BTask.cs",
+      "Sha256": "e63bec835d9a31d89439bbe6e4e2b6c7f2bf2da425b58bc47d52a867b2db16f9"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Episode.cs",
+      "Sha256": "d4957091e130273e75c29f6ad267ae659b6142a55906cf42a421b7318de58e28"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Outcome.cs",
+      "Sha256": "0e076ad26a438a3f9b296daf8da2e1d6a954feb345b8c6fdcb86ee278b88ee57"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Report.cs",
+      "Sha256": "b8740fd2e8e4cac543cb56d7cb1d8dc59f412b230a1e5ca6eedbb44696352fdf"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Runner.cs",
+      "Sha256": "2a99eddc622d3279ea174e72fb83a03dac7f36fe6eb26d3234d0f4f833b89296"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Task.cs",
+      "Sha256": "b40375683cf79d2c7bd592efd82e74138a386fb4b3c273f35e26370b0b6db48d"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentAttempt.cs",
+      "Sha256": "37250bfd909176d882b309a1f81bd95a9c5066c258f91f01be7bc1fa543b02aa"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentReport.cs",
+      "Sha256": "1797050ae229a05a857301778a607b32d90aa8a4a8a035a446e08773d5ceef89"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentRunner.cs",
+      "Sha256": "c071033e4e978fd3f5d890f5c4dd867e85b3a687c25975e043a4d0187e9ad229"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentTask.cs",
+      "Sha256": "31482a4a624d40cc1251fe873f168112a71d5f44475e0f44731ce47636e6f101"
+    },
+    {
+      "Path": "src/Anam.Core/ICoreProgrammer.cs",
+      "Sha256": "0be4a3a7439e09cd95fd67fa0e97472e629ee859ae4c7a706519ad1e6b383af3"
+    },
+    {
+      "Path": "src/Anam.Core/ILearningPolicyProgrammer.cs",
+      "Sha256": "776f8cc232d655edfe4e9d1abf349f2177ebed635523ff7786cae7763e1117cb"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyAttempt.cs",
+      "Sha256": "31e62527c00eb092f14f7f816f8e34750ade4a77b0dfbcb415700679c48e5f5e"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyCompiler.cs",
+      "Sha256": "a73c3b05cce99b409fb4643cbf9d41c21e8a58067cf1b0f841eb6d8f32a7be95"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyProposal.cs",
+      "Sha256": "1de329753a6c69ca7b188fc28c60ea77f1fc2f3cc45faaf6f8b4fad726b16d7f"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyRequest.cs",
+      "Sha256": "53871794f4935103e6d3244084f31886301a591d4fade8b661bdcc5119a840c2"
+    },
+    {
+      "Path": "src/Anam.Core/NeuronProgram.cs",
+      "Sha256": "d2e49efc5ea9b1c186039776ab731b0540de10cbd7e64b2a4219a16c91d8f730"
+    },
+    {
+      "Path": "src/Anam.Core/OpenAiCompatibleCoreProgrammer.cs",
+      "Sha256": "4f673ae3c92c6198fddc316f9ffe50b7d64372a333954ed3a347f49218e203d6"
+    },
+    {
+      "Path": "src/Anam.Core/OpenAiCompatibleLearningPolicyProgrammer.cs",
+      "Sha256": "87b8f38a2fbf53deccb26a660720b625e4451135aab7d545a4c231394daf8fa2"
+    },
+    {
+      "Path": "src/Anam.Core/ReferenceCoreProgrammer.cs",
+      "Sha256": "0c3fe21f1164dac061347fd8142f00a0455fd70fb2d4e25f1c76aad928378341"
+    },
+    {
+      "Path": "src/Anam.Core/ReferenceLearningPolicyProgrammer.cs",
+      "Sha256": "ecc5dadf786995afd9aac146261d0ab855a39ef5e4e38415d149c7f0169d3edb"
+    },
+    {
+      "Path": "src/Anam.Core/SynapseProposal.cs",
+      "Sha256": "cef3ca1acc5f3b3fba4b1a7de3ee193caabb99247d2738ba856008655951c646"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherDemonstration.cs",
+      "Sha256": "916813e9dfdd60aacee5891206d6c2d5a1bb13c0d591111dac4dc80ca8e6a150"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherInteraction.cs",
+      "Sha256": "959447395c2c1fe5b37793921af95804c2f8bdf0f627ab2bb5242d662a4753b7"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherLesson.cs",
+      "Sha256": "df32e6894e2da5e3fcf3d212572273275eefba622b5b33da55082d17c07fbf73"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherLessonValidator.cs",
+      "Sha256": "146b78576870026d5dc3ceb35229f639072b357f0f7838d5349f90b655c2125e"
+    },
+    {
+      "Path": "src/Anam.Engine/Anam.Engine.csproj",
+      "Sha256": "e69683a96bea2f059e0846b14b349d1b7d064241dcdc6ba0b3f0330e2d9d14fa"
+    },
+    {
+      "Path": "src/Anam.Engine/BytecodeAssembler.cs",
+      "Sha256": "1f2a3880361ac237aaa8798699900b2e4765dde6241ad13f9a660b592c89c5d7"
+    },
+    {
+      "Path": "src/Anam.Engine/BytecodeVerifier.cs",
+      "Sha256": "c401b449b8e860dcdecd053a989430e2be4a75aab0c25bae50cda2c71fb1b820"
+    },
+    {
+      "Path": "src/Anam.Engine/CorePort.cs",
+      "Sha256": "3fe637fbe175e4484f18ece65e2307f6989d9bdfae70c6d15384fc2cde8f7cea"
+    },
+    {
+      "Path": "src/Anam.Engine/EventStateSnapshot.cs",
+      "Sha256": "2f4356afe457be31104bb40fb8a370d99b23e5675a0209e03a282acd458f95eb"
+    },
+    {
+      "Path": "src/Anam.Engine/ExecutionResult.cs",
+      "Sha256": "1ab523c0e8f56c5c3e4bc5fa464dc10b9fec1868354ccc8704c6f1f3a4b95ef5"
+    },
+    {
+      "Path": "src/Anam.Engine/LocalHardware.cs",
+      "Sha256": "acfd14b231761eae78d8aaa0a1a69058f069dcf7e86d88e606a94131fb20572c"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineAuditEntry.cs",
+      "Sha256": "fb7e920fb8bff4d82ec2f46a1f4a85d28011734852ac3f1b31dc2202577635ae"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineSnapshot.cs",
+      "Sha256": "f1462b4792241b1d48bf1c3c3646b3346d1ee1e4cb1ee8a877234da47f1cbd37"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineStatistics.cs",
+      "Sha256": "a8e96a5383853061fb122b3036261c6faa5ffe68077212dd6e3522825ac95ca0"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralEnvironmentPort.cs",
+      "Sha256": "31e501b6a20814bb5843ce1b6ee5154f83b6981bbe76f12d25d8d6f2219cce9d"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.cs",
+      "Sha256": "996000372e2f0085e6e48c43c8d603079f0ea98d105b33ce6a807df5f4a2f3f1"
+    },
+    {
+      "Path": "src/Anam.Engine/Neuron.cs",
+      "Sha256": "11f75f82e7af492fe20ce364bea571d20438429a96651b98b850109fee26173a"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuronStateSnapshot.cs",
+      "Sha256": "25bbbf26bfe7fbfd0a8e1741a64b79b8f01f7168540c65bba4996e561a94ff48"
+    },
+    {
+      "Path": "src/Anam.Engine/OpCode.cs",
+      "Sha256": "2d83223a54566e4ee5df6d30abc68acd1750586b4d6772d85ece124d8268383f"
+    },
+    {
+      "Path": "src/Anam.Engine/SimulationOptions.cs",
+      "Sha256": "db30a96200ebff29c2292c756057a0cec2ee5872b301d202d02208e390e1fb3d"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeEvent.cs",
+      "Sha256": "37e35f9b4f76919f2fc8f24cce0873976b6039c404bfa60b2209c2419159fbd4"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeKind.cs",
+      "Sha256": "d79e1f6684196c7ce2e78551152fcd646581af4854208ebf3200e5ab2082ef54"
+    },
+    {
+      "Path": "src/Anam.Engine/Synapse.cs",
+      "Sha256": "153cd7001c9c88921bd473f1bcddf1efc17f1c4310136c1b28568cdbcfc7baa6"
+    },
+    {
+      "Path": "src/Anam.Engine/SynapseStateSnapshot.cs",
+      "Sha256": "076da944a60fabb1e9371d4d044d6efa5970d6b9fe675a0d8109571b93c850d1"
+    },
+    {
+      "Path": "src/Anam.Engine/SynapticFabric.cs",
+      "Sha256": "0f4c041b119c4e6e9c02d4d405247200a974723efcecc5bc8bf42e39f44835ec"
+    },
+    {
+      "Path": "src/Anam.Engine/VirtualMachine.cs",
+      "Sha256": "be2d5b267ff866f6d176a5742735677b11a8f524ada6a9f3886f3655d65278a0"
+    },
+    {
+      "Path": "src/Anam.Experiments/Anam.Experiments.csproj",
+      "Sha256": "f0228d7fc21d050519286a1ed358b63c3938ab8c9e5a0a85243b4b1ec697580d"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004ACase.cs",
+      "Sha256": "79b1ec7c57505542beed76497950c53622a8c5d3f96e96d1553182a230374b04"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004AReport.cs",
+      "Sha256": "b192ccf2029d7b3735b2b6a90dfa5c767ea0feaf46d364781f6e7c5cf3a85da0"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004ARunner.cs",
+      "Sha256": "aa5cc013f220e6afba9763eb3c52bf524b2a90e4c7f379958b8e016c344f06c8"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004BReport.cs",
+      "Sha256": "2063efa1c7d6fdf6344e8d1ff75ac3d05c53aa70c40abe8051df9a1e793a2319"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004BRunner.cs",
+      "Sha256": "a3eb3c501a06629b6852e223aaaac191c3832269b401abcbd872b749715759af"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004Episode.cs",
+      "Sha256": "ac9c5e0c1aaab8240e69a3bb0a69dfc513b3ac65ed2d41c4c1308e71ac7a5deb"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004Limits.cs",
+      "Sha256": "96c4d624ded193fcb9b52a87b17bf75e44c987937b0195a6b55885a39654ecc3"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004TaskResult.cs",
+      "Sha256": "b5c30b2e152c42200581fffd03f64cae022349e753c8fc5e2f9dca378b78b898"
+    },
+    {
+      "Path": "tests/Anam.Tests/Anam.Tests.csproj",
+      "Sha256": "6d8f455ab2792bdb23552c37cc4d9f1be263ef2cfd648986995234006c333d44"
+    },
+    {
+      "Path": "tests/Anam.Tests/AnamTests.cs",
+      "Sha256": "bd6fe5ab6439451b1bbe354d25cfbcedaef925e87195d67260ee1b9ff67c4196"
+    },
+    {
+      "Path": "tests/Anam.Tests/CoreTests.cs",
+      "Sha256": "b366ca5d56a7bbec50463f4a9a892e578146f9865615a235dfb722371aa3e1a2"
+    },
+    {
+      "Path": "tests/Anam.Tests/CountingLearningPolicyProgrammer.cs",
+      "Sha256": "397b050704522dbaba2a04a3575e080ce4e44e322e493ac2d72a4cb8b2d9eb90"
+    },
+    {
+      "Path": "tests/Anam.Tests/DelegatingCoreProgrammer.cs",
+      "Sha256": "b8dd7100b9704f2f148a14debb4e13b61307259f2f39308ef79d81e30a00dfb0"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment003BTests.cs",
+      "Sha256": "32a4780e96babc828e0a71a218f8d9bbbe9143689317268bd539f4bcd3b30624"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment003Tests.cs",
+      "Sha256": "6bbab330db0673999120076575a87b024473ae32e6a8a1fa70263e55df7ce626"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment004TeacherTests.cs",
+      "Sha256": "8c080b6a025fa37db0fb1275cf06d223e61e6076844c8c75e2a493b34f15dc8e"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment004Tests.cs",
+      "Sha256": "b5330fd25f6c2adb2f68a5ab616a777f0f335934f79727c993df426929b99b36"
+    },
+    {
+      "Path": "tests/Anam.Tests/FakeChatHandler.cs",
+      "Sha256": "44fc234a7db183b454cd89f7ad8003b480e5bd7c34925e81027cebfaa1ab4bee"
+    },
+    {
+      "Path": "tests/Anam.Tests/Program.cs",
+      "Sha256": "e4ade90de78e7da9255ca0fc7a5cf06cb0a718f0493613569e22e855ed359606"
+    }
+  ]
+}

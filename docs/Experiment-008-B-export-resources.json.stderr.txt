@@ -1,0 +1,10 @@
+Error: EBUSY: resource busy or locked, open 'C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\work008b\docs\Experiment-008-B-export-resources.json.stderr.txt'
+    at Object.openSync (node:fs:621:18)
+    at hash (C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\work008b\scripts\package-experiment008b.cjs:2:63)
+    at C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\work008b\scripts\package-experiment008b.cjs:17:236
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  errno: -4082,
+  code: 'EBUSY',
+  syscall: 'open',
+  path: 'C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\work008b\\docs\\Experiment-008-B-export-resources.json.stderr.txt'
+}

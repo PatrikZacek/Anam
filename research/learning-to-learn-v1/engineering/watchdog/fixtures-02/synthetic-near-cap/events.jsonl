@@ -1,0 +1,4 @@
+{"event": "start", "id": "interrupted", "phase": "main", "reservedCpuNs": 21600000000000}
+{"event": "end", "id": "interrupted", "chargedCpuNs": 21597000000000}
+{"event":"start","id":"899991dd3c6f425f9b30e701507f1f3d","phase":"engineering","utcNs":1795691773287577100,"report":"C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\l2l\\engineering\\watchdog\\fixtures-02\\synthetic-near-cap\\stop.json","reservedCpuNs":3000000000}
+{"event":"end","id":"899991dd3c6f425f9b30e701507f1f3d","phase":"engineering","status":"CPU_LIMIT_STOP","utcNs":1795691774292347000,"chargedCpuNs":1200000000,"reportSha256":"93daefea37315df915b5fcb8a04853b17aba7266b47f7665158b97cb46361292"}

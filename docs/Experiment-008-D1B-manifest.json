@@ -1,0 +1,37 @@
+{
+  "status": "008_D1B_RESOURCE_SAFE_PASS",
+  "artifacts": [
+    {
+      "path": "docs/Experiment-008-D1B-plan.md",
+      "sha256": "67edb542c7dc22a41becf8ee1cc6d05c91effd4e65d369a2d9b440eb3509cb7b",
+      "bytes": 5511
+    },
+    {
+      "path": "docs/Experiment-008-D1B-preimages.json",
+      "sha256": "da4b518885d8fa9f16ba9aed67645d3394d5f7c92095e721de1a062652991f26",
+      "bytes": 104479
+    },
+    {
+      "path": "docs/Experiment-008-D1B-resource-analysis.md",
+      "sha256": "82d561216db442c85169f4734b56707af9e50b01a292269d9d495a3976c86b74",
+      "bytes": 5605
+    },
+    {
+      "path": "docs/Experiment-008-D1B-results.json",
+      "sha256": "e059a95e9b61bc676164dc21e2568a07126def31887cb80fd81cf849eed51e0e",
+      "bytes": 342149
+    },
+    {
+      "path": "docs/Experiment-008-D1B-source-preimages.jsonl.gz",
+      "sha256": "ed155497d68d83661a6ea6f68777f6b6ee55ddbeaaee01f9ada655772f2bfc85",
+      "bytes": 428977
+    },
+    {
+      "path": "docs/Experiment-008-D1B-traces.jsonl.gz",
+      "sha256": "a8b7d9f06724e1343ce6783ee1fdf4b63bfad7ff925361bd6ace9b056fedf3f8",
+      "bytes": 70608543
+    }
+  ],
+  "resourceDirectory": "results/experiment-008-d1b-v2",
+  "note": "Original A100K failures and full per-process sidecars retained in results; final engineering outputs in final/ and analysis02/. Source/preimages and scientific freeze remain separate."
+}

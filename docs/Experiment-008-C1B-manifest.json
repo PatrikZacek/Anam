@@ -1,0 +1,102 @@
+{
+  "status": "008_C1B_DIAGNOSTIC_FEASIBILITY_PASS",
+  "profile": "008C1B-D200K",
+  "C2": "NOT_RUN_NOT_AUTHORIZED",
+  "branch": "experiment/008c1b-diagnostic-budget",
+  "historicalDecision": "C1_FAIL_PRESERVED",
+  "artifacts": [
+    {
+      "path": "docs/Experiment-008-C1B-C2-preregistration-draft.md",
+      "bytes": 10957,
+      "sha256": "d9b4737614534177ff3656bd98e663dc408b71a67abb3dd915afbbcb4a350308"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-development-preimages.json",
+      "bytes": 20760,
+      "sha256": "8d5b4266a3c196b9f4a84b86d3adfc6861aedb14fda3db3b12d484e2637f04d2"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-diagnostic-profile.md",
+      "bytes": 3664,
+      "sha256": "d183ba48727f21a4eb8ad607520a90f8faa556a497f0ade4afdc7dd975e2b6f8"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-finalization-resources.json",
+      "bytes": 748,
+      "sha256": "7158aab18928bf11a6d4044e4b0412dc176fda9701f0897ce0e8d71e05ad72c3"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-original-cost-envelope.json",
+      "bytes": 573,
+      "sha256": "ed1b0e5d378c67333624a7e3fcca47fdade6d4204c47800d8302c7e65f92a3f8"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-original-profile-results.json",
+      "bytes": 870385,
+      "sha256": "c664c290e50e8a4d08d839350bbb8dd848b2a68b7568c7d6db40b2ca772211a8"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-original-profile-traces.jsonl.gz",
+      "bytes": 23410644,
+      "sha256": "d61cb07edf5e0f2b8dbaaa3f03481dd4e5e72b4d28327f3708f3c5b561c8854a"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-plan.md",
+      "bytes": 6419,
+      "sha256": "f8a8c3ac0855054dd06ff5a515639812a3e81b7ee6446e09d58f54b8a44ee0d4"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-preimages.json",
+      "bytes": 91521,
+      "sha256": "ebda809d60bbf48086f4ebc310916d047d5cd8bd4af86425ab3dccd94a45d493"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-preservation.json",
+      "bytes": 140652,
+      "sha256": "d703a1e5f087d09ceadeee4547bed8a489443b60d966eb95db520b2694fcb74d"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-report.md",
+      "bytes": 6452,
+      "sha256": "77d63ad3300defe7110148cb8eba6cf88022b6e2ff86eb13444b4ee88c10df0f"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-reproduction.md",
+      "bytes": 5374,
+      "sha256": "1b675e9efff630a2ef487b9f7d4bb2e654ad9e4f1658683c2e89668336a27632"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-resources.json",
+      "bytes": 25088,
+      "sha256": "e1a59bab7a80a3139135afaaf1fe1045534b4a1fdb32704b5fbd307df2f80b87"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-results.json",
+      "bytes": 21034,
+      "sha256": "94fdfaca195c5e1663f0dcde08db4203f8b07ec75bb813c8b8dba222c845c527"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-source-manifest.json",
+      "bytes": 63066,
+      "sha256": "ac5f5c04d442428ba9e8e5dfb97e7a03d22eaf10b080ff4340501a68f093fc41"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-source.jsonl.gz",
+      "bytes": 558249,
+      "sha256": "ee681d2777e17b8e6124734b66cc8eb9dbb64e4bfbe07bf61a9ccf86eeb15733"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-traces.jsonl.gz",
+      "bytes": 27763976,
+      "sha256": "b537b3a499dfc9a4bdb1212480dbe77422f3057cac9006b9455c7630e67ab15a"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-validation-inputs.json",
+      "bytes": 2950,
+      "sha256": "32ee2dc1908927fca6faeb548cd0175fbbe831007ef07814d3ae330ef00c6fb5"
+    }
+  ],
+  "finalizationSampledBytes": 254701568,
+  "finalizationConservativeBytes": 254799872,
+  "note": "Engineering delivery only, not a scientific freeze; manifest omits its own hash."
+}

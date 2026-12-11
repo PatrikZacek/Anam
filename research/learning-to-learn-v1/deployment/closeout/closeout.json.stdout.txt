@@ -1,0 +1,11 @@
+{
+  "decision": "LEARNING_TO_LEARN_GOAL_MET",
+  "scope": "Matched feature relevance in fresh noisy two-bit polarity tasks",
+  "freezeCommit": "fc0b32aed4bb2e7ea1d9f0c7f79f422cb6e75bf4",
+  "historicalFilesVerified": 16824,
+  "preexistingGitStatusEntriesPreserved": 102,
+  "acceptedHistories": 96,
+  "experimentalChargedCpuSeconds": 47.7,
+  "report": "REPORT.md",
+  "evidence": "evidence/acceptance.json"
+}

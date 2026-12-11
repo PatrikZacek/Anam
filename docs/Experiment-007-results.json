@@ -1,0 +1,106 @@
+{
+  "Version": "007-feasibility-v1",
+  "Status": {
+    "MULTI_OUTPUT_REPRESENTATION": "REPRESENTABLE_UNCHANGED_SERIALIZED_HOST_BASELINE",
+    "JOINT_SYNTHESIS": "NOT_RUN",
+    "DISTRIBUTED_COMPUTATION": "INDEPENDENT_HOST_COMPONENTS_ONLY",
+    "AUTONOMOUS_TOPOLOGY_DISCOVERY": "NOT_RUN",
+    "SCIENTIFIC_FREEZE": "NOT_FROZEN",
+    "ConfigurationS": "BLOCKED_ON_UNIMPLEMENTED_VERSIONED_CONTRACTS",
+    "ConfigurationD": "BLOCKED_ON_UNIMPLEMENTED_ATOMIC_STRUCTURAL_CONTRACT",
+    "SealedTransfer": "NOT_RUN_GATE_NOT_MET",
+    "Completion": "INCOMPLETE_ENGINEERING_CHECKPOINT"
+  },
+  "Engineering": {
+    "Assertions": [
+      "fresh VM exact full evidence replay",
+      "host-assembled complete witness: training 4/4 and held-out 16/16",
+      "causal/identity control: neutral-sum",
+      "causal/identity control: neutral-carry",
+      "causal/identity control: route-sum",
+      "causal/identity control: route-carry",
+      "causal/identity control: swapped",
+      "reverse input arrival order",
+      "duplicate sensor transmissions suppressed",
+      "delayed same-correlation inputs complete",
+      "expired sends are missing, never valid zero",
+      "counterexample: interleaved correlation 1 lost",
+      "counterexample: correlation 2 completes",
+      "legacy transaction valid execution may publish despite missing output",
+      "legacy publication changes only one program target",
+      "two unchanged frames exceed one STAGE byte-length capacity"
+    ],
+    "Baseline": {
+      "TrainingJointCorrect": 4,
+      "TrainingTotal": 4,
+      "HeldOutJointCorrect": 16,
+      "HeldOutTotal": 16,
+      "Authorship": "HOST_ONLY",
+      "Correct": 20,
+      "Instructions": 2520,
+      "Events": 120
+    },
+    "Controls": [
+      {
+        "Condition": "neutral-sum",
+        "JointCorrect": 0,
+        "Total": 20
+      },
+      {
+        "Condition": "neutral-carry",
+        "JointCorrect": 0,
+        "Total": 20
+      },
+      {
+        "Condition": "route-sum",
+        "JointCorrect": 0,
+        "Total": 20
+      },
+      {
+        "Condition": "route-carry",
+        "JointCorrect": 0,
+        "Total": 20
+      },
+      {
+        "Condition": "swapped",
+        "JointCorrect": 5,
+        "Total": 20
+      }
+    ],
+    "Resources": {
+      "CpuMilliseconds": 250,
+      "WallMilliseconds": 247.1304,
+      "PeakWorkingSetBytes": 51421184,
+      "Scope": "Engineering witness, controls and fresh-VM replay only; not synthesis",
+      "Instructions": 2520,
+      "Events": 120
+    },
+    "FreshVmExactReplay": true,
+    "SeparateProcessCompressedReplay": true,
+    "CrossHardwareReplay": "NOT_RUN",
+    "LegacyRegression": "PASS_001_THROUGH_006F",
+    "Build": "PASS_ZERO_WARNINGS_ZERO_ERRORS"
+  },
+  "Scientific": {
+    "Runs": [],
+    "CircuitEvaluations": 0,
+    "Seeds": [],
+    "PairedProportions": null,
+    "Uncertainty": null,
+    "VmInstructions": null,
+    "PeakRam": null,
+    "CandidateProvenance": null
+  },
+  "MissingWork": [
+    "Versioned reliable concurrent multi-output observation",
+    "Atomic multi-program proposal and publication",
+    "Joint training and behavior response",
+    "Neutral joint learner and policy adaptations",
+    "Joint transaction rollback fault-injection suite",
+    "Resource audit and scientific preregistration/freeze",
+    "48 paired public runs and registered controls",
+    "Conditional sealed transfer",
+    "Independent machine reproduction"
+  ],
+  "Interpretation": "Representability does not establish synthesis. Unimplemented extensions are not a proof of architectural impossibility."
+}

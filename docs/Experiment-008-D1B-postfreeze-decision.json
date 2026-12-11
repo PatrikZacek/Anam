@@ -1,0 +1,8 @@
+{
+  "version": "ANAM-008D-v2",
+  "status": "008_D1B_PARTIAL",
+  "prospectiveGate": "008_D1B_RESOURCE_SAFE_PASS",
+  "reason": "Post-freeze discovery: descendant process attribution uses bare reused PIDs without process-generation/creation-time checks. Complete engineering workloads passed, but robust process-sum readiness is not established.",
+  "sourceAndLearningSemanticsUnchangedAfterFreeze": true,
+  "newScientificVersionRequired": true
+}

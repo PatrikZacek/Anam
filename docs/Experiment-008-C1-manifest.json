@@ -1,0 +1,65 @@
+{
+  "version": "008C-C1-v1",
+  "status": "C1_FAIL",
+  "decision": "C2_NOT_RUN",
+  "branch": "experiment/008c-context-dependent-learning",
+  "baseHead": "b95cc46bf76fda93f14dbc0e607e29797cbd26d6",
+  "artifacts": [
+    {
+      "path": "docs/Experiment-008-C-architecture.md",
+      "bytes": 7862,
+      "sha256": "44054c8843921bcae8d68d29e2985bf9ccbc40262048ae072ba93d3f2ef878da"
+    },
+    {
+      "path": "docs/Experiment-008-C-reproduction.md",
+      "bytes": 5606,
+      "sha256": "4b1c666c76880900680bf733707f99e6cbd98806b4059ba5667d66685f99d4a2"
+    },
+    {
+      "path": "docs/Experiment-008-C1-engineering.md",
+      "bytes": 8539,
+      "sha256": "5a3af787093b73ba3a1df322f89e094b59c1efd5f06143cdd03c9ac31376ed62"
+    },
+    {
+      "path": "docs/Experiment-008-C1-finalization-resources.json",
+      "bytes": 755,
+      "sha256": "2a2be3fe5f454deea3cf7044b4462c42a9c4520fd6680d90cea5a36385b7d187"
+    },
+    {
+      "path": "docs/Experiment-008-C1-gate-progress.jsonl",
+      "bytes": 19802,
+      "sha256": "76ae60124d6e791da3c0258aaede5ae01581eac8d23c2bbae4bb9ffd57a7d214"
+    },
+    {
+      "path": "docs/Experiment-008-C1-preservation.json",
+      "bytes": 131315,
+      "sha256": "e4a3799a0a4a06827d926c50bb7693d5e916d0c5d85cc6e2d7690d2bd2b6dfc0"
+    },
+    {
+      "path": "docs/Experiment-008-C1-resources.json",
+      "bytes": 31945,
+      "sha256": "68ed12a60833d273cbd718ca456d2c2edf0c7150e4c21bbd9dc4aa3b637c53e2"
+    },
+    {
+      "path": "docs/Experiment-008-C1-results.json",
+      "bytes": 6207,
+      "sha256": "bd03f0f437a392a42f76623d993dbcdda390347f41f1ae2722cb64e6f4ffabcd"
+    },
+    {
+      "path": "docs/Experiment-008-C1-source-manifest.json",
+      "bytes": 63072,
+      "sha256": "8e792b632974388e6df963c183317e8e51d0ebdeb99f3d830d69683222cd0c1e"
+    },
+    {
+      "path": "docs/Experiment-008-C1-source.jsonl.gz",
+      "bytes": 536102,
+      "sha256": "171313365b69230e3d4a0fe3ef8951c4bbbc9d8bf80c61d0676390dd297cf223"
+    },
+    {
+      "path": "docs/Experiment-008-C1-traces.jsonl.gz",
+      "bytes": 124787,
+      "sha256": "173ce8785e5d9be02d4abb58d48ca389d34ad4ae8fa292db85df4bcda0b75739"
+    }
+  ],
+  "note": "Engineering delivery manifest; not a scientific freeze. Omits its own hash."
+}

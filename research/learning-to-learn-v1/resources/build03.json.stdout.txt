@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  Restored C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\l2l\src\Anam.L2L\Anam.L2L.csproj (in 114 ms).
+  Restored C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\l2l\deps\Anam.Engine\Anam.Engine.csproj (in 2 ms).
+  Anam.Engine -> C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\l2l\deps\Anam.Engine\bin\Release\net10.0\Anam.Engine.dll
+  Anam.L2L -> C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\l2l\src\Anam.L2L\bin\Release\net10.0\Anam.L2L.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.08

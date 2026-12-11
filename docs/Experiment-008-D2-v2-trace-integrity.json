@@ -1,0 +1,17 @@
+{
+  "status": "EVIDENCE_INTEGRITY_CHECK",
+  "scientificInference": false,
+  "complete": {
+    "file": "docs/Experiment-008-D2-v2-traces.jsonl.gz",
+    "integrity": "COMPLETE_GZIP_JSONL",
+    "rows": 18502,
+    "caseEnds": 58
+  },
+  "interrupted": {
+    "file": "docs/Experiment-008-D2-v2-interrupted-trace.partial.jsonl.gz",
+    "integrity": "INCOMPLETE_OR_INVALID_STREAM",
+    "completeRowsRead": 12,
+    "completeCaseEndsRead": 0,
+    "error": "unexpected end of file"
+  }
+}

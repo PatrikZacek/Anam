@@ -1,0 +1,114 @@
+{
+  "histories": [
+    {
+      "id": "sel-eng-001",
+      "axis": 0,
+      "mismatch": false,
+      "A": 0.15625,
+      "B": 0.15625,
+      "C": 0.15625
+    },
+    {
+      "id": "sel-eng-002",
+      "axis": 1,
+      "mismatch": false,
+      "A": 0.09375,
+      "B": 0.21875,
+      "C": 0.21875
+    },
+    {
+      "id": "sel-eng-003",
+      "axis": 0,
+      "mismatch": false,
+      "A": 0.09375,
+      "B": 0.09375,
+      "C": 0.09375
+    },
+    {
+      "id": "sel-eng-004",
+      "axis": 1,
+      "mismatch": false,
+      "A": 0.09375,
+      "B": 0.25,
+      "C": 0.28125
+    }
+  ],
+  "estimates": [
+    {
+      "ref": "B",
+      "meanA": 0.109375,
+      "meanReference": 0.1796875,
+      "relative": 0.3913043478260869,
+      "practicalPass": true,
+      "difference": 0.0703125,
+      "ci95": [
+        0.0625,
+        0.078125
+      ],
+      "degenerate": false,
+      "signs": [
+        {
+          "axis": 0,
+          "n": 2,
+          "positive": 0,
+          "negative": 0,
+          "ties": 2,
+          "meanDifference": 0,
+          "meanA": 0.125,
+          "meanControl": 0.125
+        },
+        {
+          "axis": 1,
+          "n": 2,
+          "positive": 2,
+          "negative": 0,
+          "ties": 0,
+          "meanDifference": 0.140625,
+          "meanA": 0.09375,
+          "meanControl": 0.234375
+        }
+      ],
+      "p": 0.5,
+      "holm": 1,
+      "pass": false
+    },
+    {
+      "ref": "C",
+      "meanA": 0.109375,
+      "meanReference": 0.1875,
+      "relative": 0.41666666666666663,
+      "practicalPass": true,
+      "difference": 0.078125,
+      "ci95": [
+        0.0625,
+        0.09375
+      ],
+      "degenerate": false,
+      "signs": [
+        {
+          "axis": 0,
+          "n": 2,
+          "positive": 0,
+          "negative": 0,
+          "ties": 2,
+          "meanDifference": 0,
+          "meanA": 0.125,
+          "meanControl": 0.125
+        },
+        {
+          "axis": 1,
+          "n": 2,
+          "positive": 2,
+          "negative": 0,
+          "ties": 0,
+          "meanDifference": 0.15625,
+          "meanA": 0.09375,
+          "meanControl": 0.25
+        }
+      ],
+      "p": 0.5,
+      "holm": 1,
+      "pass": false
+    }
+  ]
+}

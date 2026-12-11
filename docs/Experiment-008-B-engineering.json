@@ -1,0 +1,435 @@
+{
+  "status": "PASS",
+  "unchanged008AEngine": true,
+  "unchanged008APrograms": true,
+  "historicalFilesVerified": 145,
+  "original008ATraceSha256": "30b0be1abbde9f5206cd6d4d2d6fa5b15f75fc5c128a18c0dc49ccbe8528fe1b",
+  "resources": [
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 49.878300000000024,
+      "samples": 26,
+      "processPeakSampledBytes": {
+        "25904:pwsh": 103944192,
+        "40616:dotnet": 128602112
+      },
+      "sumPeakSampledBytes": 232546304,
+      "seconds": 1.2152879,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/tests/Anam.LocalPlasticity.Tests/bin/Debug/net10.0/Anam.LocalPlasticity.Tests.dll",
+        "work008b/results/008a-regression"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "node",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 50.34679999999997,
+      "samples": 99,
+      "processPeakSampledBytes": {
+        "38808:pwsh": 116310016,
+        "24052:node": 103858176
+      },
+      "sumPeakSampledBytes": 219738112,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 220168192,
+      "watchdogLifetimePeakBytes": 116310016,
+      "seconds": 4.6284171,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/scripts/analyze-experiment008b.cjs",
+        "work008b/results/registered",
+        "work008b/results/analysis-replay"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "node",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 75.59899999999999,
+      "samples": 116,
+      "processPeakSampledBytes": {
+        "38808:pwsh": 114262016,
+        "37344:node": 108240896
+      },
+      "sumPeakSampledBytes": 222502912,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 222527488,
+      "watchdogLifetimePeakBytes": 114286592,
+      "seconds": 5.5091639,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/scripts/analyze-experiment008b.cjs",
+        "work008b/results/registered",
+        "work008b/results/analysis"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 370.4467999999997,
+      "samples": 62,
+      "processPeakSampledBytes": {
+        "17260:csc": 125542400,
+        "30980:csc": 120967168,
+        "38176:csc": 219287552,
+        "41348:conhost": 8036352,
+        "27136:conhost": 7876608,
+        "22576:dotnet": 160120832,
+        "21704:pwsh": 145637376,
+        "17792:csc": 159404032,
+        "40432:conhost": 7880704,
+        "3040:conhost": 7876608,
+        "17276:csc": 142532608,
+        "30196:conhost": 7876608,
+        "43368:conhost": 7872512,
+        "44056:conhost": 7876608,
+        "18700:csc": 225366016
+      },
+      "sumPeakSampledBytes": 521367552,
+      "seconds": 16.2408817,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008b/Anam.sln",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 331.9867999999997,
+      "samples": 19,
+      "processPeakSampledBytes": {
+        "45376:csc": 226852864,
+        "45556:conhost": 7876608,
+        "10904:conhost": 8028160,
+        "10664:pwsh": 141340672,
+        "36624:dotnet": 137166848
+      },
+      "sumPeakSampledBytes": 500764672,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 501030912,
+      "watchdogLifetimePeakBytes": 141340672,
+      "seconds": 4.8857521,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008b/Anam.sln",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 330.67560000000003,
+      "samples": 19,
+      "processPeakSampledBytes": {
+        "44496:dotnet": 140677120,
+        "45856:pwsh": 145444864,
+        "35136:csc": 226578432,
+        "40204:conhost": 8036352,
+        "3240:conhost": 7876608
+      },
+      "sumPeakSampledBytes": 509886464,
+      "seconds": 4.6046816,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "arguments": [
+        "build",
+        "work008b/Anam.sln",
+        "--no-restore",
+        "--nologo",
+        "-v:q",
+        "-p:UseSharedCompilation=false",
+        "-m:1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "node",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 52.14499999999998,
+      "samples": 62,
+      "processPeakSampledBytes": {
+        "36700:node": 60764160,
+        "6408:pwsh": 104247296
+      },
+      "sumPeakSampledBytes": 165011456,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 176521216,
+      "watchdogLifetimePeakBytes": 115757056,
+      "seconds": 2.9295752,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/scripts/freeze-experiment008b.cjs"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 63.01080000000002,
+      "samples": 154,
+      "processPeakSampledBytes": {
+        "24920:dotnet": 75870208,
+        "21732:pwsh": 117350400
+      },
+      "sumPeakSampledBytes": 193220608,
+      "seconds": 7.2438112,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/tests/Anam.SequenceLearning.Tests/bin/Debug/net10.0/Anam.SequenceLearning.Tests.dll",
+        "work008b/results/preflight-final"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": "0"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 60.78150000000001,
+      "samples": 155,
+      "processPeakSampledBytes": {
+        "6408:pwsh": 115748864,
+        "1604:dotnet": 79564800
+      },
+      "sumPeakSampledBytes": 194437120,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 194437120,
+      "watchdogLifetimePeakBytes": 115748864,
+      "seconds": 7.346023,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/tests/Anam.SequenceLearning.Tests/bin/Debug/net10.0/Anam.SequenceLearning.Tests.dll",
+        "work008b/results/preflight-release"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 63.73440000000028,
+      "samples": 126,
+      "processPeakSampledBytes": {
+        "41928:pwsh": 114913280,
+        "26600:dotnet": 78413824
+      },
+      "sumPeakSampledBytes": 193327104,
+      "seconds": 5.9881469,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/tests/Anam.SequenceLearning.Tests/bin/Debug/net10.0/Anam.SequenceLearning.Tests.dll",
+        "work008b/results/preflight01"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 60.41179999999986,
+      "samples": 149,
+      "processPeakSampledBytes": {
+        "25904:pwsh": 115544064,
+        "45576:dotnet": 77680640
+      },
+      "sumPeakSampledBytes": 193224704,
+      "seconds": 7.0669112,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/tests/Anam.SequenceLearning.Tests/bin/Debug/net10.0/Anam.SequenceLearning.Tests.dll",
+        "work008b/results/preflight02"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 50.0664,
+      "samples": 4,
+      "processPeakSampledBytes": {
+        "31320:dotnet": 31600640,
+        "21732:pwsh": 117428224
+      },
+      "sumPeakSampledBytes": 149028864,
+      "seconds": 0.2035236,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/tools/Anam.Experiment008B/bin/Debug/net10.0/Anam.Experiment008B.dll",
+        "schedules",
+        "work008b/docs/Experiment-008-B-registered-schedules.json"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": "0"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "dotnet",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 49.089200000000005,
+      "samples": 4,
+      "processPeakSampledBytes": {
+        "25904:pwsh": 104058880,
+        "19400:dotnet": 29323264
+      },
+      "sumPeakSampledBytes": 133382144,
+      "seconds": 0.18973,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/tools/Anam.Experiment008B/bin/Debug/net10.0/Anam.Experiment008B.dll",
+        "schedules",
+        "work008b/docs/Experiment-008-B-schedules.json"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "file": "node",
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 47.263400000000004,
+      "samples": 2,
+      "processPeakSampledBytes": {
+        "41012:node": 48893952,
+        "21732:pwsh": 90222592
+      },
+      "sumPeakSampledBytes": 139116544,
+      "seconds": 0.1575223,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "arguments": [
+        "work008b/scripts/test-statistics008b.cjs"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": "0"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    }
+  ],
+  "sourceCount": 291,
+  "traceFormat": "concatenated gzip members; decompressed JSON Lines"
+}

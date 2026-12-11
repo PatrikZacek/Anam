@@ -1,0 +1,6554 @@
+{
+  "Comparisons": [
+    {
+      "First": "Fitness",
+      "Second": "Recency",
+      "PairedSuccessDifference": 0,
+      "ClusterBootstrap95": [
+        0,
+        0
+      ],
+      "ExactClusterSignFlipP": 1,
+      "MeanChargedWorkDifference": -37662.52777777778,
+      "RestrictedMeanAttemptDifference": 0,
+      "SeedClusterDifferences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "HolmP": 1
+    },
+    {
+      "First": "Behavior",
+      "Second": "Fitness",
+      "PairedSuccessDifference": 0,
+      "ClusterBootstrap95": [
+        0,
+        0
+      ],
+      "ExactClusterSignFlipP": 1,
+      "MeanChargedWorkDifference": 11202.888888888889,
+      "RestrictedMeanAttemptDifference": 0,
+      "SeedClusterDifferences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "HolmP": 1
+    },
+    {
+      "First": "Behavior",
+      "Second": "Recency",
+      "PairedSuccessDifference": 0,
+      "ClusterBootstrap95": [
+        0,
+        0
+      ],
+      "ExactClusterSignFlipP": 1,
+      "MeanChargedWorkDifference": -26459.63888888889,
+      "RestrictedMeanAttemptDifference": 0,
+      "SeedClusterDifferences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "HolmP": 1
+    },
+    {
+      "First": "Recency",
+      "Second": "Systematic",
+      "PairedSuccessDifference": 0,
+      "ClusterBootstrap95": [
+        0,
+        0
+      ],
+      "ExactClusterSignFlipP": 1,
+      "MeanChargedWorkDifference": 26051.861111111113,
+      "RestrictedMeanAttemptDifference": 0,
+      "SeedClusterDifferences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "HolmP": 1
+    },
+    {
+      "First": "Fitness",
+      "Second": "Systematic",
+      "PairedSuccessDifference": 0,
+      "ClusterBootstrap95": [
+        0,
+        0
+      ],
+      "ExactClusterSignFlipP": 1,
+      "MeanChargedWorkDifference": -11610.666666666666,
+      "RestrictedMeanAttemptDifference": 0,
+      "SeedClusterDifferences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "HolmP": 1
+    },
+    {
+      "First": "Behavior",
+      "Second": "Systematic",
+      "PairedSuccessDifference": 0,
+      "ClusterBootstrap95": [
+        0,
+        0
+      ],
+      "ExactClusterSignFlipP": 1,
+      "MeanChargedWorkDifference": -407.7777777777778,
+      "RestrictedMeanAttemptDifference": 0,
+      "SeedClusterDifferences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "HolmP": 1
+    }
+  ],
+  "PerTaskPaired": [
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstOnly": 0,
+      "SecondOnly": 0,
+      "Difference": 0,
+      "ExactMcNemarP": 1
+    }
+  ],
+  "PolicyTaskSummaries": [
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "Policy": "Systematic",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7782006,
+      "TrialInstructions": 5672186,
+      "Invalid": 865,
+      "Duplicates": 0,
+      "UniquePairs": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "UniqueBehaviors": [
+        38,
+        38,
+        35,
+        37,
+        40,
+        35,
+        35,
+        41,
+        31,
+        45,
+        31,
+        39
+      ]
+    },
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "Policy": "Recency",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 8094627,
+      "TrialInstructions": 3335628,
+      "Invalid": 118,
+      "Duplicates": 957,
+      "UniquePairs": [
+        175,
+        181,
+        174,
+        175,
+        178,
+        179,
+        181,
+        169,
+        175,
+        174,
+        182,
+        172
+      ],
+      "UniqueBehaviors": [
+        31,
+        27,
+        30,
+        43,
+        31,
+        28,
+        32,
+        29,
+        29,
+        31,
+        30,
+        29
+      ]
+    },
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "Policy": "Fitness",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7655700,
+      "TrialInstructions": 3349396,
+      "Invalid": 123,
+      "Duplicates": 1419,
+      "UniquePairs": [
+        132,
+        132,
+        139,
+        139,
+        134,
+        134,
+        141,
+        144,
+        140,
+        143,
+        139,
+        136
+      ],
+      "UniqueBehaviors": [
+        24,
+        24,
+        24,
+        25,
+        28,
+        21,
+        25,
+        28,
+        20,
+        27,
+        23,
+        21
+      ]
+    },
+    {
+      "Task": [
+        6,
+        8
+      ],
+      "Policy": "Behavior",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7760269,
+      "TrialInstructions": 3326948,
+      "Invalid": 116,
+      "Duplicates": 1180,
+      "UniquePairs": [
+        164,
+        156,
+        157,
+        143,
+        163,
+        160,
+        167,
+        156,
+        155,
+        155,
+        152,
+        164
+      ],
+      "UniqueBehaviors": [
+        29,
+        28,
+        26,
+        27,
+        31,
+        25,
+        28,
+        38,
+        21,
+        28,
+        29,
+        32
+      ]
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "Policy": "Systematic",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7782006,
+      "TrialInstructions": 5672186,
+      "Invalid": 865,
+      "Duplicates": 0,
+      "UniquePairs": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "UniqueBehaviors": [
+        38,
+        38,
+        35,
+        37,
+        40,
+        35,
+        35,
+        41,
+        31,
+        45,
+        31,
+        39
+      ]
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "Policy": "Recency",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 8094611,
+      "TrialInstructions": 3335628,
+      "Invalid": 118,
+      "Duplicates": 957,
+      "UniquePairs": [
+        175,
+        181,
+        174,
+        175,
+        178,
+        179,
+        181,
+        169,
+        175,
+        174,
+        182,
+        172
+      ],
+      "UniqueBehaviors": [
+        31,
+        27,
+        30,
+        43,
+        31,
+        28,
+        32,
+        29,
+        29,
+        31,
+        30,
+        29
+      ]
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "Policy": "Fitness",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7654021,
+      "TrialInstructions": 3294730,
+      "Invalid": 106,
+      "Duplicates": 1434,
+      "UniquePairs": [
+        132,
+        138,
+        134,
+        142,
+        129,
+        138,
+        134,
+        137,
+        143,
+        144,
+        138,
+        129
+      ],
+      "UniqueBehaviors": [
+        24,
+        21,
+        20,
+        22,
+        23,
+        19,
+        23,
+        23,
+        21,
+        25,
+        25,
+        19
+      ]
+    },
+    {
+      "Task": [
+        6,
+        2
+      ],
+      "Policy": "Behavior",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7827057,
+      "TrialInstructions": 3342308,
+      "Invalid": 120,
+      "Duplicates": 1175,
+      "UniquePairs": [
+        162,
+        154,
+        160,
+        159,
+        151,
+        154,
+        162,
+        161,
+        161,
+        161,
+        161,
+        151
+      ],
+      "UniqueBehaviors": [
+        25,
+        23,
+        24,
+        23,
+        26,
+        20,
+        25,
+        41,
+        30,
+        30,
+        23,
+        27
+      ]
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "Policy": "Systematic",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7781994,
+      "TrialInstructions": 5672186,
+      "Invalid": 865,
+      "Duplicates": 0,
+      "UniquePairs": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "UniqueBehaviors": [
+        38,
+        38,
+        35,
+        37,
+        40,
+        35,
+        35,
+        41,
+        31,
+        45,
+        31,
+        39
+      ]
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "Policy": "Recency",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 8094635,
+      "TrialInstructions": 3335628,
+      "Invalid": 118,
+      "Duplicates": 957,
+      "UniquePairs": [
+        175,
+        181,
+        174,
+        175,
+        178,
+        179,
+        181,
+        169,
+        175,
+        174,
+        182,
+        172
+      ],
+      "UniqueBehaviors": [
+        31,
+        27,
+        30,
+        43,
+        31,
+        28,
+        32,
+        29,
+        29,
+        31,
+        30,
+        29
+      ]
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "Policy": "Fitness",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7618301,
+      "TrialInstructions": 3317652,
+      "Invalid": 111,
+      "Duplicates": 1383,
+      "UniquePairs": [
+        140,
+        145,
+        141,
+        140,
+        142,
+        133,
+        146,
+        135,
+        155,
+        135,
+        138,
+        139
+      ],
+      "UniqueBehaviors": [
+        22,
+        23,
+        27,
+        24,
+        36,
+        26,
+        24,
+        31,
+        31,
+        26,
+        24,
+        27
+      ]
+    },
+    {
+      "Task": [
+        14,
+        9
+      ],
+      "Policy": "Behavior",
+      "Solved": 0,
+      "Seeds": 12,
+      "SurvivalMedianEvaluations": null,
+      "Evaluations": [
+        {
+          "Seed": 54953,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 39994,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 11350,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 25491,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 64321,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 63838,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 23602,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 9887,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 18849,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 44651,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 54093,
+          "Count": 256,
+          "Censored": true
+        },
+        {
+          "Seed": 53969,
+          "Count": 256,
+          "Censored": true
+        }
+      ],
+      "RestrictedMeanAttempts": 256,
+      "ChargedInstructions": 7744000,
+      "TrialInstructions": 3312742,
+      "Invalid": 111,
+      "Duplicates": 1233,
+      "UniquePairs": [
+        147,
+        158,
+        167,
+        154,
+        152,
+        155,
+        164,
+        139,
+        158,
+        152,
+        143,
+        150
+      ],
+      "UniqueBehaviors": [
+        26,
+        32,
+        33,
+        43,
+        39,
+        29,
+        27,
+        25,
+        44,
+        28,
+        31,
+        27
+      ]
+    }
+  ],
+  "SuccessOrigins": [],
+  "SuccessfulRecombinations": [],
+  "PairedStreams": [
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 64
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 65
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 64
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 102
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 78
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 66
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 8,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 94
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 27,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 108
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 71
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 27,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 109
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 12,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 78
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 58,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 104
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 72
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 39,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 106
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 19,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 113
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 65
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 203,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 131
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 65
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 65
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 88,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 119
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 65
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 9,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 65
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 8,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 107
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 72
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 20,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 102
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 8,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 121
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 71
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 66
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 36,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 108
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 66
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 8,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 106
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 17,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 90
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 109
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 73
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 22,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 104
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 112
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 8,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 72
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 8,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 16,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 97
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 8,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 6,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 8,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 66
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 145,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 126
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 66
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 66
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 20,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 106
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 9,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 114
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 23,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 95
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 66
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 85,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 110
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 21,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 108
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 73
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 73
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 15,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 80
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 70
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 68
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 7,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 73
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 5,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 69
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 63
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 29,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 106
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 67
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 63
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 17,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 103
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 66
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 64
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Fitness",
+      "FirstDivergence": 35,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 110
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Recency",
+      "FirstDivergence": 4,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 64
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Recency",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Fitness",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    },
+    {
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "First": "Behavior",
+      "Second": "Systematic",
+      "FirstDivergence": 1,
+      "ComparablePrefix": 256,
+      "UniqueOverlap": 0
+    }
+  ],
+  "Streams": [
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "7FF88BB5CC8A92E0DD9A45410089D2F8053FB1F6C03C5F385ADD060C0F60F8A0"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 8,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 32,
+      "CandidateStreamSha256": "46D53FF969E3AF1A6D3E9624300F0BA9AAFC064AE0B7C9C67A4E9230CBB2B2BB"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "2941E6C4EFC51107B6D15DBDB1DD1CD30F824716A8DE511C54D8E9530A4DA8C7"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 54953,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 2,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 229,
+      "CandidateStreamSha256": "71A72E07FD74AA8381C5A9456986DA42F932E1D5E436D57EE312A21D33363E92"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "7FF88BB5CC8A92E0DD9A45410089D2F8053FB1F6C03C5F385ADD060C0F60F8A0"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 9,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 25,
+      "CandidateStreamSha256": "46D53FF969E3AF1A6D3E9624300F0BA9AAFC064AE0B7C9C67A4E9230CBB2B2BB"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "817D2B43A84E30CAC359764D7E005C90211218B122A02729EED2A8FB85800AB1"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 54953,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 254,
+      "CandidateStreamSha256": "4A6535572CFB6010BBC57CC67D6DCD71F9576EF1DC364A51196427D91FCCD620"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "7FF88BB5CC8A92E0DD9A45410089D2F8053FB1F6C03C5F385ADD060C0F60F8A0"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 4,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 42,
+      "CandidateStreamSha256": "46D53FF969E3AF1A6D3E9624300F0BA9AAFC064AE0B7C9C67A4E9230CBB2B2BB"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "C1BBC53629C716BDE4E1605A70DCF1F2126C8A14EF6A288AEE4FE070AA7AD1C6"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 54953,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "91EA14FF717EE3F57DAF074FC6705E40E7219961831156A35BBAA8366FE65206",
+      "EqualFitnessDistinctArchiveEpisodes": 144,
+      "CandidateStreamSha256": "46BF431F5158CAF133AC81F8E9BEA02CD343CACE7B201E4C915C333753FD0423"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "6C718DC70541FD415D7199D871CC29C2C7F719070A1D7D2503A4699F83394DB8"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 9,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 29,
+      "CandidateStreamSha256": "EB8C92CF17334D578955B731245E98D119034DD585F44E0A73734A1865E8620D"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "D13BEF6B92729D3BA4588E7A9E3788484B951DE1B3422ED85DB4FDAC441F76AE"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 39994,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 231,
+      "CandidateStreamSha256": "77A097FC8CB5B6EEB5B78B1F54FB5A552450CE99B43FC7F512ECB994A0788D29"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "6C718DC70541FD415D7199D871CC29C2C7F719070A1D7D2503A4699F83394DB8"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 9,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 33,
+      "CandidateStreamSha256": "EB8C92CF17334D578955B731245E98D119034DD585F44E0A73734A1865E8620D"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "1C337C4F95228FF052397F607E912743DB9376348D782561AFC97024F5067FCA"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 39994,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 231,
+      "CandidateStreamSha256": "BAA3FDC6CD33B4D1E7F22F5DB7103D721FC4298C5B95E76B9210C15522DF4E25"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "6C718DC70541FD415D7199D871CC29C2C7F719070A1D7D2503A4699F83394DB8"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 4,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 51,
+      "CandidateStreamSha256": "EB8C92CF17334D578955B731245E98D119034DD585F44E0A73734A1865E8620D"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "8534BCF75DD875E96E3EB1952E136ADD16C09C4917118883EB256354F16069FE"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 39994,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "EAF8E5FE4D66CE84E9A9E7F7CBBC77A6C8C0F71784F83D4F9847DF9605B98ED6",
+      "EqualFitnessDistinctArchiveEpisodes": 229,
+      "CandidateStreamSha256": "F02598D0431216E965517A67A68AB25717712375C7C92C5C4DBAF9B445EB626C"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "2FB3690460A237F9070676EFFD03AAA72C5E308E0B93D7D8A061696AF0709537"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 10,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 27,
+      "CandidateStreamSha256": "026799F7DF39ACE43BBE1D327B279972943548654ABE6FBD7BB43E8D32514DEE"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "950EAAC9B5FA0A1864D5EF175E0B364ACDE5A44F764A94192E6A70A6955E288B"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 11350,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 117,
+      "CandidateStreamSha256": "0F8906EB792210096B83B96514BD53A3B9C87F3FD5295005F347FB6EC272BF24"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "2FB3690460A237F9070676EFFD03AAA72C5E308E0B93D7D8A061696AF0709537"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 7,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 38,
+      "CandidateStreamSha256": "026799F7DF39ACE43BBE1D327B279972943548654ABE6FBD7BB43E8D32514DEE"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "C7E05ECE032E36EA014C6618EBF84CA4871CFC77765F0077C31DD03B6103F899"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 11350,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 221,
+      "CandidateStreamSha256": "BF06A627E3ABA2460DE0F56B525C2246F59E7484C31945A4376C927438D98902"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "2FB3690460A237F9070676EFFD03AAA72C5E308E0B93D7D8A061696AF0709537"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 34,
+      "CandidateStreamSha256": "026799F7DF39ACE43BBE1D327B279972943548654ABE6FBD7BB43E8D32514DEE"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 218,
+      "CandidateStreamSha256": "FEC063C271F7A0CD69306E6CB5A77A5C0CE48E835671C44A40415D825795F2F5"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 11350,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "0A0ABE9E3A443AC1DEED8860DACA3AE92D1643E7932CAA0BBE862A828BE8B633",
+      "EqualFitnessDistinctArchiveEpisodes": 242,
+      "CandidateStreamSha256": "79641092953915D280320C59851486BE037A6B2A2C29585E9A6CD94F22633C42"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "E84F2F6BFDB24BF0C57B826B94E8C2BB11AF943318DF200F6006BAE8A3C7FD04"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 9,
+      "RecombinationsImprovingParent": 2,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 40,
+      "CandidateStreamSha256": "CB5F0C5E70F5700BD4DBD7587ABAB394397CC61C443A774A56750E9B7F980522"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "A2651F59845C4B2D44E76512ED6D6223618AEB37B62F813CF9CEE2DE94941542"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 25491,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 57,
+      "CandidateStreamSha256": "8AF993862733C9CA1E9614F1DA9AA09E6B846191354C92F3761A7054D37FD8A2"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "E84F2F6BFDB24BF0C57B826B94E8C2BB11AF943318DF200F6006BAE8A3C7FD04"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 10,
+      "RecombinationsImprovingParent": 2,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 32,
+      "CandidateStreamSha256": "CB5F0C5E70F5700BD4DBD7587ABAB394397CC61C443A774A56750E9B7F980522"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 255,
+      "CandidateStreamSha256": "4A283308304840313D09CE874452A75EBF5834DE9A0F835413734E77B3D08241"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 25491,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 255,
+      "CandidateStreamSha256": "FFB8B624667265608198D694A5BA3ACB5EB0377EC80BBC3AB1FF9F6A6B5E5639"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "E84F2F6BFDB24BF0C57B826B94E8C2BB11AF943318DF200F6006BAE8A3C7FD04"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 4,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 52,
+      "CandidateStreamSha256": "CB5F0C5E70F5700BD4DBD7587ABAB394397CC61C443A774A56750E9B7F980522"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "04FD4C522A5579C116F5143C2EC8CEFB5F072FD696310292AA1B727FBECB8D42"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 25491,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "317878336586874FE053B0607045D342508C9758F1B3603608CE0BA6D92D3C00",
+      "EqualFitnessDistinctArchiveEpisodes": 251,
+      "CandidateStreamSha256": "876FC948605A67FE66740F4775E09A53A6B2FAE564518B25F8F08005333EF1FD"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "687409DC3B51A818D4FAC32237C9EDC3021659D892747B979A19CBFBA030F463"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 21,
+      "CandidateStreamSha256": "38644DCBA59904183B35B93FE0A71E29443D30CA5BC1B1481E1137CD3285B95A"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "F28F7816C01EDD6E09E479C910F519D9958128F68F8FC66C0C075FA14C965A85"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 64321,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 219,
+      "CandidateStreamSha256": "AA2D6467F411A68298644057B03817BCEF86F32B32A04E5C4F27116D6649A594"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "687409DC3B51A818D4FAC32237C9EDC3021659D892747B979A19CBFBA030F463"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 31,
+      "CandidateStreamSha256": "38644DCBA59904183B35B93FE0A71E29443D30CA5BC1B1481E1137CD3285B95A"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "E470CF153B9B7BAEF59BDEC6A19A6F02C0C388AA796CE6DDE6F25E11B2070461"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 64321,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 240,
+      "CandidateStreamSha256": "8FBB5CBD882ACA7DA6B27A016395C0F8CAFB1DAAB277B1E8636AA3B6C31F27D1"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "687409DC3B51A818D4FAC32237C9EDC3021659D892747B979A19CBFBA030F463"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 3,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 48,
+      "CandidateStreamSha256": "38644DCBA59904183B35B93FE0A71E29443D30CA5BC1B1481E1137CD3285B95A"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "D5AFE4268EBEFFAD253EDA4F2D2EC31D27D6EEFDB6C7AE1C72D69E36AFFEC271"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 64321,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "626680BCDB8FA73FE6A7BAF0878511597705B42C8BF977FDB6AAA64893C62C1A",
+      "EqualFitnessDistinctArchiveEpisodes": 171,
+      "CandidateStreamSha256": "5830840EC338C1EC2C9C7615A3A54373F436A7C93EFC38726BE45D34FB0A1C0C"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "8DF293EC919C520B217150B04049C6B210C68AD3BBFA8932D5CC6301676483DC"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 10,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 34,
+      "CandidateStreamSha256": "42EE8E144B4B23E2C1AA6A65833D593C7DEB0F991D5ACDB6546A3A015E542EB3"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "99B69F19FA1C2EF5B227FFDE51F5CFE79AAC2AA180D9135CD86F5BB22A856562"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 63838,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 222,
+      "CandidateStreamSha256": "ACE56CA0FD63E885BED025966D4EE6BBF417D4836248B2E20E803D231B646673"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "8DF293EC919C520B217150B04049C6B210C68AD3BBFA8932D5CC6301676483DC"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 8,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 34,
+      "CandidateStreamSha256": "42EE8E144B4B23E2C1AA6A65833D593C7DEB0F991D5ACDB6546A3A015E542EB3"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "212BF116D0EBDED173C966B8C9C4EA77CBA8525E5E944FCC5D0CBD9C41EE633A"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 63838,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 235,
+      "CandidateStreamSha256": "653E12FEA065BC7A240EC4A377553870D9F6FBA89B08E32EAE0860DD2A0A6D9E"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "8DF293EC919C520B217150B04049C6B210C68AD3BBFA8932D5CC6301676483DC"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 36,
+      "CandidateStreamSha256": "42EE8E144B4B23E2C1AA6A65833D593C7DEB0F991D5ACDB6546A3A015E542EB3"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "426353CFEFC41D6D26DDB3C09588C4D15436F4E49A96F842F8B49615C7E46EC9"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 63838,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "19032D27B392AE0B8655C2B486F73E9E1748F505E0ABD87A8DC77A24DB43CBB8",
+      "EqualFitnessDistinctArchiveEpisodes": 220,
+      "CandidateStreamSha256": "31E99B7BB06A9F4ED834A33D9D8C2AC155750EF42520FD8E1108F981891CCDED"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "76CF8879FC33D368514415BDDA1D45BA940D85F7E8222AB5B3A650DFDBFBA56E"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 45,
+      "CandidateStreamSha256": "E77CEEEAB1C83D585B3E0DD08FB0EB7CA8D15A1F68DBE58856FADB6246EDF06D"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "289CCBBB0B2CF6A9295B7E6953C925E4259A22ACF5565341A5105B9351479AD4"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 23602,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 241,
+      "CandidateStreamSha256": "9BF1155912A37B8A7B370BC508AB06CAC3F3BB19D15149C3D95E9FA8F6EBAF0B"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "76CF8879FC33D368514415BDDA1D45BA940D85F7E8222AB5B3A650DFDBFBA56E"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 7,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 36,
+      "CandidateStreamSha256": "E77CEEEAB1C83D585B3E0DD08FB0EB7CA8D15A1F68DBE58856FADB6246EDF06D"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "5629129979FD8DAFA55EBEB14C8E7F99EE1EB74A39A2648BDAEEC7A5306B8B78"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 23602,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 236,
+      "CandidateStreamSha256": "7AC0808E79E8703120DB2281AAB7E314BA97681791D5B7913D0C1D8937B462C1"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "76CF8879FC33D368514415BDDA1D45BA940D85F7E8222AB5B3A650DFDBFBA56E"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 57,
+      "CandidateStreamSha256": "E77CEEEAB1C83D585B3E0DD08FB0EB7CA8D15A1F68DBE58856FADB6246EDF06D"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "FA6A21A35F8B2A299367CB24522564FE88379E60D3E536C63D1FC10D6DFC39AF"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 23602,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "6864174BA4D403691EE2F08FCB8B03C7049681BEA0E18D4072B11A48E684DF2C",
+      "EqualFitnessDistinctArchiveEpisodes": 237,
+      "CandidateStreamSha256": "3E0B69007F1EA86208E82F18EA92C9CB566C5E5A7CBCC2AB7BA93F5C8B084EBA"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "E1A0B8912A7556061D8EBC769C543B21ABBDACDCA5DE6EFE1C020C9288ACB78F"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 6,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 32,
+      "CandidateStreamSha256": "76C1D6E09D990582995FD8B342F13FFF488F6AF0474CC86F13C23E3D87DD2BC5"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 2,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "87DA1C10B8A42251F3E0E28C3A4E06504076F5ED053399036A1E38F64493D73C"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 9887,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 157,
+      "CandidateStreamSha256": "C4A50A3F8C771CA43103FB7098F94520DECD3913808A5419BD805E5B25484097"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "E1A0B8912A7556061D8EBC769C543B21ABBDACDCA5DE6EFE1C020C9288ACB78F"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 6,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 26,
+      "CandidateStreamSha256": "76C1D6E09D990582995FD8B342F13FFF488F6AF0474CC86F13C23E3D87DD2BC5"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "88B09A9146996BBDBC1DDB5CAB04606DDD747740D4A001D01204D9495A129679"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 9887,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 216,
+      "CandidateStreamSha256": "152DDF62A9E611876CC57CF229B2331A205E01A51E414E50C90BFF8E07C35A92"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "E1A0B8912A7556061D8EBC769C543B21ABBDACDCA5DE6EFE1C020C9288ACB78F"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 2,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 50,
+      "CandidateStreamSha256": "76C1D6E09D990582995FD8B342F13FFF488F6AF0474CC86F13C23E3D87DD2BC5"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 2,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "CA721A24AA313C8A56C6C0D891C3EB48EC09CEFAC944F8F10B661A4E796C356B"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 9887,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "2F4B07062519C1A1B6350677A4EBC9AF6D31CF7955F8F48D2A949455232A63A4",
+      "EqualFitnessDistinctArchiveEpisodes": 216,
+      "CandidateStreamSha256": "D067CD0679AEEB16C256851731E28589F5FC7142D59880E6A6E42B84E93428FA"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "70A6BD74E92A6D4A34C80C1894B934D0B609E14F9430832AFBF9F25864329A46"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 7,
+      "RecombinationsImprovingParent": 2,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 28,
+      "CandidateStreamSha256": "5AE806A510B510F138D2B7F42B2B8AD660437B4CC9BD249143DF62DD6CFC17B6"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 16,
+      "CandidateStreamSha256": "252A9C6E4403898DFDD9AD007205217FEBC65B74907A1F8CE9FB782F0737EAB4"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 18849,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 130,
+      "CandidateStreamSha256": "B8CCEA168BEF4F56D589323B011E366C2BEC2E22D259141803CB01BC929CE482"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "70A6BD74E92A6D4A34C80C1894B934D0B609E14F9430832AFBF9F25864329A46"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 4,
+      "RecombinationsImprovingParent": 2,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 33,
+      "CandidateStreamSha256": "5AE806A510B510F138D2B7F42B2B8AD660437B4CC9BD249143DF62DD6CFC17B6"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 255,
+      "CandidateStreamSha256": "512C24E8A06697E1B7F9BB1514A7FC31E2B1BFE6838608AA0BDA4B578AC6C299"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 18849,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 255,
+      "CandidateStreamSha256": "7B93D5F07FE735F6ECA32F86777A4C28F6DA418097737E3C45372F8E41719AEB"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "70A6BD74E92A6D4A34C80C1894B934D0B609E14F9430832AFBF9F25864329A46"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 42,
+      "CandidateStreamSha256": "5AE806A510B510F138D2B7F42B2B8AD660437B4CC9BD249143DF62DD6CFC17B6"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 149,
+      "CandidateStreamSha256": "C055683B5E7F35B9FC02FDCDD0E22E8FC435A30AA39D3C602DEB50143753E82D"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 18849,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "92470562133AD389D6B6DC5CD94340338ED6ABEEB42006B11F38F9AC7E292D63",
+      "EqualFitnessDistinctArchiveEpisodes": 187,
+      "CandidateStreamSha256": "8B9E5A0C8C6F8CA9FAC7650FC0256277143F1088B2F85DD1388D1591C0D5BD0E"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "19BD48F382E73FF0B68C2E7FA17B0A25375287B7B6597A4AC95A08B81AA4DABD"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 6,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 34,
+      "CandidateStreamSha256": "7EC95DA1A035556D95F42276463791C00A76B0B57F91510026F5B8F8D49FA2D8"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 2,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 8,
+      "CandidateStreamSha256": "2498305451699CDBE97BD2BB8280E1F260C9013C4E173FEFE1290E920BD31DDF"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 44651,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 1,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 202,
+      "CandidateStreamSha256": "77A5D8AB9EE0C3880D74703CCAD309E3D362F550968F6FF7520F80F99774197C"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "19BD48F382E73FF0B68C2E7FA17B0A25375287B7B6597A4AC95A08B81AA4DABD"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 6,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 35,
+      "CandidateStreamSha256": "7EC95DA1A035556D95F42276463791C00A76B0B57F91510026F5B8F8D49FA2D8"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "6793A2CF0E1B3D3F0A6EE5CE86AD8EF6B1516B12FC547240AEE697A4870918E8"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 44651,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 60,
+      "CandidateStreamSha256": "DCDE4C2C44BA34E91828441E0CD7BC10D889BF8B15C321A0DC52C9E237567062"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "19BD48F382E73FF0B68C2E7FA17B0A25375287B7B6597A4AC95A08B81AA4DABD"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 38,
+      "CandidateStreamSha256": "7EC95DA1A035556D95F42276463791C00A76B0B57F91510026F5B8F8D49FA2D8"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "A78602A6CA236EA176A0E00B0F4FC2D73F2FDB0C2BF2ED4D2F021EC85138B108"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 44651,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "5F9AFBABB4C4B3A2843DFA4210D8416C8520DA753613630099FBEB226D985AC3",
+      "EqualFitnessDistinctArchiveEpisodes": 237,
+      "CandidateStreamSha256": "CDD1DDAE85152B95A322B66D38246256A398549F6AB539E4DEB7A6FE31A96D17"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "DA5A0B90AF8E9BB9E8BD1BBEA4566480DF34ED581492CD74CA6C9AE0FD54EEEB"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 6,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 21,
+      "CandidateStreamSha256": "72315AE0C9A401BFF6F6165BDD8733F86D8C2800B638B9F010E7719215E094AA"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "263B53ED9C04B6E286D8F9E68473FD90172BEB530114E188DD1ACC9431280400"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 54093,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 102,
+      "CandidateStreamSha256": "FE17C0F771466964D6996691884F49CB923FA52EF4030C6CAEE458FD99E0246E"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "DA5A0B90AF8E9BB9E8BD1BBEA4566480DF34ED581492CD74CA6C9AE0FD54EEEB"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 10,
+      "CandidateStreamSha256": "72315AE0C9A401BFF6F6165BDD8733F86D8C2800B638B9F010E7719215E094AA"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "6CA3D5C078E8C425D57DBFC72B7A775113FA92DBFEFECFD7AF6280D73A356D8E"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 54093,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 244,
+      "CandidateStreamSha256": "D8ED0FC971EA320406C8BA5E98BA553F97BE30FA6A9AA0AFFA14CF5926ECAFF5"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "DA5A0B90AF8E9BB9E8BD1BBEA4566480DF34ED581492CD74CA6C9AE0FD54EEEB"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 2,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 40,
+      "CandidateStreamSha256": "72315AE0C9A401BFF6F6165BDD8733F86D8C2800B638B9F010E7719215E094AA"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "39712C003F632BA5288E72581652F3F316C80750C80069F79FF690E8D50EBBE6"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 54093,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 2,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "D0CC77A2142E6FDA915C081EE0DF91108604C4EDA5A74C5702FC291B9D58A831",
+      "EqualFitnessDistinctArchiveEpisodes": 30,
+      "CandidateStreamSha256": "A655FB96310569025C24924CBA714F0D6B69B23D44E88ACD2E2165823580AD4A"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "0F5935B6B30A048C666744C7DAAA359F1489EBD69BBD26DA5F005B6857CA8C5F"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 7,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 29,
+      "CandidateStreamSha256": "1E20F4027BBDC98FBFE6F0C3F06F897125ED375F181C291F4F963C4D6C6BB3ED"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "1D07CB635F3AD3FD32FCA7DD33FB600913CC400CFE8E28A3D19BDCB14DCC0778"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 53969,
+      "Task": [
+        6,
+        8
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 233,
+      "CandidateStreamSha256": "FCEFF85C44E9D358417F576D96068F7FBFBB4B33F45B7E0EDAA74A151E48E03A"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "0F5935B6B30A048C666744C7DAAA359F1489EBD69BBD26DA5F005B6857CA8C5F"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 7,
+      "RecombinationsImprovingParent": 2,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 21,
+      "CandidateStreamSha256": "1E20F4027BBDC98FBFE6F0C3F06F897125ED375F181C291F4F963C4D6C6BB3ED"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "9CE089D2297F072F1537CD6781AFD4E49A60A6BAB40D685AEFE9E58F6D0C78CE"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 53969,
+      "Task": [
+        6,
+        2
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 243,
+      "CandidateStreamSha256": "1AB2D0072CC8070BCB6B5D27DBCCAFB65BD6CBF9696F62DF6129B997854E5C48"
+    },
+    {
+      "Group": "public",
+      "Policy": "Systematic",
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 0,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "0F5935B6B30A048C666744C7DAAA359F1489EBD69BBD26DA5F005B6857CA8C5F"
+    },
+    {
+      "Group": "public",
+      "Policy": "Recency",
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 5,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 44,
+      "CandidateStreamSha256": "1E20F4027BBDC98FBFE6F0C3F06F897125ED375F181C291F4F963C4D6C6BB3ED"
+    },
+    {
+      "Group": "public",
+      "Policy": "Fitness",
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 0,
+      "CandidateStreamSha256": "815718AE834CB1006B9A58F36D73499640B5FC2FCE48A7E146BD136EAE9A6156"
+    },
+    {
+      "Group": "public",
+      "Policy": "Behavior",
+      "Seed": 53969,
+      "Task": [
+        14,
+        9
+      ],
+      "MutationsImprovingParent": 1,
+      "RecombinationsImprovingParent": 0,
+      "CorrectMutations": 0,
+      "CorrectRecombinations": 0,
+      "RandomStreamIdentity": "8380EC44CC7591A247907799333DC14541C51C71C549A7F75BEE3B5068198E35",
+      "EqualFitnessDistinctArchiveEpisodes": 226,
+      "CandidateStreamSha256": "A6FD68D4E99563F784E158FF1E42871EA2454613E88861A2134D7B62A24DB652"
+    }
+  ],
+  "Limitations": [
+    "Bootstrap intervals with zero successes can be degenerate; not evidence of equivalence.",
+    "Fixed task panel, twelve deterministic seed clusters; small sample.",
+    "Common counter opportunities are biased and correlated.",
+    "Candidate counts do not equal instruction costs."
+  ]
+}

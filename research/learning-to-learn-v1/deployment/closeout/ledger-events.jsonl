@@ -1,0 +1,2 @@
+{"event":"start","id":"10c8d1de52884e5da1b7d4f89afc999c","phase":"export","utcNs":1795692536766630100,"report":"C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\l2l-closeout\\closeout.json","reservedCpuNs":0}
+{"event":"end","id":"10c8d1de52884e5da1b7d4f89afc999c","phase":"export","status":"PASS","utcNs":1795692538038595500,"chargedCpuNs":1200000000,"reportSha256":"6ff2dda8a7bcd2652b97f219320c97f906fdebd047d22fffc49eb424c7fea4ac"}

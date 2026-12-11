@@ -1,0 +1,142 @@
+{
+  "phases": [
+    {
+      "name": "analysis",
+      "workerCpuMs": 48515.625,
+      "sampledProcessCpuMs": {
+        "36144:node": 48484.375,
+        "14520:pwsh": 10156.25
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 62.93860000000001,
+      "samples": 872,
+      "processPeakSampledBytes": {
+        "36144:node": 279769088,
+        "14520:pwsh": 121036800
+      },
+      "sumPeakSampledBytes": 385257472,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 400805888,
+      "watchdogLifetimePeakBytes": 121036800,
+      "seconds": 41.1737498,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "file": "node",
+      "arguments": [
+        "scripts/analyze008c2.cjs",
+        "results/experiment-008-c2-confirmatory-v1",
+        "results/experiment-008-c2-analysis-v1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "name": "publication",
+      "workerCpuMs": 4890.625,
+      "sampledProcessCpuMs": {
+        "28740:pwsh": 1796.875,
+        "29368:node": 4843.75
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 59.278299999999994,
+      "samples": 105,
+      "processPeakSampledBytes": {
+        "28740:pwsh": 119185408,
+        "29368:node": 126771200
+      },
+      "sumPeakSampledBytes": 245956608,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 245956608,
+      "watchdogLifetimePeakBytes": 119185408,
+      "seconds": 5.0169112,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "file": "node",
+      "arguments": [
+        "scripts/publish008c2.cjs",
+        "results/experiment-008-c2-analysis-v1"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "name": "descriptive",
+      "workerCpuMs": 203.125,
+      "sampledProcessCpuMs": {
+        "17872:node": 156.25,
+        "28964:pwsh": 109.375
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 55.776900000000005,
+      "samples": 3,
+      "processPeakSampledBytes": {
+        "17872:node": 116682752,
+        "28964:pwsh": 96202752
+      },
+      "sumPeakSampledBytes": 212885504,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 212885504,
+      "watchdogLifetimePeakBytes": 96202752,
+      "seconds": 0.2162721,
+      "limitMiB": 512,
+      "trackChildren": false,
+      "file": "node",
+      "arguments": [
+        "docs/Experiment-008-C2-descriptive-export.cjs"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    }
+  ],
+  "freeze": {
+    "workerCpuMs": 4328.125,
+    "sampledProcessCpuMs": {
+      "35412:node": 4281.25,
+      "19212:pwsh": 2234.375
+    },
+    "status": "PASS",
+    "exitCode": 0,
+    "samplePeriodMs": 25,
+    "maximumObservedGapMs": 52.443100000000015,
+    "samples": 91,
+    "processPeakSampledBytes": {
+      "35412:node": 93855744,
+      "19212:pwsh": 123351040
+    },
+    "sumPeakSampledBytes": 217206784,
+    "conservativeSumWithWatchdogLifetimePeakBytes": 217206784,
+    "watchdogLifetimePeakBytes": 123351040,
+    "seconds": 4.3388443,
+    "limitMiB": 512,
+    "trackChildren": false,
+    "file": "node",
+    "arguments": [
+      "scripts/freeze008c2.cjs"
+    ],
+    "error": null,
+    "CLR": {
+      "DOTNET_GCConserveMemory": null,
+      "DOTNET_gcServer": null,
+      "DOTNET_GCHeapHardLimit": null
+    },
+    "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+  }
+}

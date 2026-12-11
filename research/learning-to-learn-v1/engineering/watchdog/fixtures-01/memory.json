@@ -1,0 +1,39 @@
+{
+  "status": "RESOURCE_LIMIT_EXCEEDED",
+  "pidBirthSamples": {
+    "22960:134401652189900234": 128372736,
+    "27976:134401652190017651": 8310784
+  },
+  "sumPeakSampledBytes": 161751040,
+  "conservativeSumPeakBytes": 161751040,
+  "samples": 9,
+  "maxGapMs": 32.0,
+  "workerExitCode": 1,
+  "jobProcessesStarted": 2,
+  "jobCpuNs": 156250000,
+  "watchdogCpuNs": 125000000,
+  "workerPid": 22960,
+  "workerBirthFiletime": 134401652189900234,
+  "watchdogLifetimePeakBytes": 25075712,
+  "jobProcessesStillActive": 0,
+  "wallSeconds": 0.234,
+  "version": "L2L-job-pid-birth-v1",
+  "id": "9d14eefc707c4cbfbff0c2a802e794c6",
+  "phase": "stress",
+  "command": [
+    "C:\\Users\\Patri\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\l2l\\tools\\test_meter.py",
+    "--fixture",
+    "memory"
+  ],
+  "cwd": "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam",
+  "timeoutSeconds": 8.0,
+  "limitMiB": 100,
+  "experimentCpuBeforeNs": 1100000000,
+  "experimentCpuCapNs": 21600000000000,
+  "ledger": "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\l2l\\engineering\\watchdog\\fixtures-01\\fixture-ledger",
+  "memoryMethod": "25 ms sampled job working-set sum plus watchdog lifetime peak; OS membership and aggregate job CPU include terminated descendants. Working set is not OS hard-capped.",
+  "chargedCpuNs": 400000000,
+  "experimentCpuAfterNs": 1500000000
+}

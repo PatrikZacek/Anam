@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "pidBirthSamples": {
+    "22368:134401656282129341": 61513728,
+    "29852:134401656282245012": 8343552
+  },
+  "sumPeakSampledBytes": 95539200,
+  "conservativeSumPeakBytes": 95539200,
+  "samples": 11,
+  "maxGapMs": 32.0,
+  "workerExitCode": 0,
+  "jobProcessesStarted": 2,
+  "jobCpuNs": 218750000,
+  "watchdogCpuNs": 109375000,
+  "workerPid": 22368,
+  "workerBirthFiletime": 134401656282129341,
+  "watchdogLifetimePeakBytes": 25694208,
+  "jobProcessesStillActive": 0,
+  "wallSeconds": 0.281,
+  "version": "L2L-job-pid-birth-v1",
+  "id": "81379b8050784e30823558691721fadf",
+  "phase": "analysis",
+  "command": [
+    "node",
+    "l2l/research/analysis-load.cjs",
+    "l2l/plans/selected-engineering.json",
+    "l2l/runs/selected-eng",
+    "l2l/evidence/numeric-load96.json"
+  ],
+  "cwd": "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam",
+  "timeoutSeconds": 120.0,
+  "limitMiB": 512,
+  "experimentCpuBeforeNs": 27100000000,
+  "experimentCpuCapNs": 21600000000000,
+  "ledger": "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\l2l\\engineering\\resource-ledger",
+  "memoryMethod": "25 ms sampled job working-set sum plus watchdog lifetime peak; OS membership and aggregate job CPU include terminated descendants. Working set is not OS hard-capped.",
+  "chargedCpuNs": 500000000,
+  "experimentCpuAfterNs": 27100000000
+}

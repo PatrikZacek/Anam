@@ -1,0 +1,100 @@
+{
+  "version": "ANAM-008D-v3",
+  "status": "SCIENCE_COMPLETE_EXACT_REPLAY",
+  "freezeCommit": "f86627fa9000e21847aec6277be60d32141c3735",
+  "verifiedFrozenInputs": 361,
+  "preservedPreimages": 679,
+  "artifacts": [
+    {
+      "path": "docs/Experiment-008-D-v3-reproduction.md",
+      "sha256": "9144a77a9e247fd32f180b780eeaa7b3b0bb85d10015fd431499bd760ca9eb3c",
+      "bytes": 7354
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-analysis-export-resources.json",
+      "sha256": "74a0eced93a9a360a490290b34e9f298f50afe443b0a2e8ee3365e1a8ee2a57c",
+      "bytes": 3686
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-analysis.json",
+      "sha256": "fbae7480f15e41724f987a7d9a1601dd9ffd54f109fc2e8373c3cceae9b2caaa",
+      "bytes": 9304
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-binaries.jsonl.gz",
+      "sha256": "0cab1d9cd8ee2ac46ae959fda56f53f3bec64949443454c65f3d0420e3e3cde1",
+      "bytes": 595344
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-case-results.jsonl.gz",
+      "sha256": "b70bebab33db8a8b6c1aa180bdc810266e99e9b95a85cf5e87a4da4eafb5f0d2",
+      "bytes": 650823
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-freeze.json",
+      "sha256": "30bc6348a74d651233dcf8e35bea6beee0480bb1cb8841181dda21178628eb09",
+      "bytes": 64639
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-interpretation.json",
+      "sha256": "70a3f88b83177144b12cb34363f968f374e7a06aa8454e7a0e48d5b3a6d0ced3",
+      "bytes": 2172
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-preregistration.md",
+      "sha256": "176b596d8c36de093a409e4065b7216eded554012140c01d6d441cc02db3b821",
+      "bytes": 12019
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-report.md",
+      "sha256": "9add3e535f52afce4838adac4fe22defb76590e950feba28dfc82f43ce9a250b",
+      "bytes": 11571
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-resources.json",
+      "sha256": "ebd8eae4a2af09051ca5c0a878a2576b5fdb0c51dde89338b64221e4fbec0feb",
+      "bytes": 993621
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-results.json",
+      "sha256": "f3df31202290c2261ea959d432e0c5b198aa57e57287429c3ee15225d72551fd",
+      "bytes": 1433681
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-seeds.json",
+      "sha256": "f66c32bed5a4fbeb3cf32a1000412667f433ef360685deba46e5a14a64050e59",
+      "bytes": 4692957
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-source.jsonl.gz",
+      "sha256": "056f39b73c867ddfcbcd345110a724909fc793a6f534ce6eb79e790ffd1e1a2d",
+      "bytes": 445260
+    },
+    {
+      "path": "docs/Experiment-008-D2-v3-traces.jsonl.gz",
+      "sha256": "53a7eda42406e7ae9e3754c384ca809f95e0e701d87f0698a23eb87d9bc63607",
+      "bytes": 235731826
+    },
+    {
+      "path": "docs/Experiment-008-D3-engineering-results.json",
+      "sha256": "9d96440159c56c2ff1be450be19638e4f15d8d7ef758138817b8a4891c0de8f0",
+      "bytes": 17224
+    },
+    {
+      "path": "docs/Experiment-008-D3-engineering-traces.jsonl.gz",
+      "sha256": "66fb6cdb5f1801391ded87f0be98b682eb4371b037fe954386a946923ceb541d",
+      "bytes": 70604605
+    },
+    {
+      "path": "docs/Experiment-008-D3-engineering.md",
+      "sha256": "f9436bebb87001e31f768674ebc5e8c0cf5dbbb488e74eab237d057849627c5c",
+      "bytes": 2456
+    },
+    {
+      "path": "docs/Experiment-008-D3-preimages.json",
+      "sha256": "12f70fb16693ef83500578a1029236c37eedb64e489d1265ec0bccfd9d04ce25",
+      "bytes": 112261
+    }
+  ],
+  "finalizationSidecar": "results/experiment-008-d2-v3-finalization.resources.json"
+}

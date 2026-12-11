@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "samplePeriodMs": 25,
+  "maximumObservedGapMs": 75.67750000000001,
+  "samples": 11,
+  "processPeakSampledBytes": {
+    "46484:node": 74354688,
+    "27512:pwsh": 91541504
+  },
+  "sumPeakSampledBytes": 165531648,
+  "seconds": 0.6075878,
+  "limitMiB": 512,
+  "trackChildren": false,
+  "file": "node",
+  "arguments": [
+    "work008a/scripts/package-experiment008a.cjs"
+  ],
+  "error": null,
+  "CLR": {
+    "DOTNET_GCConserveMemory": null,
+    "DOTNET_gcServer": null,
+    "DOTNET_GCHeapHardLimit": null
+  },
+  "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+}

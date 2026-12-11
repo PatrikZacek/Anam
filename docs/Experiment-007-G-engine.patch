@@ -1,0 +1,92 @@
+diff --git a/src/Anam.Engine/CircuitTrialLimits.cs b/src/Anam.Engine/CircuitTrialLimits.cs
+index bb1f453..9712fca 100644
+--- a/src/Anam.Engine/CircuitTrialLimits.cs
++++ b/src/Anam.Engine/CircuitTrialLimits.cs
+@@ -3,6 +3,9 @@ namespace Anam.Engine;
+ /// <summary>Immutable opt-in circuit trial resource/feedback contract, configured before Core freeze.</summary>
+ public sealed record CircuitTrialLimits
+ {
++    /// <summary>Explicit 007G diagnostic only: version 1 reads request kind at author RAM[244] (0=local,1=joint) and endpoint at RAM[153] (0=first,3=second). Zero preserves all legacy semantics.</summary>
++    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
++    public int DirectLocalScoreVersion { get; init; }
+     /// <summary>Version 1 preserves the original 128-attempt maximum; opt-in version 2 permits at most 256 attempts for 006D.</summary>
+     public int ContractVersion { get; init; } = 1;
+     /// <summary>Maximum members of a proposed closed circuit.</summary>
+@@ -56,6 +59,8 @@ public sealed record CircuitTrialLimits
+     internal int BehaviorBytes => BehaviorVersion == 2 ? BehaviorResponseV2.Size(BehaviorCapacity, OutputEndpoints!.Length) : 4 + 2 * BehaviorCapacity;
+     internal void Validate(int population)
+     {
++        if(DirectLocalScoreVersion is not (0 or 1)||DirectLocalScoreVersion==1&&(ContractVersion!=4||OutputEndpoints?.Length!=2))
++            throw new ArgumentOutOfRangeException(nameof(DirectLocalScoreVersion));
+         if (MultiProgramVersion is not (0 or 1) ||
+             (MultiProgramVersion == 0 ? MaximumStagedPrograms != 0 || MaximumStagedBytes != 0 :
+                 ContractVersion != 4 || MaximumStagedPrograms is < 1 or > 8 || MaximumStagedBytes is < 1 or > 2040) ||
+diff --git a/src/Anam.Engine/CircuitAttempt.cs b/src/Anam.Engine/CircuitAttempt.cs
+index ec2d126..4abbd8c 100644
+--- a/src/Anam.Engine/CircuitAttempt.cs
++++ b/src/Anam.Engine/CircuitAttempt.cs
+@@ -6,6 +6,12 @@ public sealed record CircuitAttempt(int Number, int Author, int InstructionOffse
+     long Instructions, long Events, string LiveBeforeTrialSha256, string LiveAfterTrialSha256,
+     CircuitEvaluation[] Evaluations)
+ {
++    /// <summary>Explicit stronger diagnostic contract; absent in ordinary joint trials including J/P.</summary>
++    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
++    public string? ScoreContract { get; init; }
++    /// <summary>VM-requested endpoint identity for a direct local diagnostic trial; never chosen from target labels.</summary>
++    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
++    public int? RequestedEndpoint { get; init; }
+     /// <summary>Opt-in multi-program host provenance; omitted from legacy evidence.</summary>
+     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+     public CircuitProgramEvidence[]? Programs { get; init; }
+diff --git a/src/Anam.Engine/NeuralMachine.CircuitTrials.cs b/src/Anam.Engine/NeuralMachine.CircuitTrials.cs
+index 2794368..47af3c9 100644
+--- a/src/Anam.Engine/NeuralMachine.CircuitTrials.cs
++++ b/src/Anam.Engine/NeuralMachine.CircuitTrials.cs
+@@ -14,8 +14,17 @@ public sealed partial class NeuralMachine
+         var evaluations = new List<CircuitEvaluation>();
+         var reason = "Evaluated";
+         var valid = true;
++        int? localEndpoint=null;
++        string? scoreContract=limits.DirectLocalScoreVersion==1?"007G-direct-local-v1/invalid-request":null;
+         try
+         {
++            if(limits.DirectLocalScoreVersion==1)
++            {
++                var request=_neurons[author].Memory[244];
++                if(request>1)throw new InvalidOperationException("Invalid diagnostic score request");
++                scoreContract=request==0?"007G-direct-local-v1/local":"007G-direct-local-v1/final-joint";
++                if(request==0)localEndpoint=_neurons[author].Memory[153] switch {0=>0,3=>1,_=>throw new InvalidOperationException("Invalid diagnostic endpoint request")};
++            }
+             if (p.TrainingVersion != _trainingVersion || before != p.BaseHash) throw new InvalidOperationException("Stale snapshot or training version.");
+             if (_training.Length == 0) throw new InvalidOperationException("No public training cases.");
+             if (_training.Any(c => c.Inputs.Any(i => !p.Members.Contains(i.Target)))) throw new InvalidOperationException("Training input crosses circuit boundary.");
+@@ -68,17 +77,27 @@ public sealed partial class NeuralMachine
+                     if (first == null) first = evaluation;
+                     else if (!CircuitReplayVerifier.Matches(first, evaluation)) throw new InvalidOperationException("Replay divergence.");
+                 }
+-                if (first!.Correct) score++;
++                if(localEndpoint is int endpoint)
++                {
++                    var actual=first!.Outputs;
++                    if(actual is not {Length:2}||actual.Any(o=>!o.Ready||!o.Completed||!o.ExecutionValid))
++                        throw new InvalidOperationException("Incomplete diagnostic output");
++                    if(actual[endpoint].Endpoint!=limits.OutputEndpoints![endpoint])throw new InvalidOperationException("Diagnostic endpoint mapping");
++                    if(actual[endpoint].Value==_jointTraining[sampleIndex].ExpectedOutputs[endpoint])score++;
++                }
++                else if (first!.Correct) score++;
+             }
+         }
+         catch (InvalidOperationException ex) { valid = false; reason = ex.Message; }
+         var after = Hash(CaptureCircuitState(p.Members));
+         if (before != after) { valid = false; reason = "Live state isolation violation."; }
+-        p.TrialValid = valid;
++        // A direct local diagnostic trial is valid feedback, but never authorizes publication.
++        p.TrialValid = valid && localEndpoint == null;
+         WriteBehaviorResponse(author, valid, evaluations, instructions);
+         var exposed = valid && limits.FeedbackEnabled ? score : (byte)0;
+         _circuitAudit[p.AuditIndex] = _circuitAudit[p.AuditIndex] with {
+             Status = reason, EvaluationStatus = reason, ExecutionValid = valid, TrainingScore = score, ExposedScore = exposed,
++            ScoreContract=scoreContract,RequestedEndpoint=localEndpoint is int selected?limits.OutputEndpoints![selected]:null,
+             Instructions = instructions, Events = events, LiveBeforeTrialSha256 = before, LiveAfterTrialSha256 = after,
+             Evaluations = evaluations.ToArray()
+         };

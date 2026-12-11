@@ -1,0 +1,1237 @@
+{
+  "version": "008C1B-v1",
+  "status": "008_C1B_DIAGNOSTIC_FEASIBILITY_PASS",
+  "profile": "008C1B-D200K",
+  "C2": "NOT_RUN_NOT_AUTHORIZED",
+  "originalC1": "C1_FAIL_PRESERVED",
+  "originalProfilePreflight": [
+    {
+      "condition": "S0",
+      "history": 0,
+      "status": "BLOCKED",
+      "total": [
+        4964,
+        73766,
+        99696,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "SC",
+      "history": 0,
+      "status": "BLOCKED",
+      "total": [
+        4982,
+        73848,
+        99845,
+        315
+      ],
+      "probes": 271
+    },
+    {
+      "condition": "SSC",
+      "history": 0,
+      "status": "BLOCKED",
+      "total": [
+        4982,
+        73848,
+        99845,
+        315
+      ],
+      "probes": 271
+    },
+    {
+      "condition": "DATA",
+      "history": 0,
+      "status": "BLOCKED",
+      "total": [
+        5038,
+        74370,
+        99860,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "SHUFFLED",
+      "history": 0,
+      "status": "BLOCKED",
+      "total": [
+        4964,
+        73854,
+        99784,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "S0",
+      "history": 1,
+      "status": "BLOCKED",
+      "total": [
+        4964,
+        73766,
+        99696,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "SC",
+      "history": 1,
+      "status": "BLOCKED",
+      "total": [
+        4982,
+        73848,
+        99845,
+        315
+      ],
+      "probes": 271
+    },
+    {
+      "condition": "SSC",
+      "history": 1,
+      "status": "BLOCKED",
+      "total": [
+        4982,
+        73848,
+        99845,
+        315
+      ],
+      "probes": 271
+    },
+    {
+      "condition": "DATA",
+      "history": 1,
+      "status": "BLOCKED",
+      "total": [
+        5038,
+        74370,
+        99860,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "SHUFFLED",
+      "history": 1,
+      "status": "BLOCKED",
+      "total": [
+        4964,
+        73854,
+        99784,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "S0",
+      "history": 2,
+      "status": "BLOCKED",
+      "total": [
+        4964,
+        73766,
+        99696,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "SC",
+      "history": 2,
+      "status": "BLOCKED",
+      "total": [
+        4982,
+        73848,
+        99845,
+        315
+      ],
+      "probes": 271
+    },
+    {
+      "condition": "SSC",
+      "history": 2,
+      "status": "BLOCKED",
+      "total": [
+        4982,
+        73848,
+        99845,
+        315
+      ],
+      "probes": 271
+    },
+    {
+      "condition": "DATA",
+      "history": 2,
+      "status": "BLOCKED",
+      "total": [
+        5038,
+        74370,
+        99860,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "SHUFFLED",
+      "history": 2,
+      "status": "BLOCKED",
+      "total": [
+        4964,
+        73854,
+        99784,
+        318
+      ],
+      "probes": 272
+    },
+    {
+      "condition": "S0",
+      "history": 3,
+      "status": "BLOCKED",
+      "total": [
+        5008,
+        73674,
+        99801,
+        315
+      ],
+      "probes": 271
+    },
+    {
+      "condition": "SC",
+      "history": 3,
+      "status": "BLOCKED",
+      "total": [
+        5048,
+        73460,
+        99747,
+        301
+      ],
+      "probes": 257
+    },
+    {
+      "condition": "SSC",
+      "history": 3,
+      "status": "BLOCKED",
+      "total": [
+        5048,
+        73460,
+        99747,
+        301
+      ],
+      "probes": 257
+    },
+    {
+      "condition": "DATA",
+      "history": 3,
+      "status": "BLOCKED",
+      "total": [
+        5104,
+        74100,
+        99897,
+        305
+      ],
+      "probes": 261
+    },
+    {
+      "condition": "SHUFFLED",
+      "history": 3,
+      "status": "BLOCKED",
+      "total": [
+        5008,
+        73834,
+        99961,
+        315
+      ],
+      "probes": 271
+    }
+  ],
+  "units": [
+    "deliveries",
+    "VM instructions",
+    "VM audit records",
+    "extra evidence records"
+  ],
+  "cases": [
+    {
+      "condition": "S0",
+      "history": 0,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        5952,
+        88362,
+        119431,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1756,
+          25210,
+          34324,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1076,
+          15248,
+          20803,
+          42
+        ],
+        "robustness": [
+          2028,
+          29970,
+          40574,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      },
+      "auditTotal": 119796
+    },
+    {
+      "condition": "SC",
+      "history": 0,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89368,
+        120867,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25374,
+          34558,
+          118
+        ],
+        "endpoint": [
+          314,
+          5148,
+          6814,
+          25
+        ],
+        "live": [
+          1096,
+          15470,
+          21125,
+          42
+        ],
+        "robustness": [
+          2056,
+          30302,
+          41046,
+          120
+        ],
+        "trajectory": [
+          802,
+          13074,
+          17324,
+          60
+        ]
+      },
+      "auditTotal": 121232
+    },
+    {
+      "condition": "SSC",
+      "history": 0,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89368,
+        120867,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25374,
+          34558,
+          118
+        ],
+        "endpoint": [
+          314,
+          5148,
+          6814,
+          25
+        ],
+        "live": [
+          1096,
+          15470,
+          21125,
+          42
+        ],
+        "robustness": [
+          2056,
+          30302,
+          41046,
+          120
+        ],
+        "trajectory": [
+          802,
+          13074,
+          17324,
+          60
+        ]
+      },
+      "auditTotal": 121232
+    },
+    {
+      "condition": "DATA",
+      "history": 0,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89052,
+        119603,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25298,
+          34254,
+          118
+        ],
+        "endpoint": [
+          314,
+          5124,
+          6718,
+          25
+        ],
+        "live": [
+          1096,
+          15430,
+          20965,
+          42
+        ],
+        "robustness": [
+          2056,
+          30186,
+          40582,
+          120
+        ],
+        "trajectory": [
+          802,
+          13014,
+          17084,
+          60
+        ]
+      },
+      "auditTotal": 119968
+    },
+    {
+      "condition": "SHUFFLED",
+      "history": 0,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        5952,
+        88490,
+        119559,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1756,
+          25242,
+          34356,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1076,
+          15328,
+          20883,
+          42
+        ],
+        "robustness": [
+          2028,
+          29986,
+          40590,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      },
+      "auditTotal": 119924
+    },
+    {
+      "condition": "S0",
+      "history": 1,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        5952,
+        88362,
+        119431,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1756,
+          25210,
+          34324,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1076,
+          15248,
+          20803,
+          42
+        ],
+        "robustness": [
+          2028,
+          29970,
+          40574,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      },
+      "auditTotal": 119796
+    },
+    {
+      "condition": "SC",
+      "history": 1,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89368,
+        120867,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25374,
+          34558,
+          118
+        ],
+        "endpoint": [
+          314,
+          5148,
+          6814,
+          25
+        ],
+        "live": [
+          1096,
+          15470,
+          21125,
+          42
+        ],
+        "robustness": [
+          2056,
+          30302,
+          41046,
+          120
+        ],
+        "trajectory": [
+          802,
+          13074,
+          17324,
+          60
+        ]
+      },
+      "auditTotal": 121232
+    },
+    {
+      "condition": "SSC",
+      "history": 1,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89368,
+        120867,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25374,
+          34558,
+          118
+        ],
+        "endpoint": [
+          314,
+          5148,
+          6814,
+          25
+        ],
+        "live": [
+          1096,
+          15470,
+          21125,
+          42
+        ],
+        "robustness": [
+          2056,
+          30302,
+          41046,
+          120
+        ],
+        "trajectory": [
+          802,
+          13074,
+          17324,
+          60
+        ]
+      },
+      "auditTotal": 121232
+    },
+    {
+      "condition": "DATA",
+      "history": 1,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89052,
+        119603,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25298,
+          34254,
+          118
+        ],
+        "endpoint": [
+          314,
+          5124,
+          6718,
+          25
+        ],
+        "live": [
+          1096,
+          15430,
+          20965,
+          42
+        ],
+        "robustness": [
+          2056,
+          30186,
+          40582,
+          120
+        ],
+        "trajectory": [
+          802,
+          13014,
+          17084,
+          60
+        ]
+      },
+      "auditTotal": 119968
+    },
+    {
+      "condition": "SHUFFLED",
+      "history": 1,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        5952,
+        88490,
+        119559,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1756,
+          25242,
+          34356,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1076,
+          15328,
+          20883,
+          42
+        ],
+        "robustness": [
+          2028,
+          29986,
+          40590,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      },
+      "auditTotal": 119924
+    },
+    {
+      "condition": "S0",
+      "history": 2,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        5952,
+        88362,
+        119431,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1756,
+          25210,
+          34324,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1076,
+          15248,
+          20803,
+          42
+        ],
+        "robustness": [
+          2028,
+          29970,
+          40574,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      },
+      "auditTotal": 119796
+    },
+    {
+      "condition": "SC",
+      "history": 2,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89368,
+        120867,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25374,
+          34558,
+          118
+        ],
+        "endpoint": [
+          314,
+          5148,
+          6814,
+          25
+        ],
+        "live": [
+          1096,
+          15470,
+          21125,
+          42
+        ],
+        "robustness": [
+          2056,
+          30302,
+          41046,
+          120
+        ],
+        "trajectory": [
+          802,
+          13074,
+          17324,
+          60
+        ]
+      },
+      "auditTotal": 121232
+    },
+    {
+      "condition": "SSC",
+      "history": 2,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89368,
+        120867,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25374,
+          34558,
+          118
+        ],
+        "endpoint": [
+          314,
+          5148,
+          6814,
+          25
+        ],
+        "live": [
+          1096,
+          15470,
+          21125,
+          42
+        ],
+        "robustness": [
+          2056,
+          30302,
+          41046,
+          120
+        ],
+        "trajectory": [
+          802,
+          13074,
+          17324,
+          60
+        ]
+      },
+      "auditTotal": 121232
+    },
+    {
+      "condition": "DATA",
+      "history": 2,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6038,
+        89052,
+        119603,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1770,
+          25298,
+          34254,
+          118
+        ],
+        "endpoint": [
+          314,
+          5124,
+          6718,
+          25
+        ],
+        "live": [
+          1096,
+          15430,
+          20965,
+          42
+        ],
+        "robustness": [
+          2056,
+          30186,
+          40582,
+          120
+        ],
+        "trajectory": [
+          802,
+          13014,
+          17084,
+          60
+        ]
+      },
+      "auditTotal": 119968
+    },
+    {
+      "condition": "SHUFFLED",
+      "history": 2,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        5952,
+        88490,
+        119559,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1756,
+          25242,
+          34356,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1076,
+          15328,
+          20883,
+          42
+        ],
+        "robustness": [
+          2028,
+          29986,
+          40590,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      },
+      "auditTotal": 119924
+    },
+    {
+      "condition": "S0",
+      "history": 3,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6120,
+        89482,
+        121391,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1804,
+          25490,
+          34844,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1176,
+          15948,
+          22003,
+          42
+        ],
+        "robustness": [
+          2048,
+          30110,
+          40814,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      },
+      "auditTotal": 121756
+    },
+    {
+      "condition": "SC",
+      "history": 3,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6392,
+        92704,
+        125973,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1848,
+          26020,
+          35594,
+          118
+        ],
+        "endpoint": [
+          334,
+          5388,
+          7154,
+          25
+        ],
+        "live": [
+          1212,
+          16344,
+          22579,
+          42
+        ],
+        "robustness": [
+          2164,
+          31494,
+          42778,
+          120
+        ],
+        "trajectory": [
+          834,
+          13458,
+          17868,
+          60
+        ]
+      },
+      "auditTotal": 126338
+    },
+    {
+      "condition": "SSC",
+      "history": 3,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6392,
+        92704,
+        125973,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1848,
+          26020,
+          35594,
+          118
+        ],
+        "endpoint": [
+          334,
+          5388,
+          7154,
+          25
+        ],
+        "live": [
+          1212,
+          16344,
+          22579,
+          42
+        ],
+        "robustness": [
+          2164,
+          31494,
+          42778,
+          120
+        ],
+        "trajectory": [
+          834,
+          13458,
+          17868,
+          60
+        ]
+      },
+      "auditTotal": 126338
+    },
+    {
+      "condition": "DATA",
+      "history": 3,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6392,
+        92388,
+        124709,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1848,
+          25944,
+          35290,
+          118
+        ],
+        "endpoint": [
+          334,
+          5364,
+          7058,
+          25
+        ],
+        "live": [
+          1212,
+          16304,
+          22419,
+          42
+        ],
+        "robustness": [
+          2164,
+          31378,
+          42314,
+          120
+        ],
+        "trajectory": [
+          834,
+          13398,
+          17628,
+          60
+        ]
+      },
+      "auditTotal": 125074
+    },
+    {
+      "condition": "SHUFFLED",
+      "history": 3,
+      "status": "PASS",
+      "opportunities": 40,
+      "probes": 288,
+      "total": [
+        6120,
+        89738,
+        121647,
+        365
+      ],
+      "categories": {
+        "causal": [
+          1804,
+          25554,
+          34908,
+          118
+        ],
+        "endpoint": [
+          312,
+          5124,
+          6780,
+          25
+        ],
+        "live": [
+          1176,
+          16108,
+          22163,
+          42
+        ],
+        "robustness": [
+          2048,
+          30142,
+          40846,
+          120
+        ],
+        "trajectory": [
+          780,
+          12810,
+          16950,
+          60
+        ]
+      },
+      "auditTotal": 122012
+    }
+  ],
+  "replays": [
+    {
+      "history": 0,
+      "name": "results.json",
+      "sha256": "52c52ad001805f5dc8fd8ea3fb18779a2256dc9259706b0c9cd6d3ff28253aa2"
+    },
+    {
+      "history": 0,
+      "name": "traces.jsonl.gz",
+      "sha256": "57416564124573db8c37ad181b9bddc4528e65f88fb009346d1adcad6d1511fc"
+    },
+    {
+      "history": 1,
+      "name": "results.json",
+      "sha256": "5970a5d1ce0284ca16411300b36f874bd5b87c59f64c77c145ef42e7a8f0baf9"
+    },
+    {
+      "history": 1,
+      "name": "traces.jsonl.gz",
+      "sha256": "7e0d5a9eff6a3a741bb47a7c2970762e0e913834741b1b8af2d265c486536125"
+    },
+    {
+      "history": 2,
+      "name": "results.json",
+      "sha256": "8b0e3924bc916dc788637578d14eebfca1ec8506dd4519780f22733156e07235"
+    },
+    {
+      "history": 2,
+      "name": "traces.jsonl.gz",
+      "sha256": "113060a3155eb0e521facc794eea8237ec35d3e2362c870be5fa8154ff2a3897"
+    },
+    {
+      "history": 3,
+      "name": "results.json",
+      "sha256": "76ce104a46477961230ba0f7efe349c89b6584593c4339afd6bb48e9dd793c1c"
+    },
+    {
+      "history": 3,
+      "name": "traces.jsonl.gz",
+      "sha256": "de1fa6c95ac5b92e0bbded0be82ba1a80ec8a162e355e3d90d8d4cde3cdbb4bc"
+    }
+  ],
+  "independentlyRecountedCases": 20,
+  "fixtures": [
+    {
+      "status": "PASS",
+      "equivalentWindowPairs": 128,
+      "classifierCases": 7,
+      "cumulativeLedgerTest": true
+    }
+  ],
+  "unchangedPreimages": 538,
+  "oldMechanicsTrace": "173ce8785e5d9be02d4abb58d48ca389d34ad4ae8fa292db85df4bcda0b75739",
+  "oldFailureResult": "d0999ecb5740a401bc450c2c3c9469eaf8ec37a2c22313bacb907058f5107b82",
+  "limitations": [
+    "Engineering development histories only; no accuracy-based success criterion.",
+    "No 008-C standalone FSM scientific implementation or 40-history matrix was executed.",
+    "Sampled working sets are not an OS allocation cap.",
+    "Trajectory resolution is two opportunities; no unobserved convergence time may be inferred."
+  ]
+}

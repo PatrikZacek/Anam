@@ -1,0 +1,2 @@
+Axis 0, n=192 per position, errors {'A': 179, 'B': 191, 'C': 188}
+Axis 1, n=192 per position, errors {'A': 194, 'B': 379, 'C': 386}

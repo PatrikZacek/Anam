@@ -1,0 +1,4942 @@
+[
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/Anam.Engine.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/BehaviorResponseV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/BytecodeAssembler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/BytecodeVerifier.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitEvaluation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitLinkEdit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitProgramEvidence.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitProgramReplacement.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitPublicationSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitReplayVerifier.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitStagingSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitTrainingCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitTrainingInput.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitTrialLimits.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CircuitTrialOutcome.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CommunicationSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CorePort.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CorrelationReceiver.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CorrelationReceiverContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CorrelationReceiverSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/CorrelationSlotSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/EventStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/ExecutionResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/Experiment007FC2GlialDomain.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/GlialDomain.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/GlialObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/GlialSignal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/GlialTransition.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/JointCircuitTrainingCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/JointOutputEvaluator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/LocalHardware.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/LocalPlasticityContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/MachineAuditEntry.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/MachineCheckpoint.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/MachineSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/MachineStatistics.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralEnvironmentPort.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.BehaviorResponse.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitProposals.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitState.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitTrials.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.LocalPlasticity.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.MultiProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.OutputObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.ProtocolV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.ProtocolV3.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.TrainingRevision.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/Neuron.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/NeuronStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/OpCode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/OutputObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/OutputObservationContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/ProtocolSnapshotV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/SimulationOptions.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/SpikeEnvelopeV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/SpikeEvent.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/SpikeInboxSnapshotV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/SpikeInboxV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/SpikeKind.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/Synapse.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/SynapseStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/SynapticFabric.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Engine/VirtualMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/AdaptiveStageBootstrapper.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/AdaptiveStageProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Anam.Core.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/CodexTeacher.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/CompiledCorePlan.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/CompiledLearningPolicy.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/CorePlan.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/CorePlanCompiler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/CoreRequest.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003BEpisode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003BReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003BTask.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003Outcome.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003Report.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/Experiment003Task.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/ExperimentAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/ExperimentReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/ExperimentRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/ExperimentTask.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/ICoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/ILearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/LearningPolicyAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/LearningPolicyCompiler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/LearningPolicyProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/LearningPolicyRequest.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/NeuronProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/OpenAiCompatibleCoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/OpenAiCompatibleLearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/ReferenceCoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/ReferenceLearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/SynapseProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/TeacherDemonstration.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/TeacherInteraction.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/TeacherLesson.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Core/TeacherLessonValidator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Anam.Experiments.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004ACase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004AReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004ARunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004BReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004Limits.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004TaskResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Analysis.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Case.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Curriculum.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Problem.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Report.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Run.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006BaselineCandidate.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006BaselineResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006Case.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006CircuitFixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineTrial.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DConventionalSearch.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DEpisode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DEvaluation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DGenerationProbe.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DGenerationReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DGrammar.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DHeldOutRow.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityAudit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityRow.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DMeasurement.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DMutationEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DProof.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DRunSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DSearchMetrics.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DSpaceReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DTraversalBaseline.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DTraversalEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DVmEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006EAnalysis.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ECaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ECaseTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ENetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006EOrigin.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ERunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006EScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ESemanticEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FAudit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006Fixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FRandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FSemanticEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SearchBaseline.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006Task.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DEvaluator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DLearnerState.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EBatch.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007ECaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EDecoder.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EInstalledAblation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007ENetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EPolicy.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007ERandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007ERetention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EValidation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FANetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FARandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FAScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1MechanismFixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Network.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Operators.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Retention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Session.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2CaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Network.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Retention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Session.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GCaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GSession.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GTraining.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008ANetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008APrograms.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Experiments/GlialMode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Anam.Cli.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/CliOptions.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Experiment003BCommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Experiment004Command.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Experiment005Command.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Experiment006Command.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Experiment006DCommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Experiment006ECommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Experiment006FCommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Experiment008ACommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "src/Anam.Cli/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "tests/Anam.LocalPlasticity.Tests/Anam.LocalPlasticity.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "tests/Anam.LocalPlasticity.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "tests/Anam.LocalPlasticity.Tests/ValidationSuite.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "Anam.sln",
+    "pass": false
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "NuGet.Config",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-architecture.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-validation-plan.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-byte-maps.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/hash-history008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/measure-experiment008a.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/replay-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/validate-experiment008a.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-architecture.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-bundle-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-byte-maps.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-changed-preimages.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-engineering.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-history-checks.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-packaging-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-release-freeze.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-results.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-source-bundle-manifest.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-source-bundle.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-traces.json.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-validation-freeze.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-validation-plan.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-B-proposal.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/Anam.sln",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Cli/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/BytecodeVerifier.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/CorePort.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/LocalHardware.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/NeuralMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/NeuralMachine.ProtocolV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/NeuralMachine.ProtocolV3.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/SimulationOptions.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/VirtualMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/bundle-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/hash-history008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/measure-experiment008a.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/package-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/replay-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/restore-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-A-manifest.json",
+    "path": "scripts/validate-experiment008a.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/Anam.Engine.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/BehaviorResponseV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/BytecodeAssembler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/BytecodeVerifier.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitEvaluation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitLinkEdit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitProgramEvidence.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitProgramReplacement.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitPublicationSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitReplayVerifier.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitStagingSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitTrainingCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitTrainingInput.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitTrialLimits.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CircuitTrialOutcome.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CommunicationSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CorePort.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CorrelationReceiver.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CorrelationReceiverContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CorrelationReceiverSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/CorrelationSlotSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/EventStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/ExecutionResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/Experiment007FC2GlialDomain.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/GlialDomain.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/GlialObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/GlialSignal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/GlialTransition.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/JointCircuitTrainingCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/JointOutputEvaluator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/LocalHardware.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/LocalPlasticityContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/MachineAuditEntry.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/MachineCheckpoint.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/MachineSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/MachineStatistics.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralEnvironmentPort.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.BehaviorResponse.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitProposals.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitState.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitTrials.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.LocalPlasticity.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.MultiProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.OutputObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.ProtocolV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.ProtocolV3.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuralMachine.TrainingRevision.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/Neuron.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/NeuronStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/OpCode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/OutputObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/OutputObservationContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/ProtocolSnapshotV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/SimulationOptions.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/SpikeEnvelopeV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/SpikeEvent.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/SpikeInboxSnapshotV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/SpikeInboxV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/SpikeKind.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/Synapse.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/SynapseStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/SynapticFabric.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Engine/VirtualMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/AdaptiveStageBootstrapper.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/AdaptiveStageProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Anam.Core.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/CodexTeacher.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/CompiledCorePlan.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/CompiledLearningPolicy.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/CorePlan.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/CorePlanCompiler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/CoreRequest.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003BEpisode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003BReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003BTask.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003Outcome.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003Report.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/Experiment003Task.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/ExperimentAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/ExperimentReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/ExperimentRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/ExperimentTask.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/ICoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/ILearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/LearningPolicyAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/LearningPolicyCompiler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/LearningPolicyProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/LearningPolicyRequest.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/NeuronProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/OpenAiCompatibleCoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/OpenAiCompatibleLearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/ReferenceCoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/ReferenceLearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/SynapseProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/TeacherDemonstration.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/TeacherInteraction.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/TeacherLesson.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Core/TeacherLessonValidator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Anam.Experiments.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004ACase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004AReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004ARunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004BReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004Limits.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment004TaskResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Analysis.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Case.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Curriculum.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Problem.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Report.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Run.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment005Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006BaselineCandidate.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006BaselineResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006Case.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006CircuitFixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineTrial.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DConventionalSearch.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DEpisode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DEvaluation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DGenerationProbe.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DGenerationReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DGrammar.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DHeldOutRow.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityAudit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityRow.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DMeasurement.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DMutationEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DProof.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DRunSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DSearchMetrics.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DSpaceReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DTraversalBaseline.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DTraversalEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006DVmEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006EAnalysis.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ECaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ECaseTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ENetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006EOrigin.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ERunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006EScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006ESemanticEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FAudit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006Fixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FRandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006FSemanticEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SearchBaseline.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment006Task.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DEvaluator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DLearnerState.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007DScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EBatch.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007ECaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EDecoder.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EInstalledAblation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007ENetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EPolicy.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007ERandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007ERetention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007EValidation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FANetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FARandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FAScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1MechanismFixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Network.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Operators.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Retention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Session.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2CaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Network.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Retention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Session.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GCaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GSession.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment007GTraining.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008ANetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008APrograms.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BCaseResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BMilestone.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BOpportunity.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BRandom.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BSchedule.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BStateMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BStudy.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/Experiment008BWork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "src/Anam.Experiments/GlialMode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "tools/Anam.Experiment008B/Anam.Experiment008B.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "tools/Anam.Experiment008B/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "tests/Anam.SequenceLearning.Tests/Anam.SequenceLearning.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "tests/Anam.SequenceLearning.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "scripts/analyze-experiment008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "scripts/freeze-experiment008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "scripts/measure-experiment008b.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "scripts/run-experiment008b.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "scripts/statistics008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "scripts/test-statistics008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "Anam.sln",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "NuGet.Config",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-preregistration.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-registered-schedules.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-engineering.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-export-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-freeze.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-historical-preimages.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-preimages.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-preregistration.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-registered-schedules.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-report.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-reproduction.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-results.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-schedules.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-source.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-traces.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-preimages/Anam.sln",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-finalize-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "docs/Experiment-008-B-delivery-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "scripts/finalize-experiment008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-B-manifest.json",
+    "path": "scripts/package-experiment008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C-architecture.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C-reproduction.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-engineering.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-finalization-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-gate-progress.jsonl",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-preservation.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-results.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-source-manifest.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-source.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1-manifest.json",
+    "path": "docs/Experiment-008-C1-traces.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-C2-preregistration-draft.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-development-preimages.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-diagnostic-profile.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-finalization-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-original-cost-envelope.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-original-profile-results.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-original-profile-traces.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-plan.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-preimages.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-preservation.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-report.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-reproduction.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-results.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-source-manifest.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-source.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-traces.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C1B-manifest.json",
+    "path": "docs/Experiment-008-C1B-validation-inputs.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-analysis-export-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-analysis.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-binaries.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-case-results.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-descriptive-details.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-descriptive-export.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-engineering-analysis.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-engineering-report.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-engineering-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-engineering-results.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-engineering-traces.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-finalization.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-freeze.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-fsm-fixtures-results.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-fsm-fixtures-traces.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-fsm-specification.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-preimages.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-preparation-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-preregistration.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-report.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-reproduction.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-resources.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-results.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-seeds.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-source.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-manifest.json",
+    "path": "docs/Experiment-008-C2-traces.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "Anam.sln",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "NuGet.Config",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-B-preregistration.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-B-registered-schedules.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C1B-diagnostic-profile.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C1B-plan.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-fsm-specification.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-preregistration.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-reproduction.md",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/Run-Local.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/analyze-experiment006f.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/analyze-experiment007e.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/analyze-experiment007fb.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/analyze-experiment007fc2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/analyze-experiment007g.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/analyze-experiment008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/analyze008c2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/audit-experiment007g-construction.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/bundle-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/check-experiment006f-trace.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/check-experiment007fc2-manifest.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/check-experiment007g-delivery.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/finalize-experiment007g.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/finalize-experiment008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/finalize008c.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/finalize008c1b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/freeze-experiment007e.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/freeze-experiment007fb.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/freeze-experiment007fc2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/freeze-experiment007g.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/freeze-experiment008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/freeze008c2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/hash-history008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/measure-experiment008a.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/measure-experiment008b.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/measure008c2.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/package-experiment007fc1.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/package-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/package-experiment008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/protocol008c2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/publish008c2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/replay-consolidation007e.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/replay-experiment007fa.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/replay-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/report-experiment007e.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/report-experiment007fa.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/report-experiment007fc2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/report-experiment007g.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/resources008c.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/restore-experiment007g.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/restore-experiment008a.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/run-experiment006f.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/run-experiment007e.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/run-experiment007fb.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/run-experiment007fc2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/run-experiment007g.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/run-experiment008b.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/run008c1b.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/run008c2.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/statistics008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/statistics008c2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/test-statistics008b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/test-statistics008c2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/validate-experiment008a.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment006e.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment006f.ps1",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007b.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007c.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007d.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007e.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007fc1.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007fc2.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007g-streaming.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "scripts/verify-experiment007g.cjs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Anam.Cli.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/CliOptions.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Experiment003BCommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Experiment004Command.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Experiment005Command.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Experiment006Command.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Experiment006DCommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Experiment006ECommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Experiment006FCommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Experiment008ACommand.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Cli/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/AdaptiveStageBootstrapper.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/AdaptiveStageProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Anam.Core.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/CodexTeacher.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/CompiledCorePlan.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/CompiledLearningPolicy.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/CorePlan.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/CorePlanCompiler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/CoreRequest.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003BEpisode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003BReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003BTask.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003Outcome.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003Report.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/Experiment003Task.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/ExperimentAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/ExperimentReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/ExperimentRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/ExperimentTask.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/ICoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/ILearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/LearningPolicyAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/LearningPolicyCompiler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/LearningPolicyProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/LearningPolicyRequest.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/NeuronProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/OpenAiCompatibleCoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/OpenAiCompatibleLearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/ReferenceCoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/ReferenceLearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/SynapseProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/TeacherDemonstration.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/TeacherInteraction.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/TeacherLesson.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Core/TeacherLessonValidator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/Anam.Engine.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/BehaviorResponseV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/BytecodeAssembler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/BytecodeVerifier.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitAttempt.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitEvaluation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitLinkEdit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitProgramEvidence.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitProgramReplacement.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitProposal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitPublicationSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitReplayVerifier.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitStagingSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitTrainingCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitTrainingInput.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitTrialLimits.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CircuitTrialOutcome.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CommunicationSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CorePort.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CorrelationReceiver.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CorrelationReceiverContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CorrelationReceiverSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/CorrelationSlotSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/EventStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/ExecutionResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/Experiment007FC2GlialDomain.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/GlialDomain.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/GlialObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/GlialSignal.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/GlialTransition.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/JointCircuitTrainingCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/JointOutputEvaluator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/LocalHardware.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/LocalPlasticityContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/MachineAuditEntry.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/MachineCheckpoint.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/MachineSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/MachineStatistics.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralEnvironmentPort.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.BehaviorResponse.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitProposals.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitState.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.CircuitTrials.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.LocalPlasticity.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.MultiProgram.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.OutputObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.ProtocolV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.ProtocolV3.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.TrainingRevision.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuralMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/Neuron.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/NeuronStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/OpCode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/OutputObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/OutputObservationContract.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/ProtocolSnapshotV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/SimulationOptions.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/SpikeEnvelopeV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/SpikeEvent.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/SpikeInboxSnapshotV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/SpikeInboxV2.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/SpikeKind.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/Synapse.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/SynapseStateSnapshot.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/SynapticFabric.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Engine/VirtualMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Anam.Experiments.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment004ACase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment004AReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment004ARunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment004BReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment004BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment004Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment004Limits.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment004TaskResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Analysis.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Case.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Curriculum.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Episode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Problem.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Report.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Run.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment005Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006BRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006BaselineCandidate.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006BaselineResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006Case.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006CircuitFixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DBaselineTrial.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DCaseTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DConventionalSearch.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DEpisode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DEvaluation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DGenerationProbe.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DGenerationReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DGrammar.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DHeldOutRow.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityAudit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DIntegrityRow.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DMeasurement.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DMutationEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DProof.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DRunSummary.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DSearchMetrics.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DSpaceReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DTraversalBaseline.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DTraversalEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006DVmEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006EAnalysis.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006ECaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006ECaseTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006ENetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006EOrigin.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006ERunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006EScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006ESemanticEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006FAudit.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006FNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006FProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006FRandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006FScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006FSemanticEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006Fixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006Runner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006SearchBaseline.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisReport.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006SynthesisScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment006Task.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007DEvaluator.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007DLearnerState.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007DNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007DRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007DScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007EBatch.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007ECaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007EDecoder.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007EInstalledAblation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007ENetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007EPolicy.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007EProgramSpace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007ERandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007ERetention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007EScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007EValidation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FANetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FARandomEmitter.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FAScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC1MechanismFixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Network.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Operators.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Retention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC1Session.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC2CaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Network.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Retention.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Scaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007FC2Session.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007GCaseRunner.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007GNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007GScaffold.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007GSession.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment007GTraining.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008ANetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008APrograms.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BCaseResult.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BMilestone.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BObservation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BOpportunity.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BRandom.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BSchedule.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BStateMachine.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BStudy.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008BWork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C1BCase.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C1BDiagnostics.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C1BTrace.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C1BWork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C2Case.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C2Cost.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C2Event.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C2Fsm.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C2Schedule.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C2Step.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008C2Subject.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008CNetwork.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/Experiment008CPrograms.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "src/Anam.Experiments/GlialMode.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ActiveCredit.Tests/Anam.ActiveCredit.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ActiveCredit.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ActiveCredit.Tests/VmFixture.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ContextConfirmation.Tests/Anam.ContextConfirmation.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ContextConfirmation.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ContextLearning.Tests/Anam.ContextLearning.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ContextLearning.Tests/ContextBudgetValidation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ContextLearning.Tests/ContextValidation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.ContextLearning.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.DiagnosticBudget.Tests/Anam.DiagnosticBudget.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.DiagnosticBudget.Tests/DiagnosticValidation.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.DiagnosticBudget.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Glial.Tests/Anam.Glial.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Glial.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.HistoricalReplay/Anam.HistoricalReplay.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.HistoricalReplay/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.LocalPlasticity.Tests/Anam.LocalPlasticity.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.LocalPlasticity.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.LocalPlasticity.Tests/ValidationSuite.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.SequenceLearning.Tests/Anam.SequenceLearning.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.SequenceLearning.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Anam.Tests.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/AnamTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/CoreTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/CountingLearningPolicyProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/DelegatingCoreProgrammer.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment003BTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment003Tests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment004TeacherTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment004Tests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment005Tests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment006CircuitTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment006DTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment006ETests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment006FTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment006SynthesisTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment006Tests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment007BTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment007CTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment007DTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment007ETests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment007FC2Probe.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment007FC2Tests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Experiment007FeasibilityTests.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/FakeChatHandler.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tests/Anam.Tests/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008B/Anam.Experiment008B.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008B/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/Anam.Experiment008C2.csproj",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/Program.cs",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Core.dll",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Core.pdb",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Engine.dll",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Engine.pdb",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Experiment008C2.deps.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Experiment008C2.dll",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Experiment008C2.pdb",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Experiment008C2.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Experiments.dll",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "tools/Anam.Experiment008C2/bin/Debug/net10.0/Anam.Experiments.pdb",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-seeds.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-source.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-binaries.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-source.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-binaries.jsonl.gz",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "docs/Experiment-008-C2-preimages.json",
+    "pass": true
+  },
+  {
+    "manifest": "Experiment-008-C2-freeze.json",
+    "path": "results/experiment-008-c2-engineering/final-analysis-v2/results.json",
+    "pass": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "CpuMilliseconds": 250,
+  "WallMilliseconds": 247.1304,
+  "PeakWorkingSetBytes": 51421184,
+  "Scope": "Engineering witness, controls and fresh-VM replay only; not synthesis",
+  "Instructions": 2520,
+  "Events": 120
+}

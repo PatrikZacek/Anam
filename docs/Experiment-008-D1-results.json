@@ -1,0 +1,799 @@
+{
+  "version": "008D-v1",
+  "status": "008_D1_BLOCKED",
+  "decision": "D2_NOT_RUN",
+  "scientificCases": 0,
+  "mechanics": {
+    "version": "008D-v1",
+    "mode": "mechanics",
+    "confirmatory": false,
+    "status": "PASS",
+    "results": [
+      {
+        "name": "exhaustive-bounded-transitions-and-C-D-equivalence",
+        "status": "PASS"
+      },
+      {
+        "name": "independent-context-cue-state-single-exception-and-sustained-change",
+        "status": "PASS"
+      },
+      {
+        "name": "timing-grid-no-early-negative-and-no-late-legal-outcome-loss",
+        "status": "PASS"
+      },
+      {
+        "name": "no-self-generated-outcome-rest-reset-snapshot-and-program-causality",
+        "status": "PASS"
+      },
+      {
+        "name": "exact-VM-origin-byte-provenance-and-next-activation-execution",
+        "status": "PASS"
+      },
+      {
+        "name": "independent-FSM-event-transport-and-predictions",
+        "status": "PASS"
+      }
+    ]
+  },
+  "failedDevelopment": {
+    "version": "008D-v1",
+    "mode": "mechanics",
+    "confirmatory": false,
+    "status": "BLOCKED",
+    "results": [
+      {
+        "name": "exhaustive-bounded-transitions-and-C-D-equivalence",
+        "status": "PASS"
+      },
+      {
+        "name": "independent-context-cue-state-single-exception-and-sustained-change",
+        "status": "PASS"
+      },
+      {
+        "name": "timing-grid-no-early-negative-and-no-late-legal-outcome-loss",
+        "status": "PASS"
+      },
+      {
+        "name": "no-self-generated-outcome-rest-reset-snapshot-and-program-causality",
+        "status": "PASS"
+      },
+      {
+        "name": "exact-VM-origin-byte-provenance-and-next-activation-execution",
+        "status": "FAIL",
+        "error": "System.InvalidOperationException: Commit provenance\r\n   at Anam.Evidence.Tests.EvidenceValidation.Check(Boolean pass, String detail) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\tests\\Anam.Evidence.Tests\\EvidenceValidation.cs:line 13\r\n   at Anam.Evidence.Tests.EvidenceValidation.<>c.<Mechanics>b__9_4() in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\tests\\Anam.Evidence.Tests\\EvidenceValidation.cs:line 102\r\n   at Anam.Evidence.Tests.EvidenceValidation.Fixture(String name, Action action) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\tests\\Anam.Evidence.Tests\\EvidenceValidation.cs:line 17"
+      },
+      {
+        "name": "independent-FSM-event-transport-and-predictions",
+        "status": "PASS"
+      }
+    ]
+  },
+  "preflight": {
+    "version": "008D-v1",
+    "mode": "preflight",
+    "confirmatory": false,
+    "status": "BLOCKED",
+    "results": [
+      {
+        "name": "continuous-live-candidate-workload-160-opportunities",
+        "status": "FAIL",
+        "error": "System.InvalidOperationException: Audit capacity exhausted; stopped before losing evidence.\r\n   at Anam.Engine.NeuralMachine.EnsureAuditCapacity(Int32 count) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\src\\Anam.Engine\\NeuralMachine.cs:line 314\r\n   at Anam.Engine.NeuralMachine.RunUntilCore(Int64 targetTick, CancellationToken cancellationToken) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\src\\Anam.Engine\\NeuralMachine.cs:line 75\r\n   at Anam.Engine.NeuralMachine.RunUntil(Int64 targetTick, CancellationToken cancellationToken) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\src\\Anam.Engine\\NeuralMachine.cs:line 53\r\n   at Anam.Experiments.Experiment008CNetwork.Advance(NeuralMachine m, Int64 end, ValueTuple`3[] events) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\src\\Anam.Experiments\\Experiment008CNetwork.cs:line 34\r\n   at Anam.Experiments.Experiment008DNetwork.Episode(NeuralMachine m, Int32 context, Int32 cue, Boolean outcome, Int32 phase, Int32 gap, Int32 outcomeGap) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\src\\Anam.Experiments\\Experiment008DNetwork.cs:line 43\r\n   at Anam.Evidence.Tests.EvidenceValidation.Episode(NeuralMachine m, String condition, Int32 context, Int32 cue, Boolean outcome, Int32 phase, Int32 gap, Int32 reveal) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\tests\\Anam.Evidence.Tests\\EvidenceValidation.cs:line 23\r\n   at Anam.Evidence.Tests.EvidenceValidation.<>c.<Preflight>b__10_0() in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\tests\\Anam.Evidence.Tests\\EvidenceValidation.cs:line 138\r\n   at Anam.Evidence.Tests.EvidenceValidation.Fixture(String name, Action action) in C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\staging008d\\tests\\Anam.Evidence.Tests\\EvidenceValidation.cs:line 17"
+      }
+    ]
+  },
+  "failure": {
+    "completed": 150,
+    "requested": 160,
+    "statistics": {
+      "CurrentTick": 6008,
+      "NeuronCount": 8,
+      "ProgrammedNeurons": 7,
+      "ActiveSynapses": 8,
+      "PendingSpikes": 1,
+      "DeliveredSpikes": 4353,
+      "TransmittedSpikes": 898,
+      "ExecutedInstructions": 61347,
+      "Faults": 0,
+      "ForgottenPrograms": 0,
+      "ProgramWrites": 12
+    },
+    "Total": [
+      4353,
+      61347,
+      83578,
+      152
+    ],
+    "Categories": {
+      "initial": [
+        0,
+        0,
+        15,
+        1
+      ],
+      "live": [
+        4353,
+        61347,
+        83563,
+        151
+      ]
+    },
+    "local": [
+      {
+        "Contract": {
+          "Owner": 3,
+          "MutableBytes": [
+            2,
+            5
+          ],
+          "OutgoingTargets": [
+            5
+          ],
+          "CodeEnabled": true,
+          "SynapsesEnabled": false,
+          "MaximumCommits": 128
+        },
+        "Commits": 6
+      },
+      {
+        "Contract": {
+          "Owner": 4,
+          "MutableBytes": [
+            2,
+            5
+          ],
+          "OutgoingTargets": [
+            5
+          ],
+          "CodeEnabled": true,
+          "SynapsesEnabled": false,
+          "MaximumCommits": 128
+        },
+        "Commits": 6
+      }
+    ]
+  },
+  "reservation": {
+    "perVmLimit": 100000,
+    "beforeDequeue": 16424,
+    "recordsAtFailure": 83578,
+    "sum": 100002,
+    "aggregateLimit": 200000
+  },
+  "replay": [
+    {
+      "primary": "mechanics02",
+      "replay": "mechanics-replay",
+      "artifact": "results.json",
+      "sha256": "b541f87238b5f03df62ab5360b4e668ffbf384db959f3d8bd09b5d1b66d9fabe",
+      "match": true
+    },
+    {
+      "primary": "mechanics02",
+      "replay": "mechanics-replay",
+      "artifact": "traces.jsonl.gz",
+      "sha256": "40cac7cad5ffae46b5f99e1661eafece69fb1c6d55b3a2468f41d219178639ea",
+      "match": true
+    },
+    {
+      "primary": "preflight01",
+      "replay": "preflight-replay",
+      "artifact": "results.json",
+      "sha256": "bdaf3f75c4abde2492e631af0d812ebc19eef21007b9be3938b8f545d5fafbe7",
+      "match": true
+    },
+    {
+      "primary": "preflight01",
+      "replay": "preflight-replay",
+      "artifact": "traces.jsonl.gz",
+      "sha256": "a5d1a9110ce680e3c9e2da9e2d2f4997ea480bb8ddd523cf4ce9984d17546dbd",
+      "match": true
+    }
+  ],
+  "historicalRegression": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "FSM positive before outcome",
+        "pass": true
+      },
+      {
+        "name": "FSM missing context",
+        "pass": true
+      },
+      {
+        "name": "FSM expired context",
+        "pass": true
+      },
+      {
+        "name": "FSM exact snapshot continuation",
+        "pass": true
+      },
+      {
+        "name": "FSM selective update preserves other association",
+        "pass": true
+      },
+      {
+        "name": "FSM persistent reset",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/0/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/0/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/0/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/0/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/1/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/1/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/1/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/1/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/2/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/2/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/2/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/2/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/3/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/3/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/3/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output SC/3/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/0/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/0/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/0/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/0/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/1/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/1/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/1/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/1/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/2/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/2/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/2/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/2/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/3/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/3/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/3/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output DATA/3/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/0/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/0/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/0/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/0/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/1/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/1/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/1/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/1/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/2/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/2/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/2/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/2/19",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/3/3",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/3/7",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/3/11",
+        "pass": true
+      },
+      {
+        "name": "short/full output FSM/3/19",
+        "pass": true
+      }
+    ],
+    "windowPairs": 48,
+    "descriptiveVmFsmMismatches": []
+  },
+  "preservedFiles": 609,
+  "verifiedC2FrozenInputs": 392,
+  "resources": [
+    {
+      "path": "results/experiment-008-d1/build01.json",
+      "workerCpuMs": 6593.75,
+      "sampledProcessCpuMs": {
+        "48748:csc": 4593.75,
+        "10160:conhost": 15.625,
+        "32068:dotnet": 6484.375,
+        "20444:conhost": 0,
+        "41712:conhost": 0,
+        "4596:csc": 7156.25,
+        "34376:csc": 3671.875,
+        "20224:conhost": 0,
+        "43096:csc": 2296.875,
+        "29232:pwsh": 5921.875,
+        "47468:conhost": 15.625
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 370.5540000000001,
+      "samples": 50,
+      "processPeakSampledBytes": {
+        "48748:csc": 173502464,
+        "10160:conhost": 7872512,
+        "32068:dotnet": 175730688,
+        "20444:conhost": 7876608,
+        "41712:conhost": 8032256,
+        "4596:csc": 227045376,
+        "34376:csc": 161427456,
+        "20224:conhost": 7876608,
+        "43096:csc": 136282112,
+        "29232:pwsh": 142262272,
+        "47468:conhost": 7888896
+      },
+      "sumPeakSampledBytes": 547831808,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 557187072,
+      "watchdogLifetimePeakBytes": 142942208,
+      "seconds": 11.7093734,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "build",
+        "tests/Anam.Evidence.Tests",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "--configfile",
+        "NuGet.Config"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "path": "results/experiment-008-d1/build02.json",
+      "workerCpuMs": 2234.375,
+      "sampledProcessCpuMs": {
+        "44736:csc": 2140.625,
+        "25860:conhost": 31.25,
+        "5328:dotnet": 2187.5,
+        "23296:pwsh": 2359.375,
+        "6552:conhost": 31.25
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 254.61470000000008,
+      "samples": 15,
+      "processPeakSampledBytes": {
+        "44736:csc": 137560064,
+        "25860:conhost": 8032256,
+        "5328:dotnet": 129024000,
+        "23296:pwsh": 129101824,
+        "6552:conhost": 7872512
+      },
+      "sumPeakSampledBytes": 409022464,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 409120768,
+      "watchdogLifetimePeakBytes": 129216512,
+      "seconds": 3.4586561,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "build",
+        "tests/Anam.Evidence.Tests",
+        "--no-restore",
+        "-m:1",
+        "-p:UseSharedCompilation=false"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "path": "results/experiment-008-d1/historical-c2.resources.json",
+      "workerCpuMs": 359.375,
+      "sampledProcessCpuMs": {
+        "28980:conhost": 0,
+        "2212:pwsh": 281.25,
+        "14864:dotnet": 265.625
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 207.35610000000003,
+      "samples": 2,
+      "processPeakSampledBytes": {
+        "28980:conhost": 8036352,
+        "2212:pwsh": 109588480,
+        "14864:dotnet": 44572672
+      },
+      "sumPeakSampledBytes": 160231424,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 160231424,
+      "watchdogLifetimePeakBytes": 109588480,
+      "seconds": 0.5561894,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "tests/Anam.ContextConfirmation.Tests/bin/Debug/net10.0/Anam.ContextConfirmation.Tests.dll",
+        "results/historical-c2"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics-replay.resources.json",
+      "workerCpuMs": 781.25,
+      "sampledProcessCpuMs": {
+        "24860:dotnet": 671.875,
+        "23016:pwsh": 562.5,
+        "40528:conhost": 15.625
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 236.70929999999998,
+      "samples": 4,
+      "processPeakSampledBytes": {
+        "24860:dotnet": 49569792,
+        "23016:pwsh": 111906816,
+        "40528:conhost": 8032256
+      },
+      "sumPeakSampledBytes": 167010304,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 167010304,
+      "watchdogLifetimePeakBytes": 114360320,
+      "seconds": 0.957975,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "tests/Anam.Evidence.Tests/bin/Debug/net10.0/Anam.Evidence.Tests.dll",
+        "mechanics",
+        "results/mechanics-replay"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics01.resources.json",
+      "workerCpuMs": 796.875,
+      "sampledProcessCpuMs": {
+        "20440:dotnet": 718.75,
+        "26264:pwsh": 406.25,
+        "8052:conhost": 15.625
+      },
+      "status": "PASS",
+      "exitCode": 1,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 241.8567,
+      "samples": 4,
+      "processPeakSampledBytes": {
+        "20440:dotnet": 52269056,
+        "26264:pwsh": 109432832,
+        "8052:conhost": 8044544
+      },
+      "sumPeakSampledBytes": 169746432,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 169746432,
+      "watchdogLifetimePeakBytes": 111669248,
+      "seconds": 1.0338812,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "tests/Anam.Evidence.Tests/bin/Debug/net10.0/Anam.Evidence.Tests.dll",
+        "mechanics",
+        "results/mechanics01"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics02.resources.json",
+      "workerCpuMs": 843.75,
+      "sampledProcessCpuMs": {
+        "26996:dotnet": 750,
+        "15868:conhost": 15.625,
+        "20104:pwsh": 453.125
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 238.99790000000007,
+      "samples": 4,
+      "processPeakSampledBytes": {
+        "26996:dotnet": 50565120,
+        "15868:conhost": 8044544,
+        "20104:pwsh": 110219264
+      },
+      "sumPeakSampledBytes": 168296448,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 168296448,
+      "watchdogLifetimePeakBytes": 113418240,
+      "seconds": 0.9802041,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "tests/Anam.Evidence.Tests/bin/Debug/net10.0/Anam.Evidence.Tests.dll",
+        "mechanics",
+        "results/mechanics02"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_GCHeapHardLimit": "0x10000000"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "path": "results/experiment-008-d1/preflight-replay.resources.json",
+      "workerCpuMs": 750,
+      "sampledProcessCpuMs": {
+        "8956:dotnet": 468.75,
+        "23016:pwsh": 359.375,
+        "30808:conhost": 15.625
+      },
+      "status": "PASS",
+      "exitCode": 1,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 218.1572,
+      "samples": 3,
+      "processPeakSampledBytes": {
+        "8956:dotnet": 66887680,
+        "23016:pwsh": 121745408,
+        "30808:conhost": 8036352
+      },
+      "sumPeakSampledBytes": 194957312,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 194957312,
+      "watchdogLifetimePeakBytes": 121745408,
+      "seconds": 0.6741253,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "tests/Anam.Evidence.Tests/bin/Debug/net10.0/Anam.Evidence.Tests.dll",
+        "preflight",
+        "results/preflight-replay"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_gcServer": "0",
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_GCConserveMemory": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "path": "results/experiment-008-d1/preflight01.resources.json",
+      "workerCpuMs": 718.75,
+      "sampledProcessCpuMs": {
+        "7440:pwsh": 343.75,
+        "31128:conhost": 15.625,
+        "21272:dotnet": 578.125
+      },
+      "status": "PASS",
+      "exitCode": 1,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 230.2006,
+      "samples": 3,
+      "processPeakSampledBytes": {
+        "7440:pwsh": 108122112,
+        "31128:conhost": 8040448,
+        "21272:dotnet": 84770816
+      },
+      "sumPeakSampledBytes": 199233536,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 199233536,
+      "watchdogLifetimePeakBytes": 108122112,
+      "seconds": 0.7578138,
+      "limitMiB": 512,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "tests/Anam.Evidence.Tests/bin/Debug/net10.0/Anam.Evidence.Tests.dll",
+        "preflight",
+        "results/preflight01"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCHeapHardLimit": "0x10000000",
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": "0"
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    },
+    {
+      "path": "results/experiment-008-d1/regression-build.json",
+      "workerCpuMs": 2921.875,
+      "sampledProcessCpuMs": {
+        "31132:conhost": 15.625,
+        "43820:dotnet": 2734.375,
+        "19132:csc": 1937.5,
+        "14080:conhost": 0,
+        "44988:pwsh": 2718.75
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "samplePeriodMs": 25,
+      "maximumObservedGapMs": 318.3532,
+      "samples": 19,
+      "processPeakSampledBytes": {
+        "31132:conhost": 7872512,
+        "43820:dotnet": 148475904,
+        "19132:csc": 120225792,
+        "14080:conhost": 8032256,
+        "44988:pwsh": 139575296
+      },
+      "sumPeakSampledBytes": 422465536,
+      "conservativeSumWithWatchdogLifetimePeakBytes": 423243776,
+      "watchdogLifetimePeakBytes": 139575296,
+      "seconds": 4.4261182,
+      "limitMiB": 2048,
+      "trackChildren": true,
+      "file": "dotnet",
+      "arguments": [
+        "build",
+        "tests/Anam.ContextConfirmation.Tests",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "--configfile",
+        "NuGet.Config"
+      ],
+      "error": null,
+      "CLR": {
+        "DOTNET_GCConserveMemory": null,
+        "DOTNET_gcServer": null,
+        "DOTNET_GCHeapHardLimit": null
+      },
+      "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+    }
+  ],
+  "limitations": [
+    "No full-case admission; live subset already fails.",
+    "No scientific efficacy, statistics, seeds or prospective freeze.",
+    "S learner available; decorrelated scientific schedule not finalized.",
+    "D1 mechanics do not establish general architectural equivalence.",
+    "Working-set measurements are sampled, not OS hard caps."
+  ]
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "name": "analysis",
+    "monitorVersion": "008D-v3-PID-BIRTH",
+    "status": "PASS",
+    "exitCode": 0,
+    "workerCpuMs": 42828.125,
+    "sampledProcessCpuMs": {
+      "39296:639298115093048590": 0,
+      "40544:639298115092926050": 42750,
+      "10476:639298115088814260": 17421.875
+    },
+    "processIdentities": {
+      "39296:639298115093048590": {
+        "BirthTicks": 639298115093048600,
+        "Role": "verified descendant",
+        "Name": "conhost.exe",
+        "Id": 39296,
+        "ParentId": 40544
+      },
+      "40544:639298115092926050": {
+        "BirthTicks": 639298115092926100,
+        "Role": "worker",
+        "Name": "node.exe",
+        "Id": 40544,
+        "ParentId": 10476
+      },
+      "10476:639298115088814260": {
+        "BirthTicks": 639298115088814200,
+        "Role": "orchestrator/watchdog",
+        "Id": 10476,
+        "Name": "pwsh"
+      }
+    },
+    "processPeakSampledBytes": {
+      "39296:639298115093048590": 8077312,
+      "40544:639298115092926050": 234344448,
+      "10476:639298115088814260": 145965056
+    },
+    "excludedStaleParentGenerations": [],
+    "sumPeakSampledBytes": 376340480,
+    "conservativeSumWithWatchdogLifetimePeakBytes": 395358208,
+    "watchdogLifetimePeakBytes": 152952832,
+    "samples": 165,
+    "samplePeriodMs": 25,
+    "maximumObservedGapMs": 365.0415,
+    "seconds": 40.4501663,
+    "limitMiB": 512,
+    "trackChildren": true,
+    "file": "node",
+    "arguments": [
+      "scripts/analyze008dv3.cjs",
+      "results/experiment-008-d2-v3",
+      "results/experiment-008-d2-v3-analysis",
+      "scientific"
+    ],
+    "error": null,
+    "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+  },
+  {
+    "name": "publication",
+    "monitorVersion": "008D-v3-PID-BIRTH",
+    "status": "PASS",
+    "exitCode": 0,
+    "workerCpuMs": 781.25,
+    "sampledProcessCpuMs": {
+      "11076:639298116549692210": 781.25,
+      "19248:639298116554003070": 15.625,
+      "26320:639298116553917290": 734.375
+    },
+    "processIdentities": {
+      "11076:639298116549692210": {
+        "BirthTicks": 639298116549692200,
+        "Name": "pwsh",
+        "Role": "orchestrator/watchdog",
+        "Id": 11076
+      },
+      "19248:639298116554003070": {
+        "BirthTicks": 639298116554003100,
+        "ParentId": 26320,
+        "Name": "conhost.exe",
+        "Role": "verified descendant",
+        "Id": 19248
+      },
+      "26320:639298116553917290": {
+        "BirthTicks": 639298116553917300,
+        "ParentId": 11076,
+        "Name": "node.exe",
+        "Role": "worker",
+        "Id": 26320
+      }
+    },
+    "processPeakSampledBytes": {
+      "11076:639298116549692210": 115421184,
+      "19248:639298116554003070": 8073216,
+      "26320:639298116553917290": 66355200
+    },
+    "excludedStaleParentGenerations": [],
+    "sumPeakSampledBytes": 188444672,
+    "conservativeSumWithWatchdogLifetimePeakBytes": 188448768,
+    "watchdogLifetimePeakBytes": 115421184,
+    "samples": 3,
+    "samplePeriodMs": 25,
+    "maximumObservedGapMs": 352.1981,
+    "seconds": 1.1731457,
+    "limitMiB": 512,
+    "trackChildren": true,
+    "file": "node",
+    "arguments": [
+      "scripts/publish008dv3.cjs",
+      "results/experiment-008-d2-v3-analysis"
+    ],
+    "error": null,
+    "limitation": "Sampled working-set sum, not OS hard cap. PID plus UTC birth time normalized to CIM microseconds. Previously observed orphan generations remain tracked; unobserved short-lived process generations can be missed between samples."
+  }
+]

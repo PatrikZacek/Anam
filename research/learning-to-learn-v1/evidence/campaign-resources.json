@@ -1,0 +1,90 @@
+{
+  "phases": {
+    "engineering": {
+      "runs": 6,
+      "measuredCpuNs": 7953125000,
+      "chargedCpuNs": 8800000000,
+      "wallSeconds": 11.202,
+      "maxProcessSumBytes": 179548160,
+      "statusCounts": {
+        "PASS": 6
+      }
+    },
+    "build": {
+      "runs": 3,
+      "measuredCpuNs": 9859375000,
+      "chargedCpuNs": 10300000000,
+      "wallSeconds": 10.313,
+      "maxProcessSumBytes": 308363264,
+      "statusCounts": {
+        "WORKER_FAILED": 2,
+        "PASS": 1
+      }
+    },
+    "stress": {
+      "runs": 1,
+      "measuredCpuNs": 1250000000,
+      "chargedCpuNs": 1400000000,
+      "wallSeconds": 1.235,
+      "maxProcessSumBytes": 92758016,
+      "statusCounts": {
+        "PASS": 1
+      }
+    },
+    "export": {
+      "runs": 10,
+      "measuredCpuNs": 84000000000,
+      "chargedCpuNs": 85400000000,
+      "wallSeconds": 109.85999999999999,
+      "maxProcessSumBytes": 184274944,
+      "statusCounts": {
+        "PASS": 10
+      }
+    },
+    "search": {
+      "runs": 1,
+      "measuredCpuNs": 15843750000,
+      "chargedCpuNs": 16000000000,
+      "wallSeconds": 16.578,
+      "maxProcessSumBytes": 94859264,
+      "statusCounts": {
+        "PASS": 1
+      }
+    },
+    "analysis": {
+      "runs": 11,
+      "measuredCpuNs": 41140625000,
+      "chargedCpuNs": 42700000000,
+      "wallSeconds": 41.312999999999995,
+      "maxProcessSumBytes": 95539200,
+      "statusCounts": {
+        "PASS": 11
+      }
+    },
+    "replay": {
+      "runs": 2,
+      "measuredCpuNs": 11000000000,
+      "chargedCpuNs": 11300000000,
+      "wallSeconds": 11.625,
+      "maxProcessSumBytes": 89116672,
+      "statusCounts": {
+        "PASS": 2
+      }
+    },
+    "main": {
+      "runs": 1,
+      "measuredCpuNs": 10031250000,
+      "chargedCpuNs": 10200000000,
+      "wallSeconds": 10.719,
+      "maxProcessSumBytes": 87945216,
+      "statusCounts": {
+        "PASS": 1
+      }
+    }
+  },
+  "closedInvocations": 35,
+  "unreconciledInvocations": [],
+  "experimentalChargedCpuNs": 47700000000,
+  "experimentalLimitNs": 21600000000000,
+  "remainingExperimentalCpuNs": 21552300000000
+}

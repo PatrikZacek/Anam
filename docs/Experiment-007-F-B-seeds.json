@@ -1,0 +1,78 @@
+{
+  "Domain": "ANAM-007FB-v1",
+  "Seeds": [
+    {
+      "Index": 0,
+      "Input": "ANAM-007FB-v1/confirmatory/0",
+      "Sha256": "B95B51912E6EE814018286F90DA00B87F3977FEA953A8562A404B8B96FD8E38B",
+      "Seed": 23481
+    },
+    {
+      "Index": 1,
+      "Input": "ANAM-007FB-v1/confirmatory/1",
+      "Sha256": "9B8E62198042C80DC2C58C079B2595C6F4322B7C23AF836A9DC5DFAF37948664",
+      "Seed": 36507
+    },
+    {
+      "Index": 2,
+      "Input": "ANAM-007FB-v1/confirmatory/2",
+      "Sha256": "16073526B77E138D6F699FB8047501AD3983563AF2243FE0B91167E1105982E8",
+      "Seed": 1814
+    },
+    {
+      "Index": 3,
+      "Input": "ANAM-007FB-v1/confirmatory/3",
+      "Sha256": "BE32A9F4DB5F012C96ACF012814DD5C8B8D2C1AD897A8C12EF2325B4AB0F5748",
+      "Seed": 12990
+    },
+    {
+      "Index": 4,
+      "Input": "ANAM-007FB-v1/confirmatory/4",
+      "Sha256": "086A91F315960C64F8BBDDCC64C69E6B5080E272AB2080FBBB9E6ED7744ADAE0",
+      "Seed": 27144
+    },
+    {
+      "Index": 5,
+      "Input": "ANAM-007FB-v1/confirmatory/5",
+      "Sha256": "5910044D750DA5F1790BA6A59D85C2F5B0F069AAD35AC23D3F72B7392C04FB70",
+      "Seed": 4185
+    },
+    {
+      "Index": 6,
+      "Input": "ANAM-007FB-v1/confirmatory/6",
+      "Sha256": "E33787F1CA1A6D3718E99ABBCB1227D93C276405175E19C67039997DFBD27171",
+      "Seed": 14307
+    },
+    {
+      "Index": 7,
+      "Input": "ANAM-007FB-v1/confirmatory/7",
+      "Sha256": "A102FCC3A124FBE94C440AB86C8E899C3C616985C55363798A17AD915D152C73",
+      "Seed": 673
+    },
+    {
+      "Index": 8,
+      "Input": "ANAM-007FB-v1/confirmatory/8",
+      "Sha256": "25ED8744766F013875007EF3E848EE92B2C9C8FFACBF2EE727065E65ECCB9462",
+      "Seed": 60709
+    },
+    {
+      "Index": 9,
+      "Input": "ANAM-007FB-v1/confirmatory/9",
+      "Sha256": "5CA39E9456DAC7258EE775B395DA87FA37587E42786AEF7FC7747AB22C8192C8",
+      "Seed": 41820
+    },
+    {
+      "Index": 10,
+      "Input": "ANAM-007FB-v1/confirmatory/10",
+      "Sha256": "39262A393E1BD2DE8F1340E25D3B4CD405F6503A1905CD2203DA68913D238AA8",
+      "Seed": 9785
+    },
+    {
+      "Index": 11,
+      "Input": "ANAM-007FB-v1/confirmatory/11",
+      "Sha256": "E6BB8C31CE8AF91D779FB59EBC5C56DFF5AEADC118830F83F7D138613E4CCD93",
+      "Seed": 48102
+    }
+  ],
+  "RejectedCollisions": []
+}

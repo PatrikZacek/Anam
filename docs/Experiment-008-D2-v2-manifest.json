@@ -1,0 +1,99 @@
+{
+  "version": "ANAM-008D-v2",
+  "status": "008_D2_V2_TECHNICALLY_INTERRUPTED",
+  "freezeCommit": "6ab3649709fde67622007843da02f89c526b80b4",
+  "artifacts": [
+    {
+      "path": "docs/Experiment-008-D1B-postfreeze-decision.json",
+      "sha256": "a884d3feda07f88eaa499fc4baa41a695833f71d7a65d22b921a292a866a3c2e",
+      "bytes": 443
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-analysis.json",
+      "sha256": "dea24d1cf3f91a43bf7db5867fa7170f60ddab1309ad79ffb886c4f3bd95b3d6",
+      "bytes": 302
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-binaries.jsonl.gz",
+      "sha256": "e20bf2faf3cbeaef6d7ed0b2cc0898f5e3b220ddaa640f8edb418f26c4953f18",
+      "bytes": 591182
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-case-results.jsonl.gz",
+      "sha256": "04ed3543f602105206311b9cd1091636b1a8e99c8c1db65dd517327c116534a1",
+      "bytes": 151105
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-freeze.json",
+      "sha256": "0c6c1eb1a63b18edf44689483696515330dc1237ed059d391fad5a25821ae508",
+      "bytes": 62465
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-interrupted-trace.partial.jsonl.gz",
+      "sha256": "f51e3db46c7a854b8febfdfe340cbcea4e1240e9398ece7e304a7d93acb1c664",
+      "bytes": 52985
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-preregistration.md",
+      "sha256": "753b2c47a1b3ba2137d5ca3df3ebd39e159b33ce5045966ec60691176c6c6ec2",
+      "bytes": 11124
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-process-attribution.json",
+      "sha256": "f6d6f58c825a68dd3e378c0eb3806a45e7c58c6a3b4c9c8942064f8d6ae0e8ad",
+      "bytes": 2728
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-report.md",
+      "sha256": "fff22e13026169ca56a3f9611f61a4fc283b1e3672137555c316210329f1afa0",
+      "bytes": 5307
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-resources.json",
+      "sha256": "0a4790726878af69a71eecd15d73e7bc42e7c9cf1eb553957ea08ba8a4151747",
+      "bytes": 175763
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-results.json",
+      "sha256": "a20c6f1a7a812df63b95b94baba6de7a93e8a1bbb132619cdff9cb0ee4951b7e",
+      "bytes": 61638
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-seeds.json",
+      "sha256": "6d89d34ec07abef3898e0f505f217637e88c53ac0dd8cc50fc59c664854e3092",
+      "bytes": 4681287
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-source.jsonl.gz",
+      "sha256": "417338e2559258f277c1b89ccae2ba48297aa03dbb97f63528556d82013f86cf",
+      "bytes": 435389
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-traces.jsonl.gz",
+      "sha256": "890a5b58ae001364140a3d371adc84ccdc81d17c9c310b6ecfc1f820ce22417b",
+      "bytes": 56560364
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-trace-integrity.json",
+      "sha256": "548d868b89f2af6c1b495cfbd581ae3fe89cb44d7eaac4f0201be000eb7ad1a6",
+      "bytes": 476
+    },
+    {
+      "path": "docs/Experiment-008-D2-v2-postmortem-resources.json",
+      "sha256": "06ed680f88b61e26ac514133720eb37da82dfa27738c2ad1391818a4f9c19db5",
+      "bytes": 916
+    },
+    {
+      "path": "scripts/verify-interruption008dv2.cjs",
+      "sha256": "87f2244c90c3877638987f3a55b22d86cc82cc00ace89266976cd6994949895c",
+      "bytes": 2298
+    }
+  ],
+  "postmortemScript": {
+    "path": "scripts/abort008dv2.cjs",
+    "sha256": "0fb0fdb1f095cfa72b66892b7eb7d9aa4872eb82bd83d3cf5655587a0219d3c8",
+    "bytes": 11748
+  },
+  "postmortemResourceSidecar": "results/experiment-008-d2-v2-postmortem.resources.json",
+  "integrityResourceSidecar": "results/experiment-008-d2-v2-integrity.resources.json"
+}

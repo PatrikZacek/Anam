@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "pidBirthSamples": {
+    "26716:134401653338042246": 60948480,
+    "644:134401653338217496": 8306688
+  },
+  "sumPeakSampledBytes": 90918912,
+  "conservativeSumPeakBytes": 94859264,
+  "samples": 650,
+  "maxGapMs": 32.0,
+  "workerExitCode": 0,
+  "jobProcessesStarted": 2,
+  "jobCpuNs": 15515625000,
+  "watchdogCpuNs": 328125000,
+  "workerPid": 26716,
+  "workerBirthFiletime": 134401653338042246,
+  "watchdogLifetimePeakBytes": 25698304,
+  "jobProcessesStillActive": 0,
+  "wallSeconds": 16.578,
+  "version": "L2L-job-pid-birth-v1",
+  "id": "06c8c4cc83dd457cb916e7cc84f40477",
+  "phase": "search",
+  "command": [
+    "dotnet",
+    "l2l/src/Anam.L2L/bin/Release/net10.0/Anam.L2L.dll",
+    "run",
+    "l2l/plans/round1.json",
+    "l2l/runs/round1"
+  ],
+  "cwd": "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam",
+  "timeoutSeconds": 300.0,
+  "limitMiB": 512,
+  "experimentCpuBeforeNs": 5300000000,
+  "experimentCpuCapNs": 21600000000000,
+  "ledger": "C:\\Users\\Patri\\OneDrive\\Dokumenty\\ChatGPT\\Anam\\l2l\\engineering\\resource-ledger",
+  "memoryMethod": "25 ms sampled job working-set sum plus watchdog lifetime peak; OS membership and aggregate job CPU include terminated descendants. Working set is not OS hard-capped.",
+  "chargedCpuNs": 16000000000,
+  "experimentCpuAfterNs": 21300000000
+}

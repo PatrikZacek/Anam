@@ -1,0 +1,312 @@
+{
+  "Version": "006F-A-v1",
+  "BaseCommit": "b00c04dc8fd5cb580d1eee6b1ff40cf9fe680f41",
+  "BaseBranch": "experiment/006e-semantic-synthesis",
+  "OriginalWorkingTree": "clean at initial inspection",
+  "OriginalManifestEntries": 183,
+  "PriorEvidence": 28,
+  "FrozenSourceEntries": 175,
+  "OriginalHashVerification": "PASS",
+  "OriginalRegressionExitCode": 0,
+  "EngineeringRegressionExitCode": 0,
+  "BuildWarnings": 0,
+  "BuildErrors": 0,
+  "OriginalLearnerCases": 91,
+  "OriginalTraceSha256": "E5B041A43BF20C03F2B19F7210354ACE7438E01AF9C428674634FCF57E824CF0",
+  "ReproducedTraceSha256": "E5B041A43BF20C03F2B19F7210354ACE7438E01AF9C428674634FCF57E824CF0",
+  "ReproductionCpuMilliseconds": 87578.125,
+  "ReproductionPeakWorkingSetBytes": 375771136,
+  "RequiredCases": [
+    {
+      "Phase": "public",
+      "Seed": 49003,
+      "Strategy": "novelty",
+      "ExpectedEvaluation": 50,
+      "Actual": {
+        "Phase": "public",
+        "Condition": "full",
+        "Strategy": "novelty",
+        "Seed": 49003,
+        "TaskMask": 14,
+        "Passed": true,
+        "InitialScaffoldSha256": "46CEBDFFDE2FBB3286A04889C3D0A32BB64392C66E12061071B322B53573EA3F",
+        "InstalledProgramSha256": "FF345ADFB7C30C99A8E9DBA952D7EA5AFE5D00CE8D36160C9E37137ADC713C0A",
+        "Metrics": {
+          "Episodes": 50,
+          "RawGenerated": 50,
+          "EvaluatedCandidates": 50,
+          "UniqueCandidates": 45,
+          "DuplicateCandidates": 5,
+          "DuplicateRate": 0.1,
+          "LocallyRejectedDuplicates": 0,
+          "UniqueExecutableStructures": 45,
+          "DistinctBehaviors": 11,
+          "InvalidCandidates": 0,
+          "BestTrainingScore": 4,
+          "PerfectTrainingCandidates": 1,
+          "Installs": 3,
+          "RejectedCommits": 0,
+          "NeuronsRecruited": 0,
+          "Links": 2,
+          "VmInstructions": 68371,
+          "TrialInstructions": 26256,
+          "TrialEvents": 1600,
+          "LiveFaults": 0,
+          "Correct": 16,
+          "Total": 16,
+          "AblatedCorrect": 4,
+          "Prefix64Evaluated": 50,
+          "Prefix64Unique": 45,
+          "Prefix64Best": 4,
+          "NovelInstalledStructure": true,
+          "EvaluationPreservedCodeAndTopology": true,
+          "PostFreezeCoreUntouched": true,
+          "UniquenessPassed": true
+        }
+      }
+    },
+    {
+      "Phase": "public",
+      "Seed": 17011,
+      "Strategy": "systematic",
+      "ExpectedEvaluation": 145,
+      "Actual": {
+        "Phase": "public",
+        "Condition": "full",
+        "Strategy": "systematic",
+        "Seed": 17011,
+        "TaskMask": 14,
+        "Passed": true,
+        "InitialScaffoldSha256": "AC826EE28AC5C90CE8DF18D544C7701962B146297B7DDA8CB483DE34ECC33F52",
+        "InstalledProgramSha256": "F5977907B29449EB1562B95D4623AC45199B372749E498A07EF93F22D5DB9FEE",
+        "Metrics": {
+          "Episodes": 145,
+          "RawGenerated": 145,
+          "EvaluatedCandidates": 145,
+          "UniqueCandidates": 145,
+          "DuplicateCandidates": 0,
+          "DuplicateRate": 0,
+          "LocallyRejectedDuplicates": 0,
+          "UniqueExecutableStructures": 125,
+          "DistinctBehaviors": 15,
+          "InvalidCandidates": 20,
+          "BestTrainingScore": 4,
+          "PerfectTrainingCandidates": 1,
+          "Installs": 2,
+          "RejectedCommits": 0,
+          "NeuronsRecruited": 0,
+          "Links": 2,
+          "VmInstructions": 197172,
+          "TrialInstructions": 147204,
+          "TrialEvents": 4080,
+          "LiveFaults": 0,
+          "Correct": 16,
+          "Total": 16,
+          "AblatedCorrect": 4,
+          "Prefix64Evaluated": 64,
+          "Prefix64Unique": 64,
+          "Prefix64Best": 3,
+          "NovelInstalledStructure": true,
+          "EvaluationPreservedCodeAndTopology": true,
+          "PostFreezeCoreUntouched": true,
+          "UniquenessPassed": true
+        }
+      }
+    },
+    {
+      "Phase": "sealed",
+      "Seed": 6107,
+      "Strategy": "novelty",
+      "ExpectedEvaluation": 129,
+      "Actual": {
+        "Phase": "sealed",
+        "Condition": "full",
+        "Strategy": "novelty",
+        "Seed": 6107,
+        "TaskMask": 8,
+        "Passed": true,
+        "InitialScaffoldSha256": "09E97EB3025580E74620B5D267C6320F5CBC6A1D72F94FDB1645E832147F6512",
+        "InstalledProgramSha256": "56B46906342453DF6848AEAD7B11BA62D49E9D0DB22B51DCB427D43FAA479F63",
+        "Metrics": {
+          "Episodes": 129,
+          "RawGenerated": 129,
+          "EvaluatedCandidates": 129,
+          "UniqueCandidates": 117,
+          "DuplicateCandidates": 12,
+          "DuplicateRate": 0.09302325581395349,
+          "LocallyRejectedDuplicates": 0,
+          "UniqueExecutableStructures": 115,
+          "DistinctBehaviors": 18,
+          "InvalidCandidates": 2,
+          "BestTrainingScore": 4,
+          "PerfectTrainingCandidates": 1,
+          "Installs": 2,
+          "RejectedCommits": 0,
+          "NeuronsRecruited": 0,
+          "Links": 2,
+          "VmInstructions": 180612,
+          "TrialInstructions": 74508,
+          "TrialEvents": 4072,
+          "LiveFaults": 0,
+          "Correct": 16,
+          "Total": 16,
+          "AblatedCorrect": 12,
+          "Prefix64Evaluated": 64,
+          "Prefix64Unique": 61,
+          "Prefix64Best": 3,
+          "NovelInstalledStructure": true,
+          "EvaluationPreservedCodeAndTopology": true,
+          "PostFreezeCoreUntouched": true,
+          "UniquenessPassed": true
+        }
+      }
+    },
+    {
+      "Phase": "sealed",
+      "Seed": 6108,
+      "Strategy": "reuse",
+      "ExpectedEvaluation": 62,
+      "Actual": {
+        "Phase": "sealed",
+        "Condition": "full",
+        "Strategy": "reuse",
+        "Seed": 6108,
+        "TaskMask": 9,
+        "Passed": true,
+        "InitialScaffoldSha256": "34902B7CC879634CF7B4167A702BFA3D13DF738BC5857153E0AB6FF0F092BBBB",
+        "InstalledProgramSha256": "37D0F613C1448650219F06BB62060D39CFB2A9B0D878D3ED5C0B19DC7A8D4522",
+        "Metrics": {
+          "Episodes": 62,
+          "RawGenerated": 62,
+          "EvaluatedCandidates": 62,
+          "UniqueCandidates": 26,
+          "DuplicateCandidates": 36,
+          "DuplicateRate": 0.5806451612903226,
+          "LocallyRejectedDuplicates": 0,
+          "UniqueExecutableStructures": 23,
+          "DistinctBehaviors": 6,
+          "InvalidCandidates": 3,
+          "BestTrainingScore": 4,
+          "PerfectTrainingCandidates": 1,
+          "Installs": 2,
+          "RejectedCommits": 0,
+          "NeuronsRecruited": 0,
+          "Links": 2,
+          "VmInstructions": 102561,
+          "TrialInstructions": 43100,
+          "TrialEvents": 1900,
+          "LiveFaults": 0,
+          "Correct": 16,
+          "Total": 16,
+          "AblatedCorrect": 8,
+          "Prefix64Evaluated": 62,
+          "Prefix64Unique": 26,
+          "Prefix64Best": 4,
+          "NovelInstalledStructure": true,
+          "EvaluationPreservedCodeAndTopology": true,
+          "PostFreezeCoreUntouched": true,
+          "UniquenessPassed": true
+        }
+      }
+    }
+  ],
+  "WholeTraceEqualityVerifies": [
+    "candidate bytecode/hash",
+    "parent and donor identities",
+    "VM construction sites",
+    "training scores",
+    "held-out outputs",
+    "causal ablations",
+    "atomic circuit commits",
+    "all exact replays",
+    "frozen Core"
+  ],
+  "RepresentationProofs": [
+    {
+      "Family": "AND",
+      "Mask": 8,
+      "Representable": true,
+      "WitnessSha256": "DC16F4B3B5DC1CAC042F4CB947F6E91CE3988D151AA2933FE7B4ABF54EAEDDF2",
+      "VmHeldOutCorrect": 16
+    },
+    {
+      "Family": "OR",
+      "Mask": 14,
+      "Representable": true,
+      "WitnessSha256": "498B1724B95A67BBCFCBF627AAA2B0B334C2D61EB3FDFBA3D69350ADC79B56B6",
+      "VmHeldOutCorrect": 16
+    },
+    {
+      "Family": "XOR",
+      "Mask": 6,
+      "Representable": true,
+      "WitnessSha256": "56854B3A621F9FFDB9012F3F50AFD4986D8AFAFDA469F336271251564B207C2D",
+      "VmHeldOutCorrect": 16
+    },
+    {
+      "Family": "XNOR",
+      "Mask": 9,
+      "Representable": true,
+      "WitnessSha256": "431E428D16DA6799CCE4EEF74FF545698C29CAA9874DD5E69CF8B9C7E5AB4ACC",
+      "VmHeldOutCorrect": 16
+    },
+    {
+      "Family": "NAND",
+      "Mask": 7,
+      "Representable": true,
+      "WitnessSha256": "DC0F36D0D642309184CC09956E50A2141208E2FDA905CFC6E9E9AA382BF50A75",
+      "VmHeldOutCorrect": 16
+    },
+    {
+      "Family": "NOR",
+      "Mask": 1,
+      "Representable": true,
+      "WitnessSha256": "FDD6D69425BEF599A0BF478DBC5064F4FFD8EDC6DCBBDFADDDD9FD1EE64ED449",
+      "VmHeldOutCorrect": 16
+    },
+    {
+      "Family": "Implication",
+      "Mask": 11,
+      "Representable": true,
+      "WitnessSha256": "60E03811E0F0008A1F7B3BB531305249C279DE28B0D169E3276E73C3CB9164C0",
+      "VmHeldOutCorrect": 16
+    },
+    {
+      "Family": "ReverseImplication",
+      "Mask": 13,
+      "Representable": true,
+      "WitnessSha256": "AC36B3F80C7CD783F51EF64DEFC42E1B5A06012F4E5C2151AB4FA3D3E4CE3D32",
+      "VmHeldOutCorrect": 16
+    }
+  ],
+  "FrameBytes": 132,
+  "MemoryCapacityInvestigation": {
+    "Executed": [
+      0,
+      2
+    ],
+    "Blocked": [
+      4,
+      8
+    ],
+    "Reason": "Existing layout cannot fit four without repacking; eight plus 132-byte frame exceeds byte-addressable RAM. No wider/banked ISA contract introduced."
+  },
+  "Files": [
+    {
+      "Path": "results/006f-a/regression-006f.txt",
+      "Sha256": "763722A7D0C0E32F52E59057EEFDC64AA6CE9AFD1E839B0348CCD0F389B6B977"
+    },
+    {
+      "Path": "results/006f-a/regression-original.txt",
+      "Sha256": "02E35862C9FA3F46C8F22830D685DE0D81F16329F2D776AAB320CBD59D807A7E"
+    },
+    {
+      "Path": "results/006f-a/reproduction-results.json",
+      "Sha256": "68736CB9DF08C5B7721D0D59A826137D4D1F25BBEF86F92173BA2E15B6520647"
+    },
+    {
+      "Path": "results/006f-a/reproduction-traces.json.gz",
+      "Sha256": "E5B041A43BF20C03F2B19F7210354ACE7438E01AF9C428674634FCF57E824CF0"
+    }
+  ]
+}

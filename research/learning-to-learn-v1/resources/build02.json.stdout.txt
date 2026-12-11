@@ -1,0 +1,6 @@
+MSBUILD : error MSB1031: Specify the maximum number of CPUs.
+    Full command line: 'C:\Program Files\dotnet\sdk\10.0.302\MSBuild.exe -maxcpucount --verbosity:m -tlp:default=auto --property:RestoreConfigFile=C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\l2l\NuGet.Config --property:UseSharedCompilation=false --property:Configuration=Release --property:NuGetInteractive=false --property:UseRazorBuildServer=false --restoreProperty:RestoreConfigFile=C:\Users\Patri\OneDrive\Dokumenty\ChatGPT\Anam\l2l\NuGet.Config --restoreProperty:UseSharedCompilation=false --restoreProperty:Configuration=Release --restoreProperty:NuGetInteractive=false --restoreProperty:UseRazorBuildServer=false --restoreProperty:EnableDefaultCompileItems=false --restoreProperty:EnableDefaultEmbeddedResourceItems=false --restoreProperty:EnableDefaultNoneItems=false --nologo /nodeReuse:false l2l/src/Anam.L2L/Anam.L2L.csproj -m: 1 -nodeReuse: false -consoleloggerparameters:Summary -restore'
+  Switches appended by response files:
+Switch: -m:
+
+For switch syntax, type "MSBuild -help"

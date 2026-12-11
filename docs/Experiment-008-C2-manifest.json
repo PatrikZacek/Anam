@@ -1,0 +1,142 @@
+{
+  "version": "008C2-v1",
+  "technicalStatus": "COMPLETE_EXACT_REPLAY",
+  "functionalStatus": "008_C2_REGISTERED_FUNCTIONAL_CRITERIA_PASS",
+  "freezeCommit": "7e38d7fd0afc1c49607df6a02ffbe5dd476ce74d",
+  "preservedPreimages": 566,
+  "verifiedFrozenInputs": 392,
+  "artifacts": [
+    {
+      "path": "docs/Experiment-008-C2-analysis-export-resources.json",
+      "sha256": "e2663bb9f0a36b9713b6ae8d65d5d199f4b4c1c9021d5ba4f61745df16afee27",
+      "bytes": 4121
+    },
+    {
+      "path": "docs/Experiment-008-C2-analysis.json",
+      "sha256": "e21b4d1fd2d9225b8eb3810e82364b0229919d8cf824f8a1dc3a9427b2b247f5",
+      "bytes": 37541
+    },
+    {
+      "path": "docs/Experiment-008-C2-binaries.jsonl.gz",
+      "sha256": "fcfbae307d9ef3ecf08b9b5d24e3f8df37ca57adfe26d7a5740acff8e1bf51ec",
+      "bytes": 566912
+    },
+    {
+      "path": "docs/Experiment-008-C2-case-results.jsonl.gz",
+      "sha256": "d87e5dec78a519434ff1c215285009920d2bbf03add77ff32876534a11529aaa",
+      "bytes": 371776
+    },
+    {
+      "path": "docs/Experiment-008-C2-descriptive-details.json",
+      "sha256": "3f015ae744ffa4ff9833b0b9866f8c39c0827e62e8268df4a07a163073c1b504",
+      "bytes": 7282
+    },
+    {
+      "path": "docs/Experiment-008-C2-descriptive-export.cjs",
+      "sha256": "5bb5f48e7e4ae5841017d4f3e47e77962cccc1e9013972ffeb67550ed8fb2d40",
+      "bytes": 6205
+    },
+    {
+      "path": "docs/Experiment-008-C2-engineering-analysis.json",
+      "sha256": "7d031f58c0c4ce749d5d16779e7b6754be717796153650606c99a2f5f0c658b2",
+      "bytes": 69
+    },
+    {
+      "path": "docs/Experiment-008-C2-engineering-report.md",
+      "sha256": "ab8e3694c6fcceb1d4d4942999e9a2595810414ee027fd59766b0bf90df20972",
+      "bytes": 2240
+    },
+    {
+      "path": "docs/Experiment-008-C2-engineering-resources.json",
+      "sha256": "0d91d07e957ea42ba35cf26657deba608f3aad17e519e8ad5fe70a036744503a",
+      "bytes": 58400
+    },
+    {
+      "path": "docs/Experiment-008-C2-engineering-results.json",
+      "sha256": "1a60b9469f483e8e94d947121a86604d8fdaf7f9a61a1da81f6591e3053ed056",
+      "bytes": 2012435
+    },
+    {
+      "path": "docs/Experiment-008-C2-engineering-traces.jsonl.gz",
+      "sha256": "fdff9fb56417998be872dd360d9b6cb0640b668430cc7601e81d3abe309b07d1",
+      "bytes": 28812362
+    },
+    {
+      "path": "docs/Experiment-008-C2-finalization.cjs",
+      "sha256": "0cb3723a2a536e05a404493988970060f6af0fa30764e7420d57aac08bd9b7a2",
+      "bytes": 2755
+    },
+    {
+      "path": "docs/Experiment-008-C2-freeze.json",
+      "sha256": "d15e1f6b16cb0150ae3ffc87f369edde221bdafbb94f1592fd4274b4019d50a9",
+      "bytes": 70243
+    },
+    {
+      "path": "docs/Experiment-008-C2-fsm-fixtures-results.json",
+      "sha256": "a7c049fece78f707cdcc1297192be3c9a4b18852e30d96fb81e3005741f6312f",
+      "bytes": 2761
+    },
+    {
+      "path": "docs/Experiment-008-C2-fsm-fixtures-traces.jsonl.gz",
+      "sha256": "58757a4900c754c0a7ab242139b02b74ba9bf29def1b9eec592f2037f0d10b24",
+      "bytes": 190498
+    },
+    {
+      "path": "docs/Experiment-008-C2-fsm-specification.md",
+      "sha256": "79b61706540fbf0f3952df4e09f1eb678c9d7cb7d17fb746dc00819afe5eee0b",
+      "bytes": 3742
+    },
+    {
+      "path": "docs/Experiment-008-C2-preimages.json",
+      "sha256": "bda1119a94966255c5ba744e29031b1a368840c174bf4c1de5f501b22a1885e6",
+      "bytes": 96393
+    },
+    {
+      "path": "docs/Experiment-008-C2-preparation-resources.json",
+      "sha256": "c5bbbed450513f3f3ce86d0a221cfc66d1a051a9579a844ddc13331aa2800a00",
+      "bytes": 4350
+    },
+    {
+      "path": "docs/Experiment-008-C2-preregistration.md",
+      "sha256": "7fa19b06694c4451597de0f9a2c18a932d238aa605691bf13efa80b1e81baad7",
+      "bytes": 15294
+    },
+    {
+      "path": "docs/Experiment-008-C2-report.md",
+      "sha256": "ac6b5d5a11542afaec4ccb5b2d6c911a9579c29d6f8e7524466c43b318ab1180",
+      "bytes": 10183
+    },
+    {
+      "path": "docs/Experiment-008-C2-reproduction.md",
+      "sha256": "d274596b305aa88521164d2025cdd706a1a7e016f5e0548511faeb27dc8c1558",
+      "bytes": 4798
+    },
+    {
+      "path": "docs/Experiment-008-C2-resources.json",
+      "sha256": "d43b369f359f1ad1c8d644129a8e2c84ef784775f08edba42b57ff89b552e5c3",
+      "bytes": 584084
+    },
+    {
+      "path": "docs/Experiment-008-C2-results.json",
+      "sha256": "2a5ba6c82af664b508210908416ff9a7686f50ae82a1c371879015578f06c478",
+      "bytes": 21677223
+    },
+    {
+      "path": "docs/Experiment-008-C2-seeds.json",
+      "sha256": "2e8509bb89272a8e1a4714c0901a530fafeaed6813a4e965220317f958bdb732",
+      "bytes": 1405452
+    },
+    {
+      "path": "docs/Experiment-008-C2-source.jsonl.gz",
+      "sha256": "eeb48589102b2015a1769a1c3192fa2b37ba585c18a00b21eb56212a5b1ee0d9",
+      "bytes": 598856
+    },
+    {
+      "path": "docs/Experiment-008-C2-traces.jsonl.gz",
+      "sha256": "d83016fa0b3fb8ca60f82c1b17cbcb125e47e75caef876a7fb98f3efd3c0f084",
+      "bytes": 287584894
+    }
+  ],
+  "finalizationResourceSidecar": "results/experiment-008-c2-finalization-v1.resources.json",
+  "note": "Postrun descriptive additions do not change registered inference. Generated report/manifest preimages retained in analysis-v1. Finalization sidecar is created after this process exits and is not self-hashed."
+}

@@ -1,0 +1,2055 @@
+{
+  "functionalPass": true,
+  "contrasts": [
+    "SC-S0 post-C BA",
+    "SC-SHUFFLED post-C BA",
+    "A after B minus A before B",
+    "min(A-original,B-reversed) after E"
+  ],
+  "means": [
+    0.5,
+    0.5,
+    0,
+    1
+  ],
+  "confidence95": [
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "oneSidedExactSignP": [
+    9.094947017729282e-13,
+    9.094947017729282e-13,
+    9.094947017729282e-13,
+    9.094947017729282e-13
+  ],
+  "holmAdjustedP": [
+    3.637978807091713e-12,
+    3.637978807091713e-12,
+    3.637978807091713e-12,
+    3.637978807091713e-12
+  ],
+  "perHistory": [
+    {
+      "index": 0,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 1,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 2,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 3,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 4,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 5,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 6,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 7,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 8,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 9,
+      "family": 0,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 10,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 11,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 12,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 13,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 14,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 15,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 16,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 17,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 18,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 19,
+      "family": 1,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 20,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 21,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 22,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 23,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 24,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 25,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 26,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 27,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 28,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 29,
+      "family": 2,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 30,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 31,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 32,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 33,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 34,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 35,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 36,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 37,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 38,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    },
+    {
+      "index": 39,
+      "family": 3,
+      "effects": [
+        0.5,
+        0.5,
+        0,
+        1
+      ],
+      "A_before_B": 1,
+      "A_after_B": 1,
+      "B_after_B": 1,
+      "A_after_reversal": 1,
+      "B_reversed": 1
+    }
+  ],
+  "families": [
+    {
+      "family": 0,
+      "means": [
+        0.5,
+        0.5,
+        0,
+        1
+      ]
+    },
+    {
+      "family": 1,
+      "means": [
+        0.5,
+        0.5,
+        0,
+        1
+      ]
+    },
+    {
+      "family": 2,
+      "means": [
+        0.5,
+        0.5,
+        0,
+        1
+      ]
+    },
+    {
+      "family": 3,
+      "means": [
+        0.5,
+        0.5,
+        0,
+        1
+      ]
+    }
+  ],
+  "degenerateIntervals": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "limitation": "Exact sign tests concern paired medians; bootstrap intervals concern stratified history means. Degenerate intervals do not quantify uncertainty beyond this generator.",
+  "representations": {
+    "DATA": {
+      "differentEndpointHistories": 0,
+      "differentTrajectoryHistories": 0,
+      "differentTimingRobustnessHistories": 0
+    },
+    "SSC": {
+      "differentEndpointHistories": 0,
+      "differentTrajectoryHistories": 0,
+      "differentTimingRobustnessHistories": 0
+    },
+    "FSM": {
+      "differentEndpointHistories": 0,
+      "differentTrajectoryHistories": 0,
+      "differentTimingRobustnessHistories": 0
+    }
+  },
+  "diagnosticSummaries": [
+    {
+      "condition": "S0",
+      "key": "B/config",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/program",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/snapshot",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "B/synapse",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "D/distractor",
+      "n": 1920,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/config",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/distractor",
+      "n": 1920,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/program",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/snapshot",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "E/synapse",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "F-diagnostics/identifier-rename",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "F-diagnostics/physical-swap",
+      "n": 320,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "F-diagnostics/recovery-fresh",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "F-diagnostics/recovery-retained",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "F-diagnostics/removed-outcome",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "S0",
+      "key": "F-diagnostics/reordered",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/config",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/program",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/snapshot",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "B/synapse",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "D/distractor",
+      "n": 1920,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/config",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/distractor",
+      "n": 1920,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/program",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/snapshot",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "E/synapse",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "F-diagnostics/identifier-rename",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "F-diagnostics/physical-swap",
+      "n": 320,
+      "balancedAccuracy": 0.25,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "F-diagnostics/recovery-fresh",
+      "n": 160,
+      "balancedAccuracy": 0.75,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "F-diagnostics/recovery-retained",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "F-diagnostics/removed-outcome",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SC",
+      "key": "F-diagnostics/reordered",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/config",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/program",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/snapshot",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "B/synapse",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "D/distractor",
+      "n": 1920,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/config",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/distractor",
+      "n": 1920,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/program",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/snapshot",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "E/synapse",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "F-diagnostics/identifier-rename",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "F-diagnostics/physical-swap",
+      "n": 320,
+      "balancedAccuracy": 0.25,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "F-diagnostics/recovery-fresh",
+      "n": 160,
+      "balancedAccuracy": 0.75,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "F-diagnostics/recovery-retained",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "F-diagnostics/removed-outcome",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SSC",
+      "key": "F-diagnostics/reordered",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/config",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/program",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/snapshot",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "B/synapse",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "D/distractor",
+      "n": 1920,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/config",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/distractor",
+      "n": 1920,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/program",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/snapshot",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "E/synapse",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "F-diagnostics/identifier-rename",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "F-diagnostics/physical-swap",
+      "n": 320,
+      "balancedAccuracy": 0.25,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "F-diagnostics/recovery-fresh",
+      "n": 160,
+      "balancedAccuracy": 0.75,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "F-diagnostics/recovery-retained",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "F-diagnostics/removed-outcome",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "DATA",
+      "key": "F-diagnostics/reordered",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/config",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/program",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/snapshot",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "B/synapse",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "D/distractor",
+      "n": 1920,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/config",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/distractor",
+      "n": 1920,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/program",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/snapshot",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "E/synapse",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "F-diagnostics/identifier-rename",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "F-diagnostics/physical-swap",
+      "n": 320,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "F-diagnostics/recovery-fresh",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "F-diagnostics/recovery-retained",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "F-diagnostics/removed-outcome",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "SHUFFLED",
+      "key": "F-diagnostics/reordered",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/config",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/program",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/snapshot",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "B/synapse",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "D/distractor",
+      "n": 1920,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/config",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/cut-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/cut-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/cut-output",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/distractor",
+      "n": 1920,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/missing-context",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/missing-cue",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/program",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/remove-owner",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/snapshot",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "E/synapse",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "F-diagnostics/identifier-rename",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "F-diagnostics/physical-swap",
+      "n": 320,
+      "balancedAccuracy": 0.25,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "F-diagnostics/recovery-fresh",
+      "n": 160,
+      "balancedAccuracy": 0.75,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "F-diagnostics/recovery-retained",
+      "n": 160,
+      "balancedAccuracy": 1,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "F-diagnostics/removed-outcome",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    },
+    {
+      "condition": "FSM",
+      "key": "F-diagnostics/reordered",
+      "n": 160,
+      "balancedAccuracy": 0.5,
+      "late": 0,
+      "invalid": 0
+    }
+  ]
+}

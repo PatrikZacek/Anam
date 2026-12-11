@@ -1,0 +1,17 @@
+# Windows process accounting
+
+Run from the directory containing `l2l`. The monitor uses Python 3.12 for Windows and its standard library. It accepts an executable and individual arguments after `--`. Each call needs a fresh report name. Standard output and standard error are streamed into separate sibling files. The working directory and environment pass through to the worker.
+
+```powershell
+$py = 'C:\Users\Patri\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+& $py -B l2l/tools/meter.py --phase engineering --report l2l/engineering/watchdog/new-fixtures.json --timeout 60 -- $py -B l2l/tools/test_meter.py --output l2l/engineering/watchdog/new-fixtures
+& $py -B l2l/tools/resource_summary.py
+```
+
+Supply `--phase build` and a finite timeout when invoking `dotnet build`. Use `--disable-build-servers -m:1 -p:UseSharedCompilation=false -nodeReuse:false` to keep the build and its compiler processes within one job lifetime. The build limit is 2 GiB. Analysis and export each require their own finite timeout and have a 512 MiB limit. All other phases have a 512 MiB limit and contribute to the same six-hour CPU ledger. The phases are engineering, pilot, search, stress, main and replay. Resource success requires a zero worker exit code and an empty job at completion. The experiment runner and analysis must independently verify exact operation counts, outputs and replay.
+
+The worker starts suspended, joins a new Windows Job Object and resumes. Its descendants inherit membership. The job permits 128 simultaneous processes on one logical CPU. Closing the job kills its members. Every sampled process has a PID and kernel creation time, expressed in 100 ns FILETIME units. The monitor validates kernel membership using the live process handle before measuring it. This preserves the 008D-v3 process-generation correction and also tracks children whose parent exited between samples. It avoids expanding a tree by parent PID. The kernel tracks CPU time for exited job members. The monitor records its own CPU from process startup, includes its lifetime working-set peak and waits for surviving descendants. Unrelated processes do not enter the measured job. The 25 ms sampling period and observed maximum gap are reported. Short-lived working-set peaks can occur between observations. The process-sum limit is sampled.
+
+All runs sharing one ledger are serialized. The default ledger is beside the sources under `engineering/resource-ledger`. A start event reserves all remaining experimental CPU until a terminal record supplies the actual charge. A crash with an incomplete terminal record conservatively consumes the reservation. Failed runs, engineering work, stress attempts, primary runs and replays all consume CPU. Worker CPU combines kernel and user time across the job. The charge includes watchdog CPU, rounds up to 100 ms and adds a 100 ms finalization allowance. The monitor stops a running experiment two CPU seconds before the remaining authorization. Per-phase summaries verify report SHA-256 digests, actual CPU, charges, completion and cumulative carry. Analysis, export and compilation have separate totals.
+
+For a separate reproduction use `--ledger-dir <new-directory>` on every call, retaining the original campaign ledger. `resource_summary.py --relocate <original-root> <restored-root>` verifies reports after relocating an exact copy. Archive the ledger and all worker outputs with the results.

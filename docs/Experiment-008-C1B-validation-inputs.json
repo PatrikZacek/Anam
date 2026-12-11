@@ -1,0 +1,70 @@
+{
+  "status": "ENGINEERING_INPUTS_BEFORE_D200K_VALIDATION_NOT_C2_FREEZE",
+  "utc": "2026-11-07T06:49:20.8445214Z",
+  "inputs": [
+    {
+      "path": "src/Anam.Experiments/Experiment008C1BCase.cs",
+      "sha256": "f55258ba60d8b2e75d1931039f1597955fc526b02f49e8252303c5be9d0f26c0"
+    },
+    {
+      "path": "src/Anam.Experiments/Experiment008C1BDiagnostics.cs",
+      "sha256": "2609281e966d2d5074ee50847d2f3f090ec93ec6daa6895441cc0657c824f63a"
+    },
+    {
+      "path": "src/Anam.Experiments/Experiment008C1BTrace.cs",
+      "sha256": "0309d307799e434456de400f6cd0676845165fad4fe44529bbd68de8c99896be"
+    },
+    {
+      "path": "src/Anam.Experiments/Experiment008C1BWork.cs",
+      "sha256": "7b46d6ae23e3ea2760167aa25ac1b9102e6d866762f6b5ffd19914f058cbc367"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/DiagnosticValidation.cs",
+      "sha256": "f42651f033586825c869a8dfc4fbc9791fc10c4b76e132799c9037ae1e1e0d05"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/Program.cs",
+      "sha256": "ca1ad9c39b8dcbe6682bbb1f0bf36b65a946fc5712ee01c82795bf9a0c99e8db"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/Anam.DiagnosticBudget.Tests.csproj",
+      "sha256": "15a95b39ff3a7f5bddf8f0c04660311b3c5a67a5c762641ee2bd715b27624c95"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/bin/Debug/net10.0/Anam.Core.dll",
+      "sha256": "42b9a5eb4c04977ef3052af3c36789479baa2eb80db633c4798137197755668a"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/bin/Debug/net10.0/Anam.DiagnosticBudget.Tests.dll",
+      "sha256": "0ecd964f55194b510db8a62bd515c619ecfcf84670ff991b88f9803f55d1ef50"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/bin/Debug/net10.0/Anam.Engine.dll",
+      "sha256": "61f9c393885f2d64675081d523125d18ce60abba2bcc5b6a50837beb30aebd3a"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/bin/Debug/net10.0/Anam.Experiments.dll",
+      "sha256": "a2f490a8f693e5fa596ff6a1537a46be32a91ee00ec17b8bbe113355727b22b8"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/bin/Debug/net10.0/Anam.DiagnosticBudget.Tests.deps.json",
+      "sha256": "ae321021998af577d19097a12bb0badedcf55c241029a488966c658de06083aa"
+    },
+    {
+      "path": "tests/Anam.DiagnosticBudget.Tests/bin/Debug/net10.0/Anam.DiagnosticBudget.Tests.runtimeconfig.json",
+      "sha256": "256dda2706e1151bb95987b6b5be610bf68d64e058285b19e7e958222fc90414"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-plan.md",
+      "sha256": "f8a8c3ac0855054dd06ff5a515639812a3e81b7ee6446e09d58f54b8a44ee0d4"
+    },
+    {
+      "path": "docs/Experiment-008-C1B-diagnostic-profile.md",
+      "sha256": "d183ba48727f21a4eb8ad607520a90f8faa556a497f0ade4afdc7dd975e2b6f8"
+    },
+    {
+      "path": "scripts/run008c1b.ps1",
+      "sha256": "c0aa78faae148dfc85436bab4942902b252b1543cdfef46b82d74ad85b264d22"
+    }
+  ]
+}

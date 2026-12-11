@@ -1,0 +1,60 @@
+PASS 1000 microcontrollers start blank
+PASS Spike crosses a two-hop graph
+PASS Idle connections decay and neurons forget
+PASS Used synapses remain functional
+PASS Identical runs produce identical outputs
+PASS Runaway scripts are bounded
+All 6 tests passed.
+PASS Assembler emits valid executable bytecode
+PASS Assembler rejects invalid operands and branch labels
+PASS Verifier rejects jumps into instruction payloads
+PASS 1000-neuron reference circuit passes training and holdout
+PASS Core feedback allows retry of invalid proposals
+PASS Graph validator rejects illegal cross-links
+PASS Stage probes prevent a fake distributed function
+PASS LLM adapter correctly parses simulated real-model response
+PASS Local JSON settings preserve cloud payload and authentication
+PASS Two identical experiments produce identical reports
+All 10 Experiment 002 tests passed.
+PASS Core freeze blocks further Core programming
+PASS Verifier forbids mutation of opcodes and branch bytes
+PASS Feedback updates only a local CONST immediate
+PASS Disabled plasticity suppresses self-modification
+PASS Neuron adapts after Core freeze; both ablations fail
+PASS Duplicate 003 runs are byte-for-byte deterministic
+PASS Noncanonical Core stage is rejected rather than silently changed
+All 7 Experiment 003A tests passed.
+PASS Finite-search fixture generalizes across unseen coefficients
+PASS No-plasticity and no-feedback controls cannot adapt
+PASS Learning policy cannot POKE executable opcode
+PASS Only one coefficient may be mutated
+PASS Core never retries after sealed-evaluation failure
+PASS Invalid development candidate receives feedback and retry
+PASS Reference experiment is exactly deterministic
+PASS Real-provider JSON response parser works without network
+All 8 Experiment 003B tests passed.
+PASS 004A hardware fixtures
+PASS RAM-built instruction sequence commits for the next activation
+PASS Candidate scratch execution cannot alter live RAM, graph or programs
+PASS Candidate branch into operand is rejected atomically
+PASS Candidate out-of-range PATCH faults without changing code
+PASS Candidate trial is isolated and charged
+PASS Recruitment is bounded and cannot overwrite occupied neurons
+PASS Neuron-issued link create, weaken, remove is traced
+PASS Frozen graph suppresses explicit and implicit plasticity
+PASS Saved bytecode can be restored without Core
+PASS Cancellation preserves queued events
+PASS Queue and audit memory budgets stop safely
+PASS 004A execution traces are deterministic
+All 13 Experiment 004 tests passed.
+PASS Frozen teacher rejects before process launch
+PASS Teacher protocol, ISA, size and family constraints reject malformed lessons
+PASS All five controls share sealed tasks and preserve attribution; inert lesson fails
+PASS Cancelled curriculum returns a bounded diagnostic report
+All 4 Experiment 004 teacher/controller tests passed.
+PASS Experiment 005: public distributed construction, controls, causal ablations, determinism, boundaries, cancellation, permission separation and ISA representability
+PASS Experiment 006A: 28 scenarios, exact replay, correlation rollover refusal, resynchronization, malformed inputs, queue/event caps and legacy zero suppression
+PASS Experiment 006B: VM proposals, atomic code+links, stale/conflicting commits, isolation, replay divergence guard, malformed code, nested trials, permissions and all resource caps
+PASS Experiment 006C mechanics: generic VM byte construction, multiple structures, exact independent baseline vocabulary/order, frozen Core, disjoint public evaluation and replay
+PASS Experiment 006D: canonical grammar, full Weyl period, 256/256 unique VM traversal, diversity 250/250, resume, host separation, expressibility and versioned caps
+PASS Experiment 006E: bounded observations, label isolation, two-entry semantic memory, VM recombination provenance, rollback and exact replay

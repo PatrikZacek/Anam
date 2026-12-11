@@ -1,0 +1,61 @@
+{
+  "panel": "selected-engineering",
+  "histories": [
+    {
+      "id": "sel-eng-001",
+      "seed": "4d6555d66e69d25aacc4fb91ef7605f61abfa35e4fe07aa1a68cef336a5bc80d",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "sel-eng-002",
+      "seed": "91346524799593fe1a1f356c8495e8c205fd9ca7ce8f119a1886e492ce20e077",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "sel-eng-003",
+      "seed": "e3d95f10cf251edafd2fbbd1e134dd86316d320c38e3b1e8eb5c72cfbc5bcafa",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "sel-eng-004",
+      "seed": "39eff42babd2ae78ad46de88908cb0dfa8109de55ee7033fb1c9906a7f095bdf",
+      "axis": 1,
+      "mismatch": false
+    }
+  ],
+  "configurations": [
+    {
+      "id": "adapt4",
+      "mode": "adaptive",
+      "bound": 4,
+      "branches": [
+        {
+          "id": "A",
+          "retainRegulator": true
+        },
+        {
+          "id": "B",
+          "retainRegulator": false
+        }
+      ]
+    },
+    {
+      "id": "pooled",
+      "mode": "symmetric",
+      "bound": 12,
+      "branches": [
+        {
+          "id": "C",
+          "retainRegulator": true
+        }
+      ]
+    }
+  ],
+  "instructionCap": 2000000,
+  "deliveryCap": 8192,
+  "traceCap": 320000,
+  "vmAuditCap": 160000
+}

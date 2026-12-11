@@ -1,0 +1,7 @@
+{
+  "hmac": "sha256",
+  "key": "7956b3ffa0f2f757e515e200219d72e6f9f1679853d1d40b50db3651d86a3e27",
+  "domain": "confirm-v1",
+  "input": "UTF-8 history ID, key encoded as UTF-8 hexadecimal text",
+  "purpose": "independent prospective panel"
+}

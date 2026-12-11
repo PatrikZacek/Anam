@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "samplePeriodMs": 25,
+  "maximumObservedGapMs": 70.5078,
+  "samples": 298,
+  "processPeakSampledBytes": {
+    "10604:node": 68665344,
+    "25784:pwsh": 118792192
+  },
+  "sumPeakSampledBytes": 187404288,
+  "conservativeSumWithWatchdogLifetimePeakBytes": 187514880,
+  "watchdogLifetimePeakBytes": 118849536,
+  "seconds": 13.9400551,
+  "limitMiB": 512,
+  "trackChildren": false,
+  "file": "node",
+  "arguments": [
+    "sync008b.cjs"
+  ],
+  "error": null,
+  "CLR": {
+    "DOTNET_GCHeapHardLimit": null,
+    "DOTNET_gcServer": null,
+    "DOTNET_GCConserveMemory": null
+  },
+  "limitation": "Conservative sampled working-set sum; not an OS-enforced hard allocation cap."
+}

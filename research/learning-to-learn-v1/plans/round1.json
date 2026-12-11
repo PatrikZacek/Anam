@@ -1,0 +1,356 @@
+{
+  "panel": "development-round1",
+  "histories": [
+    {
+      "id": "r1-matched-001",
+      "seed": "a847aaa9701be91b0b440d4a12e1ab8b4f448ee77c4960d1a731b51c860ca371",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-002",
+      "seed": "e3c1bac9b33c71499ec13ddf16930a5108f16423aecaed01d154d90b57c903e1",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-003",
+      "seed": "c6f1cf057be8157be8863a1d256181836c7a56cd1f8afce43bab3a2469a8c33a",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-004",
+      "seed": "1fc0ccf981b5e670257d18295cd28ae86215bcb2076eeb5ed77c4a4c1daab316",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-005",
+      "seed": "5542ff736f81f1000948b4d0151969adb20597889a37491f47b3aa71ef69f455",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-006",
+      "seed": "06c7e9ee936b77e5d8ded20fc6ae6c5c0e44f7b3a376632f837f970af5179161",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-007",
+      "seed": "fd5f22ec033f794abae72fc47a7aaba3cfd75b9d03ecadead7d54b56caf0dfaa",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-008",
+      "seed": "990b577ee5b9ddb1aaa1374d7a28123d3a05246a8392118b5815a6a59aa7f711",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-009",
+      "seed": "5297a3c905f012cd73e0a9cd8e48fea8ae7e15ac55cf22ebebf7071991a0deaf",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-010",
+      "seed": "9b5d3ce91474637ade48dbdb21305164612428f79016cf8be090c9ced6fb5967",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-011",
+      "seed": "c5787683d1513e4ec5b4890b542fcd488b873a227d19b3ffc4f5a5302fb6bcc1",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-012",
+      "seed": "b3e4db8fba5456c80b04e8276695631da3bbb15d83d6f6e256e0976893e98f16",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-013",
+      "seed": "fe1e2270bdf10b42d377fdbcfd70b447e7293f2ed5f35877a116de75d23c7d2d",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-014",
+      "seed": "bcc964647d4b5df18307e83d2b7931b26ff9f3ce4f911cf2d47d314c85d90501",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-015",
+      "seed": "a464c6d6f82fa1ff43bb8fa015a392c92e91656f076d512cbd51f8db8a8d3059",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-016",
+      "seed": "e609b57660923b81d539dcfcfdea6bd5e1895b0964289d569c75ad7a339aafe6",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-017",
+      "seed": "1cbc0720bbc3deb0b7de118c6ef2f41f02d2f70b23f3b82fa061d5b4f8480a1c",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-018",
+      "seed": "dac47f7e1fcc960f32a85307750603542e4b80130a6a98ae46b95b16f211006c",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-019",
+      "seed": "c60cc9d2b77e5670d3b654cfb5b579f45373d63408db621563bf170c02eea8af",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-020",
+      "seed": "0a3b1ca037d6ed33d96eb00822f939550b4ece26b6b08487020d36782438fd75",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-021",
+      "seed": "df26651caa75c643b582c43f13dfa3e70cda75347ec88086dff82e2a00b49b22",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-022",
+      "seed": "28449b48cecec618b43e0ba6467e0a4e14625b1209dc16e8a0ebbb64ea33daa2",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-023",
+      "seed": "cd283b0aaf77a4c2ec6dcbbc9a083196d3b4d2c296d113a0f291caa96674246b",
+      "axis": 0,
+      "mismatch": false
+    },
+    {
+      "id": "r1-matched-024",
+      "seed": "1b3a58b89732cf1c00cb83f924f9f8ca375293e9f4af3470c04def696696dbb3",
+      "axis": 1,
+      "mismatch": false
+    },
+    {
+      "id": "r1-mismatch-001",
+      "seed": "5aa3f789f8c26870e93248a36a7091225c560c195f738f27adc38d54af80e522",
+      "axis": 0,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-002",
+      "seed": "9534c5bcc4c33dcea26dbf699ab5df785bea9c63609aa6171785fd31a00436a3",
+      "axis": 1,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-003",
+      "seed": "ff978201abdebdb5c2a8859a109b8233658d240cb383e439cb29c677c5d1b654",
+      "axis": 0,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-004",
+      "seed": "e909919136350680d7a8a0f2043e6858b532c561f474de1c6aebc8bfc16e8f39",
+      "axis": 1,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-005",
+      "seed": "97d4fc4ea6cb2ae6679b1168a49dbf8d77e2c26fdf20262811cf25014c0f1528",
+      "axis": 0,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-006",
+      "seed": "d5a97d2167ff262e4f62948a57aea97eb0f6902c86867f75e3bf750055a6ec3c",
+      "axis": 1,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-007",
+      "seed": "823e07694f302bb037ad913b83e1745347334d8ba70b50adc438af78e43d5fd6",
+      "axis": 0,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-008",
+      "seed": "ebc5928c8aadd713fa2aa5537e240113530ed1fec4e677ea14074ddc649ad7f8",
+      "axis": 1,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-009",
+      "seed": "13f008141e07a2b9782cc2a1eb610d0900aade39853e407bc5136822582c3067",
+      "axis": 0,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-010",
+      "seed": "6b30713ebc07c4fcd097099a2f647969f25f32284adb470debe2ea87b250f588",
+      "axis": 1,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-011",
+      "seed": "2221cb9f757d6c58b211384ca32485720bb7723b702721c3d5ea8116715cf692",
+      "axis": 0,
+      "mismatch": true
+    },
+    {
+      "id": "r1-mismatch-012",
+      "seed": "5a637ad53e6b4a23eea7c4869c0ee06b074d14a1a4a452041212338fe9109288",
+      "axis": 1,
+      "mismatch": true
+    }
+  ],
+  "configurations": [
+    {
+      "id": "last",
+      "mode": "last",
+      "bound": 1,
+      "branches": [
+        {
+          "id": "last",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "historical3",
+      "mode": "accumulator",
+      "bound": 3,
+      "branches": [
+        {
+          "id": "historical3",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "axis0",
+      "mode": "axis0",
+      "bound": 12,
+      "branches": [
+        {
+          "id": "axis0",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "axis1",
+      "mode": "axis1",
+      "bound": 12,
+      "branches": [
+        {
+          "id": "axis1",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "pooled",
+      "mode": "symmetric",
+      "bound": 12,
+      "branches": [
+        {
+          "id": "pooled",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "prior0-1",
+      "mode": "fixed0",
+      "bound": 1,
+      "branches": [
+        {
+          "id": "prior0-1",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "prior1-1",
+      "mode": "fixed1",
+      "bound": 1,
+      "branches": [
+        {
+          "id": "prior1-1",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "prior0-4",
+      "mode": "fixed0",
+      "bound": 4,
+      "branches": [
+        {
+          "id": "prior0-4",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "prior1-4",
+      "mode": "fixed1",
+      "bound": 4,
+      "branches": [
+        {
+          "id": "prior1-4",
+          "retainRegulator": true
+        }
+      ]
+    },
+    {
+      "id": "adapt1",
+      "mode": "adaptive",
+      "bound": 1,
+      "branches": [
+        {
+          "id": "adapt1",
+          "retainRegulator": true
+        },
+        {
+          "id": "adapt1-reset",
+          "retainRegulator": false
+        }
+      ]
+    },
+    {
+      "id": "adapt4",
+      "mode": "adaptive",
+      "bound": 4,
+      "branches": [
+        {
+          "id": "adapt4",
+          "retainRegulator": true
+        },
+        {
+          "id": "adapt4-reset",
+          "retainRegulator": false
+        }
+      ]
+    }
+  ],
+  "instructionCap": 2000000,
+  "deliveryCap": 8192,
+  "traceCap": 320000,
+  "vmAuditCap": 160000
+}

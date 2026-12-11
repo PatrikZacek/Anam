@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const root=path.resolve(__dirname,'..'),hash=b=>crypto.createHash('sha256').update(b).digest('hex').toUpperCase();
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).filter(e=>!['bin','obj','.git'].includes(e.name)).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const seeds=domain=>Array.from({length:domain==='confirmatory'?12:3},(_,i)=>{const input=`ANAM-007E-v1/${domain}/${i}`,digest=crypto.createHash('sha256').update(input,'ascii').digest();return{Index:i,Input:input,Sha256:digest.toString('hex').toUpperCase(),Seed:digest.readUInt16LE(0)}});
+const pairs=[];for(const a of [3,5,7,10,11,12,13])for(const b of [3,5,7,10,11,12,13])if(a!==b)pairs.push({First:a,Second:b,SelectionSha256:hash(`ANAM-007E-v1/sealed-target/${a}/${b}`)});
+pairs.sort((a,b)=>a.SelectionSha256.localeCompare(b.SelectionSha256));
+const file=path.join(root,'docs/Experiment-007-E-freeze.json');if(fs.existsSync(file))throw Error('Already frozen');
+let feasibility=fs.readFileSync(path.join(root,'docs/Experiment-007-E-feasibility.md'),'utf8').replace('10,942,526,588,?',(3307949n**2n).toLocaleString('en-US'));fs.writeFileSync(path.join(root,'docs/Experiment-007-E-feasibility.md'),feasibility);
+const sources=[...walk(path.join(root,'src')),...walk(path.join(root,'tests'))].filter(p=>/\.(cs|csproj)$/.test(p)).concat(['docs/Experiment-007-E-preregistration.md','scripts/run-experiment007e.cjs'].map(p=>path.join(root,p)));
+fs.writeFileSync(file,JSON.stringify({Version:1,Domain:'ANAM-007E-v1',FrozenDate:'2026-11-06',Stage:'FROZEN_BEFORE_CONFIRMATORY',PublicSeeds:seeds('confirmatory'),SealedSeeds:seeds('sealed'),SealedTargets:pairs.slice(0,4),CandidateLimit:256,MemoryLimitBytes:512*1024*1024,CaseTimeoutSeconds:45,BatchTimeoutSeconds:180,CanonicalCells:149,ProgramsPerEndpoint:3307949,JointPairs:String(3307949n**2n),Sources:sources.map(p=>({Path:path.relative(root,p).replaceAll('\\','/'),Sha256:hash(fs.readFileSync(p))}))},null,2));
+console.log('Frozen seeds:',seeds('confirmatory').map(s=>s.Seed).join(', '));

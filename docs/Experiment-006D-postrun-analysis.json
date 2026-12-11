@@ -1,0 +1,195 @@
+{
+  "ExactCompressedReplay": true,
+  "TraceBytes": 3621748,
+  "Cases": [
+    {
+      "Seed": 6006,
+      "Strategy": "original",
+      "CellsHex": "030102000202010003000100",
+      "CandidateStreamSha256": "dd2dfd3862f1deadd8429cbaef3052419db88684199f04602cc0d804d8cad124",
+      "Commits": [
+        [
+          1,
+          1,
+          "539C859C0758729AA3E6EBE88799347546CABBD4E48F45E9CCB03F12ABD94203"
+        ],
+        [
+          20,
+          3,
+          "03CC53508AFBFCC365BBAD25D12D68FD50221CBB07165AEE5B544A5982A27C8E"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 16
+      }
+    },
+    {
+      "Seed": 6006,
+      "Strategy": "systematic",
+      "CellsHex": "060003030603030102020100",
+      "CandidateStreamSha256": "cf214745a507248f3a6a669b528767ecadfb0ba8a6103b134fbc02c3a5b5d8da",
+      "Commits": [
+        [
+          1,
+          1,
+          "7FA00D1729A05828AF9ACAD43E23BAE4BC43275AD9497FC86FA6472071A54E37"
+        ],
+        [
+          19,
+          3,
+          "5CBE302447865C00B52F1EB61F0ABDDEF02A113C5605A1D67C0EDAA4A285E741"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 38
+      }
+    },
+    {
+      "Seed": 6006,
+      "Strategy": "diversity",
+      "CellsHex": "000000000602000200000000",
+      "CandidateStreamSha256": "281d292c41e7c2411c0cb408d0e950bf2ed71f75c4de6cd55d017c971ce29739",
+      "Commits": [
+        [
+          1,
+          1,
+          "D4413895C7916D192D826AC9BE1F5730A2F7282B77A2F0AC97C75F22F2C99991"
+        ],
+        [
+          2,
+          3,
+          "66CB1258B17CAE524C08DB667E78A918F901218CDFA438E55A55D5E3E8193DEF"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 31
+      }
+    },
+    {
+      "Seed": 6007,
+      "Strategy": "original",
+      "CellsHex": "040203000601030000000000",
+      "CandidateStreamSha256": "d8a5afc04cd29c00233899ebc0dfbefbbbf2054532a92522045605c65355183d",
+      "Commits": [
+        [
+          1,
+          1,
+          "87242ACAAC0CBA1B9FCFC4BBFF45D8AF4FA9F3DBB44DAA169764A3D473283E36"
+        ],
+        [
+          9,
+          3,
+          "7B4E6664DC35DE11EEDE97DF9F069C115376254E34106D1E175DB40104E88EF8"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 22
+      }
+    },
+    {
+      "Seed": 6007,
+      "Strategy": "systematic",
+      "CellsHex": "060100000603030102020100",
+      "CandidateStreamSha256": "21dfba018b545a0cf4575775fa5e9d25457c23dc20f08ce5c11f5742d5001928",
+      "Commits": [
+        [
+          1,
+          1,
+          "6BCDB0C07AEB6EC842E020F7BC065F969FAC38067CDE9399176A9DA45047D43A"
+        ],
+        [
+          19,
+          3,
+          "294C6CD426A9EEBE099DDE331360861E266EF21A226941AB8A63F4391BDEC2C0"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 40
+      }
+    },
+    {
+      "Seed": 6007,
+      "Strategy": "diversity",
+      "CellsHex": "000000000602000200000000",
+      "CandidateStreamSha256": "06f30d63a413b9a3e21e39fdfe0fe489809c1a64501f2ac0fe06e9ead0541909",
+      "Commits": [
+        [
+          1,
+          1,
+          "D4413895C7916D192D826AC9BE1F5730A2F7282B77A2F0AC97C75F22F2C99991"
+        ],
+        [
+          2,
+          3,
+          "66CB1258B17CAE524C08DB667E78A918F901218CDFA438E55A55D5E3E8193DEF"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 31
+      }
+    },
+    {
+      "Seed": 6008,
+      "Strategy": "original",
+      "CellsHex": "087600000302030004020000",
+      "CandidateStreamSha256": "4c1a8f8ac7ca9731518ab8f96aa01e7dae318cebc104cfabef967ad7074d4cb5",
+      "Commits": [
+        [
+          1,
+          1,
+          "E41ECF9C44A21655177D95684E63D6ED5E3ADC52D3E878A6C7346BF379D7495C"
+        ],
+        [
+          2,
+          3,
+          "226FC8DF52616CA650B85C260E43EDB831E3386719673CA1362F65CD3340267E"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 20
+      }
+    },
+    {
+      "Seed": 6008,
+      "Strategy": "systematic",
+      "CellsHex": "060100010603030102020100",
+      "CandidateStreamSha256": "1c103e4f640d063601001804c73344303016362ed75427ecf3bb1b39b4d84bcc",
+      "Commits": [
+        [
+          1,
+          1,
+          "7CD00CAC7990FF3523371C1139B41E06C446A5E3401A56F72371DA57BD58316F"
+        ],
+        [
+          19,
+          3,
+          "747005872C162B3E520A4D5398A2D9E1DCF4831F0E22DE53A152B1FDBBE8D877"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 40
+      }
+    },
+    {
+      "Seed": 6008,
+      "Strategy": "diversity",
+      "CellsHex": "000000000602000200000000",
+      "CandidateStreamSha256": "61c7d3f65db3ae892cca1299478c10f677641cc9ac50903d37fc9820ea49b1d2",
+      "Commits": [
+        [
+          1,
+          1,
+          "D4413895C7916D192D826AC9BE1F5730A2F7282B77A2F0AC97C75F22F2C99991"
+        ],
+        [
+          2,
+          3,
+          "66CB1258B17CAE524C08DB667E78A918F901218CDFA438E55A55D5E3E8193DEF"
+        ]
+      ],
+      "Failures": {
+        "Candidate VM fault or unfinished queue.": 31
+      }
+    }
+  ]
+}

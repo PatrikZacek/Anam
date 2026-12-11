@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The frozen study program is referenced unchanged; the demo only runs it and reads its output. -->
+    <ProjectReference Include="../../research/learning-to-learn-v1/src/Anam.L2L/Anam.L2L.csproj" />
+  </ItemGroup>
+</Project>

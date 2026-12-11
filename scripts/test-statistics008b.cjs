@@ -1,0 +1,3 @@
+const assert=require('assert/strict');const {mean,metrics,interval}=require('./statistics008b.cjs');
+const rows=[...Array(2).fill({Expected:true,Predicted:true}),{Expected:true,Predicted:false},...Array(3).fill({Expected:false,Predicted:false}),{Expected:false,Predicted:true}];
+const m=metrics(rows);assert.equal(m.tp,2);assert.equal(m.fn,1);assert.equal(m.tn,3);assert.equal(m.fp,1);assert.ok(Math.abs(m.ba-17/24)<1e-12);assert.equal(m.fpr,.25);assert.equal(metrics([]).ba,null);assert.equal(mean([0,1]),.5);assert.deepEqual(interval(Array(40).fill(.5)),[.5,.5]);const symmetric=interval(Array.from({length:40},(_,i)=>i%2?1:-1));assert.ok(symmetric[0]<0&&symmetric[1]>0);console.log('Confusion matrix, balanced accuracy, empty cells and bootstrap tests PASS.');

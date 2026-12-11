@@ -1,0 +1,1 @@
+{"verified":true,"panel":"ANAM-L2L-01-confirmation-v1","planSha256":"58eba13af095bfcf855ee7db112d50fa688ee6198763197b1909c0b18a1db332","uniqueHistories":96,"historyReads":96,"replayPayloadsMatched":5,"scansWork":{"auditRecords":1987415,"instructions":1710359,"deliveries":55296,"transmissions":18432,"predictions":18432,"observations":18432,"clones":1728}}

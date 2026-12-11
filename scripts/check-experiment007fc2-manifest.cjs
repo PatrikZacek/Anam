@@ -1,0 +1,2 @@
+const fs=require('fs'),path=require('path');const {root,verify,history}=require('./verify-experiment007fc2.cjs');
+const m=JSON.parse(fs.readFileSync(path.join(root,'docs/Experiment-007-F-C2-manifest.json')));for(const name of ['Artifacts','Sources','Binaries','Preserved','EngineeringEvidence','ReportingSources','CaseTraces'])verify(m[name]);console.log('PASS all C2 artifacts, frozen sources, engineering evidence and all four traces per case; historical entries '+history());

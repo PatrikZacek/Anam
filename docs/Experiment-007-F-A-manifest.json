@@ -1,0 +1,3292 @@
+{
+  "Version": "007FA-rotadd6-v1",
+  "Decision": "GENERATOR_COVERAGE_ENGINEERING_PASS",
+  "Branch": "experiment/007f-proposal-coverage",
+  "Files": [
+    {
+      "Path": "src/Anam.Experiments/Experiment007FARandomEmitter.cs",
+      "Sha256": "91180E0E8CED07D044855D5F4CFDD9E8BF8926436C1625A661EE8EC8A1C9E01A",
+      "Bytes": 4773
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007FAScaffold.cs",
+      "Sha256": "D5771FECB1E2850DB10639A75596F2AF7E421ECB7B411067F7F10781D6CA007F",
+      "Bytes": 4956
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007FANetwork.cs",
+      "Sha256": "9C6CA22589A31BA7FC21F049D6E2374BCDBF40DD1F6B42242FFD0BDF7E85435C",
+      "Bytes": 2133
+    },
+    {
+      "Path": "tools/Anam.Coverage/Program.cs",
+      "Sha256": "AD45F36D2463F5EA513F55782EE4927F8F13E5917BEE252EF76A272E03312061",
+      "Bytes": 20514
+    },
+    {
+      "Path": "tools/Anam.Coverage/Anam.Coverage.csproj",
+      "Sha256": "75A40E6FCF5243B96C4F84667473E901803067C8EB3205B4D21F4A46B4A4BD72",
+      "Bytes": 322
+    },
+    {
+      "Path": "scripts/replay-experiment007fa.cjs",
+      "Sha256": "DBDF1D6E07015B6F37D74DDB737BC1CA213F8EE4B7667F69E2A33957A0D397FE",
+      "Bytes": 1756
+    },
+    {
+      "Path": "scripts/report-experiment007fa.cjs",
+      "Sha256": "F7AA4F441F22BB188C030C415E22B5E4BFFC9657F796EB0B1F8C3AFA1B8DA3F9",
+      "Bytes": 26008
+    },
+    {
+      "Path": "docs/Experiment-007-F-A-engineering.md",
+      "Sha256": "21B6A54563E6E362EB6F5FBFE588A505BDDDE807F9B7DC04F7236EF044F0F136",
+      "Bytes": 15551
+    },
+    {
+      "Path": "docs/Experiment-007-F-A-coverage.json",
+      "Sha256": "555564C339B976F1F1C7E1E6DCB0CAD943D10CCB06F67B6B2330B828632D72D9",
+      "Bytes": 5646916
+    },
+    {
+      "Path": "docs/Experiment-007-F-A-results.json",
+      "Sha256": "F1CEFED7C047E193B7178FD0B2E99271324D05662919C9453715BC969B12190F",
+      "Bytes": 442124
+    },
+    {
+      "Path": "docs/Experiment-007-F-A-traces.json.gz",
+      "Sha256": "7FBA39D403841848A9D730BA93673AB5E03E89FF419F1D4CE5D4754C0659DB68",
+      "Bytes": 7050699
+    },
+    {
+      "Path": "docs/Experiment-007-F-A-preregistration.md",
+      "Sha256": "BC7E157F48F881364340213B1E7C90A4200520035E59C476DAC5C94585F281BB",
+      "Bytes": 1858
+    }
+  ],
+  "HistoricalManifestSha256": "1EC930CD406EFF03B35074683AC7E3D7CA4806263078549DCAC955EC8D6FFAAB",
+  "HistoricalFreezeSha256": "CDEA24CCB6B2A04FA3A16B731C2E04436C80A38FE2642717EEBB81552AF48012",
+  "PreservedVerified": [
+    {
+      "Path": "src/Anam.Cli/Anam.Cli.csproj",
+      "Sha256": "940F38E6DD98A4E2134499F8D0A6A41846F372A1CAB79A8B343393E5767F1D4E"
+    },
+    {
+      "Path": "src/Anam.Cli/CliOptions.cs",
+      "Sha256": "DE8BCB9E9F963D3FE665413AEAA77CDA34E487DA5622F492CC7F66E351C02A97"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment003BCommand.cs",
+      "Sha256": "945EA621FD6334772A0165D43B72855B236749D75905710D6FECBCB8BF02747C"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment004Command.cs",
+      "Sha256": "F91A8638E8844F6A7ED5CA52FCE3AAC3D2542E8964AD1437F9309FB5CDAD1B89"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment005Command.cs",
+      "Sha256": "72B55AB4E07FC45DC2728F261D9EE1B9096A3E41E15A2B3A0BEB45DFAD8FA441"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment006Command.cs",
+      "Sha256": "925D945A8A3E456FA38320501BA35380E77E1C80E6A1718802732AF40616079B"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment006DCommand.cs",
+      "Sha256": "C6C021673176EEFCAA1683595977A2CB6C91F3B703D54C5665341DD1AFB3A142"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment006ECommand.cs",
+      "Sha256": "352E35D555A6E1D02F159E7DF506E15399D7751293BE96C009BD5D2FDB5D6156"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment006FCommand.cs",
+      "Sha256": "447599B0AAD99347FBEEA7A86D74BD549CA1C5E3EA839777DE084F18C51F9DF1"
+    },
+    {
+      "Path": "src/Anam.Cli/Program.cs",
+      "Sha256": "41C94C987BE42079EA4D1FB9BC7B6F09708FB4E8EE4A3DFA4B7790BC09353697"
+    },
+    {
+      "Path": "src/Anam.Core/AdaptiveStageBootstrapper.cs",
+      "Sha256": "6F7CC971392C085755AECBA4F88CF4385444403E96DB27564D03E299B23E765B"
+    },
+    {
+      "Path": "src/Anam.Core/AdaptiveStageProgram.cs",
+      "Sha256": "01FEFD538AF5893B9DD045E502A4EE1E42E013EE5C827280F70B392239CCDFDC"
+    },
+    {
+      "Path": "src/Anam.Core/Anam.Core.csproj",
+      "Sha256": "05CE3CA7B4502C93B1BCC87307B264072830B43D239F0C362743E93BB6912C80"
+    },
+    {
+      "Path": "src/Anam.Core/CodexTeacher.cs",
+      "Sha256": "9CC646E5273661EB685620087AAA9F2E364A21E08A2862E6B11D89B9EC941915"
+    },
+    {
+      "Path": "src/Anam.Core/CompiledCorePlan.cs",
+      "Sha256": "348265747EABA9A838F1FE7071E6052623CB2FD299770FB0F85A4D54AFE4D8E3"
+    },
+    {
+      "Path": "src/Anam.Core/CompiledLearningPolicy.cs",
+      "Sha256": "F0D85382156BEE8081E562E64E2FF69C8001C19360FC21225D106F39B95DC01C"
+    },
+    {
+      "Path": "src/Anam.Core/CorePlan.cs",
+      "Sha256": "0FC96F978EA88AAE1821B548D7C60A5566AA014C7C1BAA904B70F705B3877744"
+    },
+    {
+      "Path": "src/Anam.Core/CorePlanCompiler.cs",
+      "Sha256": "9B76200C7F748654F5FD429E0853B649AA7EF61E0123C3D1B96A966B28E55388"
+    },
+    {
+      "Path": "src/Anam.Core/CoreRequest.cs",
+      "Sha256": "C8E23B7A9B185732C10A06DB872EC9B4BE58EDC0178A1C1379E40BBB3866E514"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BCase.cs",
+      "Sha256": "488C0B18B44509861B0284ED80E30FF5678940738AD4670D1254397F4DD66971"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BEpisode.cs",
+      "Sha256": "12ED217A9A9F9DD5E4832E369DFB949423E74C5CD251D6E5D9B0E99032B67A9D"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BReport.cs",
+      "Sha256": "DB24CB2A7C2CB800D803A1C0A9E70A2B932563173B924E6D47BC01FADC978C2B"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BRunner.cs",
+      "Sha256": "D9BB5A7B16E203CE655225DF122575C1857A9D9072FEB97C3A40F11AB0183F03"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BTask.cs",
+      "Sha256": "E63BEC835D9A31D89439BBE6E4E2B6C7F2BF2DA425B58BC47D52A867B2DB16F9"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Episode.cs",
+      "Sha256": "D4957091E130273E75C29F6AD267AE659B6142A55906CF42A421B7318DE58E28"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Outcome.cs",
+      "Sha256": "0E076AD26A438A3F9B296DAF8DA2E1D6A954FEB345B8C6FDCB86EE278B88EE57"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Report.cs",
+      "Sha256": "B8740FD2E8E4CAC543CB56D7CB1D8DC59F412B230A1E5CA6EEDBB44696352FDF"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Runner.cs",
+      "Sha256": "2A99EDDC622D3279EA174E72FB83A03DAC7F36FE6EB26D3234D0F4F833B89296"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Task.cs",
+      "Sha256": "B40375683CF79D2C7BD592EFD82E74138A386FB4B3C273F35E26370B0B6DB48D"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentAttempt.cs",
+      "Sha256": "37250BFD909176D882B309A1F81BD95A9C5066C258F91F01BE7BC1FA543B02AA"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentReport.cs",
+      "Sha256": "1797050AE229A05A857301778A607B32D90AA8A4A8A035A446E08773D5CEEF89"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentRunner.cs",
+      "Sha256": "C071033E4E978FD3F5D890F5C4DD867E85B3A687C25975E043A4D0187E9AD229"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentTask.cs",
+      "Sha256": "31482A4A624D40CC1251FE873F168112A71D5F44475E0F44731CE47636E6F101"
+    },
+    {
+      "Path": "src/Anam.Core/ICoreProgrammer.cs",
+      "Sha256": "0BE4A3A7439E09CD95FD67FA0E97472E629EE859AE4C7A706519AD1E6B383AF3"
+    },
+    {
+      "Path": "src/Anam.Core/ILearningPolicyProgrammer.cs",
+      "Sha256": "776F8CC232D655EDFE4E9D1ABF349F2177EBED635523FF7786CAE7763E1117CB"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyAttempt.cs",
+      "Sha256": "31E62527C00EB092F14F7F816F8E34750ADE4A77B0DFBCB415700679C48E5F5E"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyCompiler.cs",
+      "Sha256": "A73C3B05CCE99B409FB4643CBF9D41C21E8A58067CF1B0F841EB6D8F32A7BE95"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyProposal.cs",
+      "Sha256": "1DE329753A6C69CA7B188FC28C60EA77F1FC2F3CC45FAAF6F8B4FAD726B16D7F"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyRequest.cs",
+      "Sha256": "53871794F4935103E6D3244084F31886301A591D4FADE8B661BDCC5119A840C2"
+    },
+    {
+      "Path": "src/Anam.Core/NeuronProgram.cs",
+      "Sha256": "D2E49EFC5EA9B1C186039776AB731B0540DE10CBD7E64B2A4219A16C91D8F730"
+    },
+    {
+      "Path": "src/Anam.Core/OpenAiCompatibleCoreProgrammer.cs",
+      "Sha256": "4F673AE3C92C6198FDDC316F9FFE50B7D64372A333954ED3A347F49218E203D6"
+    },
+    {
+      "Path": "src/Anam.Core/OpenAiCompatibleLearningPolicyProgrammer.cs",
+      "Sha256": "87B8F38A2FBF53DECCB26A660720B625E4451135AAB7D545A4C231394DAF8FA2"
+    },
+    {
+      "Path": "src/Anam.Core/ReferenceCoreProgrammer.cs",
+      "Sha256": "0C3FE21F1164DAC061347FD8142F00A0455FD70FB2D4E25F1C76AAD928378341"
+    },
+    {
+      "Path": "src/Anam.Core/ReferenceLearningPolicyProgrammer.cs",
+      "Sha256": "ECC5DADF786995AFD9AAC146261D0AB855A39EF5E4E38415D149C7F0169D3EDB"
+    },
+    {
+      "Path": "src/Anam.Core/SynapseProposal.cs",
+      "Sha256": "CEF3CA1ACC5F3B3FBA4B1A7DE3EE193CAABB99247D2738BA856008655951C646"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherDemonstration.cs",
+      "Sha256": "916813E9DFDD60AACEE5891206D6C2D5A1BB13C0D591111DAC4DC80CA8E6A150"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherInteraction.cs",
+      "Sha256": "959447395C2C1FE5B37793921AF95804C2F8BDF0F627AB2BB5242D662A4753B7"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherLesson.cs",
+      "Sha256": "DF32E6894E2DA5E3FCF3D212572273275EEFBA622B5B33DA55082D17C07FBF73"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherLessonValidator.cs",
+      "Sha256": "146B78576870026D5DC3CEB35229F639072B357F0F7838D5349F90B655C2125E"
+    },
+    {
+      "Path": "src/Anam.Engine/Anam.Engine.csproj",
+      "Sha256": "E69683A96BEA2F059E0846B14B349D1B7D064241DCDC6BA0B3F0330E2D9D14FA"
+    },
+    {
+      "Path": "src/Anam.Engine/BehaviorResponseV2.cs",
+      "Sha256": "CABDBFEBF0AF2FFECE595D12EDDFBDDB1B1CEB9FBC7EEB9123E66737F7A9E311"
+    },
+    {
+      "Path": "src/Anam.Engine/BytecodeAssembler.cs",
+      "Sha256": "529B7550DADE256812EB6244548F3B5EFDD71BBFBC59CAA11841D0599EDFB089"
+    },
+    {
+      "Path": "src/Anam.Engine/BytecodeVerifier.cs",
+      "Sha256": "4BD64DA40F73D88723789513A69BA16752F16338F7080FB94485AB567AE6A89D"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitAttempt.cs",
+      "Sha256": "3819F8B8D5A7677E3A55DE774A0447B48F1196DAF6F2C23B86B6B4A647746D46"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitEvaluation.cs",
+      "Sha256": "916C40663235E8D754172D524BB3FDEB195A072944022089BA21600B9FB8B45E"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitLinkEdit.cs",
+      "Sha256": "1AA157341D3835A682807B4EE20A1CC76EE93536C4C742E899F755689B203541"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitProgramEvidence.cs",
+      "Sha256": "8CEA6103ED6656869EDB78D48C9B57B2882FB2BAFC4579333D9B41D80FAC4C25"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitProgramReplacement.cs",
+      "Sha256": "05E70E30A14C1A1273FB6AFFD40A13295F8480255E5716F34BF825AD5F40658F"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitProposal.cs",
+      "Sha256": "C52CE7973E9EFA6EA2F51779AD16B1B76B0E9A9B4882EDFD8426F02152306FCF"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitPublicationSnapshot.cs",
+      "Sha256": "423E582F8C30409BF9D0546FABF4CECB0641C048638AC41934D3F89F7E2DBDAE"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitReplayVerifier.cs",
+      "Sha256": "C9497312726B9B800AB65C7AF3F2D46A1817DAB3DF6A310068A553F2602EAF18"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitStagingSnapshot.cs",
+      "Sha256": "3C22E1C57A8B1A20FD4D6C709AABDB432D2A03A95A64587E82244A67E5BFF560"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitStateSnapshot.cs",
+      "Sha256": "5A5091B82A75D839E6A722B9AD45E44A829D48456CD53B5A6B47935BE4A0C573"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitTrainingCase.cs",
+      "Sha256": "92214FE65A54DA83C23462EB1DB32A95F4FCD0CA9520307C5423D6C89C5260EC"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitTrainingInput.cs",
+      "Sha256": "A2B305C2322028DA32F8C3ADD8094B36C99A131D33C163A034E70554B251FE6A"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitTrialLimits.cs",
+      "Sha256": "880C03A05E247605CA3170C85DA543648F63D7BEEA2CCE294A9CD8062A611996"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitTrialOutcome.cs",
+      "Sha256": "211A6BA2C1421AE9789A791C755966D53B1AF10707B1EC45940342D75D733AA1"
+    },
+    {
+      "Path": "src/Anam.Engine/CommunicationSnapshot.cs",
+      "Sha256": "02993F247241C1773A7659F84B2761703037E18C9AE92DC03575A9CA8298C979"
+    },
+    {
+      "Path": "src/Anam.Engine/CorePort.cs",
+      "Sha256": "89696C4CECC55FDA96954484E33C223867909CBA917D0A76902AE9B6020E8464"
+    },
+    {
+      "Path": "src/Anam.Engine/CorrelationReceiver.cs",
+      "Sha256": "597F6A307BAAF27EE4B06D4B2EA786DE782AE0B2A8CE85AD4DAB5DD503513E89"
+    },
+    {
+      "Path": "src/Anam.Engine/CorrelationReceiverContract.cs",
+      "Sha256": "62A290815036E0724BA4DA1717DFB749C8ED3C1BE566667B9CADDFF0DD0F741F"
+    },
+    {
+      "Path": "src/Anam.Engine/CorrelationReceiverSnapshot.cs",
+      "Sha256": "CAC62EF157386CD6D126BF3C215C5E9E24045F2B9DB01D05C4D66C903C3E01F8"
+    },
+    {
+      "Path": "src/Anam.Engine/CorrelationSlotSnapshot.cs",
+      "Sha256": "17C135AD58BFE070DCBECC9BA64C99A2791AB1E035BBDA216903118DCCBD3A34"
+    },
+    {
+      "Path": "src/Anam.Engine/EventStateSnapshot.cs",
+      "Sha256": "2F4356AFE457BE31104BB40FB8A370D99B23E5675A0209E03A282ACD458F95EB"
+    },
+    {
+      "Path": "src/Anam.Engine/ExecutionResult.cs",
+      "Sha256": "1AB523C0E8F56C5C3E4BC5FA464DC10B9FEC1868354CCC8704C6F1F3A4B95EF5"
+    },
+    {
+      "Path": "src/Anam.Engine/JointCircuitTrainingCase.cs",
+      "Sha256": "F01304F60612F5BC6D7EA8EA6B1509638B1C2CFDEA5BE76A9CDD662B56FCC25E"
+    },
+    {
+      "Path": "src/Anam.Engine/JointOutputEvaluator.cs",
+      "Sha256": "B74C61E0B517C0ED6F1E1BBC8602D67CAE1059FDE18137282964C938138ED26C"
+    },
+    {
+      "Path": "src/Anam.Engine/LocalHardware.cs",
+      "Sha256": "E84C805E25FDC28AA326215638A0D1BB348A0BD0925C5068BF1DDAC90FB8C5F9"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineAuditEntry.cs",
+      "Sha256": "FB7E920FB8BFF4D82EC2F46A1F4A85D28011734852AC3F1B31DC2202577635AE"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineCheckpoint.cs",
+      "Sha256": "C88294ED4138BA71D54E867BFD02CC203A2EDC696FAEC2BE91F04D46352A82FA"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineSnapshot.cs",
+      "Sha256": "F1462B4792241B1D48BF1C3C3646B3346D1EE1E4CB1EE8A877234DA47F1CBD37"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineStatistics.cs",
+      "Sha256": "A8E96A5383853061FB122B3036261C6FAA5FFE68077212DD6E3522825AC95CA0"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralEnvironmentPort.cs",
+      "Sha256": "3329E4C6286A49771213E1A7DDFA6C13EDAD84D5ADC330D69AB16F84E730909A"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.BehaviorResponse.cs",
+      "Sha256": "BE4AB2AB4822CDD9CFB6E9D5AF448F6CD9831319D6A4A89FCAD61718AA81D0CA"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.CircuitProposals.cs",
+      "Sha256": "477E4D90758C687CAFADC8FABF8A2A760CDE03E2C4C89BAAF25FE853EC14B674"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.CircuitState.cs",
+      "Sha256": "EE34F53C968F67E9678AA62498EC90E9B39965A1A720CDFD8160C2221975B9A5"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.CircuitTrials.cs",
+      "Sha256": "64FF722EBB7AB15E69C550FDC10F32FD3CD2979EBF147F5CC7C7A1F912730B5E"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.cs",
+      "Sha256": "BB30E271373CF2B399F1B168F89C08A1EAE5BC805EEBB6026668636098E768BD"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.MultiProgram.cs",
+      "Sha256": "2CDCCBA2239D3F63D14AF8562ACA892F311A97369A6FB3633E4FE2BCA153AE16"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.OutputObservation.cs",
+      "Sha256": "8509F9659A0F6EA62E3874B72409F2905FCFF767D52F1ED33B78491CDB9BC4A0"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.ProtocolV2.cs",
+      "Sha256": "39E49C6A88E21B5EAD338A91DDF16EA7410664847E6908A0D44DC782C9338F79"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.ProtocolV3.cs",
+      "Sha256": "D37FD5D7059F8BE964922EF7F05A51ECFDAA64C83E37615430C8DF7A95A26783"
+    },
+    {
+      "Path": "src/Anam.Engine/Neuron.cs",
+      "Sha256": "11497E3DA900BF83606529E3FCCF2DBEE8FAC84DD0529E59915ACEB98A24E58C"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuronStateSnapshot.cs",
+      "Sha256": "25BBBF26BFE7FBFD0A8E1741A64B79B8F01F7168540C65BBA4996E561A94FF48"
+    },
+    {
+      "Path": "src/Anam.Engine/OpCode.cs",
+      "Sha256": "01C363155BA1CAF14E038CDBFC9328A345ABA3CE267740EF1E76326FB7C02509"
+    },
+    {
+      "Path": "src/Anam.Engine/OutputObservation.cs",
+      "Sha256": "A3C08443612CDF85FDB142C5DE2730FCA28B8FAA94C5A1D6D9A2751E22A752EA"
+    },
+    {
+      "Path": "src/Anam.Engine/OutputObservationContract.cs",
+      "Sha256": "39AA1B2CF91C0A7C7E66115A463E335C44FED4F73A327A8E33D8CE2A49E5CDDE"
+    },
+    {
+      "Path": "src/Anam.Engine/ProtocolSnapshotV2.cs",
+      "Sha256": "3B9D0EE0361E477A4BF4F703CF66745788E599E5F58C1944862DA2D0A40C17AE"
+    },
+    {
+      "Path": "src/Anam.Engine/SimulationOptions.cs",
+      "Sha256": "93641BBE821324CA0419BD845F307C5B398F5DE8841BB3E91E51E2C3F42C35D6"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeEnvelopeV2.cs",
+      "Sha256": "1C4BB11C019C7AC2985DC82A36C894A21F758340A4C1ED917326E07066DF3E6F"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeEvent.cs",
+      "Sha256": "C45F6FCE6F91FC6A5E184AEBE2828FE69D4D352E662628D1F3C4D04E9912B146"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeInboxSnapshotV2.cs",
+      "Sha256": "109C0B084F67B79A3D0CDBEB8030E451F498C39DE309A6B58B8EB5E4AA43485A"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeInboxV2.cs",
+      "Sha256": "2DC133EBA4F0D3D42D4BF2CB9B2B4C4ED51A83A286D937330D4BD3BB26AC6324"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeKind.cs",
+      "Sha256": "D79E1F6684196C7CE2E78551152FCD646581AF4854208EBF3200E5AB2082EF54"
+    },
+    {
+      "Path": "src/Anam.Engine/Synapse.cs",
+      "Sha256": "153CD7001C9C88921BD473F1BCDDF1EFC17F1C4310136C1B28568CDBCFC7BAA6"
+    },
+    {
+      "Path": "src/Anam.Engine/SynapseStateSnapshot.cs",
+      "Sha256": "076DA944A60FABB1E9371D4D044D6EFA5970D6B9FE675A0D8109571B93C850D1"
+    },
+    {
+      "Path": "src/Anam.Engine/SynapticFabric.cs",
+      "Sha256": "5E201B3E861D1E4320388C10E6D8305A0520728630B74CC180A03ED5C7665B54"
+    },
+    {
+      "Path": "src/Anam.Engine/VirtualMachine.cs",
+      "Sha256": "F44CD122FA62E5F92541FB9E8EF851ACB62BAE2AD941A9108F487034ED2BFB1A"
+    },
+    {
+      "Path": "src/Anam.Experiments/Anam.Experiments.csproj",
+      "Sha256": "F0228D7FC21D050519286A1ED358B63C3938AB8C9E5A0A85243B4B1EC697580D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004ACase.cs",
+      "Sha256": "79B1EC7C57505542BEED76497950C53622A8C5D3F96E96D1553182A230374B04"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004AReport.cs",
+      "Sha256": "B192CCF2029D7B3735B2B6A90DFA5C767EA0FEAF46D364781F6E7C5CF3A85DA0"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004ARunner.cs",
+      "Sha256": "AA5CC013F220E6AFBA9763EB3C52BF524B2A90E4C7F379958B8E016C344F06C8"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004BReport.cs",
+      "Sha256": "2063EFA1C7D6FDF6344E8D1FF75AC3D05C53AA70C40ABE8051DF9A1E793A2319"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004BRunner.cs",
+      "Sha256": "A3EB3C501A06629B6852E223AAAAC191C3832269B401ABCBD872B749715759AF"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004Episode.cs",
+      "Sha256": "AC9C5E0C1AAAB8240E69A3BB0A69DFC513B3AC65ED2D41C4C1308E71AC7A5DEB"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004Limits.cs",
+      "Sha256": "96C4D624DED193FCB9B52A87B17BF75E44C987937B0195A6B55885A39654ECC3"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004TaskResult.cs",
+      "Sha256": "B5C30B2E152C42200581FFFD03F64CAE022349E753C8FC5E2F9DCA378B78B898"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Analysis.cs",
+      "Sha256": "5BD93F1DA19939E8FB17BC8DB25A181F82F5A842B1C5607D3437FBC6DE966BC1"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Case.cs",
+      "Sha256": "48384375009363F192FC6EB9FA72BED74F017E57DDD64CD99A76CADEB802B890"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Curriculum.cs",
+      "Sha256": "BF93393D4E714151D94BA46AB2A4DA1738068C343D1134DC810A7E6FFB96E809"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Episode.cs",
+      "Sha256": "76EF49A32C14BF850435EFB8F50A65E1DE14FEFA986672BF486C1B3217C8515C"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Problem.cs",
+      "Sha256": "6CB2CAC42BCFF6334F84BE66533B539EB32959648D88BFF0C45D9E04621A98C6"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Report.cs",
+      "Sha256": "57980546CEA61A89B343DB4CEAAE2AE421D58BA59FC93239E8D337B355AEA382"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Run.cs",
+      "Sha256": "2FEFA3F4791C29CB5CB7161F80AB42D9C1DC8CA4BBFF8F1023DED48CA754E4CE"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Runner.cs",
+      "Sha256": "CBD0BCE91B902AB453C687F1DD1C3FB5944D9AE3BB112F6B3287F20B1F1CF84F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Scaffold.cs",
+      "Sha256": "DE55E1961BED2A5FAE33275AE1CEBB004F9F0E6CCC1A373E4260FC7E5E694CD5"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006BaselineCandidate.cs",
+      "Sha256": "04F84EB9058DB9E90B026426A1F23ECE625AE88C9E683A6CEC008613D91976F5"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006BaselineResult.cs",
+      "Sha256": "05396861F8275F1530C74B06BCE6384FB902B016790C769DA33EEE7FCCD3D3B2"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006BCase.cs",
+      "Sha256": "70868E4F97EFC912ECA8C558ED993FFC433F2469A3AFB289ABEC19F1261F1645"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006BRunner.cs",
+      "Sha256": "C60327F5D379DF9CFC43B7FF96EEC83CDE358BF63C7E9ED2EC3E35C5BC123CB5"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006Case.cs",
+      "Sha256": "FB1D6A5F38A51C07DB2265FA666ED8E82A9FE1989FB200FA21D5D386961D696D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006CircuitFixture.cs",
+      "Sha256": "587028773A0063C9150ED1D19A37FE367D4DAD287965F0CA4654B229EAD1934F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DBaselineSummary.cs",
+      "Sha256": "F09E3516A6F754C624EE8DD88D830A70F645DF40C38A319C8CE6D2CFACE4E44B"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DBaselineTrace.cs",
+      "Sha256": "CC01534BDDB0CAFA4501420D01943DDBE3EA2843FBEC7CBD1F33ACF3D30835FD"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DBaselineTrial.cs",
+      "Sha256": "22D6EABF7DDE95A67B921C9DBEE9C4FA66B05F72E537D57E2AA59B9616F18C11"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DCaseRunner.cs",
+      "Sha256": "41BA712857A0DD74C1C80B2CFCD22AC25F2D0CD79AEFA7F06091F36822C6706C"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DCaseSummary.cs",
+      "Sha256": "57F57DCEFA1EBDEDA9E3E2E2F79D8B23A571ADA110FEE9D04E47B75148D49984"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DCaseTrace.cs",
+      "Sha256": "FFC113B2AC2365D91E4FD3BC11C74C5095A40661975B21DC609E1BC84E88102F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DConventionalSearch.cs",
+      "Sha256": "F2E05F2EA5CC7C2179352CD53CBB04D6DD64A99EAD65345158B3CFFE6B70A0D8"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DEpisode.cs",
+      "Sha256": "067186AC4074A19F27B34676A2075A2605BCBE99F336506D06B6DBD67BFBA065"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DEvaluation.cs",
+      "Sha256": "0D144989C9941BDF89B7D19034008453FE48EB2D3B0FCD5A5EC559C0A15C0D7A"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DGenerationProbe.cs",
+      "Sha256": "ACD8F2DDE18EB263DC1DAA4E4B8D70E462907C9BC4F4F3404A598B7248AFA3B6"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DGenerationReport.cs",
+      "Sha256": "ECF87DF563C59BA4C169234396FAA307D734307A0ED49DA85B67AAB7464D101F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DGrammar.cs",
+      "Sha256": "D612354FFF5B9522F6A207D1009AE2AC5351800131B4AD50CAA0910A9F0F9F75"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DHeldOutRow.cs",
+      "Sha256": "B8BD9CAD48569B3B3B6568B4F08307B2BF4A43591647CEF87C5FAF6A62A04B80"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DIntegrityAudit.cs",
+      "Sha256": "4831FA5CBDB32A0BF496CB658DF554A8737FA18ACB949846A2B4DCDA18EC742D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DIntegrityReport.cs",
+      "Sha256": "E4F7605AF2C272341369DBA48F0CCB3500885FBD349D699424045C95C71155BD"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DIntegrityRow.cs",
+      "Sha256": "93CC91DE9D68939CAD0714D30CF30AC0390634EBBD909786DD24A86EAC6F9DDB"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DMeasurement.cs",
+      "Sha256": "BEF09C3D796C3504E5FC2DEC5273814EE83CF7842E1DA0B3F2C14D01EEF5D03E"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DMutationEmitter.cs",
+      "Sha256": "610B7B77606B929C44319BE44D25625486637C6004C8E76EE314AE916E6AD078"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DNetwork.cs",
+      "Sha256": "E5527B5C0B0856282B7B3A55DBA9ECB53A142778DD051C6C92BC33145D6EE968"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DProgramSpace.cs",
+      "Sha256": "018CDC14A828C1688D63CAC0DE980709F3ADE6E1F61D79674439C89F8348DF85"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DProof.cs",
+      "Sha256": "ED22FD9C5FCE3F7E755C3B2C3F417B775934DB6D07003F9BCE00A31EDA2E69DF"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DRunner.cs",
+      "Sha256": "5141D161E4BBB45D552D4D622CED7D807078A536DDB2A1265351597BE971F720"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DRunSummary.cs",
+      "Sha256": "CE41F1B9ACE081B8F493474606807DF927E302E16D05259E4EFB69064A329B9D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DScaffold.cs",
+      "Sha256": "7E0DF6B5CD162A3F76E0BF67471319211C58DCF784E16E89BD1B63AF53E9922E"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DSearchMetrics.cs",
+      "Sha256": "DBB791A6EA09834F2ADC2614F9A738349576C84DEB8311AC9E99CF4C3E170252"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DSpaceReport.cs",
+      "Sha256": "FC6BD1DC1D1B3DAF2DFCC3ACE8CF2B33BC18E6F844D36A6F3C5DDE55B647C8DD"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DTraversalBaseline.cs",
+      "Sha256": "25B042AA6AFA4A53B3D5A396B71B57DDCBBCDC8B1755E10D3F4D2AA8081C5607"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DTraversalEmitter.cs",
+      "Sha256": "6D8D60413EC0686DD89DEA999C38BF911EC2DE059AAD2D876EDC8F60111F9CC9"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DVmEmitter.cs",
+      "Sha256": "0044F465A0251763510CE1DDF80E6ABBABDCD3D577F1EAAAF7DDC111247C8B73"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006EAnalysis.cs",
+      "Sha256": "43F77FA7E7367D6BE356A300813EAA40EB0E6EA295DB91AB320AFE4E9330C2B6"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ECaseRunner.cs",
+      "Sha256": "FD4F774FD3D7C73346A9763C046902E3B6BF4BD0718BACF88138EB9F20617C50"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ECaseTrace.cs",
+      "Sha256": "5D6B71D9FAADA2AB6E8F901A814E46EFED43EEC36E4881C753AC8004344A5FBB"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ENetwork.cs",
+      "Sha256": "1FB19D7493BE89EDEB4B6FF38B4466E3CCD2D28F0B174DCC7B7E1A5DE030B082"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006EOrigin.cs",
+      "Sha256": "D9CC3B7B7EC73EF29F83F976E7235BBED7FC115B94D888284D4F73D342F3CD45"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ERunner.cs",
+      "Sha256": "7F4767D9051D285D095B6F3EFF8EA68B25450DA3EDADE6BB4258E4BF8B431A69"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006EScaffold.cs",
+      "Sha256": "44204B581A7E4290367628462B104CDCCA530A71C7C20A2F5A5329A724FB42DE"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ESemanticEmitter.cs",
+      "Sha256": "2A1E6BFDA20AE633B6B6D98B4225791B2FCC362119580D64C62D3437308C9A13"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FAudit.cs",
+      "Sha256": "B4E4F76DE324EE9E50D2C442089D8AA97E0C048058BBBF3FC819B3AEEE27CFC6"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006Fixture.cs",
+      "Sha256": "AA3071850F7ADE6D2B3510F959214015B651E50CCB5B4AD9D7897706B81C4F30"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FNetwork.cs",
+      "Sha256": "91AAFD133C3E68CCB775B119356A5574F891B157F39DBD1B8FC782E20684E34F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FProgramSpace.cs",
+      "Sha256": "4CCBFDC145AE3F49A406E31376576DE3AF4B198304DB3A00363AF369AA9A0579"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FRandomEmitter.cs",
+      "Sha256": "04E7D1F0B992A266713B0C5DE43C81D47A8637F589DBD2AFAF2B547192C9A0ED"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FScaffold.cs",
+      "Sha256": "6A339428BFB8F80C235B47730A1115C4E424E64FC5AF6990B0161B9F25C9CEF9"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FSemanticEmitter.cs",
+      "Sha256": "828EB4A7D914CD7AECFC260A80FCB99AB39B43A00492F24BF03284E642EBB895"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006Runner.cs",
+      "Sha256": "35F31AD88F6560C42653F88A15106970A205D732785A28A36130540B6D67F3C9"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SearchBaseline.cs",
+      "Sha256": "B101879DC811475591054C90F5A9D3100EDABE734BD61D4529DF64CDB39A1524"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SynthesisCase.cs",
+      "Sha256": "3F9EE53C51972D689780B6843124E2B6E1F4300FEECB374AC260D8D53B3E8FD3"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SynthesisReport.cs",
+      "Sha256": "E6F0000893FD380E4F0A97B54EBBADEDE88AB22D3A1BD71E2034D33C0F82EE56"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SynthesisRunner.cs",
+      "Sha256": "60EF1F6B8C14629DEF56842FE63F6EBB22021BFF82BF0101F77D999EA9BD0828"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SynthesisScaffold.cs",
+      "Sha256": "8861594957628FEF01C5479B6F94CD2DBD3B9569968EE1B131BA478FE4203FC2"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006Task.cs",
+      "Sha256": "499827C33BBBF4C2E8EAD941C1BF56A1E2FD9E9D2057399D21486C41C2DDF96F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DEvaluator.cs",
+      "Sha256": "337D70DF6926C80D073524FE7822C4436AC2FB262F983BB611F6FC64E7C9F813"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DLearnerState.cs",
+      "Sha256": "E2AB85C0379CD43F05C1CB90305A01C54210BC768FB3DDABA31EE209D8FE9C15"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DNetwork.cs",
+      "Sha256": "0A5F7534CA64165C0DEB8168507106C07AEA42F2FDA606B5963E26FFF792D5BB"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DRunner.cs",
+      "Sha256": "8E0E731343671ACDFFF524C145A731FA858DA6607A11F3D91E30D9ADAAE0000D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DScaffold.cs",
+      "Sha256": "5047302F531CC1835E8A923F7B75FD07D9558F0CFDE8544082C6AAEF7B919183"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EBatch.cs",
+      "Sha256": "243A196566A4C4B851B63BEAAD075A2F82BD9EA42AA307E679E82468C937EB35"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007ECaseRunner.cs",
+      "Sha256": "3F440AA281D0B6965CC7E60F267ADC17D4D8803D7C818072C1893EDDF491840C"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EDecoder.cs",
+      "Sha256": "3745F422FFD09E7D28063527229E1C96E786E6CFAD54FDB893E0AD5477E45FA7"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EInstalledAblation.cs",
+      "Sha256": "B4961CA4C56E1BDE2C3B4BA6E6275BF43D16AE84B64CAF55AC05F77897C8F3EC"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007ENetwork.cs",
+      "Sha256": "FC44A6422EC684DA3306FE62BDFCEDF2DB56E4B62AFC6CD3D01A91B90234D2A1"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EPolicy.cs",
+      "Sha256": "C3A8BE1D6AB479CF914C609F21FB536D44F65D27F178BD83CDBC0855A907ED59"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EProgramSpace.cs",
+      "Sha256": "184E68976EDAA6801439B4EBD197591D1F20B58D2CC72A12A34781B78991DB0E"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007ERandomEmitter.cs",
+      "Sha256": "EE503FFC298E25082AB262CF0E501B1CBC0846D57796B0A7DD221F98511AAAE0"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007ERetention.cs",
+      "Sha256": "FC51C3B5801C3429D16D20B884CE96F8543C58AAF4060CF669BE53EF8A976240"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EScaffold.cs",
+      "Sha256": "339294BEF86211DF86B082F1CC4F8D1AB1BCED9AB0437D4BC37FA5F88E5EFD68"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EValidation.cs",
+      "Sha256": "2A556F86A629B5C680856406A08D787BF5DD0110D1FE010D420E6901E70F7428"
+    },
+    {
+      "Path": "tests/Anam.Tests/Anam.Tests.csproj",
+      "Sha256": "6D8F455AB2792BDB23552C37CC4D9F1BE263EF2CFD648986995234006C333D44"
+    },
+    {
+      "Path": "tests/Anam.Tests/AnamTests.cs",
+      "Sha256": "BD6FE5AB6439451B1BBE354D25CFBCEDAEF925E87195D67260EE1B9FF67C4196"
+    },
+    {
+      "Path": "tests/Anam.Tests/CoreTests.cs",
+      "Sha256": "B366CA5D56A7BBEC50463F4A9A892E578146F9865615A235DFB722371AA3E1A2"
+    },
+    {
+      "Path": "tests/Anam.Tests/CountingLearningPolicyProgrammer.cs",
+      "Sha256": "397B050704522DBABA2A04A3575E080CE4E44E322E493AC2D72A4CB8B2D9EB90"
+    },
+    {
+      "Path": "tests/Anam.Tests/DelegatingCoreProgrammer.cs",
+      "Sha256": "B8DD7100B9704F2F148A14DEBB4E13B61307259F2F39308EF79D81E30A00DFB0"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment003BTests.cs",
+      "Sha256": "32A4780E96BABC828E0A71A218F8D9BBBE9143689317268BD539F4BCD3B30624"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment003Tests.cs",
+      "Sha256": "6BBAB330DB0673999120076575A87B024473AE32E6A8A1FA70263E55DF7CE626"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment004TeacherTests.cs",
+      "Sha256": "8C080B6A025FA37DB0FB1275CF06D223E61E6076844C8C75E2A493B34F15DC8E"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment004Tests.cs",
+      "Sha256": "B5330FD25F6C2ADB2F68A5AB616A777F0F335934F79727C993DF426929B99B36"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment005Tests.cs",
+      "Sha256": "36DB2943466173D078CB74840B180746D2F6F613E5246C46E6F9578D3DF00E18"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006CircuitTests.cs",
+      "Sha256": "877A4F46C22137D14C9A8E0437C89F4BFFD157F22ACC8B7B526D242056FFF46F"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006DTests.cs",
+      "Sha256": "DA60D02478A6E4BBD2F1681E103C09DF7A1B7B8B318F06D488E163C3ED961CE0"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006ETests.cs",
+      "Sha256": "F788C64D67ABB58924A03A9CF7A0BA3F4A2D1AACA54C165C902FD4A4F3FADC22"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006FTests.cs",
+      "Sha256": "25E153ACB8941BAE70EA93DF9F53756D24A36ECA7E2A6703E257DC44679883C0"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006SynthesisTests.cs",
+      "Sha256": "BB817A9D3A23C1A875E584E7FDA24252B138338013FE7EFD41E9535236A66BD2"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006Tests.cs",
+      "Sha256": "9AD6A5C1BEAC7F19AD22172E4A0339143FAE3D532975FAF7E0D89DB7F35A8C02"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007BTests.cs",
+      "Sha256": "8D8F4F67F5568F683C959592B86B8BF374EB0898FC4C7F92DA91735BBEFEB5D2"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007CTests.cs",
+      "Sha256": "2DCD4A6229B9DE675022A3218C788F89C2A00F0FC719795481B088EC8C9DFBD7"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007DTests.cs",
+      "Sha256": "6B6222C4F4A308C7E77A048734BBB260A8DC948CC848A7FD02E8486D93A60B1A"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007ETests.cs",
+      "Sha256": "A8523CA61C208A4A90B277D4EB959AC42D4A496B8C8A9DC8F11C485DCABED3AC"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007FeasibilityTests.cs",
+      "Sha256": "D8DE91F9A44A57166903642D26FECBDEB98259D9B38B76150F3CA4670231DA7A"
+    },
+    {
+      "Path": "tests/Anam.Tests/FakeChatHandler.cs",
+      "Sha256": "44FC234A7DB183B454CD89F7AD8003B480E5BD7C34925E81027CEBFAA1AB4BEE"
+    },
+    {
+      "Path": "tests/Anam.Tests/Program.cs",
+      "Sha256": "145279DE478BBACCD827A6A900E0A4F8FE48C188C66420E01639C7436513F664"
+    },
+    {
+      "Path": "docs/Experiment-007-E-preregistration.md",
+      "Sha256": "7F5CF520ED147CA59C38C4D5D69F332CA5C48373F44772AC6ADE94DBD46FD804"
+    },
+    {
+      "Path": "scripts/run-experiment007e.cjs",
+      "Sha256": "2008562649032854E703E9D09BCDD679130FEF4FCFA6A7A2C67E19D37C7D1FBF"
+    },
+    {
+      "Path": "scripts/analyze-experiment007e.cjs",
+      "Sha256": "BC9C5E7B9A371F5C649967716F5719A76E6DF6FA11F3249078D80B6C430C941F"
+    },
+    {
+      "Path": "scripts/freeze-experiment007e.cjs",
+      "Sha256": "5FDDCD40340D49881B7DD9C6AE3C30D2FDE15A7CE4F1263B6FC784793558CE87"
+    },
+    {
+      "Path": "scripts/replay-consolidation007e.cjs",
+      "Sha256": "96FDDEF815B348FE93E67AA5BA0B74E95AB82D72D16FC814A54AE36FDFB39031"
+    },
+    {
+      "Path": "scripts/report-experiment007e.cjs",
+      "Sha256": "3016CEC741078D08D5773E0C738010C7C37D9F6B93BA97ACCE4EECB3B6D4AAE5"
+    },
+    {
+      "Path": "scripts/verify-experiment007e.cjs",
+      "Sha256": "06F6C1A55BCD1E087D747E3C4FB330F615BB3B24C995B2BC6AC853E55E72E2A1"
+    },
+    {
+      "Path": "docs/Experiment-007-E-feasibility.md",
+      "Sha256": "5FFF702FAC2A97A43DADA2C0FB081FA625FD6E5DA2898F9223C89340E7E7FB9A"
+    },
+    {
+      "Path": "docs/Experiment-007-E-freeze.json",
+      "Sha256": "CDEA24CCB6B2A04FA3A16B731C2E04436C80A38FE2642717EEBB81552AF48012"
+    },
+    {
+      "Path": "docs/Experiment-007-E-postrun-analysis.json",
+      "Sha256": "2AB302CCC6D48E8BBFED7ACA8A93CC6740BA305EE33F446338F5867821C36937"
+    },
+    {
+      "Path": "docs/Experiment-007-E-preregistration.md",
+      "Sha256": "7F5CF520ED147CA59C38C4D5D69F332CA5C48373F44772AC6ADE94DBD46FD804"
+    },
+    {
+      "Path": "docs/Experiment-007-E-results.json",
+      "Sha256": "D3192A26A93E21EC8CF78D57887A3B1BD74CCD423DC6429B7AD1B276FBB2CEAC"
+    },
+    {
+      "Path": "docs/Experiment-007-E-traces.json.gz",
+      "Sha256": "F3E42C945B6F5512EA14394C15776B22B78D4A1F50BDD9433FD0C002986AF079"
+    },
+    {
+      "Path": "docs/Experiment-007-E-validation.json",
+      "Sha256": "D54CCC609849AE0435FDE5AEF86637C46F5C56C7C78B8491A2C5091E43A00B1B"
+    },
+    {
+      "Path": "docs/Experiment-007-E.md",
+      "Sha256": "418ED3386E423DBF2271EF69E26B17D0BA1418E48F78028128D0593A742E7A44"
+    },
+    {
+      "Path": "docs/Experiment-003A.md",
+      "Sha256": "C63F6D136147656F74B3067352421E1ABC5516BA1153DEBCB7141D6735BD6E52"
+    },
+    {
+      "Path": "docs/Experiment-003B.md",
+      "Sha256": "6F817B30F826AA7ABAA1D3A6685E9338A2D5513607FDE3FC940529F9B07248A3"
+    },
+    {
+      "Path": "docs/Experiment-004-results.json",
+      "Sha256": "3D30EF64C3059B13B641B9D8721F1996A6A0EEA43F271637CD08DB68CF0A3738"
+    },
+    {
+      "Path": "docs/Experiment-004.md",
+      "Sha256": "031A7DB13F1CC1F14A79BC24B9AF43C1FD572A9DFF36EDFC39A3929AFC7847E4"
+    },
+    {
+      "Path": "docs/Experiment-005-lesson.json",
+      "Sha256": "5DE74BFCA9BE2B3B643FF8C9478BFB8F23F7D44A818DC8D3A591A74E491510AF"
+    },
+    {
+      "Path": "docs/Experiment-005-manifest.json",
+      "Sha256": "C19662C7CC16DD132A71F608D18E40C6C99FA127B7FDC421DC68FD1C81E48EA0"
+    },
+    {
+      "Path": "docs/Experiment-005-results.json",
+      "Sha256": "AA7C9CAF62F3EFE41B7BB75B1718FD02A081D8611E1049561636ED3CDC334B4A"
+    },
+    {
+      "Path": "docs/Experiment-005-traces.json.gz",
+      "Sha256": "12A179C8E4F7430754BA5C88BEC1575C130DEFEB078A6EFB791FE591713CC518"
+    },
+    {
+      "Path": "docs/Experiment-005.md",
+      "Sha256": "4D0F8369FF9EBD5A897DF39042188225851E53C0B7232530FEE057509F714B62"
+    },
+    {
+      "Path": "docs/Experiment-006-manifest.json",
+      "Sha256": "0F370FAADEDAAAF32CEC488D2AD19330BAE6D322098F1D259B4CA22835BBC423"
+    },
+    {
+      "Path": "docs/Experiment-006-results.json",
+      "Sha256": "964860E5B5E9A5F29A88ADDFFE3EAAEF5384B8F2B8B5A5C0811D7DA51A384209"
+    },
+    {
+      "Path": "docs/Experiment-006-traces.json.gz",
+      "Sha256": "2331B1EA0C33C1E40748BB24D592EEF1697DE9A124CF2599BDC1B50B6AADB7B9"
+    },
+    {
+      "Path": "docs/Experiment-006.md",
+      "Sha256": "AEFC59E76816E3CE2590B2B583695D819D89366649B5BDC1B9669F56E07AEB21"
+    },
+    {
+      "Path": "docs/Experiment-006A-original-manifest.json",
+      "Sha256": "A17FEE7F2E57A21388E26A7C7DE96DB1EA5DE3DB7621076EE6632A231F70D9DF"
+    },
+    {
+      "Path": "docs/Experiment-006A-original-results.json",
+      "Sha256": "3E1D5F4B0220C811FC0FDA9C0E1295CAC4E425F2C765682243D204E4ED2AE298"
+    },
+    {
+      "Path": "docs/Experiment-006A-original-traces.json.gz",
+      "Sha256": "D3C6AE930092E6DE16622F1069A1ABD760882E70C9CE7C9630711B518F8F167E"
+    },
+    {
+      "Path": "docs/Experiment-006A-original.md",
+      "Sha256": "9C5B67E8F954C1A1A03EFE7433EB9FD9BBE159529D434C4BD6D51F31247C2F21"
+    },
+    {
+      "Path": "docs/Experiment-006C-first-pilot-results.json",
+      "Sha256": "B2BDD78F67816461885FE29D6C7CEBE24429DB95946877809FA9BE2D83F57E48"
+    },
+    {
+      "Path": "docs/Experiment-006C-first-pilot-traces.json.gz",
+      "Sha256": "93C6ABE868FB848A4B4CA685F00D1B8896FB2F2D17E5DA9BACC7307EBDC280E2"
+    },
+    {
+      "Path": "docs/Experiment-006C-preregistration.md",
+      "Sha256": "BB2B8A5B54CB92EF2460DE94D259E2DA536C717D364DA06BF08892AA6F979D27"
+    },
+    {
+      "Path": "docs/Experiment-006D-integrity.json",
+      "Sha256": "FE29CD1A878DF8EF1DBF034A8355E59CBFC085411BE2F85721ED4FF1CE026243"
+    },
+    {
+      "Path": "docs/Experiment-006D-manifest.json",
+      "Sha256": "F134C9AC36FA19F0CDD954B0F218971F8607C0F31803997B099525D51692DAD3"
+    },
+    {
+      "Path": "docs/Experiment-006D-postrun-analysis.json",
+      "Sha256": "8E3F0EFCD3D8A597B829AAE0169002A82FFF2105D32579F25859D8EB26FBEA46"
+    },
+    {
+      "Path": "docs/Experiment-006D-preregistration.md",
+      "Sha256": "7549F6149A712BF86E1F1D8307BE0C644ED05FE5ECAFC58D1F945F13908D94D8"
+    },
+    {
+      "Path": "docs/Experiment-006D-preserved-inputs.json",
+      "Sha256": "7E90F4B1F6120B3BDA0B745569500F78D1BFB6F4CAD1E8D22FB00C91DE6C2A6C"
+    },
+    {
+      "Path": "docs/Experiment-006D-results.json",
+      "Sha256": "4BAFDEC5E833DC579FD150C4ADCFC032B49DA1B4780B9E8E28DA2BFD71263F09"
+    },
+    {
+      "Path": "docs/Experiment-006D-traces.json.gz",
+      "Sha256": "6C79A729F30526802B39192AFAB9CB9F15C2D6EE16DB3D2AF9A0D19B33355B4D"
+    },
+    {
+      "Path": "docs/Experiment-006D.md",
+      "Sha256": "AEAB18483E6FB7E52F0FCCC4B17743F35A3433B76963EFFA202821B9A554806F"
+    },
+    {
+      "Path": "docs/Experiment-006E-freeze.json",
+      "Sha256": "80516BB75490DE35598CC24DA6F146B72231F8D52527B39C9C91F719C6C1899D"
+    },
+    {
+      "Path": "docs/Experiment-006E-manifest.json",
+      "Sha256": "F1311476591D103557234DE38931FD34BE7F873BA7BDCDBAD49E8EC19C548D68"
+    },
+    {
+      "Path": "docs/Experiment-006E-postrun-analysis.json",
+      "Sha256": "ABB459BFBB7CA1A8C83069F73E8192D9FD92A2B79871A524B69833D21277CA1E"
+    },
+    {
+      "Path": "docs/Experiment-006E-preregistration.md",
+      "Sha256": "697413B123614D88BA5FE11FA35FAA19D8CA1983BEF52E9C0C6D3C10D07F283C"
+    },
+    {
+      "Path": "docs/Experiment-006E-results.json",
+      "Sha256": "5025CB13D660E9129D18950FBA85A97F506C73AB65C8705E8C0075EED3A87528"
+    },
+    {
+      "Path": "docs/Experiment-006E-traces.json.gz",
+      "Sha256": "E5B041A43BF20C03F2B19F7210354ACE7438E01AF9C428674634FCF57E824CF0"
+    },
+    {
+      "Path": "docs/Experiment-006E.md",
+      "Sha256": "00F09A00908F0EBAE55741687362F8E69E29513B720E7FD90A5A97A2FFF58918"
+    },
+    {
+      "Path": "docs/Experiment-006F-engineering-audit.json",
+      "Sha256": "C3EFE674A76E0C154B38226899E2674924CA451D3E027A19AAC22287E54BFF07"
+    },
+    {
+      "Path": "docs/Experiment-006F-freeze.json",
+      "Sha256": "EB2BE754329D0AA5C24E9B8639D124DCFF3CBC31D0E22E6A01216096916D05ED"
+    },
+    {
+      "Path": "docs/Experiment-006F-manifest.json",
+      "Sha256": "A871A2B27458472B13672BA3EFC99B55E5BD8880708852FD1E5644F33836280E"
+    },
+    {
+      "Path": "docs/Experiment-006F-postrun-analysis.json",
+      "Sha256": "22BAEF660A9B741377DC829067D93CC228EA7C2728E1618F49B7C9B8F933ABA2"
+    },
+    {
+      "Path": "docs/Experiment-006F-preregistration.md",
+      "Sha256": "A8C9ABCD596037A321F8E5D1403FDF5F9022F58CC1130951F83548F8544AAED1"
+    },
+    {
+      "Path": "docs/Experiment-006F-results.json",
+      "Sha256": "DEFC252554447760B5FD0AE456252C36F8D2840EB33585820C38A11A93175458"
+    },
+    {
+      "Path": "docs/Experiment-006F-seeds.json",
+      "Sha256": "3F79C1F687DC51B9B349842689D6C2C17A9B39EE8F8AB29A3F624374A452F5F4"
+    },
+    {
+      "Path": "docs/Experiment-006F-traces.json.gz",
+      "Sha256": "A4A31086C1F9465E054A3746731AF4C3F45EA86DF7D33FD17DD2D37A1D30094C"
+    },
+    {
+      "Path": "docs/Experiment-006F.md",
+      "Sha256": "5B04B698F9435087F95A595E649A1574586D1C96E4A4364177A3C125B492EAF6"
+    },
+    {
+      "Path": "docs/Experiment-007-B-engineering.md",
+      "Sha256": "9B50FFCF4C772A28D8377BF8CB2FE0E44CC194877B01E935722D9FB985DDF285"
+    },
+    {
+      "Path": "docs/Experiment-007-B-manifest.json",
+      "Sha256": "72B6255AB7C7350C9283C70E01BA6EEB0BAB258D35356BDD89222AC4B62740A5"
+    },
+    {
+      "Path": "docs/Experiment-007-B-results.json",
+      "Sha256": "3EE5620467F97AE6275275362F4384AF1CD371F2D4BCA2FA4203B7480D079D44"
+    },
+    {
+      "Path": "docs/Experiment-007-B-traces.json.gz",
+      "Sha256": "946A2407AE089F36ABB36D98E58A3A8944998098CC3264AC395D49AA91D65EB2"
+    },
+    {
+      "Path": "docs/Experiment-007-C-engineering.md",
+      "Sha256": "6782E7968D2C2F24DEF8688EDC4116055DB34E032639FC6AFC8F073891569CB4"
+    },
+    {
+      "Path": "docs/Experiment-007-C-manifest.json",
+      "Sha256": "E5B3C4BB6EF839ABB541144B530073B3DD8B07F71011C69065E682396044AF44"
+    },
+    {
+      "Path": "docs/Experiment-007-C-results.json",
+      "Sha256": "B6520286C05B96318EC6E5CA7D1B2B708D59501894DCEF3691CB40E6DDE3E59C"
+    },
+    {
+      "Path": "docs/Experiment-007-C-traces.json.gz",
+      "Sha256": "A9F72E8579ADC25C41063F77065105E321907A562CFCCAB3D774C59859AAC98C"
+    },
+    {
+      "Path": "docs/Experiment-007-D-engineering.md",
+      "Sha256": "F735024F69161259487E9587073FB872B2237E55E4D8333C1466F55C5358CD9E"
+    },
+    {
+      "Path": "docs/Experiment-007-D-manifest.json",
+      "Sha256": "B06E78E9FF124C1F4E7CA60512591D9D27E55DDC29F2593997BFD5F8DB5AA1BB"
+    },
+    {
+      "Path": "docs/Experiment-007-D-results.json",
+      "Sha256": "D6E9AA9D13762CFCA0B29B5362D1324D2524EAD234431E6CFBC4597EC84CFFFC"
+    },
+    {
+      "Path": "docs/Experiment-007-D-traces.json.gz",
+      "Sha256": "312F5D97F75F732F5A3D46B263C2D05E2E17556A0A44B73C95934BEEF631DD1E"
+    },
+    {
+      "Path": "docs/Experiment-007-feasibility.md",
+      "Sha256": "2E5C364DADEA328DD4B56F59B992A8B51A5F1DA321579468DA6F9FDC1963036B"
+    },
+    {
+      "Path": "docs/Experiment-007-freeze.json",
+      "Sha256": "F2841B085025BDAAE3A1078791B4669E579065D0F5FC8896220F4F8A51D35FFD"
+    },
+    {
+      "Path": "docs/Experiment-007-manifest.json",
+      "Sha256": "E2554D4B7E599773E0FF6D40FCFF8F5C9873CE416E1B431221C7D557D5C4B925"
+    },
+    {
+      "Path": "docs/Experiment-007-postrun-analysis.json",
+      "Sha256": "7CA459D56EFC04A1C9E3C641AA35D0742BC7EEF30A0A09B4AA180BE99A06DE84"
+    },
+    {
+      "Path": "docs/Experiment-007-preregistration.md",
+      "Sha256": "6C68669595094716EE9A6F1BA8CD83B460309DA3878D66B14EC5B19EE6EB734A"
+    },
+    {
+      "Path": "docs/Experiment-007-results.json",
+      "Sha256": "0ED19B95EDAF41AC884A2B5F0FCADA34D01D1152B8E4A609360DE32299A9ECD6"
+    },
+    {
+      "Path": "docs/Experiment-007-traces.json.gz",
+      "Sha256": "E3E56CB11B263A04544D611E7F371C6D4437840A8FE79BBA0D6107043A448697"
+    },
+    {
+      "Path": "docs/Experiment-007-traces.json.gz.resources.json",
+      "Sha256": "FC37DACFCE82E298C5BB6D10E260F28233A19963B6660B9CBD6FB3D46EFB56D1"
+    },
+    {
+      "Path": "docs/Experiment-007.md",
+      "Sha256": "056E58BC2CA6384F3A2C5DC3D8CF776084EA02D3133F49BBD60CD2ED3F08FB94"
+    },
+    {
+      "Path": "docs/Experiment-007-preserved/Program.cs.txt",
+      "Sha256": "9F7770AF282CF0381AA0E621DC0E41F5D56AB7C546E6F35C1A829A7FCA3D7F7B"
+    },
+    {
+      "Path": "results/006e-regression-tests.txt",
+      "Sha256": "02E35862C9FA3F46C8F22830D685DE0D81F16329F2D776AAB320CBD59D807A7E"
+    },
+    {
+      "Path": "results/006f-trace-validation.json",
+      "Sha256": "E95D2E101B271708F096519724292F0F4652E858B7770532C5A2A9DB60A4716D"
+    },
+    {
+      "Path": "results/adam-002.json",
+      "Sha256": "5FC165C9FC2E4096770DBB97416A4955F7942A495CC032A26C54256C0327989B"
+    },
+    {
+      "Path": "results/adam-003.json",
+      "Sha256": "1A6AEF5496F61D31BBB3447BAA4B5EF23BC7448E772AF920DCF950DA56369363"
+    },
+    {
+      "Path": "results/adam-003b-reference.json",
+      "Sha256": "B49D8EF36BE5531ED9E68B2DF9F43F35D48F2D446C838869CE2D56F1C0613BA1"
+    },
+    {
+      "Path": "results/experiment-004a.json",
+      "Sha256": "209BA3165B0013BD2393ABF386563C85A0D6B4EC200121FB901FDD6DE650C716"
+    },
+    {
+      "Path": "results/experiment-004b-live.json",
+      "Sha256": "BE567124968F0C8B7F23BE4497F13DCAC2F0320E65222816FAD81563F7B0FFDB"
+    },
+    {
+      "Path": "results/experiment-004b-preflight-failure.json",
+      "Sha256": "B7F16BAAF69784E6068A261D67ECEF670B622CF422AC76384C3CF116BCDBB9E5"
+    },
+    {
+      "Path": "results/experiment-004b-replay.json",
+      "Sha256": "F790E4D3D39791621C0DEFE758C5E2F9CCCDD3C86D3AF3E780B21A9A09002F6C"
+    },
+    {
+      "Path": "results/experiment-004b-reproduced.json",
+      "Sha256": "617D676EBE0D59D5CBF087AB387C4929D0F1930ACCA09F9BECE02746618B6816"
+    },
+    {
+      "Path": "results/experiment-004b.json",
+      "Sha256": "BE567124968F0C8B7F23BE4497F13DCAC2F0320E65222816FAD81563F7B0FFDB"
+    },
+    {
+      "Path": "results/experiment-005-live.json",
+      "Sha256": "97DFC088A2036327823515E8FEDF9F4B805B974E0D22D1AD76E3AB42100B7438"
+    },
+    {
+      "Path": "results/experiment-005-live.json.lesson.json",
+      "Sha256": "5DE74BFCA9BE2B3B643FF8C9478BFB8F23F7D44A818DC8D3A591A74E491510AF"
+    },
+    {
+      "Path": "results/experiment-005-replay.json",
+      "Sha256": "44FB934D642F87BAF9AC15ABEECE07086262FDC90F6D7E6C7DFE9E3C2DB6C4EA"
+    },
+    {
+      "Path": "results/experiment-005-replay.json.lesson.json",
+      "Sha256": "36EE14D311E7F7C278096D2BE4012919C34318613627F4FF9576461C4C15F8BE"
+    },
+    {
+      "Path": "results/experiment-005-replay.json.summary.json",
+      "Sha256": "AA7C9CAF62F3EFE41B7BB75B1718FD02A081D8611E1049561636ED3CDC334B4A"
+    },
+    {
+      "Path": "results/experiment-005a-development.json",
+      "Sha256": "CFDDC17376BC3423DC7253C010412B014872F0CB3054071905003B2C9B62578E"
+    },
+    {
+      "Path": "results/experiment-006-final-replay-results.json",
+      "Sha256": "B74047A1D6094B88C668CC4C92B3FE8056285242159A5F10BD3BF58A2E0B3A55"
+    },
+    {
+      "Path": "results/experiment-006-final-replay-traces.json.gz",
+      "Sha256": "2331B1EA0C33C1E40748BB24D592EEF1697DE9A124CF2599BDC1B50B6AADB7B9"
+    },
+    {
+      "Path": "results/experiment-006-first-pilot-results.json",
+      "Sha256": "B2BDD78F67816461885FE29D6C7CEBE24429DB95946877809FA9BE2D83F57E48"
+    },
+    {
+      "Path": "results/experiment-006-first-pilot-traces.json.gz",
+      "Sha256": "93C6ABE868FB848A4B4CA685F00D1B8896FB2F2D17E5DA9BACC7307EBDC280E2"
+    },
+    {
+      "Path": "results/experiment-006-replay-results.json",
+      "Sha256": "296F75E6B15DC403CE5F48469918816E5E71AFA706196EDBAEE8BC38DD7BCCD7"
+    },
+    {
+      "Path": "results/experiment-006-replay-traces.json.gz",
+      "Sha256": "D3C6AE930092E6DE16622F1069A1ABD760882E70C9CE7C9630711B518F8F167E"
+    },
+    {
+      "Path": "results/experiment-006a-final-results.json",
+      "Sha256": "9E19A5F6EF4C4B192DFA872D8B1A051BE35DCC92A7B9564CB2CFE2D236D83F94"
+    },
+    {
+      "Path": "results/experiment-006a-final-traces.json.gz",
+      "Sha256": "BB360BE5058637C7105B65BEBF4DC6856AD68367DCA728E2513176C335F770BC"
+    },
+    {
+      "Path": "results/experiment-006b-final-results.json",
+      "Sha256": "E69C35C6B6116E689CB0A25E8C3939ACCDD7713D48776CBA6A8D26CDDD3CC018"
+    },
+    {
+      "Path": "results/experiment-006b-final-traces.json.gz",
+      "Sha256": "9B9B1A9145ABAFBD8A9A69FDC01D7EF562EA2C7A7F44AF95FB2570681F3E9CF0"
+    },
+    {
+      "Path": "results/experiment-006b-implemented-results.json",
+      "Sha256": "FBB163ACE52D6F069DCDC7F679F5D4E0E398855DFA9999A85B8B40BCA3E3DBE2"
+    },
+    {
+      "Path": "results/experiment-006b-implemented-traces.json.gz",
+      "Sha256": "06E9C2FE1A8C803A499E4F523066F21A822A524590658F223E991E6B4F2AD800"
+    },
+    {
+      "Path": "results/experiment-006b-results.json",
+      "Sha256": "9504CF5670D3BCD7FF93C9034C77CE27A88049367E1F949E24FA328934BAF837"
+    },
+    {
+      "Path": "results/experiment-006b-traces.json.gz",
+      "Sha256": "D3C6AE930092E6DE16622F1069A1ABD760882E70C9CE7C9630711B518F8F167E"
+    },
+    {
+      "Path": "results/experiment-006c-results.json",
+      "Sha256": "3B86E6906C9C782718B0C6481A5957B3549471B714FB926296978650AFF4C240"
+    },
+    {
+      "Path": "results/experiment-006c-traces.json.gz",
+      "Sha256": "D3C6AE930092E6DE16622F1069A1ABD760882E70C9CE7C9630711B518F8F167E"
+    },
+    {
+      "Path": "results/experiment-006d-a-results.json",
+      "Sha256": "56538656EA1034757FF79C726662D86EA44708895B82CF7B7FA738D36E04AB35"
+    },
+    {
+      "Path": "results/experiment-006d-a-traces.json.gz",
+      "Sha256": "896D4F7FF90061E995ECE1DB06CBDE29A5E6316088A1812383132374718EF8BD"
+    },
+    {
+      "Path": "results/experiment-006d-b-results.json",
+      "Sha256": "9DDE50E56E8805AB04E1A1D0F5D24143524A0621D47442A25AB47FF73E59684E"
+    },
+    {
+      "Path": "results/experiment-006d-b-traces.json.gz",
+      "Sha256": "6A65F316F270E304BA34B4D491478F594A5323925627E5D11757FB46A724A5A4"
+    },
+    {
+      "Path": "results/experiment-006d-build.log",
+      "Sha256": "EC10C96E8EFEDA0CE17EFAB6D68AF6535C5F0974F1A730AD4B43F9A76AACEF82"
+    },
+    {
+      "Path": "results/experiment-006d-replay-results.json",
+      "Sha256": "12FFB389022FE832235AD8217BAD993F01832FC2C5888B62671F5D14F9D71520"
+    },
+    {
+      "Path": "results/experiment-006d-replay-traces.json.gz",
+      "Sha256": "6C79A729F30526802B39192AFAB9CB9F15C2D6EE16DB3D2AF9A0D19B33355B4D"
+    },
+    {
+      "Path": "results/experiment-006d-space.json",
+      "Sha256": "0BD923BFDC6A88DD2CA0C0E8E0CDA50474C4A21F7C5B67EDEAAE64AB64989AD6"
+    },
+    {
+      "Path": "results/experiment-006d-tests.log",
+      "Sha256": "42D0B98E5706EDB630AFFE6D7E669B655E75004E5C2C3458FCA43D96D0F7AB4D"
+    },
+    {
+      "Path": "results/Experiment-006E-replay-results.json",
+      "Sha256": "AC2A670912B25C9533A52012C469917D565651597DDBA00C9465233C772929B1"
+    },
+    {
+      "Path": "results/Experiment-006E-replay-traces.json.gz",
+      "Sha256": "E5B041A43BF20C03F2B19F7210354ACE7438E01AF9C428674634FCF57E824CF0"
+    },
+    {
+      "Path": "results/Experiment-007-replay.json.gz",
+      "Sha256": "E3E56CB11B263A04544D611E7F371C6D4437840A8FE79BBA0D6107043A448697"
+    },
+    {
+      "Path": "results/Experiment-007-replay.json.gz.resources.json",
+      "Sha256": "4F8B45D546295867D1E28C40DA74B3DEB49F40C7650278648ABC6A19F8F64770"
+    },
+    {
+      "Path": "results/ollama-first-failed.json",
+      "Sha256": "05E7FAE6AEFCF387C9ED61CBCEF133AEE020829DBAA2AA208B89AA37BC0CF4CB"
+    },
+    {
+      "Path": "results/ollama-pull.log",
+      "Sha256": "8BA141AAA48489DA0F92DF1604DF7515850515ECCCD0407753D69EE27610FDB5"
+    },
+    {
+      "Path": "results/ollama-run.json",
+      "Sha256": "679A7AEE543DD87A330F974EFE58868F93B76286F933E7144F943B75CA6FADB7"
+    },
+    {
+      "Path": "results/ollama-second-failed.json",
+      "Sha256": "06A22A14CBEA5133233F0F0F1A1C1AFE9FB6945441DADEC49634F2BBC70D5138"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-10172-console.txt",
+      "Sha256": "48AE135CF319EDEC2D811B248FE6EE817E1529A56648999FA403DB7DA13568AE"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-10172-results.json",
+      "Sha256": "BD79C48BE0317354EE6A847FDA3C0163BD45AAFE1939A6607DCF476FE4313130"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-10172-traces.json.gz",
+      "Sha256": "88B71C0B1DEC76D08D70D82A5B895F1052C99287B427209FF5206118A19B16D4"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-15438-console.txt",
+      "Sha256": "F373EEA36CB2DDD92DD7F6B582A9B4107E33CC5601DF51BDEE1F4D524D1D40C4"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-15438-results.json",
+      "Sha256": "EF8BC4DC84FE6A5A0B53B02FA0637400431A06F879F6192DF992903DE3095ACD"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-15438-traces.json.gz",
+      "Sha256": "0721EC9A99E14C39838531BF9FA9C166C2C67591FB1B151DDF713755158608DE"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-19895-console.txt",
+      "Sha256": "012B3344F374803C34BC540BE924B75CEB8967D95D8413F4FF075AD6ED2F9878"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-19895-results.json",
+      "Sha256": "EE5B786C42496DBAFC46594CEA6FCC1C3EEEF15BB2481CF1EF7A7F80B3AD1FF2"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-19895-traces.json.gz",
+      "Sha256": "806429930977CD899344DBC3212E88E0DDA43E9BCA27C2F962A064DCB0148CAA"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-27158-console.txt",
+      "Sha256": "69BA0E7AF80B2690C971201CF3879A270744AFFAB83FD3DE9E6C5D2BCC679720"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-27158-results.json",
+      "Sha256": "1FB4540E03B329A27DB2371F9BA55DDDD7354396E3485F7D96ACA1059C1D2614"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-27158-traces.json.gz",
+      "Sha256": "6F6FD4A3CEC08C53071924062DFD6156006AE9B1553C6842CF8FED86F71F62C4"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-32968-console.txt",
+      "Sha256": "4D7C69B7CDE74C75A00272002C04D494D88C0100110E8360EDB91CE28B369A5E"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-32968-results.json",
+      "Sha256": "00AB27FFC9552EA136C612E614BFD9ECBD19D21D56E10E85E2D6DE3C95C20F1B"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-32968-traces.json.gz",
+      "Sha256": "397F57AC5883057C3BDBA790406715C99F4E714309E01235FC9A2C96E03FAE08"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-35153-console.txt",
+      "Sha256": "D6FAD6FC5803862E16F8ABA1426B2D4E254A78107D59B14B97FC77855C99957F"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-35153-results.json",
+      "Sha256": "7D72D03B54202AF5BC974A67CB6D276D533A3F7E09ABC389D3D9E14F8FCEDB57"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-35153-traces.json.gz",
+      "Sha256": "C2310FF3E48812CE1B63BB06769EA7FC424B16AAC3F8ABDF1B80CF586A53ECBF"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-3828-console.txt",
+      "Sha256": "2A9E41B2F05E806008C585DCAD22BA502B2E4C715BFF52553474DB46AB82758C"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-3828-results.json",
+      "Sha256": "554B7DB93C848D96C3D8E046566EEF105654AEBB88ECE87C507B475A81ED0A5E"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-3828-traces.json.gz",
+      "Sha256": "D8A84B0F939734FB2B6341ECB3E14763366D05A9DF7BC6E2184328A470B70678"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-40224-console.txt",
+      "Sha256": "CC9AEC228DF89E79A2BE20D6FE17587EE7A4812BC3ECFA79143F9C90F3D89103"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-40224-results.json",
+      "Sha256": "452BF715C35EF7222C7C44080B893C8AF943963CF876832C36C9BE16EC443941"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-40224-traces.json.gz",
+      "Sha256": "9404C303BC056E0F0EA46F21404331EC81B47B6F7FA3A7AE4F1E3DD2ECA5687A"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-50647-console.txt",
+      "Sha256": "80FFF2D4589F29ADECB0F36CDE9DC049605A6960760353E926BEB5938B2A7136"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-50647-results.json",
+      "Sha256": "42262C41FC2BB00BEA759969CC1A57A346E591FB6D7E47AA90F616F5359799B3"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-50647-traces.json.gz",
+      "Sha256": "44482E7C0BE88BA9EC67738A1FF54F438B92BFC4228CE285AD7B8CC80B3B04AE"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-56518-console.txt",
+      "Sha256": "AD8C8705CC7E89C91D7B1F6D6F9DEB62FCFECBF21E1ABE20263FC66F60CE3D06"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-56518-results.json",
+      "Sha256": "2FCE4D7AD36C16521491F886BEDDCA9C108B2B059448CD0C5E522599A1618965"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-56518-traces.json.gz",
+      "Sha256": "75F8CF48C3A1C7CC821617C60563AA03EE352B5CF24FEFFC3FE0B33E204E74AE"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-57760-console.txt",
+      "Sha256": "801D47A41E9C8A332AF68B0B70A72AC1DE74FA49371514E7AE7C3FAD708E1558"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-57760-results.json",
+      "Sha256": "DC085465928A88FED83879C09A63F1581C974AD0B0FAE53FF80BBB50EDE017C0"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-57760-traces.json.gz",
+      "Sha256": "979FD4BBF303703DADEDD17623C01E6506BAEED716AB5658D7C6A3F866559867"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-65200-console.txt",
+      "Sha256": "D797AF8D04E056C08D4AD9A898F3F1ED18D0DB42F334F56A62AC3A5BCDDDA557"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-65200-results.json",
+      "Sha256": "0518D46277A3B744D2C148CD87191995B01235919F3B12B05F209C5581198318"
+    },
+    {
+      "Path": "results/006f/controlled-pass1-65200-traces.json.gz",
+      "Sha256": "C2B4123217BFFBF02ADF204EA74CA3814CFFD1BD7F1E92F0AD8627AE11DFB198"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-10172-console.txt",
+      "Sha256": "48AE135CF319EDEC2D811B248FE6EE817E1529A56648999FA403DB7DA13568AE"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-10172-results.json",
+      "Sha256": "021860BB6835EBE9F50DE970F1836CA293FE3A799F10BD3EA4C8E79571111153"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-10172-traces.json.gz",
+      "Sha256": "88B71C0B1DEC76D08D70D82A5B895F1052C99287B427209FF5206118A19B16D4"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-15438-console.txt",
+      "Sha256": "F373EEA36CB2DDD92DD7F6B582A9B4107E33CC5601DF51BDEE1F4D524D1D40C4"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-15438-results.json",
+      "Sha256": "264C77360C5C32D57B2EA70E602CA0E5B49EA03A549C560D7EC0DED6A44707DB"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-15438-traces.json.gz",
+      "Sha256": "0721EC9A99E14C39838531BF9FA9C166C2C67591FB1B151DDF713755158608DE"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-19895-console.txt",
+      "Sha256": "012B3344F374803C34BC540BE924B75CEB8967D95D8413F4FF075AD6ED2F9878"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-19895-results.json",
+      "Sha256": "E288C96E295ADF69C2387A3715C74FA5AEA65A0C58B250D58D2817291C242385"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-19895-traces.json.gz",
+      "Sha256": "806429930977CD899344DBC3212E88E0DDA43E9BCA27C2F962A064DCB0148CAA"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-27158-console.txt",
+      "Sha256": "69BA0E7AF80B2690C971201CF3879A270744AFFAB83FD3DE9E6C5D2BCC679720"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-27158-results.json",
+      "Sha256": "62B2DC0ACAC622340CA7A66388BBA54FF74F2129F4682576A114A333F8EAF449"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-27158-traces.json.gz",
+      "Sha256": "6F6FD4A3CEC08C53071924062DFD6156006AE9B1553C6842CF8FED86F71F62C4"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-32968-console.txt",
+      "Sha256": "4D7C69B7CDE74C75A00272002C04D494D88C0100110E8360EDB91CE28B369A5E"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-32968-results.json",
+      "Sha256": "AD8DA40578A4E06B8ABD2E395DC6C99DE5DC5BC38F8AE4E3C738BF9BA1467C27"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-32968-traces.json.gz",
+      "Sha256": "397F57AC5883057C3BDBA790406715C99F4E714309E01235FC9A2C96E03FAE08"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-35153-console.txt",
+      "Sha256": "D6FAD6FC5803862E16F8ABA1426B2D4E254A78107D59B14B97FC77855C99957F"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-35153-results.json",
+      "Sha256": "22388F8DC596FBD04F0A506D972D108D7C9A1E5B40D5806EE8FCC95AF7F49C9C"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-35153-traces.json.gz",
+      "Sha256": "C2310FF3E48812CE1B63BB06769EA7FC424B16AAC3F8ABDF1B80CF586A53ECBF"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-3828-console.txt",
+      "Sha256": "2A9E41B2F05E806008C585DCAD22BA502B2E4C715BFF52553474DB46AB82758C"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-3828-results.json",
+      "Sha256": "80EBF9C1B0E26B28E0EAC16684449C6A355C00CE03375748647282F1650E4226"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-3828-traces.json.gz",
+      "Sha256": "D8A84B0F939734FB2B6341ECB3E14763366D05A9DF7BC6E2184328A470B70678"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-40224-console.txt",
+      "Sha256": "CC9AEC228DF89E79A2BE20D6FE17587EE7A4812BC3ECFA79143F9C90F3D89103"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-40224-results.json",
+      "Sha256": "B2F706ECA21E221F19ED76B248884A24C27A43125177FE7DF36205C4B2EEEACB"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-40224-traces.json.gz",
+      "Sha256": "9404C303BC056E0F0EA46F21404331EC81B47B6F7FA3A7AE4F1E3DD2ECA5687A"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-50647-console.txt",
+      "Sha256": "80FFF2D4589F29ADECB0F36CDE9DC049605A6960760353E926BEB5938B2A7136"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-50647-results.json",
+      "Sha256": "58D31912CCEA92322911EEF489B872B55A6BA168BD5BC5EB6E70FEDF55295C1E"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-50647-traces.json.gz",
+      "Sha256": "44482E7C0BE88BA9EC67738A1FF54F438B92BFC4228CE285AD7B8CC80B3B04AE"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-56518-console.txt",
+      "Sha256": "AD8C8705CC7E89C91D7B1F6D6F9DEB62FCFECBF21E1ABE20263FC66F60CE3D06"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-56518-results.json",
+      "Sha256": "BED15462840A060202EF24B7F528E241153070B8C711AE16C814435CE0B64B12"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-56518-traces.json.gz",
+      "Sha256": "75F8CF48C3A1C7CC821617C60563AA03EE352B5CF24FEFFC3FE0B33E204E74AE"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-57760-console.txt",
+      "Sha256": "801D47A41E9C8A332AF68B0B70A72AC1DE74FA49371514E7AE7C3FAD708E1558"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-57760-results.json",
+      "Sha256": "62B9DE9D181C16A923CF9E3A098D1CA3ABD1C8514CED7C1598879A29AE3868E4"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-57760-traces.json.gz",
+      "Sha256": "979FD4BBF303703DADEDD17623C01E6506BAEED716AB5658D7C6A3F866559867"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-65200-console.txt",
+      "Sha256": "D797AF8D04E056C08D4AD9A898F3F1ED18D0DB42F334F56A62AC3A5BCDDDA557"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-65200-results.json",
+      "Sha256": "F273DEB8649BB7F2D1CF0E6ABD46B618ACB820B44E49724173E8F5A4E5DE025C"
+    },
+    {
+      "Path": "results/006f/controlled-pass2-65200-traces.json.gz",
+      "Sha256": "C2B4123217BFFBF02ADF204EA74CA3814CFFD1BD7F1E92F0AD8627AE11DFB198"
+    },
+    {
+      "Path": "results/006f/controlled-verified.json",
+      "Sha256": "E9C2D9C1ED78FB135A7B9C0DE839B45A3157DE0831EFE1EE283A81647B3CFDB3"
+    },
+    {
+      "Path": "results/006f/primary-pass1-10172-console.txt",
+      "Sha256": "0D727956F27913F542926EFB91DEC09D22441EB48E973FDDC73B8FDEA578458F"
+    },
+    {
+      "Path": "results/006f/primary-pass1-10172-results.json",
+      "Sha256": "B394CC5901DC22E4B59A791B7710746D4A837413B9808C6C8C6279E1D43714D4"
+    },
+    {
+      "Path": "results/006f/primary-pass1-10172-traces.json.gz",
+      "Sha256": "8EE3785FBA13FA9F461CA3478F6DC35E8FC973E6B847165558346FE1EA1F292C"
+    },
+    {
+      "Path": "results/006f/primary-pass1-15438-console.txt",
+      "Sha256": "46A88A8C778BC589945D3FAD838FDA75402E9C6423E306F0AA8AA31887A739FB"
+    },
+    {
+      "Path": "results/006f/primary-pass1-15438-results.json",
+      "Sha256": "74A174A90DEA048C0AF34325C66DAAD66362A112D4D5FD4D34135DC62F29C659"
+    },
+    {
+      "Path": "results/006f/primary-pass1-15438-traces.json.gz",
+      "Sha256": "5333183AD6D839A6479B1E9F5984C71519F9033FB23C37E6394D7BADB2D47459"
+    },
+    {
+      "Path": "results/006f/primary-pass1-19895-console.txt",
+      "Sha256": "443C26EFDB70D4374C41689F9AB1AD50213B8A7810A9B18CC17C5494E4172AAB"
+    },
+    {
+      "Path": "results/006f/primary-pass1-19895-results.json",
+      "Sha256": "C361D5B2C2DD5FA715A82BE17B032D12A7EA97176CEC868461FAB5DBEB718E68"
+    },
+    {
+      "Path": "results/006f/primary-pass1-19895-traces.json.gz",
+      "Sha256": "1307F84AFF90A5AE9337717C5215A545A2E2509AE95F2C4A880710114D847809"
+    },
+    {
+      "Path": "results/006f/primary-pass1-27158-console.txt",
+      "Sha256": "5E24699723E7A0F7303262D6DA263F9654FC9CE663A6725A1BEA34D0AABC0810"
+    },
+    {
+      "Path": "results/006f/primary-pass1-27158-results.json",
+      "Sha256": "071CE1D02168BAE0C2FBE1F61A843041575E3A3DD6A15D7008283D76C00FECB1"
+    },
+    {
+      "Path": "results/006f/primary-pass1-27158-traces.json.gz",
+      "Sha256": "FCC6BE517535FC1F0A1F79A9A535C6C2542F4A8F038934A0E70981FDCB928E69"
+    },
+    {
+      "Path": "results/006f/primary-pass1-32968-console.txt",
+      "Sha256": "64F2DB9A1ED8A933E8F080D5D118896B6D5E759725B42CDC0C96D8F0CE422DFA"
+    },
+    {
+      "Path": "results/006f/primary-pass1-32968-results.json",
+      "Sha256": "A56FBF504BE643B601A6E570ED3EADE21CACCC4235658952841C9BC8072754E6"
+    },
+    {
+      "Path": "results/006f/primary-pass1-32968-traces.json.gz",
+      "Sha256": "05AD0D6D884C8D1FB1050D7587E9ECA2B42803E992D1FABAE54078562649C481"
+    },
+    {
+      "Path": "results/006f/primary-pass1-35153-console.txt",
+      "Sha256": "CE6D2A691E96E6636A44B9D9956DEB9C4FB66C2D70C9B8DF28368F4142DF50A4"
+    },
+    {
+      "Path": "results/006f/primary-pass1-35153-results.json",
+      "Sha256": "FA19E84AD51B9A931639BEE0B5381A58083B749A6A3F52674040217BEE820FDB"
+    },
+    {
+      "Path": "results/006f/primary-pass1-35153-traces.json.gz",
+      "Sha256": "FFCA55ED996544FA6577211FBC5E97BBA50B4E7C8D263012F4D4A1F1AD68ECB9"
+    },
+    {
+      "Path": "results/006f/primary-pass1-3828-console.txt",
+      "Sha256": "7160BC89EAC06CB666134F16B77817C3028158FCD81401D46A16FD78B7D5D26A"
+    },
+    {
+      "Path": "results/006f/primary-pass1-3828-results.json",
+      "Sha256": "0766169BC0AF81277384C0F2A4518F3DDF69D0D4F691DF3AE86E247E8BBC051A"
+    },
+    {
+      "Path": "results/006f/primary-pass1-3828-traces.json.gz",
+      "Sha256": "DC54DCD824EC3F378B524E493DA5360E3FA2A801FDA26D7CDE440A5A4E44AD18"
+    },
+    {
+      "Path": "results/006f/primary-pass1-40224-console.txt",
+      "Sha256": "01B53DF63F4A1F129CD9786A8D24F221F3A632BA0E8F5AED83E39F2848D3DF99"
+    },
+    {
+      "Path": "results/006f/primary-pass1-40224-results.json",
+      "Sha256": "26A66F1A9FC316ED5CC0FD876B7D16283F19BE7AF749A1D20DC8F97609F259C9"
+    },
+    {
+      "Path": "results/006f/primary-pass1-40224-traces.json.gz",
+      "Sha256": "EEBDEC930A2E58B908DA8BAAF44CFE001F2C3867E2A9F3EAF37F5B33711CA2F8"
+    },
+    {
+      "Path": "results/006f/primary-pass1-50647-console.txt",
+      "Sha256": "FE05C5105267E3B0FBD8835ACA022D18EF27068374FE8211FFD0D2A915AF5DD1"
+    },
+    {
+      "Path": "results/006f/primary-pass1-50647-results.json",
+      "Sha256": "5C56FB3C80BA1504C68D33A55C289B79CFD3B319CBB56C5369A64F62A314720C"
+    },
+    {
+      "Path": "results/006f/primary-pass1-50647-traces.json.gz",
+      "Sha256": "E2B35504FF3E614843600B3FE332237A554EDEDA0DF07D110DFD6E67DE8C8C84"
+    },
+    {
+      "Path": "results/006f/primary-pass1-56518-console.txt",
+      "Sha256": "B8C70E4FA969DB4A32D3CF18A2A5080DFC28E2BCAE5EBF1298C775DB8AF58BA1"
+    },
+    {
+      "Path": "results/006f/primary-pass1-56518-results.json",
+      "Sha256": "A4A1793D8A5AEAE6A146346309BBCD1E99CEDD7D6E8D9E71D0F877F99470212C"
+    },
+    {
+      "Path": "results/006f/primary-pass1-56518-traces.json.gz",
+      "Sha256": "41C7E0C5BD041830CC11975B71B2F6C6AA2A747FDC71A7DB12B3FAE699894A7E"
+    },
+    {
+      "Path": "results/006f/primary-pass1-57760-console.txt",
+      "Sha256": "BDD2C3362AEFBB1FEF20FD18F30E3E355B3376FC7E61C3307CA681C2F9D33B7B"
+    },
+    {
+      "Path": "results/006f/primary-pass1-57760-results.json",
+      "Sha256": "3039D77D2F51C3CC6BBF3479CF18A1EFCDD2916C2C5069766A44C0E7F92E0A8E"
+    },
+    {
+      "Path": "results/006f/primary-pass1-57760-traces.json.gz",
+      "Sha256": "30186F2C8E6E4BF7DF099A2CB096DAA0271D8408D3C2E404111A9F150C784ABB"
+    },
+    {
+      "Path": "results/006f/primary-pass1-65200-console.txt",
+      "Sha256": "CA87B652A10E7E02D2679615589028B1F115AEB35C7E14FA69C227BA21A95D8C"
+    },
+    {
+      "Path": "results/006f/primary-pass1-65200-results.json",
+      "Sha256": "E2D80D6AB01AA399700983F31F3F39EA6FA228E0945CE402B420F6762EACBDA1"
+    },
+    {
+      "Path": "results/006f/primary-pass1-65200-traces.json.gz",
+      "Sha256": "C2C8A36F48EF3F554DE4E5757591FB864071839F633A3826D279F2B37581A801"
+    },
+    {
+      "Path": "results/006f/primary-pass2-10172-console.txt",
+      "Sha256": "0D727956F27913F542926EFB91DEC09D22441EB48E973FDDC73B8FDEA578458F"
+    },
+    {
+      "Path": "results/006f/primary-pass2-10172-results.json",
+      "Sha256": "90226B5D187F1D7B50C98F14DB7B6F54A8BD448F2D24A763C2EF2EC81E7EEE9C"
+    },
+    {
+      "Path": "results/006f/primary-pass2-10172-traces.json.gz",
+      "Sha256": "8EE3785FBA13FA9F461CA3478F6DC35E8FC973E6B847165558346FE1EA1F292C"
+    },
+    {
+      "Path": "results/006f/primary-pass2-15438-console.txt",
+      "Sha256": "46A88A8C778BC589945D3FAD838FDA75402E9C6423E306F0AA8AA31887A739FB"
+    },
+    {
+      "Path": "results/006f/primary-pass2-15438-results.json",
+      "Sha256": "295D03B9D5B0E5F49E6C1D0B63C1AE6DC0363A29DA1A720AE69DE95EC8D72716"
+    },
+    {
+      "Path": "results/006f/primary-pass2-15438-traces.json.gz",
+      "Sha256": "5333183AD6D839A6479B1E9F5984C71519F9033FB23C37E6394D7BADB2D47459"
+    },
+    {
+      "Path": "results/006f/primary-pass2-19895-console.txt",
+      "Sha256": "443C26EFDB70D4374C41689F9AB1AD50213B8A7810A9B18CC17C5494E4172AAB"
+    },
+    {
+      "Path": "results/006f/primary-pass2-19895-results.json",
+      "Sha256": "D149305F31904E8A2A9967DA0B64391B33B264D01D0C3CDE7641A6D044FA5914"
+    },
+    {
+      "Path": "results/006f/primary-pass2-19895-traces.json.gz",
+      "Sha256": "1307F84AFF90A5AE9337717C5215A545A2E2509AE95F2C4A880710114D847809"
+    },
+    {
+      "Path": "results/006f/primary-pass2-27158-console.txt",
+      "Sha256": "5E24699723E7A0F7303262D6DA263F9654FC9CE663A6725A1BEA34D0AABC0810"
+    },
+    {
+      "Path": "results/006f/primary-pass2-27158-results.json",
+      "Sha256": "DE89946CF974E325396D79D7323A5CB9A9B369AB8A81B2C2B893852E83F1C646"
+    },
+    {
+      "Path": "results/006f/primary-pass2-27158-traces.json.gz",
+      "Sha256": "FCC6BE517535FC1F0A1F79A9A535C6C2542F4A8F038934A0E70981FDCB928E69"
+    },
+    {
+      "Path": "results/006f/primary-pass2-32968-console.txt",
+      "Sha256": "64F2DB9A1ED8A933E8F080D5D118896B6D5E759725B42CDC0C96D8F0CE422DFA"
+    },
+    {
+      "Path": "results/006f/primary-pass2-32968-results.json",
+      "Sha256": "6ED69FBA29F6B5A28F4B4926E993416B90BEB849B5979E619BB744CEDA2F045D"
+    },
+    {
+      "Path": "results/006f/primary-pass2-32968-traces.json.gz",
+      "Sha256": "05AD0D6D884C8D1FB1050D7587E9ECA2B42803E992D1FABAE54078562649C481"
+    },
+    {
+      "Path": "results/006f/primary-pass2-35153-console.txt",
+      "Sha256": "CE6D2A691E96E6636A44B9D9956DEB9C4FB66C2D70C9B8DF28368F4142DF50A4"
+    },
+    {
+      "Path": "results/006f/primary-pass2-35153-results.json",
+      "Sha256": "B674962115A00F61DAF711EE6100D0660C09E62950110DE3A0D2EFF23E3C20B0"
+    },
+    {
+      "Path": "results/006f/primary-pass2-35153-traces.json.gz",
+      "Sha256": "FFCA55ED996544FA6577211FBC5E97BBA50B4E7C8D263012F4D4A1F1AD68ECB9"
+    },
+    {
+      "Path": "results/006f/primary-pass2-3828-console.txt",
+      "Sha256": "7160BC89EAC06CB666134F16B77817C3028158FCD81401D46A16FD78B7D5D26A"
+    },
+    {
+      "Path": "results/006f/primary-pass2-3828-results.json",
+      "Sha256": "FA958857284C2F572DBD9608DA53DDD1615626958D0DDF0AD11661BF506F44B5"
+    },
+    {
+      "Path": "results/006f/primary-pass2-3828-traces.json.gz",
+      "Sha256": "DC54DCD824EC3F378B524E493DA5360E3FA2A801FDA26D7CDE440A5A4E44AD18"
+    },
+    {
+      "Path": "results/006f/primary-pass2-40224-console.txt",
+      "Sha256": "01B53DF63F4A1F129CD9786A8D24F221F3A632BA0E8F5AED83E39F2848D3DF99"
+    },
+    {
+      "Path": "results/006f/primary-pass2-40224-results.json",
+      "Sha256": "CA4FB036E50B5993542C3D176FE7C6ABD8EF8EAA8999E3763A74CAA001F178F8"
+    },
+    {
+      "Path": "results/006f/primary-pass2-40224-traces.json.gz",
+      "Sha256": "EEBDEC930A2E58B908DA8BAAF44CFE001F2C3867E2A9F3EAF37F5B33711CA2F8"
+    },
+    {
+      "Path": "results/006f/primary-pass2-50647-console.txt",
+      "Sha256": "FE05C5105267E3B0FBD8835ACA022D18EF27068374FE8211FFD0D2A915AF5DD1"
+    },
+    {
+      "Path": "results/006f/primary-pass2-50647-results.json",
+      "Sha256": "2EBDEA05B2C609A81F3133DA7261C8198FD79F1CF30A4EA85C037349FDA0341B"
+    },
+    {
+      "Path": "results/006f/primary-pass2-50647-traces.json.gz",
+      "Sha256": "E2B35504FF3E614843600B3FE332237A554EDEDA0DF07D110DFD6E67DE8C8C84"
+    },
+    {
+      "Path": "results/006f/primary-pass2-56518-console.txt",
+      "Sha256": "B8C70E4FA969DB4A32D3CF18A2A5080DFC28E2BCAE5EBF1298C775DB8AF58BA1"
+    },
+    {
+      "Path": "results/006f/primary-pass2-56518-results.json",
+      "Sha256": "1DB06F7BB72EBB276B5C59236E9BE2FAD60D8D5F39780E0F47698E905BE892F3"
+    },
+    {
+      "Path": "results/006f/primary-pass2-56518-traces.json.gz",
+      "Sha256": "41C7E0C5BD041830CC11975B71B2F6C6AA2A747FDC71A7DB12B3FAE699894A7E"
+    },
+    {
+      "Path": "results/006f/primary-pass2-57760-console.txt",
+      "Sha256": "BDD2C3362AEFBB1FEF20FD18F30E3E355B3376FC7E61C3307CA681C2F9D33B7B"
+    },
+    {
+      "Path": "results/006f/primary-pass2-57760-results.json",
+      "Sha256": "F361220578DA2E8CAB2D2C1DAA1EF4CE0A287B054EEE2F368F36CF2F64965F91"
+    },
+    {
+      "Path": "results/006f/primary-pass2-57760-traces.json.gz",
+      "Sha256": "30186F2C8E6E4BF7DF099A2CB096DAA0271D8408D3C2E404111A9F150C784ABB"
+    },
+    {
+      "Path": "results/006f/primary-pass2-65200-console.txt",
+      "Sha256": "CA87B652A10E7E02D2679615589028B1F115AEB35C7E14FA69C227BA21A95D8C"
+    },
+    {
+      "Path": "results/006f/primary-pass2-65200-results.json",
+      "Sha256": "4D4510823C64BAB9147D9F8322A9AE3BA57FD3559C23719B3DED0ED566F22759"
+    },
+    {
+      "Path": "results/006f/primary-pass2-65200-traces.json.gz",
+      "Sha256": "C2C8A36F48EF3F554DE4E5757591FB864071839F633A3826D279F2B37581A801"
+    },
+    {
+      "Path": "results/006f/primary-verified.json",
+      "Sha256": "363159C26D7F596E93FCC08C2B350B501021E63C19D4BE6FEFD3508255392F2A"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-13040-console.txt",
+      "Sha256": "C6949668D31D1CBB231B0159DFB3FF2811B3D7DEBFB1241FC60A65DF589BE3D8"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-13040-results.json",
+      "Sha256": "B6534EA823D1BBEFA674634A042D47C9A66BA4214CF306BF0850E3247C57CE27"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-13040-traces.json.gz",
+      "Sha256": "FF4E3E84367B3361AF3064FBBCF5D94F91B11CDFB97D1DA808BF97A8745BCBB2"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-2105-console.txt",
+      "Sha256": "84C5058E7C6B6AED6D7B76893E88D4136F24F7820DF51AA577941C1A7C40C15C"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-2105-results.json",
+      "Sha256": "1C0C2BB5016C639083F34E724063D9F9BBC420DBDCD1D05D6B62B7834BAC0579"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-2105-traces.json.gz",
+      "Sha256": "9538B14C457B6BCC0A19115A847764BC1344313CAC7D8DE7DA5DD23FD30F216D"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-21292-console.txt",
+      "Sha256": "CD555EA2E5F34AD0A3369CD11BF0DF5AC230C778102FFA991421567F9A541A0B"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-21292-results.json",
+      "Sha256": "DFCEC0B165344F6221F9624B37F9C8FA3D41A0133BDDCD0F4F03B8437BC5DBFB"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-21292-traces.json.gz",
+      "Sha256": "E71D80738E1A29CA21631A068570CADB92AEDC72EADE568CDB13E50ED28A4AB3"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-22439-console.txt",
+      "Sha256": "4F6A523C9E19B2FF8440CF7853018F01BF4574A9116050BEA5CA9D2EC7649F47"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-22439-results.json",
+      "Sha256": "2D078A9CC281FC47D35DFDDF96549391BECDEB05E1AA66669F2FA6BE25773628"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-22439-traces.json.gz",
+      "Sha256": "98C17E48405F0B4E9CBE74AE48470F9C10AB8282F7EE8D095CB1A1F6F6ECA1D5"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-31882-console.txt",
+      "Sha256": "F1432CFFF91F1AED7A93728BEAF5D8EBDA062653DE7A0C3166460F4AECD12EB7"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-31882-results.json",
+      "Sha256": "DC0755385AED6CF39427503464FEE56908538E5FF0900CB4B14B815CDAFCE956"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-31882-traces.json.gz",
+      "Sha256": "7D34ED659EAC4E604824CF83E56BB4C82B2146BECB4AFBC0EDC2DDB5A6AB89C4"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-41136-console.txt",
+      "Sha256": "C1B79DB6DF2B15ECDC5FAB3D086D3467D8B5A2A7228CC8C35F6DC25C692E9AC5"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-41136-results.json",
+      "Sha256": "5711C6B660BD352A8AED693BA5999E465446DFC82C828B640F25AEBCD6C8E856"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-41136-traces.json.gz",
+      "Sha256": "4EF639BDB146C804FF360E3C3AF0D1D5F4FD1DA9FF761C8E33DAF583A62CB1DA"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-46894-console.txt",
+      "Sha256": "7F42CC73D619C354ADD75248A6CC08EDEF92AADAAF321DBE7EEB394DC0D693BE"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-46894-results.json",
+      "Sha256": "92C28B0F2F9657A039DCD3894E2C9FA8A425EFB07F55B96E8E512CB423EB1442"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-46894-traces.json.gz",
+      "Sha256": "124C49622D232016B67FBD15648B99029C2E7AAA25F16BA8E318E54F16F754D1"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-57749-console.txt",
+      "Sha256": "D598D7DACCEBBAF26BD943F912C7F600E723CF3722DF1BDDA70BBE8855E8899E"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-57749-results.json",
+      "Sha256": "235A02E37FC8FE0420A2539B3BA16454ED273C0A5C7C51921B7F7AF5AEBA4AD2"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-57749-traces.json.gz",
+      "Sha256": "93942C26891CC41F393C1EFB7961804994FE7C92954503B1A5931C529B96E713"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-58725-console.txt",
+      "Sha256": "226AC664D10FEFF33EB6D76EC2FAEB6C7EDED81CFB241339202A3EC0956F6ED6"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-58725-results.json",
+      "Sha256": "BC3B64B61559B2C7A48331E2DFE0E56573E276199986A19FA8150A7F77D888F7"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-58725-traces.json.gz",
+      "Sha256": "E138D05902F5FD418AFF6ED9D1EAF17E3230689A85997E35CB174FC17ED5FDD3"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-59387-console.txt",
+      "Sha256": "45CECDDB4A3596D73B987ED7EE325C73EB9D9421BAA06F795DC7A94ACA3ED1F7"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-59387-results.json",
+      "Sha256": "CC2DABC3A2810C7114FA796B1AADE28F46973CED6CCDC1A1ED7CC9EF119B1FE7"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-59387-traces.json.gz",
+      "Sha256": "59D0FFB9B448F78FEB6CB18FB80933FBF47C2B9C7E966A74E06C1CD5825B6F7E"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-64663-console.txt",
+      "Sha256": "9CD07DF80E0BDA591F26F0471896D509D4B886E5514F9AA04C8309EE9CB6C824"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-64663-results.json",
+      "Sha256": "0C095D32626F6C022DB6516A72F2CBDD31835C94B134AC036D54CA2EA212CA81"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-64663-traces.json.gz",
+      "Sha256": "15A7D78E2BEDA14D98753A36483D073C759BD103E82DD32E4F5CEFFEDD588F0A"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-64918-console.txt",
+      "Sha256": "CF25D1754359F95CC97F47A0DD924828E6435F0432C01DF132BD97E78F157216"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-64918-results.json",
+      "Sha256": "8549555E7597C7E83920D4EC41B18D89EDE9FF9C7AAFCD46F68C12E44565C5FC"
+    },
+    {
+      "Path": "results/006f/transfer-pass1-64918-traces.json.gz",
+      "Sha256": "181263F04A0C976047A7EE4DF9CFD40553F88AD448268CF285A5642D9DD15B73"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-13040-console.txt",
+      "Sha256": "C6949668D31D1CBB231B0159DFB3FF2811B3D7DEBFB1241FC60A65DF589BE3D8"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-13040-results.json",
+      "Sha256": "0592E52BA34227F314772B8627E0D985F53BD0C3DBD2DD88E67A47F0AF4FA2D3"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-13040-traces.json.gz",
+      "Sha256": "FF4E3E84367B3361AF3064FBBCF5D94F91B11CDFB97D1DA808BF97A8745BCBB2"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-2105-console.txt",
+      "Sha256": "84C5058E7C6B6AED6D7B76893E88D4136F24F7820DF51AA577941C1A7C40C15C"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-2105-results.json",
+      "Sha256": "95C0DB8937CF856C704451B939CF7FC398EB27F8C08D6FDD9B51D1ACA5AFC4DE"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-2105-traces.json.gz",
+      "Sha256": "9538B14C457B6BCC0A19115A847764BC1344313CAC7D8DE7DA5DD23FD30F216D"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-21292-console.txt",
+      "Sha256": "CD555EA2E5F34AD0A3369CD11BF0DF5AC230C778102FFA991421567F9A541A0B"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-21292-results.json",
+      "Sha256": "35179D1B4675412DDFB12BFB3267065CE49D7CD946049856E5F47A9996A15D09"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-21292-traces.json.gz",
+      "Sha256": "E71D80738E1A29CA21631A068570CADB92AEDC72EADE568CDB13E50ED28A4AB3"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-22439-console.txt",
+      "Sha256": "4F6A523C9E19B2FF8440CF7853018F01BF4574A9116050BEA5CA9D2EC7649F47"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-22439-results.json",
+      "Sha256": "CFE5092A43E963E8C38AFCAF6DDD01C8AE3EA290D0D81FFD3781CC3AD75948D6"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-22439-traces.json.gz",
+      "Sha256": "98C17E48405F0B4E9CBE74AE48470F9C10AB8282F7EE8D095CB1A1F6F6ECA1D5"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-31882-console.txt",
+      "Sha256": "F1432CFFF91F1AED7A93728BEAF5D8EBDA062653DE7A0C3166460F4AECD12EB7"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-31882-results.json",
+      "Sha256": "685B0F3666CDB8E2D4507D1CCFF63BB70B2EBA111CE2E589C3E3460F8B69ADCA"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-31882-traces.json.gz",
+      "Sha256": "7D34ED659EAC4E604824CF83E56BB4C82B2146BECB4AFBC0EDC2DDB5A6AB89C4"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-41136-console.txt",
+      "Sha256": "C1B79DB6DF2B15ECDC5FAB3D086D3467D8B5A2A7228CC8C35F6DC25C692E9AC5"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-41136-results.json",
+      "Sha256": "75F2BDDE92AF6DC8BCD2443E32020537919884EA85223DE0F9D42029836FF4C4"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-41136-traces.json.gz",
+      "Sha256": "4EF639BDB146C804FF360E3C3AF0D1D5F4FD1DA9FF761C8E33DAF583A62CB1DA"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-46894-console.txt",
+      "Sha256": "7F42CC73D619C354ADD75248A6CC08EDEF92AADAAF321DBE7EEB394DC0D693BE"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-46894-results.json",
+      "Sha256": "CF523FAB57FA348848FA018589EA39FB367B02CB447516CA6AABCF5E6F08637D"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-46894-traces.json.gz",
+      "Sha256": "124C49622D232016B67FBD15648B99029C2E7AAA25F16BA8E318E54F16F754D1"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-57749-console.txt",
+      "Sha256": "D598D7DACCEBBAF26BD943F912C7F600E723CF3722DF1BDDA70BBE8855E8899E"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-57749-results.json",
+      "Sha256": "F548461761DEF16E61EB36E92F1E481D4454FE21B8C44B960A0E4370ADE601E3"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-57749-traces.json.gz",
+      "Sha256": "93942C26891CC41F393C1EFB7961804994FE7C92954503B1A5931C529B96E713"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-58725-console.txt",
+      "Sha256": "226AC664D10FEFF33EB6D76EC2FAEB6C7EDED81CFB241339202A3EC0956F6ED6"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-58725-results.json",
+      "Sha256": "B8AA3E35E9857C1D254D727948DB8DC67B11BDA777658C9A6B4BA85824881626"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-58725-traces.json.gz",
+      "Sha256": "E138D05902F5FD418AFF6ED9D1EAF17E3230689A85997E35CB174FC17ED5FDD3"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-59387-console.txt",
+      "Sha256": "45CECDDB4A3596D73B987ED7EE325C73EB9D9421BAA06F795DC7A94ACA3ED1F7"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-59387-results.json",
+      "Sha256": "0805819E9F77EFD1D78EF997B19E925DD9890ADFE3F5FC3742D6ADE4D6397008"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-59387-traces.json.gz",
+      "Sha256": "59D0FFB9B448F78FEB6CB18FB80933FBF47C2B9C7E966A74E06C1CD5825B6F7E"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-64663-console.txt",
+      "Sha256": "9CD07DF80E0BDA591F26F0471896D509D4B886E5514F9AA04C8309EE9CB6C824"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-64663-results.json",
+      "Sha256": "1B6700F9D5C930E23AAF26984C163C8E670890CB7E584123DBA81B6413DB7B65"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-64663-traces.json.gz",
+      "Sha256": "15A7D78E2BEDA14D98753A36483D073C759BD103E82DD32E4F5CEFFEDD588F0A"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-64918-console.txt",
+      "Sha256": "CF25D1754359F95CC97F47A0DD924828E6435F0432C01DF132BD97E78F157216"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-64918-results.json",
+      "Sha256": "B1E14AE580F394A8768FAD760DFE70A6DCFCDBF244B39AE0D8059DC0934051EF"
+    },
+    {
+      "Path": "results/006f/transfer-pass2-64918-traces.json.gz",
+      "Sha256": "181263F04A0C976047A7EE4DF9CFD40553F88AD448268CF285A5642D9DD15B73"
+    },
+    {
+      "Path": "results/006f/transfer-verified.json",
+      "Sha256": "8B54C104B45CADC57CF81830F7CA0E82028B9FF6F7AA80B5E45342C1B063B40F"
+    },
+    {
+      "Path": "results/006f-a/regression-006f.txt",
+      "Sha256": "763722A7D0C0E32F52E59057EEFDC64AA6CE9AFD1E839B0348CCD0F389B6B977"
+    },
+    {
+      "Path": "results/006f-a/regression-installed.txt",
+      "Sha256": "763722A7D0C0E32F52E59057EEFDC64AA6CE9AFD1E839B0348CCD0F389B6B977"
+    },
+    {
+      "Path": "results/006f-a/regression-original.txt",
+      "Sha256": "02E35862C9FA3F46C8F22830D685DE0D81F16329F2D776AAB320CBD59D807A7E"
+    },
+    {
+      "Path": "results/006f-a/reproduction-results.json",
+      "Sha256": "68736CB9DF08C5B7721D0D59A826137D4D1F25BBEF86F92173BA2E15B6520647"
+    },
+    {
+      "Path": "results/006f-a/reproduction-traces.json.gz",
+      "Sha256": "E5B041A43BF20C03F2B19F7210354ACE7438E01AF9C428674634FCF57E824CF0"
+    }
+  ],
+  "HistoricalSourcesVerified": [
+    {
+      "Path": "src/Anam.Cli/Anam.Cli.csproj",
+      "Sha256": "940F38E6DD98A4E2134499F8D0A6A41846F372A1CAB79A8B343393E5767F1D4E"
+    },
+    {
+      "Path": "src/Anam.Cli/CliOptions.cs",
+      "Sha256": "DE8BCB9E9F963D3FE665413AEAA77CDA34E487DA5622F492CC7F66E351C02A97"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment003BCommand.cs",
+      "Sha256": "945EA621FD6334772A0165D43B72855B236749D75905710D6FECBCB8BF02747C"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment004Command.cs",
+      "Sha256": "F91A8638E8844F6A7ED5CA52FCE3AAC3D2542E8964AD1437F9309FB5CDAD1B89"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment005Command.cs",
+      "Sha256": "72B55AB4E07FC45DC2728F261D9EE1B9096A3E41E15A2B3A0BEB45DFAD8FA441"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment006Command.cs",
+      "Sha256": "925D945A8A3E456FA38320501BA35380E77E1C80E6A1718802732AF40616079B"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment006DCommand.cs",
+      "Sha256": "C6C021673176EEFCAA1683595977A2CB6C91F3B703D54C5665341DD1AFB3A142"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment006ECommand.cs",
+      "Sha256": "352E35D555A6E1D02F159E7DF506E15399D7751293BE96C009BD5D2FDB5D6156"
+    },
+    {
+      "Path": "src/Anam.Cli/Experiment006FCommand.cs",
+      "Sha256": "447599B0AAD99347FBEEA7A86D74BD549CA1C5E3EA839777DE084F18C51F9DF1"
+    },
+    {
+      "Path": "src/Anam.Cli/Program.cs",
+      "Sha256": "41C94C987BE42079EA4D1FB9BC7B6F09708FB4E8EE4A3DFA4B7790BC09353697"
+    },
+    {
+      "Path": "src/Anam.Core/AdaptiveStageBootstrapper.cs",
+      "Sha256": "6F7CC971392C085755AECBA4F88CF4385444403E96DB27564D03E299B23E765B"
+    },
+    {
+      "Path": "src/Anam.Core/AdaptiveStageProgram.cs",
+      "Sha256": "01FEFD538AF5893B9DD045E502A4EE1E42E013EE5C827280F70B392239CCDFDC"
+    },
+    {
+      "Path": "src/Anam.Core/Anam.Core.csproj",
+      "Sha256": "05CE3CA7B4502C93B1BCC87307B264072830B43D239F0C362743E93BB6912C80"
+    },
+    {
+      "Path": "src/Anam.Core/CodexTeacher.cs",
+      "Sha256": "9CC646E5273661EB685620087AAA9F2E364A21E08A2862E6B11D89B9EC941915"
+    },
+    {
+      "Path": "src/Anam.Core/CompiledCorePlan.cs",
+      "Sha256": "348265747EABA9A838F1FE7071E6052623CB2FD299770FB0F85A4D54AFE4D8E3"
+    },
+    {
+      "Path": "src/Anam.Core/CompiledLearningPolicy.cs",
+      "Sha256": "F0D85382156BEE8081E562E64E2FF69C8001C19360FC21225D106F39B95DC01C"
+    },
+    {
+      "Path": "src/Anam.Core/CorePlan.cs",
+      "Sha256": "0FC96F978EA88AAE1821B548D7C60A5566AA014C7C1BAA904B70F705B3877744"
+    },
+    {
+      "Path": "src/Anam.Core/CorePlanCompiler.cs",
+      "Sha256": "9B76200C7F748654F5FD429E0853B649AA7EF61E0123C3D1B96A966B28E55388"
+    },
+    {
+      "Path": "src/Anam.Core/CoreRequest.cs",
+      "Sha256": "C8E23B7A9B185732C10A06DB872EC9B4BE58EDC0178A1C1379E40BBB3866E514"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BCase.cs",
+      "Sha256": "488C0B18B44509861B0284ED80E30FF5678940738AD4670D1254397F4DD66971"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BEpisode.cs",
+      "Sha256": "12ED217A9A9F9DD5E4832E369DFB949423E74C5CD251D6E5D9B0E99032B67A9D"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BReport.cs",
+      "Sha256": "DB24CB2A7C2CB800D803A1C0A9E70A2B932563173B924E6D47BC01FADC978C2B"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BRunner.cs",
+      "Sha256": "D9BB5A7B16E203CE655225DF122575C1857A9D9072FEB97C3A40F11AB0183F03"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003BTask.cs",
+      "Sha256": "E63BEC835D9A31D89439BBE6E4E2B6C7F2BF2DA425B58BC47D52A867B2DB16F9"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Episode.cs",
+      "Sha256": "D4957091E130273E75C29F6AD267AE659B6142A55906CF42A421B7318DE58E28"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Outcome.cs",
+      "Sha256": "0E076AD26A438A3F9B296DAF8DA2E1D6A954FEB345B8C6FDCB86EE278B88EE57"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Report.cs",
+      "Sha256": "B8740FD2E8E4CAC543CB56D7CB1D8DC59F412B230A1E5CA6EEDBB44696352FDF"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Runner.cs",
+      "Sha256": "2A99EDDC622D3279EA174E72FB83A03DAC7F36FE6EB26D3234D0F4F833B89296"
+    },
+    {
+      "Path": "src/Anam.Core/Experiment003Task.cs",
+      "Sha256": "B40375683CF79D2C7BD592EFD82E74138A386FB4B3C273F35E26370B0B6DB48D"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentAttempt.cs",
+      "Sha256": "37250BFD909176D882B309A1F81BD95A9C5066C258F91F01BE7BC1FA543B02AA"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentReport.cs",
+      "Sha256": "1797050AE229A05A857301778A607B32D90AA8A4A8A035A446E08773D5CEEF89"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentRunner.cs",
+      "Sha256": "C071033E4E978FD3F5D890F5C4DD867E85B3A687C25975E043A4D0187E9AD229"
+    },
+    {
+      "Path": "src/Anam.Core/ExperimentTask.cs",
+      "Sha256": "31482A4A624D40CC1251FE873F168112A71D5F44475E0F44731CE47636E6F101"
+    },
+    {
+      "Path": "src/Anam.Core/ICoreProgrammer.cs",
+      "Sha256": "0BE4A3A7439E09CD95FD67FA0E97472E629EE859AE4C7A706519AD1E6B383AF3"
+    },
+    {
+      "Path": "src/Anam.Core/ILearningPolicyProgrammer.cs",
+      "Sha256": "776F8CC232D655EDFE4E9D1ABF349F2177EBED635523FF7786CAE7763E1117CB"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyAttempt.cs",
+      "Sha256": "31E62527C00EB092F14F7F816F8E34750ADE4A77B0DFBCB415700679C48E5F5E"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyCompiler.cs",
+      "Sha256": "A73C3B05CCE99B409FB4643CBF9D41C21E8A58067CF1B0F841EB6D8F32A7BE95"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyProposal.cs",
+      "Sha256": "1DE329753A6C69CA7B188FC28C60EA77F1FC2F3CC45FAAF6F8B4FAD726B16D7F"
+    },
+    {
+      "Path": "src/Anam.Core/LearningPolicyRequest.cs",
+      "Sha256": "53871794F4935103E6D3244084F31886301A591D4FADE8B661BDCC5119A840C2"
+    },
+    {
+      "Path": "src/Anam.Core/NeuronProgram.cs",
+      "Sha256": "D2E49EFC5EA9B1C186039776AB731B0540DE10CBD7E64B2A4219A16C91D8F730"
+    },
+    {
+      "Path": "src/Anam.Core/OpenAiCompatibleCoreProgrammer.cs",
+      "Sha256": "4F673AE3C92C6198FDDC316F9FFE50B7D64372A333954ED3A347F49218E203D6"
+    },
+    {
+      "Path": "src/Anam.Core/OpenAiCompatibleLearningPolicyProgrammer.cs",
+      "Sha256": "87B8F38A2FBF53DECCB26A660720B625E4451135AAB7D545A4C231394DAF8FA2"
+    },
+    {
+      "Path": "src/Anam.Core/ReferenceCoreProgrammer.cs",
+      "Sha256": "0C3FE21F1164DAC061347FD8142F00A0455FD70FB2D4E25F1C76AAD928378341"
+    },
+    {
+      "Path": "src/Anam.Core/ReferenceLearningPolicyProgrammer.cs",
+      "Sha256": "ECC5DADF786995AFD9AAC146261D0AB855A39EF5E4E38415D149C7F0169D3EDB"
+    },
+    {
+      "Path": "src/Anam.Core/SynapseProposal.cs",
+      "Sha256": "CEF3CA1ACC5F3B3FBA4B1A7DE3EE193CAABB99247D2738BA856008655951C646"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherDemonstration.cs",
+      "Sha256": "916813E9DFDD60AACEE5891206D6C2D5A1BB13C0D591111DAC4DC80CA8E6A150"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherInteraction.cs",
+      "Sha256": "959447395C2C1FE5B37793921AF95804C2F8BDF0F627AB2BB5242D662A4753B7"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherLesson.cs",
+      "Sha256": "DF32E6894E2DA5E3FCF3D212572273275EEFBA622B5B33DA55082D17C07FBF73"
+    },
+    {
+      "Path": "src/Anam.Core/TeacherLessonValidator.cs",
+      "Sha256": "146B78576870026D5DC3CEB35229F639072B357F0F7838D5349F90B655C2125E"
+    },
+    {
+      "Path": "src/Anam.Engine/Anam.Engine.csproj",
+      "Sha256": "E69683A96BEA2F059E0846B14B349D1B7D064241DCDC6BA0B3F0330E2D9D14FA"
+    },
+    {
+      "Path": "src/Anam.Engine/BehaviorResponseV2.cs",
+      "Sha256": "CABDBFEBF0AF2FFECE595D12EDDFBDDB1B1CEB9FBC7EEB9123E66737F7A9E311"
+    },
+    {
+      "Path": "src/Anam.Engine/BytecodeAssembler.cs",
+      "Sha256": "529B7550DADE256812EB6244548F3B5EFDD71BBFBC59CAA11841D0599EDFB089"
+    },
+    {
+      "Path": "src/Anam.Engine/BytecodeVerifier.cs",
+      "Sha256": "4BD64DA40F73D88723789513A69BA16752F16338F7080FB94485AB567AE6A89D"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitAttempt.cs",
+      "Sha256": "3819F8B8D5A7677E3A55DE774A0447B48F1196DAF6F2C23B86B6B4A647746D46"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitEvaluation.cs",
+      "Sha256": "916C40663235E8D754172D524BB3FDEB195A072944022089BA21600B9FB8B45E"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitLinkEdit.cs",
+      "Sha256": "1AA157341D3835A682807B4EE20A1CC76EE93536C4C742E899F755689B203541"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitProgramEvidence.cs",
+      "Sha256": "8CEA6103ED6656869EDB78D48C9B57B2882FB2BAFC4579333D9B41D80FAC4C25"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitProgramReplacement.cs",
+      "Sha256": "05E70E30A14C1A1273FB6AFFD40A13295F8480255E5716F34BF825AD5F40658F"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitProposal.cs",
+      "Sha256": "C52CE7973E9EFA6EA2F51779AD16B1B76B0E9A9B4882EDFD8426F02152306FCF"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitPublicationSnapshot.cs",
+      "Sha256": "423E582F8C30409BF9D0546FABF4CECB0641C048638AC41934D3F89F7E2DBDAE"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitReplayVerifier.cs",
+      "Sha256": "C9497312726B9B800AB65C7AF3F2D46A1817DAB3DF6A310068A553F2602EAF18"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitStagingSnapshot.cs",
+      "Sha256": "3C22E1C57A8B1A20FD4D6C709AABDB432D2A03A95A64587E82244A67E5BFF560"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitStateSnapshot.cs",
+      "Sha256": "5A5091B82A75D839E6A722B9AD45E44A829D48456CD53B5A6B47935BE4A0C573"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitTrainingCase.cs",
+      "Sha256": "92214FE65A54DA83C23462EB1DB32A95F4FCD0CA9520307C5423D6C89C5260EC"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitTrainingInput.cs",
+      "Sha256": "A2B305C2322028DA32F8C3ADD8094B36C99A131D33C163A034E70554B251FE6A"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitTrialLimits.cs",
+      "Sha256": "880C03A05E247605CA3170C85DA543648F63D7BEEA2CCE294A9CD8062A611996"
+    },
+    {
+      "Path": "src/Anam.Engine/CircuitTrialOutcome.cs",
+      "Sha256": "211A6BA2C1421AE9789A791C755966D53B1AF10707B1EC45940342D75D733AA1"
+    },
+    {
+      "Path": "src/Anam.Engine/CommunicationSnapshot.cs",
+      "Sha256": "02993F247241C1773A7659F84B2761703037E18C9AE92DC03575A9CA8298C979"
+    },
+    {
+      "Path": "src/Anam.Engine/CorePort.cs",
+      "Sha256": "89696C4CECC55FDA96954484E33C223867909CBA917D0A76902AE9B6020E8464"
+    },
+    {
+      "Path": "src/Anam.Engine/CorrelationReceiver.cs",
+      "Sha256": "597F6A307BAAF27EE4B06D4B2EA786DE782AE0B2A8CE85AD4DAB5DD503513E89"
+    },
+    {
+      "Path": "src/Anam.Engine/CorrelationReceiverContract.cs",
+      "Sha256": "62A290815036E0724BA4DA1717DFB749C8ED3C1BE566667B9CADDFF0DD0F741F"
+    },
+    {
+      "Path": "src/Anam.Engine/CorrelationReceiverSnapshot.cs",
+      "Sha256": "CAC62EF157386CD6D126BF3C215C5E9E24045F2B9DB01D05C4D66C903C3E01F8"
+    },
+    {
+      "Path": "src/Anam.Engine/CorrelationSlotSnapshot.cs",
+      "Sha256": "17C135AD58BFE070DCBECC9BA64C99A2791AB1E035BBDA216903118DCCBD3A34"
+    },
+    {
+      "Path": "src/Anam.Engine/EventStateSnapshot.cs",
+      "Sha256": "2F4356AFE457BE31104BB40FB8A370D99B23E5675A0209E03A282ACD458F95EB"
+    },
+    {
+      "Path": "src/Anam.Engine/ExecutionResult.cs",
+      "Sha256": "1AB523C0E8F56C5C3E4BC5FA464DC10B9FEC1868354CCC8704C6F1F3A4B95EF5"
+    },
+    {
+      "Path": "src/Anam.Engine/JointCircuitTrainingCase.cs",
+      "Sha256": "F01304F60612F5BC6D7EA8EA6B1509638B1C2CFDEA5BE76A9CDD662B56FCC25E"
+    },
+    {
+      "Path": "src/Anam.Engine/JointOutputEvaluator.cs",
+      "Sha256": "B74C61E0B517C0ED6F1E1BBC8602D67CAE1059FDE18137282964C938138ED26C"
+    },
+    {
+      "Path": "src/Anam.Engine/LocalHardware.cs",
+      "Sha256": "E84C805E25FDC28AA326215638A0D1BB348A0BD0925C5068BF1DDAC90FB8C5F9"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineAuditEntry.cs",
+      "Sha256": "FB7E920FB8BFF4D82EC2F46A1F4A85D28011734852AC3F1B31DC2202577635AE"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineCheckpoint.cs",
+      "Sha256": "C88294ED4138BA71D54E867BFD02CC203A2EDC696FAEC2BE91F04D46352A82FA"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineSnapshot.cs",
+      "Sha256": "F1462B4792241B1D48BF1C3C3646B3346D1EE1E4CB1EE8A877234DA47F1CBD37"
+    },
+    {
+      "Path": "src/Anam.Engine/MachineStatistics.cs",
+      "Sha256": "A8E96A5383853061FB122B3036261C6FAA5FFE68077212DD6E3522825AC95CA0"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralEnvironmentPort.cs",
+      "Sha256": "3329E4C6286A49771213E1A7DDFA6C13EDAD84D5ADC330D69AB16F84E730909A"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.BehaviorResponse.cs",
+      "Sha256": "BE4AB2AB4822CDD9CFB6E9D5AF448F6CD9831319D6A4A89FCAD61718AA81D0CA"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.CircuitProposals.cs",
+      "Sha256": "477E4D90758C687CAFADC8FABF8A2A760CDE03E2C4C89BAAF25FE853EC14B674"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.CircuitState.cs",
+      "Sha256": "EE34F53C968F67E9678AA62498EC90E9B39965A1A720CDFD8160C2221975B9A5"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.CircuitTrials.cs",
+      "Sha256": "64FF722EBB7AB15E69C550FDC10F32FD3CD2979EBF147F5CC7C7A1F912730B5E"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.cs",
+      "Sha256": "BB30E271373CF2B399F1B168F89C08A1EAE5BC805EEBB6026668636098E768BD"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.MultiProgram.cs",
+      "Sha256": "2CDCCBA2239D3F63D14AF8562ACA892F311A97369A6FB3633E4FE2BCA153AE16"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.OutputObservation.cs",
+      "Sha256": "8509F9659A0F6EA62E3874B72409F2905FCFF767D52F1ED33B78491CDB9BC4A0"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.ProtocolV2.cs",
+      "Sha256": "39E49C6A88E21B5EAD338A91DDF16EA7410664847E6908A0D44DC782C9338F79"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuralMachine.ProtocolV3.cs",
+      "Sha256": "D37FD5D7059F8BE964922EF7F05A51ECFDAA64C83E37615430C8DF7A95A26783"
+    },
+    {
+      "Path": "src/Anam.Engine/Neuron.cs",
+      "Sha256": "11497E3DA900BF83606529E3FCCF2DBEE8FAC84DD0529E59915ACEB98A24E58C"
+    },
+    {
+      "Path": "src/Anam.Engine/NeuronStateSnapshot.cs",
+      "Sha256": "25BBBF26BFE7FBFD0A8E1741A64B79B8F01F7168540C65BBA4996E561A94FF48"
+    },
+    {
+      "Path": "src/Anam.Engine/OpCode.cs",
+      "Sha256": "01C363155BA1CAF14E038CDBFC9328A345ABA3CE267740EF1E76326FB7C02509"
+    },
+    {
+      "Path": "src/Anam.Engine/OutputObservation.cs",
+      "Sha256": "A3C08443612CDF85FDB142C5DE2730FCA28B8FAA94C5A1D6D9A2751E22A752EA"
+    },
+    {
+      "Path": "src/Anam.Engine/OutputObservationContract.cs",
+      "Sha256": "39AA1B2CF91C0A7C7E66115A463E335C44FED4F73A327A8E33D8CE2A49E5CDDE"
+    },
+    {
+      "Path": "src/Anam.Engine/ProtocolSnapshotV2.cs",
+      "Sha256": "3B9D0EE0361E477A4BF4F703CF66745788E599E5F58C1944862DA2D0A40C17AE"
+    },
+    {
+      "Path": "src/Anam.Engine/SimulationOptions.cs",
+      "Sha256": "93641BBE821324CA0419BD845F307C5B398F5DE8841BB3E91E51E2C3F42C35D6"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeEnvelopeV2.cs",
+      "Sha256": "1C4BB11C019C7AC2985DC82A36C894A21F758340A4C1ED917326E07066DF3E6F"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeEvent.cs",
+      "Sha256": "C45F6FCE6F91FC6A5E184AEBE2828FE69D4D352E662628D1F3C4D04E9912B146"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeInboxSnapshotV2.cs",
+      "Sha256": "109C0B084F67B79A3D0CDBEB8030E451F498C39DE309A6B58B8EB5E4AA43485A"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeInboxV2.cs",
+      "Sha256": "2DC133EBA4F0D3D42D4BF2CB9B2B4C4ED51A83A286D937330D4BD3BB26AC6324"
+    },
+    {
+      "Path": "src/Anam.Engine/SpikeKind.cs",
+      "Sha256": "D79E1F6684196C7CE2E78551152FCD646581AF4854208EBF3200E5AB2082EF54"
+    },
+    {
+      "Path": "src/Anam.Engine/Synapse.cs",
+      "Sha256": "153CD7001C9C88921BD473F1BCDDF1EFC17F1C4310136C1B28568CDBCFC7BAA6"
+    },
+    {
+      "Path": "src/Anam.Engine/SynapseStateSnapshot.cs",
+      "Sha256": "076DA944A60FABB1E9371D4D044D6EFA5970D6B9FE675A0D8109571B93C850D1"
+    },
+    {
+      "Path": "src/Anam.Engine/SynapticFabric.cs",
+      "Sha256": "5E201B3E861D1E4320388C10E6D8305A0520728630B74CC180A03ED5C7665B54"
+    },
+    {
+      "Path": "src/Anam.Engine/VirtualMachine.cs",
+      "Sha256": "F44CD122FA62E5F92541FB9E8EF851ACB62BAE2AD941A9108F487034ED2BFB1A"
+    },
+    {
+      "Path": "src/Anam.Experiments/Anam.Experiments.csproj",
+      "Sha256": "F0228D7FC21D050519286A1ED358B63C3938AB8C9E5A0A85243B4B1EC697580D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004ACase.cs",
+      "Sha256": "79B1EC7C57505542BEED76497950C53622A8C5D3F96E96D1553182A230374B04"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004AReport.cs",
+      "Sha256": "B192CCF2029D7B3735B2B6A90DFA5C767EA0FEAF46D364781F6E7C5CF3A85DA0"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004ARunner.cs",
+      "Sha256": "AA5CC013F220E6AFBA9763EB3C52BF524B2A90E4C7F379958B8E016C344F06C8"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004BReport.cs",
+      "Sha256": "2063EFA1C7D6FDF6344E8D1FF75AC3D05C53AA70C40ABE8051DF9A1E793A2319"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004BRunner.cs",
+      "Sha256": "A3EB3C501A06629B6852E223AAAAC191C3832269B401ABCBD872B749715759AF"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004Episode.cs",
+      "Sha256": "AC9C5E0C1AAAB8240E69A3BB0A69DFC513B3AC65ED2D41C4C1308E71AC7A5DEB"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004Limits.cs",
+      "Sha256": "96C4D624DED193FCB9B52A87B17BF75E44C987937B0195A6B55885A39654ECC3"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment004TaskResult.cs",
+      "Sha256": "B5C30B2E152C42200581FFFD03F64CAE022349E753C8FC5E2F9DCA378B78B898"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Analysis.cs",
+      "Sha256": "5BD93F1DA19939E8FB17BC8DB25A181F82F5A842B1C5607D3437FBC6DE966BC1"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Case.cs",
+      "Sha256": "48384375009363F192FC6EB9FA72BED74F017E57DDD64CD99A76CADEB802B890"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Curriculum.cs",
+      "Sha256": "BF93393D4E714151D94BA46AB2A4DA1738068C343D1134DC810A7E6FFB96E809"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Episode.cs",
+      "Sha256": "76EF49A32C14BF850435EFB8F50A65E1DE14FEFA986672BF486C1B3217C8515C"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Problem.cs",
+      "Sha256": "6CB2CAC42BCFF6334F84BE66533B539EB32959648D88BFF0C45D9E04621A98C6"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Report.cs",
+      "Sha256": "57980546CEA61A89B343DB4CEAAE2AE421D58BA59FC93239E8D337B355AEA382"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Run.cs",
+      "Sha256": "2FEFA3F4791C29CB5CB7161F80AB42D9C1DC8CA4BBFF8F1023DED48CA754E4CE"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Runner.cs",
+      "Sha256": "CBD0BCE91B902AB453C687F1DD1C3FB5944D9AE3BB112F6B3287F20B1F1CF84F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment005Scaffold.cs",
+      "Sha256": "DE55E1961BED2A5FAE33275AE1CEBB004F9F0E6CCC1A373E4260FC7E5E694CD5"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006BaselineCandidate.cs",
+      "Sha256": "04F84EB9058DB9E90B026426A1F23ECE625AE88C9E683A6CEC008613D91976F5"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006BaselineResult.cs",
+      "Sha256": "05396861F8275F1530C74B06BCE6384FB902B016790C769DA33EEE7FCCD3D3B2"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006BCase.cs",
+      "Sha256": "70868E4F97EFC912ECA8C558ED993FFC433F2469A3AFB289ABEC19F1261F1645"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006BRunner.cs",
+      "Sha256": "C60327F5D379DF9CFC43B7FF96EEC83CDE358BF63C7E9ED2EC3E35C5BC123CB5"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006Case.cs",
+      "Sha256": "FB1D6A5F38A51C07DB2265FA666ED8E82A9FE1989FB200FA21D5D386961D696D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006CircuitFixture.cs",
+      "Sha256": "587028773A0063C9150ED1D19A37FE367D4DAD287965F0CA4654B229EAD1934F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DBaselineSummary.cs",
+      "Sha256": "F09E3516A6F754C624EE8DD88D830A70F645DF40C38A319C8CE6D2CFACE4E44B"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DBaselineTrace.cs",
+      "Sha256": "CC01534BDDB0CAFA4501420D01943DDBE3EA2843FBEC7CBD1F33ACF3D30835FD"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DBaselineTrial.cs",
+      "Sha256": "22D6EABF7DDE95A67B921C9DBEE9C4FA66B05F72E537D57E2AA59B9616F18C11"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DCaseRunner.cs",
+      "Sha256": "41BA712857A0DD74C1C80B2CFCD22AC25F2D0CD79AEFA7F06091F36822C6706C"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DCaseSummary.cs",
+      "Sha256": "57F57DCEFA1EBDEDA9E3E2E2F79D8B23A571ADA110FEE9D04E47B75148D49984"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DCaseTrace.cs",
+      "Sha256": "FFC113B2AC2365D91E4FD3BC11C74C5095A40661975B21DC609E1BC84E88102F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DConventionalSearch.cs",
+      "Sha256": "F2E05F2EA5CC7C2179352CD53CBB04D6DD64A99EAD65345158B3CFFE6B70A0D8"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DEpisode.cs",
+      "Sha256": "067186AC4074A19F27B34676A2075A2605BCBE99F336506D06B6DBD67BFBA065"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DEvaluation.cs",
+      "Sha256": "0D144989C9941BDF89B7D19034008453FE48EB2D3B0FCD5A5EC559C0A15C0D7A"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DGenerationProbe.cs",
+      "Sha256": "ACD8F2DDE18EB263DC1DAA4E4B8D70E462907C9BC4F4F3404A598B7248AFA3B6"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DGenerationReport.cs",
+      "Sha256": "ECF87DF563C59BA4C169234396FAA307D734307A0ED49DA85B67AAB7464D101F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DGrammar.cs",
+      "Sha256": "D612354FFF5B9522F6A207D1009AE2AC5351800131B4AD50CAA0910A9F0F9F75"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DHeldOutRow.cs",
+      "Sha256": "B8BD9CAD48569B3B3B6568B4F08307B2BF4A43591647CEF87C5FAF6A62A04B80"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DIntegrityAudit.cs",
+      "Sha256": "4831FA5CBDB32A0BF496CB658DF554A8737FA18ACB949846A2B4DCDA18EC742D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DIntegrityReport.cs",
+      "Sha256": "E4F7605AF2C272341369DBA48F0CCB3500885FBD349D699424045C95C71155BD"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DIntegrityRow.cs",
+      "Sha256": "93CC91DE9D68939CAD0714D30CF30AC0390634EBBD909786DD24A86EAC6F9DDB"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DMeasurement.cs",
+      "Sha256": "BEF09C3D796C3504E5FC2DEC5273814EE83CF7842E1DA0B3F2C14D01EEF5D03E"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DMutationEmitter.cs",
+      "Sha256": "610B7B77606B929C44319BE44D25625486637C6004C8E76EE314AE916E6AD078"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DNetwork.cs",
+      "Sha256": "E5527B5C0B0856282B7B3A55DBA9ECB53A142778DD051C6C92BC33145D6EE968"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DProgramSpace.cs",
+      "Sha256": "018CDC14A828C1688D63CAC0DE980709F3ADE6E1F61D79674439C89F8348DF85"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DProof.cs",
+      "Sha256": "ED22FD9C5FCE3F7E755C3B2C3F417B775934DB6D07003F9BCE00A31EDA2E69DF"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DRunner.cs",
+      "Sha256": "5141D161E4BBB45D552D4D622CED7D807078A536DDB2A1265351597BE971F720"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DRunSummary.cs",
+      "Sha256": "CE41F1B9ACE081B8F493474606807DF927E302E16D05259E4EFB69064A329B9D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DScaffold.cs",
+      "Sha256": "7E0DF6B5CD162A3F76E0BF67471319211C58DCF784E16E89BD1B63AF53E9922E"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DSearchMetrics.cs",
+      "Sha256": "DBB791A6EA09834F2ADC2614F9A738349576C84DEB8311AC9E99CF4C3E170252"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DSpaceReport.cs",
+      "Sha256": "FC6BD1DC1D1B3DAF2DFCC3ACE8CF2B33BC18E6F844D36A6F3C5DDE55B647C8DD"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DTraversalBaseline.cs",
+      "Sha256": "25B042AA6AFA4A53B3D5A396B71B57DDCBBCDC8B1755E10D3F4D2AA8081C5607"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DTraversalEmitter.cs",
+      "Sha256": "6D8D60413EC0686DD89DEA999C38BF911EC2DE059AAD2D876EDC8F60111F9CC9"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006DVmEmitter.cs",
+      "Sha256": "0044F465A0251763510CE1DDF80E6ABBABDCD3D577F1EAAAF7DDC111247C8B73"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006EAnalysis.cs",
+      "Sha256": "43F77FA7E7367D6BE356A300813EAA40EB0E6EA295DB91AB320AFE4E9330C2B6"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ECaseRunner.cs",
+      "Sha256": "FD4F774FD3D7C73346A9763C046902E3B6BF4BD0718BACF88138EB9F20617C50"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ECaseTrace.cs",
+      "Sha256": "5D6B71D9FAADA2AB6E8F901A814E46EFED43EEC36E4881C753AC8004344A5FBB"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ENetwork.cs",
+      "Sha256": "1FB19D7493BE89EDEB4B6FF38B4466E3CCD2D28F0B174DCC7B7E1A5DE030B082"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006EOrigin.cs",
+      "Sha256": "D9CC3B7B7EC73EF29F83F976E7235BBED7FC115B94D888284D4F73D342F3CD45"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ERunner.cs",
+      "Sha256": "7F4767D9051D285D095B6F3EFF8EA68B25450DA3EDADE6BB4258E4BF8B431A69"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006EScaffold.cs",
+      "Sha256": "44204B581A7E4290367628462B104CDCCA530A71C7C20A2F5A5329A724FB42DE"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006ESemanticEmitter.cs",
+      "Sha256": "2A1E6BFDA20AE633B6B6D98B4225791B2FCC362119580D64C62D3437308C9A13"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FAudit.cs",
+      "Sha256": "B4E4F76DE324EE9E50D2C442089D8AA97E0C048058BBBF3FC819B3AEEE27CFC6"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006Fixture.cs",
+      "Sha256": "AA3071850F7ADE6D2B3510F959214015B651E50CCB5B4AD9D7897706B81C4F30"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FNetwork.cs",
+      "Sha256": "91AAFD133C3E68CCB775B119356A5574F891B157F39DBD1B8FC782E20684E34F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FProgramSpace.cs",
+      "Sha256": "4CCBFDC145AE3F49A406E31376576DE3AF4B198304DB3A00363AF369AA9A0579"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FRandomEmitter.cs",
+      "Sha256": "04E7D1F0B992A266713B0C5DE43C81D47A8637F589DBD2AFAF2B547192C9A0ED"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FScaffold.cs",
+      "Sha256": "6A339428BFB8F80C235B47730A1115C4E424E64FC5AF6990B0161B9F25C9CEF9"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006FSemanticEmitter.cs",
+      "Sha256": "828EB4A7D914CD7AECFC260A80FCB99AB39B43A00492F24BF03284E642EBB895"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006Runner.cs",
+      "Sha256": "35F31AD88F6560C42653F88A15106970A205D732785A28A36130540B6D67F3C9"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SearchBaseline.cs",
+      "Sha256": "B101879DC811475591054C90F5A9D3100EDABE734BD61D4529DF64CDB39A1524"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SynthesisCase.cs",
+      "Sha256": "3F9EE53C51972D689780B6843124E2B6E1F4300FEECB374AC260D8D53B3E8FD3"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SynthesisReport.cs",
+      "Sha256": "E6F0000893FD380E4F0A97B54EBBADEDE88AB22D3A1BD71E2034D33C0F82EE56"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SynthesisRunner.cs",
+      "Sha256": "60EF1F6B8C14629DEF56842FE63F6EBB22021BFF82BF0101F77D999EA9BD0828"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006SynthesisScaffold.cs",
+      "Sha256": "8861594957628FEF01C5479B6F94CD2DBD3B9569968EE1B131BA478FE4203FC2"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment006Task.cs",
+      "Sha256": "499827C33BBBF4C2E8EAD941C1BF56A1E2FD9E9D2057399D21486C41C2DDF96F"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DEvaluator.cs",
+      "Sha256": "337D70DF6926C80D073524FE7822C4436AC2FB262F983BB611F6FC64E7C9F813"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DLearnerState.cs",
+      "Sha256": "E2AB85C0379CD43F05C1CB90305A01C54210BC768FB3DDABA31EE209D8FE9C15"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DNetwork.cs",
+      "Sha256": "0A5F7534CA64165C0DEB8168507106C07AEA42F2FDA606B5963E26FFF792D5BB"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DRunner.cs",
+      "Sha256": "8E0E731343671ACDFFF524C145A731FA858DA6607A11F3D91E30D9ADAAE0000D"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007DScaffold.cs",
+      "Sha256": "5047302F531CC1835E8A923F7B75FD07D9558F0CFDE8544082C6AAEF7B919183"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EBatch.cs",
+      "Sha256": "243A196566A4C4B851B63BEAAD075A2F82BD9EA42AA307E679E82468C937EB35"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007ECaseRunner.cs",
+      "Sha256": "3F440AA281D0B6965CC7E60F267ADC17D4D8803D7C818072C1893EDDF491840C"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EDecoder.cs",
+      "Sha256": "3745F422FFD09E7D28063527229E1C96E786E6CFAD54FDB893E0AD5477E45FA7"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EInstalledAblation.cs",
+      "Sha256": "B4961CA4C56E1BDE2C3B4BA6E6275BF43D16AE84B64CAF55AC05F77897C8F3EC"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007ENetwork.cs",
+      "Sha256": "FC44A6422EC684DA3306FE62BDFCEDF2DB56E4B62AFC6CD3D01A91B90234D2A1"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EPolicy.cs",
+      "Sha256": "C3A8BE1D6AB479CF914C609F21FB536D44F65D27F178BD83CDBC0855A907ED59"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EProgramSpace.cs",
+      "Sha256": "184E68976EDAA6801439B4EBD197591D1F20B58D2CC72A12A34781B78991DB0E"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007ERandomEmitter.cs",
+      "Sha256": "EE503FFC298E25082AB262CF0E501B1CBC0846D57796B0A7DD221F98511AAAE0"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007ERetention.cs",
+      "Sha256": "FC51C3B5801C3429D16D20B884CE96F8543C58AAF4060CF669BE53EF8A976240"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EScaffold.cs",
+      "Sha256": "339294BEF86211DF86B082F1CC4F8D1AB1BCED9AB0437D4BC37FA5F88E5EFD68"
+    },
+    {
+      "Path": "src/Anam.Experiments/Experiment007EValidation.cs",
+      "Sha256": "2A556F86A629B5C680856406A08D787BF5DD0110D1FE010D420E6901E70F7428"
+    },
+    {
+      "Path": "tests/Anam.Tests/Anam.Tests.csproj",
+      "Sha256": "6D8F455AB2792BDB23552C37CC4D9F1BE263EF2CFD648986995234006C333D44"
+    },
+    {
+      "Path": "tests/Anam.Tests/AnamTests.cs",
+      "Sha256": "BD6FE5AB6439451B1BBE354D25CFBCEDAEF925E87195D67260EE1B9FF67C4196"
+    },
+    {
+      "Path": "tests/Anam.Tests/CoreTests.cs",
+      "Sha256": "B366CA5D56A7BBEC50463F4A9A892E578146F9865615A235DFB722371AA3E1A2"
+    },
+    {
+      "Path": "tests/Anam.Tests/CountingLearningPolicyProgrammer.cs",
+      "Sha256": "397B050704522DBABA2A04A3575E080CE4E44E322E493AC2D72A4CB8B2D9EB90"
+    },
+    {
+      "Path": "tests/Anam.Tests/DelegatingCoreProgrammer.cs",
+      "Sha256": "B8DD7100B9704F2F148A14DEBB4E13B61307259F2F39308EF79D81E30A00DFB0"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment003BTests.cs",
+      "Sha256": "32A4780E96BABC828E0A71A218F8D9BBBE9143689317268BD539F4BCD3B30624"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment003Tests.cs",
+      "Sha256": "6BBAB330DB0673999120076575A87B024473AE32E6A8A1FA70263E55DF7CE626"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment004TeacherTests.cs",
+      "Sha256": "8C080B6A025FA37DB0FB1275CF06D223E61E6076844C8C75E2A493B34F15DC8E"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment004Tests.cs",
+      "Sha256": "B5330FD25F6C2ADB2F68A5AB616A777F0F335934F79727C993DF426929B99B36"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment005Tests.cs",
+      "Sha256": "36DB2943466173D078CB74840B180746D2F6F613E5246C46E6F9578D3DF00E18"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006CircuitTests.cs",
+      "Sha256": "877A4F46C22137D14C9A8E0437C89F4BFFD157F22ACC8B7B526D242056FFF46F"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006DTests.cs",
+      "Sha256": "DA60D02478A6E4BBD2F1681E103C09DF7A1B7B8B318F06D488E163C3ED961CE0"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006ETests.cs",
+      "Sha256": "F788C64D67ABB58924A03A9CF7A0BA3F4A2D1AACA54C165C902FD4A4F3FADC22"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006FTests.cs",
+      "Sha256": "25E153ACB8941BAE70EA93DF9F53756D24A36ECA7E2A6703E257DC44679883C0"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006SynthesisTests.cs",
+      "Sha256": "BB817A9D3A23C1A875E584E7FDA24252B138338013FE7EFD41E9535236A66BD2"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment006Tests.cs",
+      "Sha256": "9AD6A5C1BEAC7F19AD22172E4A0339143FAE3D532975FAF7E0D89DB7F35A8C02"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007BTests.cs",
+      "Sha256": "8D8F4F67F5568F683C959592B86B8BF374EB0898FC4C7F92DA91735BBEFEB5D2"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007CTests.cs",
+      "Sha256": "2DCD4A6229B9DE675022A3218C788F89C2A00F0FC719795481B088EC8C9DFBD7"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007DTests.cs",
+      "Sha256": "6B6222C4F4A308C7E77A048734BBB260A8DC948CC848A7FD02E8486D93A60B1A"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007ETests.cs",
+      "Sha256": "A8523CA61C208A4A90B277D4EB959AC42D4A496B8C8A9DC8F11C485DCABED3AC"
+    },
+    {
+      "Path": "tests/Anam.Tests/Experiment007FeasibilityTests.cs",
+      "Sha256": "D8DE91F9A44A57166903642D26FECBDEB98259D9B38B76150F3CA4670231DA7A"
+    },
+    {
+      "Path": "tests/Anam.Tests/FakeChatHandler.cs",
+      "Sha256": "44FC234A7DB183B454CD89F7AD8003B480E5BD7C34925E81027CEBFAA1AB4BEE"
+    },
+    {
+      "Path": "tests/Anam.Tests/Program.cs",
+      "Sha256": "145279DE478BBACCD827A6A900E0A4F8FE48C188C66420E01639C7436513F664"
+    },
+    {
+      "Path": "docs/Experiment-007-E-preregistration.md",
+      "Sha256": "7F5CF520ED147CA59C38C4D5D69F332CA5C48373F44772AC6ADE94DBD46FD804"
+    },
+    {
+      "Path": "scripts/run-experiment007e.cjs",
+      "Sha256": "2008562649032854E703E9D09BCDD679130FEF4FCFA6A7A2C67E19D37C7D1FBF"
+    }
+  ],
+  "IndependentReplay": {
+    "Exact": true,
+    "CoverageSha256": "9EC23F7E70C4B51D0D3620F4A3C771FBDAEF73C1ED803139C88654B47E3123CD",
+    "TraceSha256": "7FBA39D403841848A9D730BA93673AB5E03E89FF419F1D4CE5D4754C0659DB68",
+    "Resources": {
+      "WallSeconds": 15.7286274,
+      "CpuSeconds": 16.921875,
+      "PeakWorkingSetBytes": 119906304,
+      "ProcessorCount": 12,
+      "CPUOnly": true,
+      "InstructionCap": 8192,
+      "NeuronRAM": 256
+    }
+  },
+  "PreregistrationSha256": "BC7E157F48F881364340213B1E7C90A4200520035E59C476DAC5C94585F281BB"
+}

@@ -1,0 +1,376 @@
+{
+  "status": "008_D1_BLOCKED",
+  "decision": "D2_NOT_RUN",
+  "artifacts": [
+    {
+      "path": "docs/Experiment-007-G-preserved/CircuitAttempt.cs",
+      "sha256": "3819f8b8d5a7677e3a55de774a0447b48f1196daf6f2c23b86b6b4a647746d46",
+      "bytes": 1022
+    },
+    {
+      "path": "docs/Experiment-007-G-preserved/CircuitTrialLimits.cs",
+      "sha256": "880c03a05e247605ca3170c85da543648f63d7beea2cce294a9cd8062a611996",
+      "bytes": 6206
+    },
+    {
+      "path": "docs/Experiment-007-G-preserved/NeuralMachine.CircuitTrials.cs",
+      "sha256": "64ff722ebb7ab15e69c550fdc10f32fd3cd2979ebf147f5cc7c7a1f912730b5e",
+      "bytes": 6249
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/Anam.sln",
+      "sha256": "670dca8571b3d4c628182a1af30ab446a205f332c5dab6de8dd9495683c2fc68",
+      "bytes": 6512
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Cli/Program.cs",
+      "sha256": "41c94c987be42079ea4d1fb9bc7b6f09708fb4e8ee4a3dfa4b7790bc09353697",
+      "bytes": 7969
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/BytecodeVerifier.cs",
+      "sha256": "4bd64da40f73d88723789513a69ba16752f16338f7080fb94485ab567ae6a89d",
+      "bytes": 5094
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/CorePort.cs",
+      "sha256": "89696c4cecc55fda96954484e33c223867909cba917d0a76902ae9b6020e8464",
+      "bytes": 2752
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/LocalHardware.cs",
+      "sha256": "e84c805e25fdc28aa326215638a0d1bb348a0bd0925c5068bf1ddac90fb8c5f9",
+      "bytes": 908
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/NeuralMachine.cs",
+      "sha256": "bb30e271373cf2b399f1b168f89c08a1eae5bc805eebb6026668636098e768bd",
+      "bytes": 17302
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/NeuralMachine.ProtocolV2.cs",
+      "sha256": "39e49c6a88e21b5ead338a91ddf16ea7410664847e6908a0d44dc782c9338f79",
+      "bytes": 3829
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/NeuralMachine.ProtocolV3.cs",
+      "sha256": "d37fd5d7059f8be964922ef7f05a51ecfdaa64c83e37615430c8df7a95a26783",
+      "bytes": 6037
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/SimulationOptions.cs",
+      "sha256": "93641bbe821324ca0419bd845f307c5b398f5de8841bb3e91e51e2c3f42c35d6",
+      "bytes": 4411
+    },
+    {
+      "path": "docs/Experiment-008-A-preimages/src/Anam.Engine/VirtualMachine.cs",
+      "sha256": "f44cd122fa62e5f92541fb9e8ef851acb62bae2ad941a9108f487034ed2bfb1a",
+      "bytes": 18121
+    },
+    {
+      "path": "docs/Experiment-008-B-preimages/Anam.sln",
+      "sha256": "f211b8fd9d3471f0ba115df698d360daa1531293dbba5e2c012b24853516442f",
+      "bytes": 7682
+    },
+    {
+      "path": "docs/Experiment-008-D-architecture.md",
+      "sha256": "545152374da704b8d7be498ad809859fc2652f5d7507263eb9b5b14eac395ad2",
+      "bytes": 6879
+    },
+    {
+      "path": "docs/Experiment-008-D-reproduction.md",
+      "sha256": "2f0d73d1d176c65420a24c0dc9fdf9ff8210cdda994f59c38cfcf72ae3d8d196",
+      "bytes": 2623
+    },
+    {
+      "path": "docs/Experiment-008-D1-engineering.md",
+      "sha256": "7351255bf6132585b4c7c5dc30b61a14da1c4fc55831b6c742759dc2bc876668",
+      "bytes": 6927
+    },
+    {
+      "path": "docs/Experiment-008-D1-historical-verification.json",
+      "sha256": "ae07a647ab3ccf75caadd8a5b2e0662f72f16bb1c84e9834c37c47421e4778b1",
+      "bytes": 131859
+    },
+    {
+      "path": "docs/Experiment-008-D1-preimages.json",
+      "sha256": "e14a2c39a0369df995fa4a0deeff346398b9e5a0a4616e271d2cbfadef61c9f3",
+      "bytes": 109305
+    },
+    {
+      "path": "docs/Experiment-008-D1-preservation.json",
+      "sha256": "e7c4cf09e8dadfbc5dd2fef24d1c082fee434787e848ca8e04e2b59e0b97b472",
+      "bytes": 106154
+    },
+    {
+      "path": "docs/Experiment-008-D1-results.json",
+      "sha256": "04df79e1bd551f6ebded268ecb71e1299a22711448a1249b8048e6bbfcff9a30",
+      "bytes": 23907
+    },
+    {
+      "path": "docs/Experiment-008-D1-source-manifest.json",
+      "sha256": "ca01a0d5e01c674c0bc42a0a771aac8f7dce5d9a7e94e054b410b954aab89eda",
+      "bytes": 51964
+    },
+    {
+      "path": "docs/Experiment-008-D1-source-preimages.jsonl.gz",
+      "sha256": "ed68cbbecda1527da29711755b9a98033c4608051a3430a12edf8ed240e41214",
+      "bytes": 412415
+    },
+    {
+      "path": "docs/Experiment-008-D1-source.jsonl.gz",
+      "sha256": "f6ae4cc57855cd5f7e3671fb1a51346c33f77891b15c440400bc174200b1013c",
+      "bytes": 380532
+    },
+    {
+      "path": "results/experiment-008-d1/build01.json",
+      "sha256": "dee8741638f6d8cb317c0248215b9fb1577bfc1b2f8c4047c1b298a08379116f",
+      "bytes": 1508
+    },
+    {
+      "path": "results/experiment-008-d1/build01.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/build01.json.stdout.txt",
+      "sha256": "c719cb7fc982d370e9470774a269836baba3c56cae4d78e77cb58867eb5fd553",
+      "bytes": 1163
+    },
+    {
+      "path": "results/experiment-008-d1/build02.json",
+      "sha256": "c2236cc60350095ca9a32479d16fbd24da095c8697339d48eeae8802b0141db1",
+      "bytes": 1139
+    },
+    {
+      "path": "results/experiment-008-d1/build02.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/build02.json.stdout.txt",
+      "sha256": "d7d74e5c51ad92917b81ad13a14958056be7baa2731e64ef6f97ee667f06762a",
+      "bytes": 625
+    },
+    {
+      "path": "results/experiment-008-d1/EvidenceValidation-dev01.cs",
+      "sha256": "2dbcf81ef45f046f560c2a22ab43b6c4f0b0bfaa12480297e202ad1f94113d33",
+      "bytes": 11307
+    },
+    {
+      "path": "results/experiment-008-d1/historical-c2/results.json",
+      "sha256": "a7c049fece78f707cdcc1297192be3c9a4b18852e30d96fb81e3005741f6312f",
+      "bytes": 2761
+    },
+    {
+      "path": "results/experiment-008-d1/historical-c2/traces.jsonl.gz",
+      "sha256": "58757a4900c754c0a7ab242139b02b74ba9bf29def1b9eec592f2037f0d10b24",
+      "bytes": 190498
+    },
+    {
+      "path": "results/experiment-008-d1/historical-c2.resources.json",
+      "sha256": "e5dff940ef0fcf010d7ab6b8aed55440fe17d93e0c96e9a91c433e3a1d7de9f0",
+      "bytes": 1032
+    },
+    {
+      "path": "results/experiment-008-d1/historical-c2.resources.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/historical-c2.resources.json.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics-replay/results.json",
+      "sha256": "b541f87238b5f03df62ab5360b4e668ffbf384db959f3d8bd09b5d1b66d9fabe",
+      "bytes": 820
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics-replay/traces.jsonl.gz",
+      "sha256": "40cac7cad5ffae46b5f99e1661eafece69fb1c6d55b3a2468f41d219178639ea",
+      "bytes": 2730420
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics-replay.resources.json",
+      "sha256": "6d88b5a572fdea91246a1aca617a402ab6a44e30db1e20840d9f2b1f37a62aa5",
+      "bytes": 1033
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics-replay.resources.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics-replay.resources.json.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics01/results.json",
+      "sha256": "0501a4e24db529d2f911ef96b5d7570b62938e5b85136d7d26b9f3123544020c",
+      "bytes": 1538
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics01/traces.jsonl.gz",
+      "sha256": "40cac7cad5ffae46b5f99e1661eafece69fb1c6d55b3a2468f41d219178639ea",
+      "bytes": 2730420
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics01.resources.json",
+      "sha256": "37c2e2b88720fca65f5dd555dfe642c82776f2234be19ff8264a29c1f9a73aaf",
+      "bytes": 1018
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics01.resources.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics01.resources.json.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics02/results.json",
+      "sha256": "b541f87238b5f03df62ab5360b4e668ffbf384db959f3d8bd09b5d1b66d9fabe",
+      "bytes": 820
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics02/traces.jsonl.gz",
+      "sha256": "40cac7cad5ffae46b5f99e1661eafece69fb1c6d55b3a2468f41d219178639ea",
+      "bytes": 2730420
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics02.resources.json",
+      "sha256": "44037b5065f44306ffbe7844caf4b281f179dae26855acce9da359eaf927f8a2",
+      "bytes": 1029
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics02.resources.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/mechanics02.resources.json.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/preflight-replay/results.json",
+      "sha256": "bdaf3f75c4abde2492e631af0d812ebc19eef21007b9be3938b8f545d5fafbe7",
+      "bytes": 2210
+    },
+    {
+      "path": "results/experiment-008-d1/preflight-replay/traces.jsonl.gz",
+      "sha256": "a5d1a9110ce680e3c9e2da9e2d2f4997ea480bb8ddd523cf4ce9984d17546dbd",
+      "bytes": 1406559
+    },
+    {
+      "path": "results/experiment-008-d1/preflight-replay.resources.json",
+      "sha256": "b852dfad4956233515c77c313efa7106f36cb8eb00f373f55c2b3b2d1ae9b9ea",
+      "bytes": 1022
+    },
+    {
+      "path": "results/experiment-008-d1/preflight-replay.resources.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/preflight-replay.resources.json.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/preflight01/results.json",
+      "sha256": "bdaf3f75c4abde2492e631af0d812ebc19eef21007b9be3938b8f545d5fafbe7",
+      "bytes": 2210
+    },
+    {
+      "path": "results/experiment-008-d1/preflight01/traces.jsonl.gz",
+      "sha256": "a5d1a9110ce680e3c9e2da9e2d2f4997ea480bb8ddd523cf4ce9984d17546dbd",
+      "bytes": 1406559
+    },
+    {
+      "path": "results/experiment-008-d1/preflight01.resources.json",
+      "sha256": "063f7e561962d3d6e45351999c0dd8b03f6f65ff2a2972cd5edaa0da9277541a",
+      "bytes": 1018
+    },
+    {
+      "path": "results/experiment-008-d1/preflight01.resources.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/preflight01.resources.json.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/regression-build.json",
+      "sha256": "ce67697d8dbaae71873072f4c210a65752d294d50303f4189a3c0991e4622930",
+      "bytes": 1163
+    },
+    {
+      "path": "results/experiment-008-d1/regression-build.json.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/experiment-008-d1/regression-build.json.stdout.txt",
+      "sha256": "68bcd6ac9e71e6dcb5b8a2ec627b6435f03c9a1d4422db149d2d0671883aa738",
+      "bytes": 902
+    },
+    {
+      "path": "Anam.Experiment008D.sln",
+      "sha256": "782d86a1372eb9b81495cc9a3cb92628d84f13db9c24d8dad5bc7ba49f27f5ca",
+      "bytes": 5798
+    },
+    {
+      "path": "scripts/finalize008d.cjs",
+      "sha256": "1d05c9d1112b73663b31d4a590616f5c5e9d0a3edf111dafe54aadbfafed4edb",
+      "bytes": 4848
+    },
+    {
+      "path": "scripts/measure008c2.ps1",
+      "sha256": "4ef12db20fceb45de6d9d74d4c4761d797745ae62f16e85e3fc1c7dffe195bb5",
+      "bytes": 3900
+    },
+    {
+      "path": "scripts/restore008d.cjs",
+      "sha256": "00e521a168b6220c55503dd67fbd28525be0702ad404fc06ecd01e7febc7d05c",
+      "bytes": 1003
+    },
+    {
+      "path": "tests/Anam.Evidence.Tests/Anam.Evidence.Tests.csproj",
+      "sha256": "dedc8a53a135e54fc809b4909a776589f319b22315c1cb6b559c39e2e5691b06",
+      "bytes": 366
+    },
+    {
+      "path": "tests/Anam.Evidence.Tests/EvidenceValidation.cs",
+      "sha256": "11c0de01963a639889ca478e6c923454d3e28bc4d620d63d510c677475a0b1ab",
+      "bytes": 11313
+    },
+    {
+      "path": "tests/Anam.Evidence.Tests/Program.cs",
+      "sha256": "4f8b787efca99ebccda8f1ad53d37221fb05830c86923723da114a4c11e99430",
+      "bytes": 65
+    },
+    {
+      "path": "src/Anam.Experiments/Experiment008DFsm.cs",
+      "sha256": "7fe7085e624fc31c2bede716e56af5ba0266fc0670003073a42041022d33730d",
+      "bytes": 6661
+    },
+    {
+      "path": "src/Anam.Experiments/Experiment008DNetwork.cs",
+      "sha256": "ebb30911d20b641dffe9ab36a97ed70b453daffe7ee02e497a30e6388a7e6695",
+      "bytes": 2710
+    },
+    {
+      "path": "src/Anam.Experiments/Experiment008DPrograms.cs",
+      "sha256": "cc09c9c4c425bb4180d3dd26bbb07b8664781e7d923b59f509db20a842f9950b",
+      "bytes": 1953
+    }
+  ]
+}
