@@ -78,7 +78,7 @@ All reports are in [`docs/`](docs). The original README for experiments 001–00
 ## Evidence and provenance
 
 - **Large files.** Raw traces over 1 MB (about 2.5 GB, 42 files) are not stored in this repository. [`LARGE_ARTIFACTS.tsv`](LARGE_ARTIFACTS.tsv) lists each one with its size and SHA-256. The files are assets of the [`evidence-v1` release](https://github.com/PatrikZacek/Anam/releases/tag/evidence-v1), so the hashes in the experiment manifests can still be checked. Each asset name is the repository path with `/` replaced by `__`.
-- **Original history.** The reports cite commits from the original research repository, for example the L2L freeze `fc0b32a`. That history, including the 22 experiment branches, is preserved unchanged at [PatrikZacek/Anam-research-archive](https://github.com/PatrikZacek/Anam-research-archive). The two cited freeze commits that are on no branch are kept there as tags `freeze/l2l-01-v1` and `freeze/008d-v3`.
+- **Original history.** The reports cite commits from the original research repository, for example the L2L freeze `fc0b32a`. That history, including the 22 experiment branches, is preserved unchanged at [PatrikZacek/Anam-research-archive](https://github.com/PatrikZacek/Anam-research-archive). Two cited freeze commits, `fc0b32a` (L2L-01) and `f86627f` (008D-v3), are on no branch and contain files over GitHub's 100 MB limit. They are therefore published as `anam-freeze-commits.bundle` in the same release, and the release notes show how to fetch them into a clone of the archive.
 - **Paths in evidence.** Evidence files contain absolute paths from the machine where they were recorded. They are left unedited, because editing them would invalidate their recorded hashes.
 
 ## Naming and scope
