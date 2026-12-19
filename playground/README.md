@@ -13,7 +13,7 @@ powershell -ExecutionPolicy Bypass -File playground/build.ps1    # tests, publis
 dotnet run --project playground/tools/Serve -c Release          # http://localhost:5310/Anam/
 ```
 
-`build.ps1` runs the playground tests first and stops if they fail. The site in `artifacts/site` is about 5 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
+`build.ps1` runs the playground tests first and stops if they fail. It also stamps the page's own files (styles, modules and `_framework/dotnet.js`) with `?v=<content hash>`. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 5 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
 
 To run only the tests:
 

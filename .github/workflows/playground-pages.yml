@@ -22,15 +22,10 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Test the playground adapter against the frozen learner
-        run: dotnet run --project playground/tests/Anam.Playground.Tests -c Release
-      - name: Publish the WebAssembly site
-        run: |
-          dotnet publish playground/src/Anam.Playground.Wasm -c Release -o playground/artifacts/publish
-          mkdir -p site
-          cp -r playground/artifacts/publish/wwwroot/. site/
-          find site -name '*.br' -delete -o -name '*.gz' -delete
-          touch site/.nojekyll
+      # The same script as a local build: tests, publish, cache-busting version stamp, .nojekyll.
+      - name: Test and build the site
+        shell: pwsh
+        run: ./playground/build.ps1 -Output site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

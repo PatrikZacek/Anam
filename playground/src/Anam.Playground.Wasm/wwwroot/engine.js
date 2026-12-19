@@ -3,7 +3,7 @@
 // Every method returns a plain object: { ok: true, ... } or { ok: false, code, message }.
 
 export async function startLiveEngine() {
-  const { dotnet } = await import('./_framework/dotnet.js');
+  const { dotnet } = await import('./_framework/dotnet.js?v=dev');
   const runtime = await dotnet.withDiagnosticTracing(false).create();
   const config = runtime.getConfig();
   const exports = await runtime.getAssemblyExports(config.mainAssemblyName);
