@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anam Playground: what did one byte remember?</title>
+  <meta name="description" content="Teach Adam, a small robot dog driven by a real Anam neuron, when to sit. Then copy him, erase one byte of experience, and watch the copies disagree.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23e0a21b'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' text-anchor='middle' fill='%231c2230'%3E-1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#controls">Skip to the experiment controls</a>
+
+  <header class="top">
+    <a class="brand" href="https://github.com/PatrikZacek/Anam">Anam <span>Playground</span></a>
+    <nav><a href="#research">Research</a><a href="https://github.com/PatrikZacek/Anam">Source</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro" id="intro">
+        <h1 id="title">Can a robot learn what to pay attention to?</h1>
+        <p class="lede">Show Adam a card. Teach him when to sit. Then see what he remembers.</p>
+      </div>
+
+      <div class="lab" id="lab">
+        <div class="badge-row">
+          <span class="badge" id="context-badge">Your session</span>
+          <span class="runtime" id="runtime-status" role="status">Waking Adam up…</span>
+        </div>
+
+        <div class="stage" id="stage" data-split="false">
+          <div class="shown-card" id="shown-card" aria-hidden="true"></div>
+          <div class="dogs">
+            <figure class="dog-slot" id="slot-a">
+              <div class="dog" id="dog-a"></div>
+              <figcaption><span class="dog-name" id="name-a">Adam</span>
+                <span class="byte" id="byte-a" title="RAM[0], the learned preference byte">RAM[0] <b>0</b></span></figcaption>
+              <p class="verdict" id="verdict-a" aria-hidden="true"></p>
+            </figure>
+            <figure class="dog-slot copy-b" id="slot-b" hidden>
+              <div class="dog" id="dog-b"></div>
+              <figcaption><span class="dog-name" id="name-b">B · Experience cleared</span>
+                <span class="byte" id="byte-b" title="RAM[0], the learned preference byte">RAM[0] <b>0</b></span></figcaption>
+              <p class="verdict" id="verdict-b" aria-hidden="true"></p>
+            </figure>
+          </div>
+          <p class="say" id="say" aria-live="polite"></p>
+        </div>
+
+        <div class="controls" id="controls" tabindex="-1"></div>
+
+        <details class="inspector" id="inspector">
+          <summary>Inside the neuron</summary>
+          <div id="inspector-body"><p class="muted">Show Adam a card to see how he decides.</p></div>
+        </details>
+
+        <div class="log-wrap" id="log-wrap" hidden>
+          <h2 class="small-heading">Last cards</h2>
+          <ol class="log" id="log"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="research-title">
+      <span class="badge published">Published results</span>
+      <h2 id="research-title">What the study found</h2>
+      <p>The playground runs the same neuron program as study <strong>ANAM-L2L-01</strong>. In the study, each history had four earlier tasks and four new ones. Each new task had a fresh rule that only the evaluator knew. The confirmation covered 96 histories and 384 new tasks, with 3,072 predictions per condition.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Errors on the 384 new tasks</caption>
+          <thead><tr><th scope="col">Condition</th><th scope="col">Total errors</th><th scope="col">1st prediction</th><th scope="col">2nd prediction</th></tr></thead>
+          <tbody>
+            <tr class="row-a"><th scope="row">A · Learned byte retained</th><td>373</td><td>196</td><td>31</td></tr>
+            <tr><th scope="row">B · Learned byte cleared</th><td>570</td><td>196</td><td>117</td></tr>
+            <tr><th scope="row">C · Fixed reference</th><td>574</td><td>196</td><td>117</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All three made the same first prediction on all 384 tasks. Nobody knows a new rule before seeing an answer. After one answer, the copy that kept its byte made 31 errors where both controls made 117.</p>
+      <div class="caveat">
+        <h3>When experience hurt</h3>
+        <p>In <strong>12 development histories</strong>, the useful feature changed between the old and the new tasks. There, keeping the byte raised the error rate to <strong>33.59%</strong>, compared with <strong>16.15%</strong> after a reset. This is the same effect you can trigger above with the color rule.</p>
+      </div>
+      <h3>Limits</h3>
+      <ul>
+        <li>There were only two features and one way of encoding them. The experiment did not test renamed or recoded inputs.</li>
+        <li>The programmer wrote the update rule. The neuron learned a setting within that rule. It did not discover a learning rule, a feature or a task boundary.</li>
+        <li>Sitting and standing are poses we added. The neuron receives two bits and outputs one. It never sees pixels, colors or the hidden rule.</li>
+        <li>The lesson in this playground is an illustration. It is separate from the published study. These are aggregate results from the archived history summaries.</li>
+      </ul>
+      <p class="links">
+        <a href="https://github.com/PatrikZacek/Anam/blob/main/research/learning-to-learn-v1/REPORT.md">Full report</a>
+        <a href="https://github.com/PatrikZacek/Anam/blob/main/research/learning-to-learn-v1/figures/learning-curves.svg">Learning curves</a>
+        <a href="https://github.com/PatrikZacek/Anam/blob/main/research/learning-to-learn-v1/src/Anam.L2L/FeatureProgram.cs">The neuron program</a>
+        <a href="https://github.com/PatrikZacek/Anam">Source on GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Runs entirely in your browser: the real .NET learner, compiled to WebAssembly. No account, no server, no tracking.</p>
+  </footer>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="ok" class="primary" id="confirm-ok">Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

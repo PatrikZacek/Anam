@@ -1,0 +1,46 @@
+# Builds the Anam Playground and publishes it to GitHub Pages under /Anam/.
+# Manual only: run it from the Actions tab once Pages is set to "GitHub Actions" in the repository settings.
+name: Playground to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Test the playground adapter against the frozen learner
+        run: dotnet run --project playground/tests/Anam.Playground.Tests -c Release
+      - name: Publish the WebAssembly site
+        run: |
+          dotnet publish playground/src/Anam.Playground.Wasm -c Release -o playground/artifacts/publish
+          mkdir -p site
+          cp -r playground/artifacts/publish/wwwroot/. site/
+          find site -name '*.br' -delete -o -name '*.gz' -delete
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

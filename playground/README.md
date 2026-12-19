@@ -1,0 +1,63 @@
+# Anam Playground
+
+An interactive page about ANAM-L2L-01. A visitor teaches Adam, a small robot dog, when to sit. Then they copy him, erase one byte of experience from one copy, and watch the two copies disagree on the same card. A second rule reverses which copy wins.
+
+Adam runs the **real, frozen learner** from [`research/learning-to-learn-v1`](../research/learning-to-learn-v1), compiled to WebAssembly. Nothing is scripted or simulated in JavaScript. Everything runs in the browser, with no backend, no account and no telemetry.
+
+## Run locally
+
+You need the .NET 10 SDK. Node.js and the `wasm-tools` workload are not needed.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File playground/build.ps1    # tests, publish, artifacts/site
+dotnet run --project playground/tools/Serve -c Release          # http://localhost:5310/Anam/
+```
+
+`build.ps1` runs the playground tests first and stops if they fail. The site in `artifacts/site` is about 5 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
+
+To run only the tests:
+
+```powershell
+dotnet run --project playground/tests/Anam.Playground.Tests -c Release
+```
+
+## Layout
+
+| Path | Role |
+|---|---|
+| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing) and `PlaygroundSession` (one Adam, or two copies from a kept checkpoint). |
+| `src/Anam.Playground.Wasm` | A thin `[JSExport]` adapter that returns JSON, plus the page in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. |
+| `tests/Anam.Playground.Tests` | A dependency-free test runner, in the same style as `tests/Anam.Tests`. |
+| `tools/Serve` | A local static server that mimics GitHub Pages, including the `/Anam/` path. |
+| `../.github/workflows/playground-pages.yml` | Pages deployment. It only runs when started by hand. |
+
+The frozen study, its evidence and the CLI demo are unchanged. The repository root's `NuGet.Config` clears all package sources, so `playground/NuGet.Config` adds nuget.org back for the WebAssembly runtime pack.
+
+## How the page stays honest
+
+- **Explanations come from the machine.** `Adam.Predict` reads the vote bytes, the two forecasts and RAM[0] from the neuron's RAM. It restates the program's comparison (|color votes| + RAM[0] versus |shape votes|, with ties going to color). It throws an error if that comparison would pick a different action than the machine emitted.
+- **Each card gets exactly one prediction.** `Observe` receives the desired action, never a correctness flag. A second prediction is refused while feedback is pending, as is copying or starting a new rule mid-card.
+- **Both copies get identical input.** They see the same card and receive one shared answer, which is collected only after both predictions are visible.
+- **Sessions are bounded.** A session allows 600 cards, which is far below the frozen machine's 160,000-row audit limit. When the limit is reached, *Start over* recovers.
+- **Failure is visible.** If WebAssembly fails to start, the page says so and disables live learning. The published results stay readable.
+
+## Verified behavior
+
+All of the following run against the real learner (`Anam.Playground.Tests`, 12 tests):
+
+- The guided lesson (red circle → Stand, blue circle → Stand) leaves RAM[0] = −1. On the second card Adam is wrong, and that mistake is what teaches him.
+- The copy: A keeps −1 and B starts at 0. Both have their votes cleared, and the checkpoint is unchanged.
+- Shape-rule ending: both copies stand on the red circle and get the same correction. On the red square A stands (right) and B sits (wrong). Their votes and forecasts are identical, and B's answer comes from a tie.
+- Color-rule ending from the same checkpoint: the predictions are identical to the shape-rule ending, and this time B is right.
+- Rewinding recreates the split exactly. A zero byte makes the copies indistinguishable. *New rule* keeps the byte, *Start over* clears everything, and *Back to one Adam* restores the pre-split learner.
+- Double taps and out-of-order feedback are refused. The session limit holds.
+- On 2,000 random trials, the explanation always matches the machine and RAM[0] stays within ±4.
+
+Checked in the browser (Chromium, desktop at 1024 px and phone at 375 px): the full guided lesson, free play with one Adam and with two copies, the confirmation dialogs, the inspector, and no console errors.
+
+## Known limitations (phase 1)
+
+- The inspector shows RAM[0], the votes, the forecasts, the decision arithmetic and the instruction count. Full 256-byte RAM, registers, the instruction pointer and recorded instruction playback are planned for phase 2. The audit already records the data they need.
+- The first visit downloads about 5 MB, because GitHub Pages serves the runtime uncompressed. Installing the `wasm-tools` workload would allow relinking and trimming further.
+- Only Chromium has been tested so far. Firefox and Safari still need checking.
+- Reduced motion turns off all animation. A held pose is then shown only by a change of visor color and by the text.
