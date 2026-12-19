@@ -612,5 +612,95 @@ Test("review: a partial fan-out fault can be stepped out but blocks new inputs; 
     Equal(true, s.Send(1).Ok, "accepts input again");
 });
 
+// ---- Phase 3, editor: saved files and presentation-only edits ----------------------------------
+
+Test("saved files: every example exports, re-imports identically and replays the same events", () =>
+{
+    foreach (var d in CircuitExamples.All())
+    {
+        var text = CircuitJson.Serialize(d);
+        var errors = new List<BuildError>();
+        var back = CircuitJson.Parse(text, errors);
+        Equal(0, errors.Count, $"{d.Title} imports");
+        Equal(text, CircuitJson.Serialize(back!), $"{d.Title} canonical text is stable");
+        string Run(CircuitDesign x)
+        {
+            var s = Built(x);
+            return string.Join(";", x.Example!.SuggestedInputs.SelectMany(v => Round(s, v)).Select(e => $"{e.Tick}:{e.Kind}:{e.From}>{e.To}:{e.Payload}"));
+        }
+        Equal(Run(d), Run(back!), $"{d.Title} same events from reset");
+        var keys = string.Join(",", JsonDocument.Parse(text).RootElement.EnumerateObject().Select(p => p.Name));
+        Equal("version,title,nodes,edges,input,example", keys, "design fields only, no execution state");
+    }
+});
+
+Test("saved files: malformed and invalid documents are refused with a reason", () =>
+{
+    var good = CircuitJson.Serialize(CircuitExamples.ThresholdCircuit());
+    string Why(string? text) { var e = new List<BuildError>(); return CircuitJson.Parse(text, e) is null ? e[0].Message : "accepted"; }
+    var cases = new (string Name, string? Text, string Expect)[]
+    {
+        ("empty", "", "empty"),
+        ("not json", "hello", "not a circuit design file"),
+        ("truncated", good[..(good.Length / 2)], "not a circuit design file"),
+        ("array", "[]", "not a circuit design file"),
+        ("unknown field", good.Replace("\"title\"", "\"ram\": [1], \"title\""), "not a circuit design file"),
+        ("missing nodes", "{\"version\":1,\"title\":\"x\",\"edges\":[]}", "not a circuit design file"),
+        ("null node", "{\"version\":1,\"title\":\"x\",\"nodes\":[null],\"edges\":[]}", "empty entries"),
+        ("future version", good.Replace("\"version\": 1", "\"version\": 2"), "Unsupported design version 2"),
+        ("duplicate id", good.Replace("\"id\": \"lamp\"", "\"id\": \"relay\""), "share the id"),
+        ("bad source", good.Replace("CONST R1 7", "CONST R9 7"), "Invalid register"),
+        ("watch out of range", good.Replace("\"watch\": 0", "\"watch\": 300"), "watched cell"),
+        ("missing input target", good.Replace("\"input\": \"relay\"", "\"input\": \"ghost\""), "input points to a missing"),
+        ("too large", new string('x', CircuitJson.MaxDocumentChars + 1), "larger than"),
+    };
+    foreach (var (name, text, expect) in cases)
+        Equal(true, Why(text).Contains(expect, StringComparison.Ordinal), $"{name}: got '{Why(text)}'");
+    Equal("accepted", Why(good), "the original still imports");
+});
+
+Test("presentation edits keep the machine: rename, move and watch change without a rebuild", () =>
+{
+    var s = Built(CircuitExamples.Adaptive());
+    var asked = Round(s, 1);
+    Round(s, 3);
+    int revision = s.Snapshot().Revision;
+    var d = CircuitExamples.Adaptive();
+    var draft = d with
+    {
+        Nodes = [d.Nodes[0] with { Name = "Student", X = 999, Watch = 1, Source = "HALT" }, d.Nodes[1],
+                 new CircuitNode("extra", "Extra", "HALT")],
+        Input = "prediction",
+    };
+    Equal(true, s.UpdatePresentation(draft).Ok, "accepted");
+    var snap = s.Snapshot();
+    Equal((revision, "learner"), (snap.Revision, snap.Input ?? ""), "no new revision, input untouched");
+    Equal((1, 1), (snap.Nodes[0].Watch ?? -1, snap.Nodes[0].WatchValue ?? -1), "now watching the learned cell");
+    Equal(2, snap.Nodes.Count, "unbuilt nodes are not added");
+    Equal(1, DeliveredTo(Round(s, 1), "prediction") ?? -1, "program and memory unchanged");
+    Equal("Student", s.Trace(asked.First(e => e.Kind == "activation").ActivationId!.Value)!.NodeName, "traces use the new name");
+    Equal(false, s.UpdatePresentation(draft with { Nodes = [d.Nodes[0] with { Watch = 999 }, d.Nodes[1]] }).Ok, "an invalid watch is refused");
+    s.Send(0);
+    Equal(true, s.UpdatePresentation(draft).Ok, "allowed mid-round");
+});
+
+Test("duplicated and new neurons get clean slots; deleted ones stay unreachable", () =>
+{
+    var d = CircuitExamples.Adaptive();
+    var s = Built(d);
+    Round(s, 0); Round(s, 3);
+    var copy = d.Nodes[0] with { Id = "learner-copy", Name = "Learner copy", X = d.Nodes[0].X + 40 };
+    var withCopy = d with { Nodes = [d.Nodes[0], copy, d.Nodes[1]], Edges = [.. d.Edges, new("learner-copy", "prediction")] };
+    Equal(true, s.Apply(withCopy, fresh: false).Ok, "duplicate built");
+    Equal((1, 0), (s.Memory("learner")[0], s.Memory("learner-copy")[0]), "the copy has its own, empty memory");
+    Equal(true, s.SetInput("learner-copy").Ok, "send to the copy");
+    Equal(0, DeliveredTo(Round(s, 0), "prediction") ?? -1, "the copy has not learned anything");
+    var deleted = withCopy with { Nodes = [copy, d.Nodes[1]], Edges = [new("learner-copy", "prediction")], Input = "learner-copy" };
+    Equal(true, s.Apply(deleted, fresh: false).Ok, "original deleted");
+    Equal(0, s.Memory("learner").Length, "the deleted neuron is gone from the design");
+    var r = Round(s, 0);
+    Equal(false, r.Any(e => e.From == "learner" || e.To == "learner"), "nothing reaches the retired slot");
+});
+
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");
 return failures == 0 ? 0 : 1;

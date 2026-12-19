@@ -34,7 +34,7 @@ public sealed record CircuitDesign(
     string Title,
     IReadOnlyList<CircuitNode> Nodes,
     IReadOnlyList<CircuitEdge> Edges,
-    string? Input,
+    string? Input = null,
     CircuitExampleInfo? Example = null)
 {
     public const int CurrentVersion = 1;

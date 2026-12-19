@@ -1,0 +1,60 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Anam.Playground.Circuits;
+
+/// <summary>
+/// The saved form of a design: versioned JSON with stable ids, names, positions, source, directed edges, the input
+/// target, watch settings and example parameters. It never contains execution state.
+/// Import parses into a temporary design and validates the whole of it; the caller replaces its work only on success.
+/// </summary>
+public static class CircuitJson
+{
+    /// <summary>Largest document accepted, in characters.</summary>
+    public const int MaxDocumentChars = 200_000;
+
+    public static readonly JsonSerializerOptions Options = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        PropertyNameCaseInsensitive = true,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+        RespectNullableAnnotations = true,
+        RespectRequiredConstructorParameters = true,
+        AllowTrailingCommas = false,
+        MaxDepth = 16,
+        WriteIndented = true,
+    };
+
+    /// <summary>The canonical text of a design, as exported.</summary>
+    public static string Serialize(CircuitDesign design) => JsonSerializer.Serialize(design, Options);
+
+    /// <summary>
+    /// Parses and validates a document, including compiling every program. Returns the design only when it could be
+    /// built as it is; otherwise null with the reasons.
+    /// </summary>
+    public static CircuitDesign? Parse(string? text, List<BuildError> errors)
+    {
+        if (string.IsNullOrWhiteSpace(text)) { errors.Add(new(null, null, "The file is empty.")); return null; }
+        if (text.Length > MaxDocumentChars) { errors.Add(new(null, null, $"The file is larger than {MaxDocumentChars / 1000} KB.")); return null; }
+        CircuitDesign? design;
+        try { design = JsonSerializer.Deserialize<CircuitDesign>(text, Options); }
+        catch (JsonException e)
+        {
+            errors.Add(new(null, null, Describe(e)));
+            return null;
+        }
+        if (design is null) { errors.Add(new(null, null, "This is not a circuit design file.")); return null; }
+        CircuitSession.Validate(design, errors);
+        return errors.Count == 0 ? design : null;
+    }
+
+    // Runtime JSON messages are trimmed to resource keys in the browser build, so describe the
+    // problem from its position instead of passing the library text through.
+    private static string Describe(JsonException e)
+    {
+        string where = e.LineNumber is long line ? $" near line {line + 1}" : "";
+        string field = e.Path is { Length: > 1 } path && path != "$" ? $" (at {path.TrimStart('$', '.')})" : "";
+        return $"This is not a circuit design file: it is not valid JSON in the expected shape{where}{field}.";
+    }
+}

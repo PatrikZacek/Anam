@@ -90,9 +90,6 @@ public static partial class CircuitExports
         MaxDepth = 16,
     };
 
-    /// <summary>Largest design document the adapter will parse.</summary>
-    public const int MaxDocumentChars = 200_000;
-
     [JSExport]
     public static string Examples() => Run(() => new
     {
@@ -104,9 +101,41 @@ public static partial class CircuitExports
     [JSExport]
     public static string Apply(string designJson, bool fresh) => Run(() =>
     {
-        if (designJson.Length > MaxDocumentChars) return new { build = new BuildResult(false, null, 0, [new(null, null, "The design is too large.")], "too-large"), snapshot = session.Snapshot() };
-        var design = JsonSerializer.Deserialize<CircuitDesign>(designJson, Json) ?? throw new JsonException("Empty design.");
+        if (designJson.Length > CircuitJson.MaxDocumentChars) return new { build = new BuildResult(false, null, 0, [new(null, null, "The design is too large.")], "too-large"), snapshot = session.Snapshot() };
+        var design = Draft(designJson);
         return new { build = session.Apply(design, fresh), snapshot = session.Snapshot() };
+    });
+
+    /// <summary>The page's working design. Parsed with the same strict rules as a saved file.</summary>
+    private static CircuitDesign Draft(string json) =>
+        json.Length > CircuitJson.MaxDocumentChars ? throw new JsonException("The design is too large.")
+        : JsonSerializer.Deserialize<CircuitDesign>(json, CircuitJson.Options) ?? throw new JsonException("Empty design.");
+
+    /// <summary>Import step 1: parse and validate a file without touching the machine. Never builds or runs it.</summary>
+    [JSExport]
+    public static string ReadDocument(string text) => Run(() =>
+    {
+        var errors = new List<BuildError>();
+        var design = CircuitJson.Parse(text, errors);
+        return new { valid = design is not null, errors, design };
+    });
+
+    /// <summary>Export: the canonical saved text of the working design, and whether it builds as it is.</summary>
+    [JSExport]
+    public static string Export(string designJson) => Run(() =>
+    {
+        var design = Draft(designJson);
+        var errors = new List<BuildError>();
+        CircuitSession.Validate(design, errors);
+        return new { document = CircuitJson.Serialize(design), errors };
+    });
+
+    /// <summary>Rename, move, change the watched cell: copied onto the running revision without touching the machine.</summary>
+    [JSExport]
+    public static string Present(string designJson) => Run(() =>
+    {
+        var (ok, code, message) = session.UpdatePresentation(Draft(designJson));
+        return new { presented = ok, code, message, snapshot = session.Snapshot() };
     });
 
     [JSExport] public static string Reset() => Run(() => new { build = session.Reset(), snapshot = session.Snapshot() });
