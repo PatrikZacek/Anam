@@ -346,3 +346,15 @@ dialog h2 { font-size: 1.15rem; }
   /* Held poses still respond visibly without motion. */
   .adam.pulse-held .visor, .adam.pulse-changed .visor { fill: #2b3a52; }
 }
+/* Shared player additions: source line numbers, labels, the faulting step. */
+.mx-prog li .ln { min-width: 3.5ch; color: #b8ad92; text-align: right; margin-right: 8px; }
+.mx-prog li .lbl { color: var(--accent-ink); margin-right: 6px; }
+.mx-prog li.cur .ln, .mx-prog li.cur .lbl { color: var(--ink); }
+.mx-instr .ln { color: #b8ad92; font-weight: 400; font-size: .8rem; margin-right: 6px; }
+.mx-fault { font: 700 .88rem var(--mono); color: #ffb4a3; }
+.mx-slot[hidden] { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.designer-link { padding: 8px 16px; border: 1.5px solid var(--ink); border-radius: 99px; text-decoration: none; background: var(--panel); }
+.designer-link:hover { background: var(--accent-soft); }
+.top nav { flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
+.top nav a { white-space: nowrap; }

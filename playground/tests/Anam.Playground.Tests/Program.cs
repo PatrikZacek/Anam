@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Anam.Playground;
+using Anam.Playground.Circuits;
 
 const int RedCircle = 0, RedSquare = 1, BlueCircle = 2, BlueSquare = 3;
 const int Stand = 0, Sit = 1;
@@ -260,6 +262,289 @@ Test("the decoded program covers the whole bytecode", () =>
     Equal(0, lines[0].Pc, "starts at 0");
     for (int i = 1; i < lines.Count; i++) Equal(lines[i - 1].Pc + lines[i - 1].Length, lines[i].Pc, "contiguous");
     Equal("READ R0", lines[0].Text, "first instruction");
+});
+
+// ---- Phase 3: Circuit Designer on the real VM -------------------------------------------------
+
+CircuitSession Built(CircuitDesign d, CircuitSession? s = null)
+{
+    s ??= new CircuitSession();
+    var r = s.Apply(d, fresh: true);
+    if (!r.Ok) throw new Exception("build failed: " + string.Join("; ", r.Errors.Select(e => $"{e.NodeId}:{e.Line} {e.Message}")));
+    return s;
+}
+List<CircuitEvent> Round(CircuitSession s, int value)
+{
+    var (ok, code, message, events) = s.Send(value);
+    if (!ok) throw new Exception($"send {value} refused: {code} {message}");
+    var all = events.ToList();
+    for (int i = 0; i < 300 && !s.Idle; i++)
+    {
+        var step = s.Step();
+        if (!step.Ok) throw new Exception($"step refused: {step.Code} {step.Message}");
+        all.AddRange(step.Events);
+    }
+    if (!s.Idle) throw new Exception("round did not drain");
+    return all;
+}
+int? DeliveredTo(List<CircuitEvent> round, string node) =>
+    round.LastOrDefault(e => e.Kind == "activation" && e.From == node) is { } a ? a.Payload : null;
+CircuitDesign WithSource(CircuitDesign d, string id, string source) =>
+    d with { Nodes = d.Nodes.Select(n => n.Id == id ? n with { Source = source } : n).ToArray() };
+CircuitDesign Simple(string a, string b, params (string, string)[] edges) => new(1, "test",
+    [new("a", "A", a, 0, 0), new("b", "B", b, 0, 0), new("c", "C", CircuitExamples.Lamp, 0, 0, Watch: 0, Display: "lamp")],
+    edges.Select(e => new CircuitEdge(e.Item1, e.Item2)).ToArray(), "a");
+void AllVerified(CircuitSession s, IEnumerable<CircuitEvent> events)
+{
+    foreach (var a in events.Where(e => e.Kind == "activation" && e.Fault is null))
+        Equal("verified", s.Trace(a.ActivationId!.Value)!.Trace.Status, $"replay of {a.From} at tick {a.Tick}");
+}
+
+Test("threshold: 0, 7, 8, 255 light the lamp 0, 0, 1, 1; threshold 6 lights it for 7", () =>
+{
+    var s = Built(CircuitExamples.ThresholdCircuit());
+    var got = new[] { 0, 7, 8, 255 }.Select(v => { var r = Round(s, v); AllVerified(s, r); return DeliveredTo(r, "lamp"); }).ToArray();
+    Equal("0,0,1,1", string.Join(",", got), "lamp deliveries");
+    var r7 = Round(s, 7);
+    Equal(7, r7.Single(e => e.Kind == "queued" && e.From == "relay").Payload, "first wire carries 7");
+    Equal(0, r7.Single(e => e.Kind == "queued" && e.From == "threshold").Payload, "second wire carries 0: a delivered zero");
+    var rebuilt = s.Apply(WithSource(CircuitExamples.ThresholdCircuit(), "threshold", CircuitExamples.Threshold(6)), fresh: false);
+    Equal("rebuild", rebuilt.Mode, "rebuild in place");
+    Equal(1, DeliveredTo(Round(s, 7), "lamp"), "7 > 6");
+});
+
+Test("a disconnected lamp reports no delivery, and keeps its old value", () =>
+{
+    var s = Built(CircuitExamples.ThresholdCircuit());
+    Round(s, 9);
+    var cut = CircuitExamples.ThresholdCircuit() with { Edges = [new("relay", "threshold")] };
+    Equal(true, s.Apply(cut, fresh: false).Ok, "rewire");
+    var r = Round(s, 9);
+    Equal<int?>(null, DeliveredTo(r, "lamp"), "no activation of the lamp");
+    Equal(1, s.Snapshot().Nodes.Single(n => n.Id == "lamp").WatchValue ?? -1, "retained value from the earlier round");
+});
+
+Test("fan-out: input 5 reaches both thresholds in the same tick; lamps get 1 and 0", () =>
+{
+    var s = Built(CircuitExamples.FanOut());
+    var r = Round(s, 5);
+    var accepted = r.Where(e => e.Kind == "accepted" && e.From == "relay").ToArray();
+    Equal(2, accepted.Length, "two deliveries from one SEND");
+    Equal(accepted[0].Tick, accepted[1].Tick, "same logical tick");
+    Equal((1, 0), (DeliveredTo(r, "lampLow") ?? -1, DeliveredTo(r, "lampHigh") ?? -1), "lamp readings");
+    AllVerified(s, r);
+});
+
+Test("AND with memory: all four pairs back to back; the first input of a pair emits nothing", () =>
+{
+    var s = Built(CircuitExamples.AndWithMemory());
+    foreach (var (a, b, expected) in new[] { (1, 1, 1), (1, 0, 0), (0, 1, 0), (0, 0, 0), (1, 1, 1) })
+    {
+        Equal<int?>(null, DeliveredTo(Round(s, a), "lamp"), $"after A={a}");
+        Equal(1, s.Memory("and")[1], "phase: waiting for B");
+        var rb = Round(s, b);
+        Equal(expected, DeliveredTo(rb, "lamp") ?? -1, $"{a} AND {b}");
+        Equal(0, s.Memory("and")[1], "phase reset");
+        AllVerified(s, rb);
+    }
+});
+
+Test("adaptive neuron: 0, 3, 0, 2, 0 predicts 0, 1, 0; answers send nothing; cue 1 is unaffected", () =>
+{
+    var s = Built(CircuitExamples.Adaptive());
+    var predictions = new List<int>();
+    foreach (var v in new[] { 0, 3, 0, 2, 0 })
+    {
+        var r = Round(s, v);
+        var p = DeliveredTo(r, "prediction");
+        if (v >= 2) Equal<int?>(null, p, $"observation {v} sends nothing");
+        else predictions.Add(p ?? -1);
+    }
+    Equal("0,1,0", string.Join(",", predictions), "predictions");
+    Equal(0, s.Memory("learner")[1], "cue 1 never written");
+    var before = s.Memory("learner")[..3];
+    Round(s, 1); Round(s, 3);   // teach cue 1 = 1
+    Round(s, 3);                // an answer with no question pending
+    Equal(1, s.Memory("learner")[1], "cue 1 learned");
+    Equal(before[0], s.Memory("learner")[0], "cue 0 untouched");
+    Equal(0, s.Memory("learner")[2], "nothing pending");
+    Equal(1, DeliveredTo(Round(s, 1), "prediction") ?? -1, "cue 1 predicts 1");
+    Equal(0, DeliveredTo(Round(s, 0), "prediction") ?? -1, "cue 0 still predicts 0");
+});
+
+Test("A → B → A: three activations, one rejected duplicate, the queue drains; a new input starts again", () =>
+{
+    var s = Built(Simple(CircuitExamples.Relay, CircuitExamples.Relay, ("a", "b"), ("b", "a")));
+    for (int round = 0; round < 2; round++)
+    {
+        var r = Round(s, 9);
+        Equal(3, r.Count(e => e.Kind == "activation"), "activations");
+        var rejected = r.Single(e => e.Kind == "rejected");
+        Equal(("a", "b"), (rejected.From, rejected.To ?? ""), "the second A → B");
+        Equal(true, rejected.Reason!.StartsWith("duplicate", StringComparison.Ordinal), "reason");
+        Equal(0, s.Pending, "queue empty");
+    }
+});
+
+Test("two SENDs to one neighbor queue twice, activate it once; a second source still reaches it", () =>
+{
+    var s = Built(Simple("READ R0\nSEND R0\nCONST R1 99\nSEND R1\nHALT", CircuitExamples.Relay, ("a", "c"), ("a", "b"), ("b", "c")));
+    var r = Round(s, 5);
+    Equal(2, r.Count(e => e.Kind == "queued" && e.From == "a" && e.To == "c"), "both packets queued");
+    var toC = r.Where(e => e.Kind is "accepted" or "rejected" && e.To == "c").Select(e => $"{e.From}:{e.Kind}:{e.Payload}").ToArray();
+    Equal("a:accepted:5,a:rejected:99,b:accepted:5", string.Join(",", toC), "receiver decisions");
+    Equal(2, r.Count(e => e.Kind == "activation" && e.From == "c"), "C ran for A's first message and for B's");
+});
+
+Test("queue pressure: 11 SENDs on 3 wires queue 32 packets, then the sender faults; nothing is invented", () =>
+{
+    var src = "READ R0\n" + string.Concat(Enumerable.Repeat("SEND R0\n", 11)) + "HALT";
+    var d = new CircuitDesign(1, "pressure",
+        [new("s", "S", src), new("x", "X", CircuitExamples.Lamp), new("y", "Y", CircuitExamples.Lamp), new("z", "Z", CircuitExamples.Lamp)],
+        [new("s", "x"), new("s", "y"), new("s", "z")], "s");
+    var s = Built(d);
+    s.Send(1);
+    var first = s.Step();
+    Equal(32, first.Events.Count(e => e.Kind == "queued"), "packets queued before the fault");
+    Equal(32, s.Pending, "inspectable before the next tick");
+    var act = first.Events.Single(e => e.Kind == "activation");
+    Equal("Local-v1 transport queue exhausted.", act.Fault, "fault");
+    var t = s.Trace(act.ActivationId!.Value)!.Trace;
+    Equal(("faulted", false), (t.Status, t.Verified), "faulted, not verified");
+    Equal("SEND R0", t.Steps[^1].Text, "stops at the SEND that faulted");
+    var rest = new List<CircuitEvent>();
+    while (!s.Idle) rest.AddRange(s.Step().Events);
+    Equal(3, rest.Count(e => e.Kind == "accepted"), "one delivery per wire");
+    Equal(29, rest.Count(e => e.Kind == "rejected"), "the rest are duplicates");
+});
+
+Test("a program loop faults at the budget: inspectable prefix, no HALT, no verified badge", () =>
+{
+    var s = Built(Simple("again: JMP again", CircuitExamples.Relay, ("a", "b")));
+    var r = Round(s, 1);
+    var act = r.Single(e => e.Kind == "activation");
+    Equal("Per-spike instruction budget exceeded.", act.Fault, "fault");
+    var t = s.Trace(act.ActivationId!.Value)!.Trace;
+    Equal(("faulted", false, CircuitSession.InstructionBudget), (t.Status, t.Verified, t.Steps.Count), "trace");
+    Equal(false, t.Steps.Any(x => x.Text == "HALT"), "no synthetic HALT");
+    Equal(0, r.Count(e => e.Kind == "queued"), "nothing sent");
+});
+
+Test("one round at a time; rebuild waits for an empty queue; low limits stop without resetting", () =>
+{
+    var s = Built(CircuitExamples.ThresholdCircuit());
+    s.Send(3);
+    Equal("busy", s.Send(4).Code, "second send refused");
+    Equal("busy", s.Apply(CircuitExamples.ThresholdCircuit(), fresh: false).Code, "rebuild refused");
+    while (!s.Idle) s.Step();
+    var low = Built(CircuitExamples.Adaptive(), new CircuitSession((160_000, 8_192, 2_000_000, 2)));
+    Round(low, 0); Round(low, 3);
+    var third = low.Send(0);
+    Equal(("correlation", false), (third.Code ?? "", third.Ok), "out of round numbers");
+    Equal(1, low.Memory("learner")[0], "learned state kept, no implicit reset");
+    Equal("halted", low.Send(0).Code, "stays stopped");
+    Equal(true, low.Reset().Ok, "reset recovers");
+    Equal(0, low.Memory("learner")[0], "reset clears RAM");
+    var tiny = Built(CircuitExamples.ThresholdCircuit(), new CircuitSession((160_000, 4, 2_000_000, 100)));
+    Round(tiny, 1);
+    tiny.Send(1);
+    var steps = new List<string?>();
+    while (!tiny.Idle && tiny.Halted is null) steps.Add(tiny.Step().Code);
+    Equal("deliveries", steps.Last(), "delivery budget guard");
+});
+
+Test("rebuild keeps learned RAM; reset clears it; an old recording still shows its old source", () =>
+{
+    var s = Built(CircuitExamples.Adaptive());
+    var asked = Round(s, 0);
+    Round(s, 3);
+    int oldActivation = asked.First(e => e.Kind == "activation" && e.From == "learner").ActivationId!.Value;
+    var edited = WithSource(CircuitExamples.Adaptive(), "learner", "; edited comment\n" + CircuitExamples.AdaptiveSource);
+    Equal("rebuild", s.Apply(edited, fresh: false).Mode, "rebuild");
+    Equal(1, DeliveredTo(Round(s, 0), "prediction") ?? -1, "learned answer survives the rebuild");
+    var old = s.Trace(oldActivation)!;
+    Equal((1, false), (old.Revision, old.Source.StartsWith("; edited", StringComparison.Ordinal)), "old trace, old source");
+    Equal(true, old.Trace.Verified, "old trace still verified");
+    s.Reset();
+    Equal(0, DeliveredTo(Round(s, 0), "prediction") ?? -1, "reset forgets");
+});
+
+Test("deleting and adding neurons never leaks state; slots run out only with a clear refusal", () =>
+{
+    var s = Built(CircuitExamples.Adaptive());
+    Round(s, 0); Round(s, 3);
+    var d = CircuitExamples.Adaptive();
+    var replaced = d with
+    {
+        Nodes = [d.Nodes[0] with { Id = "learner2", Name = "New learner" }, d.Nodes[1]],
+        Edges = [new("learner2", "prediction")], Input = "learner2",
+    };
+    Equal(true, s.Apply(replaced, fresh: false).Ok, "replace the trained neuron");
+    Equal(0, s.Memory("learner2")[0], "the new neuron starts clean");
+    Equal(0, DeliveredTo(Round(s, 0), "prediction") ?? -1, "no learned answer leaks in");
+    var lamp = CircuitExamples.Lamp;
+    var crowd = replaced with { Nodes = [.. replaced.Nodes, .. Enumerable.Range(0, 6).Select(i => new CircuitNode($"n{i}", $"N{i}", lamp))] };
+    var full = s.Apply(crowd, fresh: false);
+    Equal(("slots", false), (full.Code ?? "", full.Ok), "only 8 slots per machine lifetime");
+    Equal(0, DeliveredTo(Round(s, 0), "prediction") ?? -1, "the refused build changed nothing");
+});
+
+Test("source map: comments, standalone and inline labels, branches", () =>
+{
+    var src = "; header\n\nREAD R0  ; comment\nstart:\nloop: JZ R0 done\nCONST R1 1\nSUB R0 R1\nJMP loop\ndone:\n  HALT\n";
+    var errors = new List<BuildError>();
+    var c = CircuitCompiler.Compile("n", src, errors)!;
+    Equal(true, c.SourceMapVerified, "verified");
+    Equal("3,5,6,7,8,10", string.Join(",", c.Lines.Select(l => l.SourceLine)), "source lines");
+    Equal("start,loop", string.Join(",", c.Lines[1].Labels!), "labels sharing an address");
+    Equal("done", string.Join(",", c.Lines[^1].Labels!), "label-only line before HALT");
+});
+
+Test("invalid designs are refused with node and line, and the working machine is untouched", () =>
+{
+    var s = Built(CircuitExamples.ThresholdCircuit());
+    Round(s, 9);
+    var bad = s.Apply(WithSource(CircuitExamples.ThresholdCircuit(), "threshold", "READ R0\nCONST R9 7\nHALT"), fresh: false);
+    Equal(("threshold", 2), (bad.Errors[0].NodeId ?? "", bad.Errors[0].Line ?? 0), "points at the line");
+    var unsupported = s.Apply(WithSource(CircuitExamples.ThresholdCircuit(), "relay", "READ R0\nLDI R1 R0\nHALT"), fresh: false);
+    Equal(true, unsupported.Errors[0].Message.Contains("does not support", StringComparison.Ordinal) && unsupported.Errors[0].Line == 2, "unsupported instruction");
+    var label = s.Apply(WithSource(CircuitExamples.ThresholdCircuit(), "relay", "READ R0\nJZ R0 nowhere\nHALT"), fresh: false);
+    Equal(true, label.Errors[0].Message.Contains("nowhere", StringComparison.Ordinal), "unknown label");
+    var d = CircuitExamples.ThresholdCircuit();
+    Equal(false, s.Apply(d with { Edges = [.. d.Edges, new("relay", "threshold")] }, false).Ok, "duplicate wire");
+    Equal(false, s.Apply(d with { Edges = [new("relay", "relay")] }, false).Ok, "self-link");
+    Equal(false, s.Apply(d with { Edges = [new("relay", "ghost")] }, false).Ok, "missing endpoint");
+    Equal(false, s.Apply(d with { Nodes = Enumerable.Range(0, 9).Select(i => new CircuitNode($"n{i}", "N", "HALT")).ToArray(), Edges = [], Input = null }, false).Ok, "nine neurons");
+    Equal(1, DeliveredTo(Round(s, 9), "lamp") ?? -1, "still runs the last good build");
+});
+
+Test("different programs at the same PC, and repeated activations of one neuron, all replay verified", () =>
+{
+    var s = Built(CircuitExamples.FanOut());
+    var events = new List<CircuitEvent>();
+    foreach (var v in new[] { 5, 2, 9, 0 }) events.AddRange(Round(s, v));
+    var acts = events.Where(e => e.Kind == "activation").ToArray();
+    Equal(true, acts.Count(a => a.From == "relay") == 4, "relay ran four times");
+    var traces = acts.Select(a => s.Trace(a.ActivationId!.Value)!).ToArray();
+    Equal(true, traces.All(t => t.Trace.Verified), "all verified");
+    Equal("CONST R1 3|CONST R1 7|SEND R0", string.Join("|", new[] { "low", "high", "relay" }
+        .Select(id => traces.First(t => t.NodeId == id).Trace.Steps[1].Text)), "pc 2 differs per program");
+});
+
+Test("a design round-trips through JSON and replays the same events from reset", () =>
+{
+    var json = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+    foreach (var d in CircuitExamples.All())
+    {
+        var back = JsonSerializer.Deserialize<CircuitDesign>(JsonSerializer.Serialize(d, json), json)!;
+        string Run(CircuitDesign x)
+        {
+            var s = Built(x);
+            return string.Join(";", x.Example!.SuggestedInputs.SelectMany(v => Round(s, v))
+                .Select(e => $"{e.Tick}:{e.Kind}:{e.From}>{e.To}:{e.Payload}:{e.Fault}"));
+        }
+        Equal(Run(d), Run(back), $"{d.Title} events");
+    }
 });
 
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");

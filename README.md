@@ -4,6 +4,8 @@ Anam is a research substrate for **programmable artificial neurons**. Each neuro
 
 Everything is plain C# on .NET 10, with no third-party runtime dependencies. Every experiment was preregistered and frozen before it ran. Its evidence is kept, including the negative results.
 
+**Try it in your browser:** [Teach Adam](https://patrikzacek.github.io/Anam/) shows the result below with the real, frozen learner. The [Circuit Designer](https://patrikzacek.github.io/Anam/designer/) lets you wire up to eight programmable neurons, send a byte through them and replay every instruction. Both run the Anam virtual machine compiled to WebAssembly; see [`playground/`](playground/).
+
 ## Main result: a neuron that learned how to learn
 
 In study **ANAM-L2L-01**, one neuron learned on earlier tasks which of two input features tends to be informative. It stored that preference in a **single signed RAM byte** and then used it to learn new tasks faster.

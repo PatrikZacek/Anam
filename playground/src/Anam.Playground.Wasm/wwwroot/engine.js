@@ -1,12 +1,21 @@
-// Replaceable adapter between the page and the learner.
-// The live adapter calls the real, frozen Anam learner compiled to WebAssembly.
+// Replaceable adapter between the pages and the C# side, compiled to WebAssembly.
+// One runtime serves both pages: Adam (PlaygroundExports) and the Circuit Designer (CircuitExports).
 // Every method returns a plain object: { ok: true, ... } or { ok: false, code, message }.
+// The runtime URL resolves from this module's own location, so pages in subfolders share /_framework/.
+
+let runtime = null;
+
+async function loadExports() {
+  runtime ??= (async () => {
+    const { dotnet } = await import(new URL('./_framework/dotnet.js?v=dev', import.meta.url).href);
+    const rt = await dotnet.withDiagnosticTracing(false).create();
+    return rt.getAssemblyExports(rt.getConfig().mainAssemblyName);
+  })();
+  return runtime;
+}
 
 export async function startLiveEngine() {
-  const { dotnet } = await import('./_framework/dotnet.js?v=dev');
-  const runtime = await dotnet.withDiagnosticTracing(false).create();
-  const config = runtime.getConfig();
-  const exports = await runtime.getAssemblyExports(config.mainAssemblyName);
+  const exports = await loadExports();
   const api = exports.PlaygroundExports;
   const call = (fn, ...args) => JSON.parse(api[fn](...args));
 
@@ -27,5 +36,23 @@ export async function startLiveEngine() {
     observeBoth: action => call('ObserveBoth', action),
     trace: (who, kind) => call('Trace', who, kind),
     program: () => call('Program'),
+  };
+}
+
+export async function startCircuitEngine() {
+  const exports = await loadExports();
+  const api = exports.CircuitExports;
+  const call = (fn, ...args) => JSON.parse(api[fn](...args));
+  const examples = call('Examples');
+  if (!examples.ok) throw new Error(examples.message);
+  return {
+    examples,
+    apply: (design, fresh) => call('Apply', JSON.stringify(design), fresh),
+    reset: () => call('Reset'),
+    send: value => call('Send', value),
+    step: () => call('Step'),
+    snapshot: () => call('Snapshot'),
+    trace: activationId => call('Trace', activationId),
+    memory: nodeId => call('Memory', nodeId),
   };
 }
