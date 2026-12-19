@@ -1,6 +1,6 @@
-import { createAdam, cardSvg } from './adam.js';
-import { startLiveEngine } from './engine.js';
-import { createMachineView } from './machine.js';
+import { createAdam, cardSvg } from './adam.js?v=dev';
+import { startLiveEngine } from './engine.js?v=dev';
+import { createMachineView } from './machine.js?v=dev';
 
 const CARDS = ['red circle', 'red square', 'blue circle', 'blue square'];
 const ACTIONS = ['Stand', 'Sit'];
