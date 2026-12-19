@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The frozen engine computes fingerprints with reflection-based JSON; the playground never calls them. -->
+    <NoWarn>$(NoWarn);IL2026;IL3050</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    The learner is compiled from the frozen study sources, byte for byte, without copying or editing them.
+    research/learning-to-learn-v1 stays untouched; only its engine dependency and the two learner files are linked.
+  -->
+  <PropertyGroup>
+    <StudyRoot>$(MSBuildThisFileDirectory)../../../research/learning-to-learn-v1/</StudyRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(StudyRoot)deps/Anam.Engine/**/*.cs"
+             Exclude="$(StudyRoot)deps/Anam.Engine/bin/**;$(StudyRoot)deps/Anam.Engine/obj/**"
+             Link="Frozen/Engine/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(StudyRoot)src/Anam.L2L/FeatureLearner.cs" Link="Frozen/FeatureLearner.cs" />
+    <Compile Include="$(StudyRoot)src/Anam.L2L/FeatureProgram.cs" Link="Frozen/FeatureProgram.cs" />
+  </ItemGroup>
+</Project>
