@@ -13,13 +13,15 @@ public sealed record ProgramLine(int Pc, int Length, string Text, bool IsTarget,
 /// <summary>
 /// One executed instruction, as the machine's audit recorded it: the program counter and the register image
 /// before the instruction ran. Write fields are set only for instructions that store into RAM.
+/// <see cref="RegistersAfter"/> comes from the next recorded instruction. For the last step it is known only when
+/// the instruction writes no register; otherwise it is null, because nothing in the audit confirms the result.
 /// </summary>
 public sealed record TraceStep(
     int Pc,
     string Text,
     string Gloss,
     int[] Registers,
-    int[] RegistersAfter,
+    int[]? RegistersAfter,
     int? WriteAddress,
     int? WriteBefore,
     int? WriteAfter);
@@ -197,6 +199,10 @@ public static class TraceBuilder
         }
     }
 
+    /// <summary>Instructions that never change a register. For any other last step the result is not in the audit.</summary>
+    private static bool KeepsRegisters(OpCode op) => op is OpCode.Nop or OpCode.Jump or OpCode.JumpIfZero or OpCode.Transmit
+        or OpCode.StoreMemory or OpCode.StoreIndirect or OpCode.Yield or OpCode.Halt;
+
     private static int[] Hex(string hex) => Convert.FromHexString(hex).Select(b => (int)b).ToArray();
 
     /// <summary>
@@ -235,7 +241,7 @@ public static class TraceBuilder
                 break;
             }
             int[] reg = Hex(row.Detail);
-            int[] regAfter = k + 1 < executed.Length ? Hex(executed[k + 1].Detail) : reg;
+            int[]? regAfter = k + 1 < executed.Length ? Hex(executed[k + 1].Detail) : KeepsRegisters(instr.Op) ? reg : null;
             string gloss = Gloss(instr, reg, ram, input, glossary, out var write);
             int? before = null;
             if (write is { } w) { before = ram[w.Address]; ram[w.Address] = w.Value; }

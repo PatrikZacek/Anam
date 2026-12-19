@@ -51,6 +51,7 @@ export async function startCircuitEngine() {
     reset: () => call('Reset'),
     send: value => call('Send', value),
     step: () => call('Step'),
+    setInput: nodeId => call('SetInput', nodeId),
     snapshot: () => call('Snapshot'),
     trace: activationId => call('Trace', activationId),
     memory: nodeId => call('Memory', nodeId),

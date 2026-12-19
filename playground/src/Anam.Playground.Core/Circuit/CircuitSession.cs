@@ -35,6 +35,7 @@ public sealed record CircuitSnapshot(
     int Pending,
     string? Input,
     string? Halted,
+    string? Fault,
     int NextCorrelation,
     IReadOnlyList<CircuitNodeState> Nodes,
     IReadOnlyList<CircuitBudget> Budgets);
@@ -91,6 +92,7 @@ public sealed class CircuitSession
     private int eventCursor;
     private int activeCorrelation;
     private string? halted;
+    private string? fault;   // a neuron faulted: queued packets may still be stepped, new inputs wait for a fix
 
     /// <param name="limits">Lower lifetime limits, for tests of the near-limit guards. Never above the machine's own.</param>
     public CircuitSession((int Audit, int Deliveries, long Instructions, int Correlations)? limits = null)
@@ -108,6 +110,7 @@ public sealed class CircuitSession
     public int Pending => machine is null ? 0 : machine.GetStatistics().PendingSpikes;
     public bool Idle => Pending == 0;
     public string? Halted => halted;
+    public string? Fault => fault;
 
     // ---- Build -----------------------------------------------------------------------------------
 
@@ -127,6 +130,7 @@ public sealed class CircuitSession
 
         if (!Idle) return new(false, null, revisions.Count, [new(null, null, "Messages are still traveling. Finish the round (Step or Play) or reset before rebuilding.")], "busy");
         if (halted is not null) return new(false, null, revisions.Count, [new(null, null, $"The machine stopped: {halted} Reset to continue.")], "halted");
+        bool corrective = fault is not null && Changed(Design!, design);
 
         // Surviving ids keep their slots. New ids get a slot this machine has never used.
         var slots = new Dictionary<string, int>();
@@ -156,6 +160,7 @@ public sealed class CircuitSession
 
         machine = candidate;
         foreach (var s in slots.Values) usedSlots.Add(s);
+        if (corrective) fault = null;   // only a real change can fix a fault; rebuilding the same design keeps it
         slotOf = slots;
         AddRevision(design, compiled);
         return new(true, "rebuild", revisions.Count, []);
@@ -163,6 +168,26 @@ public sealed class CircuitSession
 
     /// <summary>Reset execution: a fresh machine for the current design. RAM, queue, clock and history are cleared.</summary>
     public BuildResult Reset() => Design is { } d ? Apply(d, fresh: true) : new(false, null, 0, [new(null, null, "Nothing is built yet.")], "empty");
+
+    /// <summary>
+    /// Chooses which neuron receives external input, without rebuilding: programs, RAM and pending edits elsewhere are
+    /// untouched. Refused while a round is traveling, so a round never changes its entry point halfway.
+    /// </summary>
+    public (bool Ok, string? Code, string? Message) SetInput(string nodeId)
+    {
+        if (machine is null || Design is null) return (false, "empty", "Build the circuit first.");
+        if (halted is not null) return (false, "halted", $"The machine stopped: {halted} Reset to continue.");
+        if (!Idle) return (false, "busy", "Messages are still traveling. Let the round finish before changing the input.");
+        if (!slotOf.ContainsKey(nodeId) || Design.Nodes.All(n => n.Id != nodeId)) return (false, "missing", "That neuron is not part of the running circuit. Rebuild first.");
+        revisions[^1] = revisions[^1] with { Design = Design with { Input = nodeId } };
+        return (true, null, null);
+    }
+
+    /// <summary>True when programs or wires differ: the only changes that can fix a fault.</summary>
+    private static bool Changed(CircuitDesign a, CircuitDesign b) =>
+        a.Nodes.Count != b.Nodes.Count || a.Edges.Count != b.Edges.Count
+        || a.Nodes.Zip(b.Nodes).Any(p => p.First.Id != p.Second.Id || p.First.Source != p.Second.Source)
+        || !a.Edges.Select(e => (e.From, e.To)).OrderBy(e => e).SequenceEqual(b.Edges.Select(e => (e.From, e.To)).OrderBy(e => e));
 
     private BuildResult BuildFresh(CircuitDesign design, Dictionary<string, CompiledProgram> compiled)
     {
@@ -189,6 +214,7 @@ public sealed class CircuitSession
         activeCorrelation = 0;
         eventCursor = 0;
         halted = null;
+        fault = null;
         AddRevision(design, compiled);
         return new(true, "fresh", revisions.Count, []);
     }
@@ -242,6 +268,7 @@ public sealed class CircuitSession
     {
         if (machine is null || Design is null) return (false, "empty", "Build the circuit first.", []);
         if (halted is not null) return (false, "halted", $"The machine stopped: {halted} Reset to continue.", []);
+        if (fault is not null) return (false, "faulted", $"{fault} Change the program or wires and rebuild, or reset execution, before sending another input.", []);
         if (value is < 0 or > 255) return (false, "bad-value", "Send a byte from 0 to 255.", []);
         if (!Idle) return (false, "busy", "The last input is still traveling. Each input is one round; let it finish first.", []);
         if (Design.Input is not { } input || !slotOf.ContainsKey(input)) return (false, "no-input", "Choose which neuron receives the input.", []);
@@ -272,7 +299,10 @@ public sealed class CircuitSession
         {
             return Halt("machine", e.Message);
         }
-        return (true, null, null, ReadEvents());
+        var events = ReadEvents();
+        if (events.FirstOrDefault(e => e.Kind == "activation" && e.Fault is not null) is { } faulted)
+            fault ??= $"{Design?.Nodes.FirstOrDefault(n => n.Id == faulted.From)?.Name ?? faulted.From} faulted at tick {faulted.Tick}: {faulted.Fault}";
+        return (true, null, null, events);
     }
 
     private (bool, string?, string?, IReadOnlyList<CircuitEvent>) Halt(string code, string message)
@@ -297,7 +327,7 @@ public sealed class CircuitSession
 
     public CircuitSnapshot Snapshot()
     {
-        if (machine is null || Design is null) return new(false, 0, 0, 0, null, halted, nextCorrelation, [], []);
+        if (machine is null || Design is null) return new(false, 0, 0, 0, null, halted, fault, nextCorrelation, [], []);
         var s = machine.GetStatistics();
         var rev = revisions[^1];
         var nodes = Design.Nodes.Select(n =>
@@ -306,7 +336,7 @@ public sealed class CircuitSession
             return new CircuitNodeState(n.Id, slot, rev.Programs[slot].Bytecode.Length, n.Watch,
                 n.Watch is int w ? machine.ReadMemory(slot)[w] : null);
         }).ToArray();
-        return new(true, rev.Number, s.CurrentTick, s.PendingSpikes, Design.Input, halted, nextCorrelation, nodes,
+        return new(true, rev.Number, s.CurrentTick, s.PendingSpikes, Design.Input, halted, fault, nextCorrelation, nodes,
         [
             new("recording rows", machine.ReadAudit().Count, auditLimit),
             new("deliveries", s.DeliveredSpikes, deliveryLimit),

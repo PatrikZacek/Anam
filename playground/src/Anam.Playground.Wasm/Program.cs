@@ -125,6 +125,13 @@ public static partial class CircuitExports
         return new { stepped = ok, code, message, events, snapshot = session.Snapshot() };
     });
 
+    [JSExport]
+    public static string SetInput(string nodeId) => Run(() =>
+    {
+        var (ok, code, message) = session.SetInput(nodeId);
+        return new { set = ok, code, message, snapshot = session.Snapshot() };
+    });
+
     [JSExport] public static string Snapshot() => Run(() => new { snapshot = session.Snapshot() });
     [JSExport] public static string Trace(int activationId) => Run(() => new { trace = session.Trace(activationId) });
     [JSExport] public static string Memory(string nodeId) => Run(() => new { memory = session.Memory(nodeId) });

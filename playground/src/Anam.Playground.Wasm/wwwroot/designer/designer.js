@@ -79,8 +79,10 @@ function semantic(d) {
 
 function sendByte() {
   if (S.busy || !S.engine) return;
-  const v = Number(el.input.value);
-  if (!Number.isInteger(v) || v < 0 || v > 255) { say('Type a whole number from 0 to 255.'); el.input.focus(); return; }
+  // Read the raw text: Number('') is 0, and a blank field must never send a real zero byte.
+  const raw = el.input.value.trim();
+  const v = /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
+  if (!(v >= 0 && v <= 255)) { say('Type a whole number from 0 to 255.'); el.input.focus(); return; }
   if (dirty()) { say('Rebuild first: the machine is still running the previous version of your edits.'); return; }
   const r = S.engine.send(v);
   if (!r.ok) { say(r.message); return; }
@@ -91,6 +93,17 @@ function sendByte() {
   S.playing = true;
   render();
   schedule();
+}
+
+// Only the entry point changes: programs, RAM and unbuilt edits stay as they are. The page follows the machine.
+function setInput(id) {
+  const r = S.engine.setInput(id);
+  if (!r.ok || !r.set) { say(r.message); render(); return; }
+  snapshotFrom(r);
+  S.design.input = id;
+  S.built.input = id;
+  say(`${nameOf(id)} now receives the input.`);
+  render();
 }
 
 function stepTick() {
@@ -135,17 +148,25 @@ function afterRound() {
   if (S.snapshot?.pending) return;
   if (S.exampleKey !== 'threshold') { el.hint.hidden = true; return; }
   const lamp = roundStatus('lamp');
-  const thr = S.built?.nodes.find(n => n.id === 'threshold');
-  const original = /CONST\s+R1\s+7\b/i.test(thr?.source ?? '');
-  if (lamp?.delivered && lamp.value === 0 && original) {
-    el.hint.hidden = false;
+  if (!lamp?.delivered || lamp.cls === 'fault') { el.hint.hidden = true; return; }
+  // The challenge claims only what the timeline shows: a 7 that left the lamp off with the shipped threshold,
+  // then a 7 that turned it on after the threshold program changed.
+  const input = S.events.find(e => e.kind === 'input' && e.correlation === S.round)?.payload;
+  const shipped = S.pristine?.nodes.find(n => n.id === 'threshold')?.source;
+  const running = S.built?.nodes.find(n => n.id === 'threshold')?.source;
+  const original = running === shipped;
+  const on = lamp.value !== 0;
+  if (!on && input === 7 && original) S.offWith7 = true;
+  el.hint.hidden = false;
+  if (!on && input === 7 && original) {
     el.hint.innerHTML = `The lamp received 0, so it stays off. <b>Hint:</b> open Threshold and change <code>CONST R1 7</code> to <code>CONST R1 6</code>, then Rebuild and send 7 again.
       <button type="button" class="text-btn" data-act="show-hint">Show me</button>`;
-  } else if (lamp?.delivered && lamp.value !== 0 && !original) {
-    el.hint.hidden = false;
-    el.hint.innerHTML = `The lamp is on, and the input did not change. <button type="button" class="primary small" data-act="see-why">See why</button>
+  } else if (on && input === 7 && !original && S.offWith7) {
+    el.hint.innerHTML = `The lamp is on. The input is still 7; only the Threshold program changed. <button type="button" class="primary small" data-act="see-why">See why</button>
       <span class="dz-hint-more">Then <button type="button" class="text-btn" data-act="focus-example">try another circuit</button>.</span>`;
-  } else el.hint.hidden = true;
+  } else {
+    el.hint.innerHTML = `The lamp received ${lamp.value}, so it is ${on ? 'on' : 'off'}${input != null ? ` (input ${input})` : ''}.${on ? ' <button type="button" class="text-btn" data-act="see-why">See why</button>' : ''}`;
+  }
 }
 
 // ---- Round status per node: delivery is read from activations, never guessed from memory -------
@@ -186,8 +207,8 @@ function renderRun() {
   const isDirty = S.design && dirty();
   el.send.textContent = inputName ? `Send to ${inputName}` : 'Send (choose an input)';
   const pending = snap?.pending ?? 0;
-  el.send.disabled = !S.engine || !inputName || pending > 0 || !!snap?.halted || isDirty;
-  el.send.title = pending > 0 ? 'Each input is one round. Let this round finish first.' : isDirty ? 'Rebuild to run your edits.' : '';
+  el.send.disabled = !S.engine || !inputName || pending > 0 || !!snap?.halted || !!snap?.fault || isDirty;
+  el.send.title = pending > 0 ? 'Each input is one round. Let this round finish first.' : snap?.fault ? 'A neuron faulted. Fix and rebuild, or reset.' : isDirty ? 'Rebuild to run your edits.' : '';
   el.step.disabled = !pending || !!snap?.halted;
   el.play.disabled = !pending || !!snap?.halted;
   el.play.textContent = S.playing && pending ? 'Pause' : 'Play';
@@ -195,6 +216,7 @@ function renderRun() {
   const parts = [`Live clock: tick ${snap?.tick ?? 0}`, `${pending} message${pending === 1 ? '' : 's'} traveling`, `revision ${snap?.revision ?? 0}`];
   if (isDirty) parts.push('<b class="warn">edited · rebuild to run</b>');
   if (snap?.halted) parts.push(`<b class="bad">stopped: ${esc(snap.halted)}</b>`);
+  else if (snap?.fault) parts.push(`<b class="bad">faulted: ${esc(snap.fault)} Fix and rebuild, or reset, to send again.</b>`);
   el.clock.innerHTML = parts.join(' · ');
 }
 
@@ -439,7 +461,8 @@ function seeWhy() {
   if (gi < 0) { inspect(act.activationId); return; }
   const g = t.steps[gi];
   const [, d, a, b] = /^GT R(\d) R(\d) R(\d)/.exec(g.text).map(Number);
-  const left = g.registers[a], right = g.registers[b], result = g.registersAfter[d];
+  const left = g.registers[a], right = g.registers[b], result = g.registersAfter?.[d];
+  if (result == null) { inspect(act.activationId, { pos: gi + 1 }); return; }
   const send = t.steps.slice(gi).find(s => s.text.startsWith('SEND'));
   const sent = send ? send.registers[Number(/R(\d)/.exec(send.text)[1])] : null;
   const why = `<b>${left} ${result ? 'exceeds' : 'does not exceed'} ${right}</b>, so <code>${g.text}</code> put ${result} in R${d}${send ? `, and <code>${send.text}</code> sent ${sent} to the lamp` : ''}.`;
@@ -462,6 +485,7 @@ async function loadExample(key, { confirmFirst = true } = {}) {
   S.design = clone(ex);
   S.pristine = clone(ex);
   S.exampleKey = key;
+  S.offWith7 = false;
   S.selected = null;
   S.highlight = null;
   el.player.hidden = true; el.why.hidden = true;
@@ -528,7 +552,7 @@ document.addEventListener('click', e => {
   if (act === 'rebuild') rebuild(false);
   else if (act === 'fresh-build') rebuild(true);
   else if (act === 'suggest') { el.input.value = b.dataset.v; if (!el.send.disabled) sendByte(); }
-  else if (act === 'set-input') { S.design.input = S.selected; S.built.input = S.selected; S.engine.apply(S.design, false); S.snapshot = S.engine.snapshot().snapshot; render(); }
+  else if (act === 'set-input') setInput(S.selected);
   else if (act === 'inspect') inspect(Number(b.dataset.id));
   else if (act === 'goto-line') gotoLine(Number(b.dataset.line));
   else if (act === 'show-hint') { S.selected = 'threshold'; render(); gotoLine(2, 'CONST R1 7'); }

@@ -547,5 +547,70 @@ Test("a design round-trips through JSON and replays the same events from reset",
     }
 });
 
+Test("review: Set as input is refused while busy and changes only the entry point", () =>
+{
+    var s = Built(CircuitExamples.ThresholdCircuit());
+    s.Send(9);
+    var busy = s.SetInput("threshold");
+    Equal(("busy", false), (busy.Code ?? "", busy.Ok), "refused mid-round");
+    Equal("relay", s.Snapshot().Input ?? "", "input unchanged");
+    while (!s.Idle) s.Step();
+    Equal("relay", Round(s, 9).First(e => e.Kind == "accepted").To ?? "", "next input still goes to Relay");
+    Equal(true, s.SetInput("threshold").Ok, "idle: accepted");
+    var r = Round(s, 7);
+    Equal("threshold", r.First(e => e.Kind == "accepted").To ?? "", "input now enters at Threshold");
+    Equal(0, DeliveredTo(r, "lamp") ?? -1, "the built program (CONST R1 7) is unchanged");
+    var ghost = s.SetInput("ghost");
+    Equal(("missing", false), (ghost.Code ?? "", ghost.Ok), "unknown neuron refused");
+});
+
+Test("review: a budget fault ending on a register write leaves the last result unknown", () =>
+{
+    var s = Built(Simple("CONST R1 1\nagain: ADD R0 R1\nJMP again", CircuitExamples.Lamp, ("a", "b")));
+    var act = Round(s, 0).Single(e => e.Kind == "activation");
+    var t = s.Trace(act.ActivationId!.Value)!.Trace;
+    var last = t.Steps[^1];
+    Equal(("ADD R0 R1", 127), (last.Text, last.Registers[0]), "last step and its recorded input");
+    Equal(true, last.RegistersAfter is null, "result not confirmed by the audit");
+    Equal(128, t.Steps[^2].RegistersAfter![0] + 1, "earlier steps keep confirmed results");
+    var ok = Built(CircuitExamples.ThresholdCircuit());
+    var h = ok.Trace(Round(ok, 1).First(e => e.Kind == "activation").ActivationId!.Value)!.Trace;
+    Equal(true, h.Steps[^1].Text == "HALT" && h.Steps[^1].RegistersAfter is not null, "HALT keeps its registers");
+});
+
+Test("review: a fault blocks new inputs until a real fix or reset (empty queue)", () =>
+{
+    var d = Simple("again: JMP again", CircuitExamples.Relay, ("a", "b"));
+    var s = Built(d);
+    Round(s, 1);
+    Equal(true, s.Fault is not null && s.Idle, "faulted with an empty queue");
+    Equal("faulted", s.Send(1).Code, "send refused");
+    Equal(true, s.Apply(d, fresh: false).Ok && s.Fault is not null, "rebuilding the same design does not clear it");
+    Equal(false, s.Apply(WithSource(d, "a", "JMP nowhere"), fresh: false).Ok, "failed rebuild");
+    Equal("faulted", s.Send(1).Code, "still refused after a failed rebuild");
+    Equal(true, s.Apply(WithSource(d, "a", CircuitExamples.Relay), fresh: false).Ok, "corrective rebuild");
+    Equal<string?>(null, s.Fault, "cleared");
+    Equal(1, DeliveredTo(Round(s, 1), "b") ?? -1, "runs again");
+});
+
+Test("review: a partial fan-out fault can be stepped out but blocks new inputs; reset clears it", () =>
+{
+    var src = "READ R0\n" + string.Concat(Enumerable.Repeat("SEND R0\n", 11)) + "HALT";
+    var d = new CircuitDesign(1, "pressure",
+        [new("s", "S", src), new("x", "X", CircuitExamples.Lamp), new("y", "Y", CircuitExamples.Lamp), new("z", "Z", CircuitExamples.Lamp)],
+        [new("s", "x"), new("s", "y"), new("s", "z")], "s");
+    var s = Built(d);
+    s.Send(1);
+    s.Step();
+    Equal(true, s.Fault is not null && s.Pending == 32, "faulted with packets queued");
+    Equal("faulted", s.Send(1).Code, "refused while packets remain");
+    int steps = 0;
+    while (!s.Idle) { Equal(true, s.Step().Ok, "manual step"); steps++; }
+    Equal(true, steps > 0, "queued packets were delivered");
+    Equal("faulted", s.Send(1).Code, "after draining, still refused");
+    Equal(true, s.Reset().Ok && s.Fault is null, "reset clears the fault");
+    Equal(true, s.Send(1).Ok, "accepts input again");
+});
+
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");
 return failures == 0 ? 0 : 1;

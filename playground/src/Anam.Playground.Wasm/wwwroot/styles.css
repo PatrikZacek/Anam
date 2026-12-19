@@ -358,3 +358,5 @@ dialog h2 { font-size: 1.15rem; }
 .designer-link:hover { background: var(--accent-soft); }
 .top nav { flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
 .top nav a { white-space: nowrap; }
+.mx-reg-grid span.unknown { color: var(--muted); background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 4px, var(--paper-2) 4px, var(--paper-2) 8px); }
+.mx-unknown { font-size: .8rem; color: var(--ink-2); margin: 6px 0 0; }

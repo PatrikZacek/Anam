@@ -92,7 +92,9 @@ export function createTracePlayer(host, options = {}) {
       if (s.writeAddress != null) { mem[s.writeAddress] = s.writeAfter; touched.add(s.writeAddress); }
     }
     const cur = P.pos > 0 ? t.steps[P.pos - 1] : null;
-    const regs = cur ? cur.registersAfter : [0, 0, 0, 0, 0, 0, 0, 0];
+    // A last step whose result the audit does not confirm has no registersAfter: show it as unknown.
+    const unknown = cur && !cur.registersAfter;
+    const regs = cur ? (cur.registersAfter ?? cur.registers.map(() => null)) : [0, 0, 0, 0, 0, 0, 0, 0];
     const prevRegs = cur ? cur.registers : regs;
     const line = cur ? P.lines.find(l => l.pc === cur.pc) : null;
     const lastFault = cur && P.pos === n && t.fault ? `<span class="mx-fault">Fault here: ${esc(t.fault)}</span>` : '';
@@ -101,7 +103,9 @@ export function createTracePlayer(host, options = {}) {
       : `<code class="mx-instr">input ${t.input}</code><span class="mx-gloss">${esc(arrival(t))}</span>`;
 
     q('.mx-reg-out').innerHTML = `<div class="mx-reg-grid">${regs.map((v, i) =>
-      `<span class="${v !== prevRegs[i] ? 'changed' : ''}"><b>R${i}</b>${v}</span>`).join('')}</div>`;
+      v == null ? `<span class="unknown" title="Not recorded: the activation ended before the next instruction"><b>R${i}</b>?</span>`
+        : `<span class="${v !== prevRegs[i] ? 'changed' : ''}"><b>R${i}</b>${v}</span>`).join('')}</div>${unknown
+      ? '<p class="mx-unknown">Registers after this step were not recorded: the activation ended here, so nothing confirms the result.</p>' : ''}`;
 
     cells.forEach((c, i) => {
       c.textContent = showValue(i, mem[i]);
