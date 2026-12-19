@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuit Designer · Anam Playground</title>
+  <meta name="description" content="Wire programmable neurons, send a byte through them, change one instruction and replay exactly why the result changed. Runs the real Anam virtual machine in your browser.">
+  <link rel="stylesheet" href="../styles.css?v=dev">
+  <link rel="stylesheet" href="designer.css?v=dev">
+</head>
+<body class="designer">
+  <header class="top">
+    <a class="brand" href="../">Anam <span>Playground</span></a>
+    <nav><a href="../">Teach Adam</a><a href="../#research">Research</a><a href="https://github.com/PatrikZacek/Anam">Source</a></nav>
+  </header>
+
+  <main>
+    <section class="dz-head" aria-labelledby="dz-title">
+      <div>
+        <h1 id="dz-title">Circuit Designer</h1>
+        <p class="dz-question" id="dz-question">Waking the machine up…</p>
+      </div>
+      <div class="dz-head-tools">
+        <label class="dz-picker">Circuit
+          <select id="dz-example" aria-label="Choose an example circuit"></select>
+        </label>
+        <span class="runtime" id="dz-status" role="status">Starting…</span>
+      </div>
+    </section>
+
+    <p class="dz-hint" id="dz-hint" hidden></p>
+
+    <div class="dz-grid">
+      <section class="dz-canvas-wrap" aria-labelledby="dz-canvas-h">
+        <h2 class="sr-only" id="dz-canvas-h">Circuit</h2>
+        <div class="dz-run" role="group" aria-label="Run">
+          <label class="dz-byte">Input byte
+            <input type="number" id="dz-input" min="0" max="255" step="1" value="7" inputmode="numeric">
+          </label>
+          <button type="button" class="primary" id="dz-send">Send</button>
+          <span class="dz-suggest" id="dz-suggest" aria-label="Suggested inputs"></span>
+          <span class="dz-run-tools">
+            <button type="button" id="dz-step" title="Advance one logical tick">Step tick</button>
+            <button type="button" id="dz-play">Pause</button>
+            <button type="button" id="dz-reset" title="Clear RAM, queue, clock and history. The design stays.">Reset execution</button>
+          </span>
+        </div>
+        <div class="dz-clock" id="dz-clock" aria-live="off"></div>
+        <div class="dz-scroll">
+        <svg class="dz-canvas" id="dz-canvas" role="group" aria-label="Circuit graph" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="dz-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="dz-arrowhead"/>
+            </marker>
+          </defs>
+          <g id="dz-edges"></g>
+          <g id="dz-packets"></g>
+          <g id="dz-nodes"></g>
+        </svg>
+        </div>
+        <p class="dz-say" id="dz-say" aria-live="polite"></p>
+      </section>
+
+      <aside class="dz-side" aria-labelledby="dz-node-h">
+        <h2 id="dz-node-h">Select a neuron</h2>
+        <div id="dz-node"></div>
+      </aside>
+    </div>
+
+    <div class="dz-grid dz-lower">
+      <section class="dz-panel dz-timeline-wrap" aria-labelledby="dz-tl-h">
+        <h2 id="dz-tl-h">Timeline <span class="muted small">newest last · select a row to inspect it</span></h2>
+        <ol class="dz-timeline" id="dz-timeline"></ol>
+      </section>
+      <section class="dz-panel dz-inspect" aria-labelledby="dz-ins-h">
+        <h2 id="dz-ins-h">Recording</h2>
+        <p class="dz-ins-meta" id="dz-ins-meta">Send a byte, then select a neuron's activation to replay it, instruction by instruction.</p>
+        <p class="dz-why" id="dz-why" hidden></p>
+        <div id="dz-player" hidden></div>
+      </section>
+    </div>
+
+    <section class="dz-notes" aria-labelledby="dz-notes-h">
+      <h2 id="dz-notes-h">How this machine works</h2>
+      <ul>
+        <li><b>Each wire can deliver one message per input.</b> Send another input to start a new round. A second message on the same wire in the same round is rejected by the receiver. That is also why a loop of wires cannot keep itself running.</li>
+        <li><b>Registers start at zero every time a message arrives.</b> Only RAM (256 bytes per neuron) carries information from one message to the next.</li>
+        <li><b>A zero is a real message.</b> “Received 0” and “No delivery” are different things, and the page shows them differently.</li>
+        <li><b>Everything here runs the real Anam virtual machine</b> from the frozen study, compiled to WebAssembly, in your browser. Each replay comes from the machine's own recording and is checked against its RAM.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot"><p>Anam Playground · Circuit Designer. No account, no tracking, nothing leaves your browser.</p></footer>
+
+  <dialog id="dz-confirm">
+    <form method="dialog">
+      <h2 id="dz-confirm-title"></h2>
+      <p id="dz-confirm-text"></p>
+      <div class="row"><button value="cancel">Cancel</button><button value="ok" class="primary" id="dz-confirm-ok">OK</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="designer.js?v=dev"></script>
+</body>
+</html>

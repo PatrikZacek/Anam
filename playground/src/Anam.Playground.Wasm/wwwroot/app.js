@@ -239,11 +239,12 @@ function renderControls() {
     c.innerHTML = S.error
       ? `<p class="notice">${S.error}</p><p class="muted">Live learning is off. The published results below don't need the learner.</p>
          <div class="row"><button class="primary" data-act="retry">Try again</button><a class="link" href="#research">Explore the research</a></div>`
-      : `<div class="row"><button class="primary" disabled>Teach Adam</button><a class="link" href="#research">Explore the research</a></div>
+      : `<div class="row"><button class="primary" disabled>Teach Adam</button><a class="link" href="#research">Explore the research</a><a class="link designer-link" href="designer/">Build your own circuit →</a></div>
          <p class="muted">Loading the learner (about 2 MB, once).</p>`;
   } else if (S.mode === 'intro') {
     c.innerHTML = `<div class="row"><button class="primary big" data-act="start-guided">Teach Adam</button>
-      <a class="link" href="#research">Explore the research</a></div>`;
+      <a class="link" href="#research">Explore the research</a>
+      <a class="link designer-link" href="designer/">Build your own circuit →</a></div>`;
   } else if (S.mode === 'guided') {
     c.innerHTML = renderGuided();
   } else {
