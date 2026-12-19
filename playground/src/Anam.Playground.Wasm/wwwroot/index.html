@@ -59,6 +59,12 @@
           <h2 class="small-heading">Last cards</h2>
           <ol class="log" id="log"></ol>
         </div>
+
+        <details class="machine" id="machine">
+          <summary>The machine, step by step <span class="muted">· RAM, registers and every instruction</span></summary>
+          <p class="muted small">Each card wakes Adam's neuron once. The learner records every instruction it runs and the register values at that moment. Here that recording is replayed. The replay is checked against the machine: applying the recorded writes must reproduce its RAM exactly.</p>
+          <div id="machine-body"></div>
+        </details>
       </div>
     </section>
 

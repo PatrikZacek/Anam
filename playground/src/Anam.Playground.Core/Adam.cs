@@ -72,7 +72,9 @@ public sealed class Adam
     public const int AuditReserve = 150_000;
 
     private readonly FeatureLearner learner;
+    private readonly int inheritedAudit;
     private Decision? pending;
+    private (int Input, int Start, int End)? lastAnswer, lastLesson;
 
     public Adam() : this(new FeatureLearner("adaptive", 4), 0) { }
 
@@ -80,6 +82,8 @@ public sealed class Adam
     {
         this.learner = learner;
         Trials = trials;
+        // Audit rows are never dropped, so a span of resident row indexes names one activation for good.
+        inheritedAudit = learner.ResidentAuditRecords - learner.Audit().Count();
     }
 
     public int Trials { get; private set; }
@@ -107,7 +111,10 @@ public sealed class Adam
 
         var before = learner.State;
         long instructions = learner.Work.Instructions;
+        int auditStart = learner.ResidentAuditRecords;
         int action = learner.Predict(cue);
+        lastAnswer = (cue, auditStart, learner.ResidentAuditRecords);
+        lastLesson = null;
         var s = learner.State;
 
         // Restate the program's comparison from RAM and refuse to show an explanation that disagrees with the machine.
@@ -129,7 +136,9 @@ public sealed class Adam
         if ((uint)desiredAction >= 2) throw new PlaygroundRuleException("bad-action", "The answer must be Stand or Sit.");
         var decision = pending ?? throw new PlaygroundRuleException("no-prediction", "Show Adam a card first.");
         long instructions = learner.Work.Instructions;
+        int auditStart = learner.ResidentAuditRecords;
         learner.Observe(desiredAction);
+        lastLesson = (4 + desiredAction, auditStart, learner.ResidentAuditRecords);
         pending = null;
         Trials++;
 
@@ -140,6 +149,22 @@ public sealed class Adam
         return new Feedback(decision.Cue, decision.Action, desiredAction, decision.Action == desiredAction,
             decision.Preference, s.Regulator, differed, credited, s.ExpertVotes[0], s.ExpertVotes[1],
             learner.Work.Instructions - instructions);
+    }
+
+    /// <summary>
+    /// The recorded replay of the last card (<c>answer</c>) or of the lesson that followed it (<c>lesson</c>),
+    /// rebuilt from this learner's own audit rows. Null if there is none yet.
+    /// </summary>
+    public ActivationTrace? Trace(string kind)
+    {
+        var span = kind switch
+        {
+            "answer" => lastAnswer,
+            "lesson" => lastLesson,
+            _ => throw new PlaygroundRuleException("bad-trace", "Unknown recording."),
+        };
+        if (span is not { } s) return null;
+        return NeuronTrace.Build(kind, s.Input, learner.Audit().Skip(s.Start - inheritedAudit).Take(s.End - s.Start));
     }
 
     /// <summary>

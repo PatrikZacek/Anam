@@ -114,6 +114,20 @@ public sealed class PlaygroundSession
         return adam.View;
     }
 
+    // ---- Recordings --------------------------------------------------------------------------
+
+    /// <summary>
+    /// The instruction-level replay of the last card or lesson for <paramref name="who"/>:
+    /// <c>adam</c> with one Adam, <c>a</c> or <c>b</c> with two copies.
+    /// </summary>
+    public ActivationTrace? Trace(string who, string kind) => who switch
+    {
+        "adam" => Single.Trace(kind),
+        "a" => CopyA.Trace(kind),
+        "b" => CopyB.Trace(kind),
+        _ => throw Rule("bad-trace", "Unknown learner."),
+    };
+
     private void Budget()
     {
         if (TotalTrials >= MaxTrials)

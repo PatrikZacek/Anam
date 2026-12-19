@@ -25,7 +25,7 @@ dotnet run --project playground/tests/Anam.Playground.Tests -c Release
 
 | Path | Role |
 |---|---|
-| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing) and `PlaygroundSession` (one Adam, or two copies from a kept checkpoint). |
+| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing), `PlaygroundSession` (one Adam, or two copies from a kept checkpoint) and `NeuronTrace` (decodes the frozen bytecode and rebuilds recorded activations). |
 | `src/Anam.Playground.Wasm` | A thin `[JSExport]` adapter that returns JSON, plus the page in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. |
 | `tests/Anam.Playground.Tests` | A dependency-free test runner, in the same style as `tests/Anam.Tests`. |
 | `tools/Serve` | A local static server that mimics GitHub Pages, including the `/Anam/` path. |
@@ -39,11 +39,12 @@ The frozen study, its evidence and the CLI demo are unchanged. The repository ro
 - **Each card gets exactly one prediction.** `Observe` receives the desired action, never a correctness flag. A second prediction is refused while feedback is pending, as is copying or starting a new rule mid-card.
 - **Both copies get identical input.** They see the same card and receive one shared answer, which is collected only after both predictions are visible.
 - **Sessions are bounded.** A session allows 600 cards, which is far below the frozen machine's 160,000-row audit limit. When the limit is reached, *Start over* recovers.
+- **The step-by-step view replays a recording.** It does not simulate. The frozen learner runs with its audit on, so for every activation it records the RAM before, the program counter, opcode and all eight registers before each instruction, and the RAM after. `NeuronTrace.Build` reads those rows, decodes each instruction from the frozen bytecode and replays only the RAM writes. It refuses to show the result unless the replayed RAM equals the machine's RAM-after byte for byte and every step follows from the one before (fall-through, jump or the branch its recorded register selects).
 - **Failure is visible.** If WebAssembly fails to start, the page says so and disables live learning. The published results stay readable.
 
 ## Verified behavior
 
-All of the following run against the real learner (`Anam.Playground.Tests`, 12 tests):
+All of the following run against the real learner (`Anam.Playground.Tests`, 17 tests):
 
 - The guided lesson (red circle → Stand, blue circle → Stand) leaves RAM[0] = −1. On the second card Adam is wrong, and that mistake is what teaches him.
 - The copy: A keeps −1 and B starts at 0. Both have their votes cleared, and the checkpoint is unchanged.
@@ -52,12 +53,17 @@ All of the following run against the real learner (`Anam.Playground.Tests`, 12 t
 - Rewinding recreates the split exactly. A zero byte makes the copies indistinguishable. *New rule* keeps the byte, *Start over* clears everything, and *Back to one Adam* restores the pre-split learner.
 - Double taps and out-of-order feedback are refused. The session limit holds.
 - On 2,000 random trials, the explanation always matches the machine and RAM[0] stays within ±4.
+- A card's recording holds every instruction of Adam's neuron. It ends with `SEND` of the action the machine output, then `HALT`, and the recorded count matches the machine's own count (minus the 3 instructions of the output neuron).
+- The lesson after the guided blue circle contains exactly one write to RAM[0], from 0 to 255 (−1).
+- At the key red square, the two copies' RAM differs only in byte 0. Their instruction paths part at a branch (`JZ R2` after `GT R2 R5 R4`): B's color and shape scores are tied, so B takes the color forecast.
+- Replay verifies against the machine on 600 random cards and lessons. The decoded program covers the whole bytecode contiguously.
 
-Checked in the browser (Chromium, desktop at 1024 px and phone at 375 px): the full guided lesson, free play with one Adam and with two copies, the confirmation dialogs, the inspector, and no console errors.
+Checked in the browser (Chromium, desktop at 1024 px and phone at 375 px): the full guided lesson, free play with one Adam and with two copies, the confirmation dialogs, the inspector, the step-by-step player (stepping, jumping, switching copies at the same step, the "where they part" link), and no console errors.
 
-## Known limitations (phase 1)
+## Known limitations
 
-- The inspector shows RAM[0], the votes, the forecasts, the decision arithmetic and the instruction count. Full 256-byte RAM, registers, the instruction pointer and recorded instruction playback are planned for phase 2. The audit already records the data they need.
+- The step-by-step view shows the last card and the last lesson of each learner. Older activations stay in the audit but are not browsable yet.
+- The program listing shows decoded instructions with byte addresses. The study's assembler labels are not kept in the bytecode, so jumps point to `@address`.
 - The first visit downloads about 5 MB, because GitHub Pages serves the runtime uncompressed. Installing the `wasm-tools` workload would allow relinking and trimming further.
 - Only Chromium has been tested so far. Firefox and Safari still need checking.
 - Reduced motion turns off all animation. A held pose is then shown only by a change of visor color and by the text.

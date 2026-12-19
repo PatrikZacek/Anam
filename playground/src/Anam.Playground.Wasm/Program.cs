@@ -38,6 +38,12 @@ public static partial class PlaygroundExports
         return new { a, b, learnerA = session.CopyA.View, learnerB = session.CopyB.View };
     });
 
+    /// <summary>Instruction-level recording of the last card or lesson; trace is null when there is none.</summary>
+    [JSExport] public static string Trace(string who, string kind) => Run(() => new { trace = session.Trace(who, kind) });
+
+    /// <summary>The decoded program and the names of the RAM cells it uses. Static; fetched once.</summary>
+    [JSExport] public static string Program() => Run(() => new { lines = NeuronTrace.Program, ram = NeuronTrace.RamNames.ToDictionary(p => p.Key.ToString(System.Globalization.CultureInfo.InvariantCulture), p => p.Value) });
+
     [JSExport] public static string Runtime() => Run(() => new { dotnet = Environment.Version.ToString() });
 
     private static readonly JsonSerializerOptions Json = new()

@@ -1,5 +1,6 @@
 import { createAdam, cardSvg } from './adam.js';
 import { startLiveEngine } from './engine.js';
+import { createMachineView } from './machine.js';
 
 const CARDS = ['red circle', 'red square', 'blue circle', 'blue square'];
 const ACTIONS = ['Stand', 'Sit'];
@@ -36,6 +37,9 @@ const S = {
   endings: {},
   busy: false,
   error: null,
+  version: 0,             // bumps whenever the learner changes, so recordings are re-read
+  latest: null,           // 'answer' or 'lesson': the activation that happened last
+  machine: null,
 };
 
 // ---- Guided lesson ---------------------------------------------------------------------------
@@ -85,6 +89,8 @@ function call(name, ...args) {
     return null;
   }
   S.error = null;
+  S.version++;
+  S.latest = /^predict/i.test(name) ? 'answer' : /^observe/i.test(name) ? 'lesson' : null;
   return result;
 }
 
@@ -199,6 +205,18 @@ function render() {
   renderControls();
   renderInspector();
   renderLog();
+  renderMachine();
+}
+
+function renderMachine() {
+  const box = $('machine');
+  if (!S.engine || !box.open) return;
+  try {
+    S.machine ??= createMachineView($('machine-body'), S.engine);
+    S.machine.refresh(S.version, S.split, S.latest);
+  } catch (error) {
+    $('machine-body').innerHTML = `<p class="muted">The recording could not be shown: ${error.message}</p>`;
+  }
 }
 
 function renderBytes() {
@@ -436,7 +454,7 @@ function meter(value) {
 }
 
 function inspectorNote() {
-  return `<p class="muted small">RAM[0] is a signed byte that the program keeps between −4 and +4. It is not a probability. Each copy runs the frozen study program (Anam.L2L, adaptive mode) on a virtual microcontroller. Changed bytes, registers and recorded instruction playback are planned for the next version of this view.</p>`;
+  return `<p class="muted small">RAM[0] is a signed byte that the program keeps between −4 and +4. It is not a probability. Each copy runs the frozen study program (Anam.L2L, adaptive mode) on a virtual microcontroller. To watch every instruction, register and RAM byte, open <a href="#machine" data-open-machine>The machine, step by step</a>.</p>`;
 }
 
 // ---- Log, verdicts, helpers -------------------------------------------------------------------
@@ -566,6 +584,14 @@ async function boot() {
   }
   render();
 }
+
+$('machine').addEventListener('toggle', () => { if ($('machine').open) renderMachine(); else S.machine?.stop(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-open-machine]')) return;
+  e.preventDefault();
+  $('machine').open = true;
+  $('machine').scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+});
 
 say('');
 boot();
