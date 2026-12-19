@@ -194,5 +194,73 @@ Test("a session is bounded", () =>
     s.Predict(RedCircle);
 });
 
+// ---- Phase 2: instruction recordings rebuilt from the machine's audit ---------------------------
+
+Test("recording of a card: every instruction, ending in SEND of the answer and HALT", () =>
+{
+    var s = new PlaygroundSession();
+    Equal<ActivationTrace?>(null, s.Trace("adam", "answer"), "nothing recorded yet");
+    var d = s.Predict(BlueCircle);
+    Equal<ActivationTrace?>(null, s.Trace("adam", "lesson"), "no lesson while waiting");
+    var t = s.Trace("adam", "answer")!;
+    Equal(true, t.Verified, "replay reproduces RAM");
+    Equal(BlueCircle, t.Input, "input spike");
+    // The reported count also includes the 3-instruction output neuron (READ, STR, HALT).
+    Equal(d.Instructions - 3, (long)t.Steps.Count, "recorded instructions");
+    var send = t.Steps.Single(x => x.Text.StartsWith("SEND", StringComparison.Ordinal));
+    Equal(d.Action, send.Registers[0], "the sent register is the answer");
+    Equal("HALT", t.Steps[^1].Text, "ends by halting");
+    Equal(1, t.RamAfter[10], "waiting flag set");
+    Equal(BlueCircle, t.RamAfter[9], "last card stored");
+});
+
+Test("recording of the lesson that moved the byte", () =>
+{
+    var s = Taught();
+    var t = s.Trace("adam", "lesson")!;
+    Equal(4 + Stand, t.Input, "lesson spike");
+    Equal(0, t.RamBefore[0], "byte before");
+    Equal(255, t.RamAfter[0], "byte after (-1)");
+    var store = t.Steps.Single(x => x.WriteAddress == 0);
+    Equal((0, 255), (store.WriteBefore!.Value, store.WriteAfter!.Value), "the one write to RAM[0]");
+    Equal(0, t.RamAfter[10], "no longer waiting");
+});
+
+Test("at the key card the copies' RAM differs only in byte 0, and their paths split at the comparison", () =>
+{
+    var s = Taught();
+    s.SplitCopies();
+    s.PredictBoth(RedCircle); s.ObserveBoth(Sit);
+    s.PredictBoth(RedSquare);
+    var ta = s.Trace("a", "answer")!;
+    var tb = s.Trace("b", "answer")!;
+    var differing = Enumerable.Range(0, 256).Where(i => ta.RamBefore[i] != tb.RamBefore[i]).ToArray();
+    Equal("0", string.Join(",", differing), "RAM cells that differ before the card");
+    int first = Enumerable.Range(0, Math.Min(ta.Steps.Count, tb.Steps.Count)).First(i => ta.Steps[i].Pc != tb.Steps[i].Pc);
+    Equal(true, ta.Steps[first - 1].Text.StartsWith("JZ", StringComparison.Ordinal), "they part at a branch");
+});
+
+Test("replay verifies against the machine on 600 random cards and lessons", () =>
+{
+    var s = new PlaygroundSession();
+    var rng = new Random(5);
+    for (int i = 0; i < 600 && s.TotalTrials < PlaygroundSession.MaxTrials; i++)
+    {
+        if (i % 9 == 8) s.NewRule();
+        s.Predict(rng.Next(4));
+        Equal(true, s.Trace("adam", "answer")!.Verified, "answer");
+        s.Observe(rng.Next(2));
+        Equal(true, s.Trace("adam", "lesson")!.Verified, "lesson");
+    }
+});
+
+Test("the decoded program covers the whole bytecode", () =>
+{
+    var lines = NeuronTrace.Program;
+    Equal(0, lines[0].Pc, "starts at 0");
+    for (int i = 1; i < lines.Count; i++) Equal(lines[i - 1].Pc + lines[i - 1].Length, lines[i].Pc, "contiguous");
+    Equal("READ R0", lines[0].Text, "first instruction");
+});
+
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");
 return failures == 0 ? 0 : 1;

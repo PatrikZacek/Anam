@@ -25,5 +25,7 @@ export async function startLiveEngine() {
     rejoin: () => call('Rejoin'),
     predictBoth: cue => call('PredictBoth', cue),
     observeBoth: action => call('ObserveBoth', action),
+    trace: (who, kind) => call('Trace', who, kind),
+    program: () => call('Program'),
   };
 }
