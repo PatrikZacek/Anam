@@ -1,3 +1,4 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -24,10 +25,38 @@ public static class CircuitJson
         AllowTrailingCommas = false,
         MaxDepth = 16,
         WriteIndented = true,
+        // Saved files are read as JSON, never embedded in HTML: write letters such as "ř" as themselves rather than
+        // as six-character escapes, so a program's comments cost what they look like.
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 
     /// <summary>The canonical text of a design, as exported.</summary>
     public static string Serialize(CircuitDesign design) => JsonSerializer.Serialize(design, Options);
+
+    /// <summary>What saving a design produced: the document, or why it cannot be saved, plus any build problems.</summary>
+    public sealed record SaveResult(string? Document, string? Refusal, List<BuildError> Errors);
+
+    /// <summary>
+    /// Saves a design. A design that builds is saved only if the document opens again as the same design, so a
+    /// successful export of a working circuit can always be reopened. A design with build problems is still saved
+    /// (the caller warns that it will open only once fixed), but never one larger than import accepts.
+    /// </summary>
+    public static SaveResult Save(CircuitDesign design)
+    {
+        var errors = new List<BuildError>();
+        CircuitSession.Validate(design, errors);
+        string document = Serialize(design);
+        if (document.Length > MaxDocumentChars)
+            return new(null, $"This design is too large to save: the file would be {(document.Length + 999) / 1000} KB, and a circuit file can be at most {MaxDocumentChars / 1000} KB. Shorten the longest programs or their comments.", errors);
+        if (errors.Count == 0)
+        {
+            var back = new List<BuildError>();
+            var reopened = Parse(document, back);
+            if (reopened is null || Serialize(reopened) != document)
+                return new(null, "This design could not be saved in a form that opens again" + (back.Count > 0 ? $": {back[0].Message}" : "."), errors);
+        }
+        return new(document, null, errors);
+    }
 
     /// <summary>
     /// Parses and validates a document, including compiling every program. Returns the design only when it could be

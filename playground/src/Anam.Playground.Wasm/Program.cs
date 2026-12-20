@@ -124,10 +124,8 @@ public static partial class CircuitExports
     [JSExport]
     public static string Export(string designJson) => Run(() =>
     {
-        var design = Draft(designJson);
-        var errors = new List<BuildError>();
-        CircuitSession.Validate(design, errors);
-        return new { document = CircuitJson.Serialize(design), errors };
+        var saved = CircuitJson.Save(Draft(designJson));
+        return new { document = saved.Document, refusal = saved.Refusal, errors = saved.Errors };
     });
 
     /// <summary>Rename, move, change the watched cell: copied onto the running revision without touching the machine.</summary>

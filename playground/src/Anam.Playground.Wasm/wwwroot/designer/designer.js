@@ -28,7 +28,7 @@ const S = {
   examples: [], reference: [], limits: null,
   design: null,          // the working design (what the editor shows)
   built: null,           // the design of the live machine's current revision
-  exampleKey: null, pristine: null,   // the example as shipped, to know whether it was edited
+  exampleKey: null, pristine: null,   // the design as last loaded or saved, to warn before losing edits
   machineIds: new Set(),              // every id this machine has run since its fresh build; new neurons never reuse one
   snapshot: null,
   selected: null,        // node id
@@ -101,12 +101,17 @@ function edit(mutate, { snapshot = clone(S.design) } = {}) {
 function restore(from, to) {
   if (!from.length) return;
   to.push(clone(S.design));
-  const input = S.design.input;
   S.design = from.pop();
-  // The input target is set on the machine, not by editing: keep it when the neuron still exists.
-  if (S.design.nodes.some(n => n.id === input)) S.design.input = input;
+  // The input target lives on the machine, not in the edit history: follow the running machine's target when the
+  // restored design has that neuron, and otherwise show no input until the visitor picks one. A snapshot's input
+  // would otherwise be replayed and point the Send button at a neuron the machine does not send to.
+  const live = S.built ? S.snapshot?.input ?? null : S.design.input;
+  S.design.input = live != null && S.design.nodes.some(n => n.id === live) ? live : null;
   afterEdit();
 }
+
+// True when the page and the running machine name the same input neuron. Sending is allowed only then.
+const inputInSync = () => !S.built || (S.snapshot?.input ?? null) === (S.design.input ?? null);
 
 function afterEdit() {
   if (!S.design.nodes.some(n => n.id === S.selected)) S.selected = null;
@@ -160,7 +165,7 @@ function addNode() {
   const at = freeSpot(v.x + v.w / 2 - NODE_W / 2, v.y + v.h / 2 - NODE_H / 2);
   edit(d => d.nodes.push({ id, name: `Neuron ${id.split('-').at(-1) ?? k}`, source: 'READ R0\nSEND R0\nHALT\n',
     x: at.x, y: at.y, watch: null, display: 'none', cells: null }));
-  S.selected = id;
+  chooseNode(id);
   showNode(id);
   say(`Added ${nameOf(id)}. It is not built yet: wire it, then Rebuild.`);
   render();
@@ -173,7 +178,7 @@ function duplicateNode(id = S.selected) {
   const copyId = freeId(`${n.id}-copy`);
   const at = freeSpot(n.x + 30, n.y + NODE_H + 30);
   edit(d => d.nodes.push({ ...clone(n), id: copyId, name: `${n.name} copy`.slice(0, 40), x: at.x, y: at.y }));
-  S.selected = copyId;
+  chooseNode(copyId);
   showNode(copyId);
   say(`Duplicated ${n.name}. The copy has its own program and will start with empty memory. It has no wires yet.`);
   render();
@@ -214,6 +219,7 @@ function sendByte() {
   const v = /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
   if (!(v >= 0 && v <= 255)) { say('Type a whole number from 0 to 255.'); el.input.focus(); return; }
   if (dirty()) { say('Rebuild first: the machine is still running the previous version of your edits.'); return; }
+  if (!inputInSync() || !S.design.input) { say('Choose which neuron receives the input: select it and press Set as input.'); render(); return; }
   const r = S.engine.send(v);
   if (!r.ok) { say(r.message); return; }
   snapshotFrom(r);
@@ -282,7 +288,9 @@ function afterRound() {
   // The challenge claims only what the timeline shows: a 7 that left the lamp off with the shipped threshold,
   // then a 7 that turned it on after the threshold program changed.
   const input = S.events.find(e => e.kind === 'input' && e.correlation === S.round)?.payload;
-  const shipped = S.pristine?.nodes.find(n => n.id === 'threshold')?.source;
+  // The program as shipped, from the examples themselves: saving or opening a file never changes what the tutorial
+  // treats as the original threshold.
+  const shipped = S.examples.find(e => e.example.key === 'threshold')?.nodes.find(n => n.id === 'threshold')?.source;
   const running = S.built?.nodes.find(n => n.id === 'threshold')?.source;
   const original = running === shipped;
   const on = lamp.value !== 0;
@@ -335,7 +343,8 @@ function render() {
 
 function renderRun() {
   const snap = S.snapshot;
-  const inputName = S.design?.input ? nameOf(S.design.input) : null;
+  // The button names the neuron the machine will actually send to; on any disagreement it names none.
+  const inputName = S.design?.input && inputInSync() ? nameOf(S.design.input) : null;
   const isDirty = S.design && dirty();
   el.send.textContent = inputName ? `Send to ${inputName}` : 'Send (choose an input)';
   const pending = snap?.pending ?? 0;
@@ -665,7 +674,7 @@ function rebuild(fresh = false) {
   render();
   if (!ok) {
     const first = S.errors.find(e => e.nodeId);
-    if (first && first.nodeId !== S.selected) { S.selected = first.nodeId; render(); }
+    if (first && first.nodeId !== S.selected) { chooseNode(first.nodeId); render(); }
   }
 }
 
@@ -739,7 +748,7 @@ function seeWhy() {
   const sent = send ? send.registers[Number(/R(\d)/.exec(send.text)[1])] : null;
   const why = `<b>${left} ${result ? 'exceeds' : 'does not exceed'} ${right}</b>, so <code>${g.text}</code> put ${result} in R${d}${send ? `, and <code>${send.text}</code> sent ${sent} to the lamp` : ''}.`;
   inspect(act.activationId, { pos: gi + 1, why });
-  S.selected = 'threshold';
+  chooseNode('threshold');
   render();
   document.querySelector('.dz-inspect').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
@@ -810,6 +819,8 @@ async function freshBuild() {
 function exportDesign() {
   const r = S.engine.exportDesign(S.design);
   if (!r.ok) { say(r.message); return; }
+  // Refused: nothing is downloaded and the design still counts as unsaved.
+  if (r.refusal || !r.document) { say(r.refusal ?? 'This design could not be saved.'); return; }
   const name = (S.design.title || 'circuit').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'circuit';
   const url = URL.createObjectURL(new Blob([r.document], { type: 'application/json' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: `${name}.anam-circuit.json` });
@@ -881,7 +892,9 @@ el.example.addEventListener('change', () => loadExample(el.example.value));
 const pointers = new Map();
 let gesture = null;   // { kind: 'node' | 'pan' | 'pinch', ... }
 
-function selectNode(id) { S.selected = id; S.selectedEdge = null; S.highlight = null; render(); }
+// Selecting a neuron always clears a selected wire, so Delete acts on what the panel shows.
+function chooseNode(id) { S.selected = id; S.selectedEdge = null; S.highlight = null; }
+function selectNode(id) { chooseNode(id); render(); }
 function selectEdge(from, to) { S.selectedEdge = { from, to }; S.selected = null; S.highlight = { from, to }; render(); }
 
 el.canvas.addEventListener('pointerdown', e => {
@@ -979,7 +992,7 @@ el.canvas.addEventListener('keydown', e => {
     keyMove = { id, at: now };
     const n = S.design.nodes.find(x => x.id === id);
     n.x += d[0]; n.y += d[1];
-    S.selected = id;
+    chooseNode(id);
     present();
     render();
     el.canvas.querySelector(`[data-node="${CSS.escape(id)}"]`)?.focus();
@@ -1029,17 +1042,19 @@ document.addEventListener('click', e => {
   else if (act === 'set-input') setInput(S.selected);
   else if (act === 'inspect') inspect(Number(b.dataset.id));
   else if (act === 'goto-line') gotoLine(Number(b.dataset.line));
-  else if (act === 'show-hint') { S.selected = 'threshold'; render(); gotoLine(2, 'CONST R1 7'); }
+  else if (act === 'show-hint') { chooseNode('threshold'); render(); gotoLine(2, 'CONST R1 7'); }
   else if (act === 'see-why') seeWhy();
   else if (act === 'focus-example') { el.example.focus(); el.example.scrollIntoView({ block: 'center' }); }
   else if (act === 'event') {
     const ev = S.events[Number(b.dataset.i)];
     if (!ev) return;
-    if (ev.kind === 'activation') { S.selected = ev.from; S.highlight = ev.from; inspect(ev.activationId); }
+    if (ev.kind === 'activation') { chooseNode(ev.from); S.highlight = ev.from; inspect(ev.activationId); }
     else if (ev.kind === 'accepted' || ev.kind === 'rejected' || ev.kind === 'queued') {
-      S.highlight = ev.from === 'input' ? ev.to : { from: ev.from, to: ev.to };
+      const highlight = ev.from === 'input' ? ev.to : { from: ev.from, to: ev.to };
       const run = ev.kind === 'accepted' && S.events.slice(Number(b.dataset.i)).find(x => x.kind === 'activation' && x.from === ev.to);
-      if (run) { S.selected = ev.to; inspect(run.activationId); } else render();
+      if (run) chooseNode(ev.to);
+      S.highlight = highlight;
+      if (run) inspect(run.activationId); else render();
     } else { S.highlight = ev.to; render(); }
   }
 });

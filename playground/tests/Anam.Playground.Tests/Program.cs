@@ -659,6 +659,39 @@ Test("saved files: malformed and invalid documents are refused with a reason", (
     Equal("accepted", Why(good), "the original still imports");
 });
 
+Test("saving: a working circuit always reopens; a file import would refuse is never produced", () =>
+{
+    CircuitDesign Many(int count, string source) => new(1, "Heavy",
+        Enumerable.Range(1, count).Select(i => new CircuitNode($"n{i}", $"N{i}", source, X: i * 200)).ToList(),
+        [], "n1");
+
+    // Review case: valid programs whose comments are non-ASCII letters. Escaped as \uXXXX they would exceed the
+    // import limit; written as themselves they fit, and the file opens again as the same design.
+    var letters = Many(5, ";" + new string('ř', 7900) + "\nHALT");
+    var saved = CircuitJson.Save(letters);
+    Equal(null, saved.Refusal, "a working circuit is saved");
+    Equal(0, saved.Errors.Count, "it builds");
+    Equal(true, saved.Document!.Length <= CircuitJson.MaxDocumentChars, $"within the import limit ({saved.Document.Length} chars)");
+    Equal(true, saved.Document.Contains("řřř", StringComparison.Ordinal), "letters are written as themselves");
+    var errors = new List<BuildError>();
+    var back = CircuitJson.Parse(saved.Document, errors);
+    Equal(0, errors.Count, "the saved file opens again");
+    Equal(saved.Document, CircuitJson.Serialize(back!), "as the same design");
+
+    // Control characters still need six-character escapes: a design whose file would exceed the limit is refused
+    // with the reason, and no document is produced for the page to mark as saved.
+    var controls = CircuitJson.Save(Many(8, ";" + new string('\u0001', 7990) + "\nHALT"));
+    Equal(null, controls.Document, "no document for an oversized file");
+    Equal(true, controls.Refusal?.Contains("too large to save", StringComparison.Ordinal) == true, $"refused with the reason: {controls.Refusal}");
+
+    // Every shipped example saves to exactly its canonical text.
+    foreach (var d in CircuitExamples.All())
+    {
+        var s = CircuitJson.Save(d);
+        Equal(CircuitJson.Serialize(d), s.Document, $"{d.Title} saves");
+    }
+});
+
 Test("presentation edits keep the machine: rename, move and watch change without a rebuild", () =>
 {
     var s = Built(CircuitExamples.Adaptive());
