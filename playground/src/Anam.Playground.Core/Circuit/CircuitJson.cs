@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -13,6 +14,12 @@ public static class CircuitJson
 {
     /// <summary>Largest document accepted, in characters.</summary>
     public const int MaxDocumentChars = 200_000;
+
+    /// <summary>
+    /// Most UTF-8 bytes a document within <see cref="MaxDocumentChars"/> can take: one UTF-16 unit is at most three bytes
+    /// (a surrogate pair is two units and four bytes). The page refuses larger files before decoding them.
+    /// </summary>
+    public const int MaxDocumentBytes = 3 * MaxDocumentChars;
 
     public static readonly JsonSerializerOptions Options = new()
     {
@@ -47,7 +54,7 @@ public static class CircuitJson
         CircuitSession.Validate(design, errors);
         string document = Serialize(design);
         if (document.Length > MaxDocumentChars)
-            return new(null, $"This design is too large to save: the file would be {(document.Length + 999) / 1000} KB, and a circuit file can be at most {MaxDocumentChars / 1000} KB. Shorten the longest programs or their comments.", errors);
+            return new(null, $"This design is too large to save: the file would be {document.Length.ToString("N0", CultureInfo.InvariantCulture)} characters long, and a circuit file can be at most {MaxDocumentChars.ToString("N0", CultureInfo.InvariantCulture)} characters. Shorten the longest programs or their comments.", errors);
         if (errors.Count == 0)
         {
             var back = new List<BuildError>();
@@ -65,7 +72,7 @@ public static class CircuitJson
     public static CircuitDesign? Parse(string? text, List<BuildError> errors)
     {
         if (string.IsNullOrWhiteSpace(text)) { errors.Add(new(null, null, "The file is empty.")); return null; }
-        if (text.Length > MaxDocumentChars) { errors.Add(new(null, null, $"The file is larger than {MaxDocumentChars / 1000} KB.")); return null; }
+        if (text.Length > MaxDocumentChars) { errors.Add(new(null, null, $"The file is longer than {MaxDocumentChars.ToString("N0", CultureInfo.InvariantCulture)} characters.")); return null; }
         CircuitDesign? design;
         try { design = JsonSerializer.Deserialize<CircuitDesign>(text, Options); }
         catch (JsonException e)

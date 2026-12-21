@@ -836,7 +836,8 @@ $('dz-file').addEventListener('change', async e => {
   const file = e.target.files[0];
   e.target.value = '';
   if (!file) return;
-  if (file.size > 400_000) { showImportErrors(file.name, [{ message: 'The file is too large to be a circuit design.' }]); return; }
+  // Checked in bytes before decoding; the engine checks the decoded length in characters.
+  if (file.size > S.limits.maxDocumentBytes) { showImportErrors(file.name, [{ message: 'The file is too large to be a circuit design.' }]); return; }
   const text = await file.text();
   // Parse and validate into a temporary design first; the current work is untouched unless everything passes.
   const r = S.engine.readDocument(text);

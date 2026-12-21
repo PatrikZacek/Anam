@@ -95,7 +95,7 @@ public static partial class CircuitExports
     {
         examples = CircuitExamples.All(),
         reference = CircuitCompiler.Reference.Select(r => new { mnemonic = r.Mnemonic, operands = r.Operands, meaning = r.Meaning }),
-        limits = new { maxNodes = CircuitSession.MaxNodes, maxProgramBytes = CircuitCompiler.MaxProgramBytes, instructionBudget = CircuitSession.InstructionBudget, maxQueue = CircuitSession.MaxQueue },
+        limits = new { maxNodes = CircuitSession.MaxNodes, maxProgramBytes = CircuitCompiler.MaxProgramBytes, instructionBudget = CircuitSession.InstructionBudget, maxQueue = CircuitSession.MaxQueue, maxDocumentBytes = CircuitJson.MaxDocumentBytes },
     });
 
     [JSExport]

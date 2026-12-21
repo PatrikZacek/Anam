@@ -652,7 +652,7 @@ Test("saved files: malformed and invalid documents are refused with a reason", (
         ("bad source", good.Replace("CONST R1 7", "CONST R9 7"), "Invalid register"),
         ("watch out of range", good.Replace("\"watch\": 0", "\"watch\": 300"), "watched cell"),
         ("missing input target", good.Replace("\"input\": \"relay\"", "\"input\": \"ghost\""), "input points to a missing"),
-        ("too large", new string('x', CircuitJson.MaxDocumentChars + 1), "larger than"),
+        ("too large", new string('x', CircuitJson.MaxDocumentChars + 1), "longer than 200,000 characters"),
     };
     foreach (var (name, text, expect) in cases)
         Equal(true, Why(text).Contains(expect, StringComparison.Ordinal), $"{name}: got '{Why(text)}'");
@@ -690,6 +690,29 @@ Test("saving: a working circuit always reopens; a file import would refuse is ne
         var s = CircuitJson.Save(d);
         Equal(CircuitJson.Serialize(d), s.Document, $"{d.Title} saves");
     }
+
+    // Review case: the page checks a file's size in bytes before decoding it. A letter such as 漢 is one character
+    // and three UTF-8 bytes, so a saved file can be far more bytes than characters. Any document within the character
+    // limit must fit the byte limit, or the page would refuse a file the editor just saved.
+    var wide = new CircuitDesign(1, "Demo",
+        Enumerable.Range(0, 8).Select(i => new CircuitNode($"n{i}", $"N{i}", ";" + new string('漢', 5400) + "\nHALT", X: i * 200,
+            Cells: Enumerable.Range(0, 256).ToDictionary(j => j, _ => new string('漢', 40)))).ToList(),
+        [], "n0");
+    var wideSaved = CircuitJson.Save(wide);
+    Equal(null, wideSaved.Refusal, "a design of wide letters is saved");
+    int wideBytes = System.Text.Encoding.UTF8.GetByteCount(wideSaved.Document!);
+    Equal(true, wideBytes > 400_000, $"the file is larger in bytes than in characters ({wideBytes} bytes, {wideSaved.Document!.Length} chars)");
+    Equal(true, wideBytes <= CircuitJson.MaxDocumentBytes, $"within the byte limit the page checks ({wideBytes} <= {CircuitJson.MaxDocumentBytes})");
+    errors.Clear();
+    var wideBack = CircuitJson.Parse(wideSaved.Document, errors);
+    Equal(0, errors.Count, "the saved file opens again");
+    Equal("Demo", wideBack!.Title, "with its title");
+    Equal(true, wideBack.Nodes.All(n => n.Source.Contains(new string('漢', 5400), StringComparison.Ordinal) && n.Cells!.Count == 256 && n.Cells[255] == new string('漢', 40)),
+        "and its programs and cell labels");
+
+    // The byte limit holds for the worst case: every character at three bytes, or surrogate pairs at two per character.
+    Equal(CircuitJson.MaxDocumentBytes, System.Text.Encoding.UTF8.GetByteCount(new string('漢', CircuitJson.MaxDocumentChars)), "three-byte letters");
+    Equal(true, System.Text.Encoding.UTF8.GetByteCount(string.Concat(Enumerable.Repeat("😀", CircuitJson.MaxDocumentChars / 2))) <= CircuitJson.MaxDocumentBytes, "surrogate pairs");
 });
 
 Test("presentation edits keep the machine: rename, move and watch change without a rebuild", () =>
