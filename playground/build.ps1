@@ -16,6 +16,15 @@ New-Item -ItemType Directory -Force $Output | Out-Null
 Copy-Item (Join-Path $publish 'wwwroot/*') $Output -Recurse
 # GitHub Pages serves files as-is; drop precompressed copies and keep the site small.
 Get-ChildItem $Output -Recurse -Include *.br, *.gz | Remove-Item
+# Rerun the Study fetches the registered plans and archived runs from the frozen study, copied byte for byte.
+# The page's C# checks each file against the SHA-256 the study recorded before running anything.
+$study = Join-Path $PSScriptRoot '../research/learning-to-learn-v1'
+$data = Join-Path $Output 'study/data'
+New-Item -ItemType Directory -Force $data | Out-Null
+Copy-Item (Join-Path $study 'plans/confirmation-v1.json') $data
+Copy-Item (Join-Path $study 'plans/round1.json') $data
+Copy-Item (Join-Path $study 'runs/confirmation-main/histories.jsonl') (Join-Path $data 'confirmation-histories.jsonl')
+Copy-Item (Join-Path $study 'runs/round1/histories.jsonl') (Join-Path $data 'round1-histories.jsonl')
 # GitHub Pages lets browsers cache files for 10 minutes and offers no way to change that. Stamp every
 # unfingerprinted page file (styles, modules, dotnet.js) with a hash of the site's content, so a new
 # deployment is never mixed with stale copies. The sources keep ?v=dev and still run as they are.
@@ -23,9 +32,9 @@ $hashes = Get-ChildItem $Output -Recurse -File | Sort-Object FullName | ForEach-
 $sha = [Security.Cryptography.SHA256]::Create()
 $version = ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::ASCII.GetBytes($hashes -join ''))) -replace '-', '').Substring(0, 12).ToLowerInvariant()
 $utf8 = New-Object Text.UTF8Encoding $false
-# First-party pages live in the site root and in designer/; _framework belongs to the .NET runtime.
+# First-party pages live in the site root, designer/ and study/; _framework belongs to the .NET runtime.
 $root = (Resolve-Path $Output).Path
-$pageDirs = @($root, (Join-Path $root 'designer'))
+$pageDirs = @($root, (Join-Path $root 'designer'), (Join-Path $root 'study'))
 foreach ($file in Get-ChildItem $Output -File -Include *.html, *.js -Recurse | Where-Object { $pageDirs -contains $_.DirectoryName }) {
   $text = [IO.File]::ReadAllText($file.FullName)
   if ($text.Contains('?v=dev')) { [IO.File]::WriteAllText($file.FullName, $text.Replace('?v=dev', "?v=$version"), $utf8) }

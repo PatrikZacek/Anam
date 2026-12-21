@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Anam.Playground;
 using Anam.Playground.Circuits;
+using Anam.Playground.Study;
 
 const int RedCircle = 0, RedSquare = 1, BlueCircle = 2, BlueSquare = 3;
 const int Stand = 0, Sit = 1;
@@ -756,6 +757,143 @@ Test("duplicated and new neurons get clean slots; deleted ones stay unreachable"
     Equal(0, s.Memory("learner").Length, "the deleted neuron is gone from the design");
     var r = Round(s, 0);
     Equal(false, r.Any(e => e.From == "learner" || e.To == "learner"), "nothing reaches the retired slot");
+});
+
+// ---- Rerun the Study: the frozen history runner against the archived ANAM-L2L-01 runs ----
+
+string StudyFile(string relative)
+{
+    for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+    {
+        var path = Path.Combine(dir.FullName, "research", "learning-to-learn-v1", relative);
+        if (File.Exists(path)) return File.ReadAllText(path);
+    }
+    throw new FileNotFoundException(relative);
+}
+StudySession Confirmation()
+{
+    var s = new StudySession();
+    s.LoadConfirmation(StudyFile("plans/confirmation-v1.json"), StudyFile("runs/confirmation-main/histories.jsonl"));
+    return s;
+}
+PanelProgress? panel = null;
+
+Test("study: only the registered plan and the archived run load", () =>
+{
+    string plan = StudyFile("plans/confirmation-v1.json"), archive = StudyFile("runs/confirmation-main/histories.jsonl");
+    Throws("bad-plan", () => new StudySession().LoadConfirmation(plan.Replace("\"axis\": 0", "\"axis\": 1"), archive));
+    Throws("bad-archive", () => new StudySession().LoadConfirmation(plan, archive.Replace("\"errors\":5", "\"errors\":4")));
+    Throws("not-loaded", () => new StudySession().Step(StudySession.Confirmation));
+    Equal(96, Confirmation().Histories(StudySession.Confirmation).Count, "96 confirmation histories");
+});
+
+Test("study: the whole confirmation panel reproduces the archived run byte for byte", () =>
+{
+    var s = Confirmation();
+    var clock = System.Diagnostics.Stopwatch.StartNew();
+    PanelProgress p;
+    do p = s.Step(StudySession.Confirmation); while (p.Completed < p.Total);
+    panel = p;
+    Console.WriteLine($"     ({p.Total} histories in {clock.Elapsed.TotalSeconds:F1} s natively)");
+    Equal(96, p.Matching, "every line matches its archived line");
+    Equal(StudySession.ConfirmationHistoriesSha256, p.Sha256, "SHA-256 of the rerun histories");
+    Equal(true, p.Reproduced, "reproduced");
+    int[] Errors(int i) => p.Arms.Select(a => a.PositionErrors[i]).ToArray();
+    Equal("373 570 574", string.Join(' ', p.Arms.Select(a => a.Errors)), "errors per arm");
+    Equal("3072 3072 3072", string.Join(' ', p.Arms.Select(a => a.N)), "predictions per arm");
+    Equal("196 196 196", string.Join(' ', Errors(0)), "first opportunity");
+    Equal("31 117 117", string.Join(' ', Errors(1)), "second opportunity");
+    Equal("18 22 22", string.Join(' ', Errors(7)), "eighth opportunity");
+    Equal("179 191 188", string.Join(' ', p.Arms.Select(a => a.ErrorsByAxis[0])), "high bit (color) predictive");
+    Equal("194 379 386", string.Join(' ', p.Arms.Select(a => a.ErrorsByAxis[1])), "low bit (shape) predictive");
+    Equal(p.Total, s.Step(StudySession.Confirmation).Completed, "a finished panel does not run further");
+});
+
+Test("study: one history up close shows the isolation the study claims and a verified divergence", () =>
+{
+    var s = Confirmation();
+    // History 002: the low bit (shape) predicts, the stratum where the learned byte matters early.
+    var d = s.Detail(StudySession.Confirmation, 1);
+    Equal(true, d.Result.MatchesArchive, "the detailed run is the archived run too");
+    Equal(4, d.Sources.First(r => r.Arm == "A+B").Tasks.Length, "four source tasks");
+    Equal(12, d.Sources[0].Tasks[0].Cards.Length, "twelve cards each");
+    var a = d.Targets.First(t => t.Arm == "A");
+    var b = d.Targets.First(t => t.Arm == "B");
+    var c = d.Targets.First(t => t.Arm == "C");
+    Equal(d.Result.AcquiredRegulator, a.Tasks[0].Cards[0].RegulatorBefore, "A starts every target task with the learned byte");
+    Equal(0, b.Tasks[0].Cards[0].RegulatorBefore, "B starts with it reset");
+    for (int k = 0; k < 4; k++)
+    {
+        Equal(8, a.Tasks[k].Cards.Length, "eight cards per target task");
+        Equal(d.Result.AcquiredRegulator, a.Tasks[k].Cards[0].RegulatorBefore, $"A's byte at the start of task {k}");
+        Equal(0, a.Tasks[k].Cards[0].Prediction, $"task {k}: the first prediction carries no polarity");
+        Equal((a.Tasks[k].Cards[0].Prediction, a.Tasks[k].Cards[0].Prediction), (b.Tasks[k].Cards[0].Prediction, c.Tasks[k].Cards[0].Prediction), $"task {k}: identical first predictions");
+        for (int i = 0; i < 8; i++)
+            Equal((a.Tasks[k].Cards[i].Cue, a.Tasks[k].Cards[i].Outcome), (b.Tasks[k].Cards[i].Cue, b.Tasks[k].Cards[i].Outcome), "same cards and answers");
+    }
+    Equal(d.Result.Arms[0].Errors, a.Tasks.Sum(t => t.Cards.Count(x => !x.Correct)), "card-level errors add up to the summary");
+
+    var div = d.FirstDivergence ?? throw new Exception("history 002 has an A/B divergence");
+    var ca = a.Tasks[div.Task].Cards[div.Position];
+    var cb = b.Tasks[div.Task].Cards[div.Position];
+    Equal(string.Join(',', ca.Votes), string.Join(',', cb.Votes), "equal votes at the divergence");
+    Equal(true, ca.RegulatorBefore != cb.RegulatorBefore, "different bytes at the divergence");
+    var ta = s.Trace(a.Key, div.Task, div.Position);
+    var tb = s.Trace(b.Key, div.Task, div.Position);
+    Equal((true, true), (ta.Verified, tb.Verified), "both replays verified");
+    Equal((ca.Cue, ca.Cue), (ta.Input, tb.Input), "both replay the same card");
+    Equal((ca.RegulatorBefore & 255, cb.RegulatorBefore & 255), (ta.RamBefore[0], tb.RamBefore[0]), "RAM[0] differs, read from the recording");
+    Equal(true, s.Trace(c.Key, div.Task, div.Position).Verified, "the fixed rule's decision replays too");
+    Equal(true, s.Trace(d.Sources[0].Key, 3, 11).Verified, "and a source-phase card");
+});
+
+Test("study: a seed the study never saw runs end to end and is not compared", () =>
+{
+    var s = Confirmation();
+    var one = s.Fresh("my own seed", 1, false);
+    var two = s.Fresh("my own seed", 1, false);
+    Equal<bool?>(null, one.Result.MatchesArchive, "nothing to compare with");
+    Equal(string.Join(',', one.Result.Arms.Select(x => x.Errors)), string.Join(',', two.Result.Arms.Select(x => x.Errors)), "deterministic");
+    Equal(true, s.Fresh("another", 0, true).Targets[0].Tasks[0].Axis == 1, "mismatch switches the target feature");
+    Throws("bad-seed", () => s.Fresh("", 0, false));
+});
+
+Test("study: the development round's mismatched histories reproduce their archived lines", () =>
+{
+    var s = new StudySession();
+    s.LoadDevelopment(StudyFile("plans/round1.json"), StudyFile("runs/round1/histories.jsonl"));
+    var clock = System.Diagnostics.Stopwatch.StartNew();
+    PanelProgress p;
+    do p = s.Step(StudySession.Development); while (p.Completed < p.Total);
+    Console.WriteLine($"     ({p.Total} development histories in {clock.Elapsed.TotalSeconds:F1} s natively)");
+    Equal(12, p.Total, "twelve mismatched histories");
+    Equal(12, p.Matching, "every line matches its archived line");
+    Equal(true, p.Reproduced, "reproduced");
+    string Pct(ArmTotals t) => (100.0 * t.Errors / t.N).ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+    Equal("33.59 16.15 15.89", string.Join(' ', p.Arms.Select(Pct)), "target error: keep, reset, fixed");
+
+    // Opening one of them shows only the three arms' learners, although all eleven configurations ran.
+    foreach (int position in Enumerable.Range(0, 12))
+    {
+        var d = s.Detail(StudySession.Development, position);
+        Equal(true, d.Result.MatchesArchive, $"development history {position} reruns as archived");
+        Equal("A+B C", string.Join(' ', d.Sources.Select(x => x.Arm)), "two source runs");
+        Equal(true, d.Targets[0].Tasks[0].Axis != d.Sources[0].Tasks[0].Axis, "the predictive feature changed");
+        if (d.FirstDivergence is { } div)
+            Equal(true, s.Trace(d.Targets[0].Key, div.Task, div.Position).Verified, "the divergence replays");
+    }
+});
+
+Test("study: a registered work ceiling stops a history instead of being skipped", () =>
+{
+    var plan = System.Text.Json.JsonSerializer.Deserialize<Anam.L2L.StudyPlan>(StudyFile("plans/confirmation-v1.json"), Anam.L2L.StudyPlan.Json)!;
+    var low = new Anam.L2L.StudyPlan { Panel = plan.Panel, Histories = plan.Histories, Configurations = plan.Configurations, InstructionCap = 1000 };
+    try
+    {
+        new Anam.L2L.HistoryRunner(low, low.Histories[0], new Anam.L2L.EvidenceWriter(false)).Run();
+        throw new Exception("expected the ceiling to stop the run");
+    }
+    catch (InvalidDataException e) { Equal(true, e.Message.Contains("ceiling", StringComparison.Ordinal), $"message: {e.Message}"); }
 });
 
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");

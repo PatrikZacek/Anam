@@ -6,7 +6,9 @@ Adam runs the **real, frozen learner** from [`research/learning-to-learn-v1`](..
 
 A second page, the **Circuit Designer** at [`/Anam/designer/`](https://patrikzacek.github.io/Anam/designer/), lets a visitor wire up to eight programmable neurons and send bytes through them. They can edit a program, rebuild, and replay any activation instruction by instruction, with its source lines. It opens on a three-neuron threshold circuit, and a gallery adds fan-out, an AND gate with memory and a small adaptive neuron. Visitors can also start from a blank page. They can add, name, move, duplicate and delete neurons, connect them from a panel without dragging, pan and zoom, undo and redo, and save or open a design as a file. Everything works with a mouse, a keyboard or touch.
 
-Live site: <https://patrikzacek.github.io/Anam/> and <https://patrikzacek.github.io/Anam/designer/>.
+A third page, **Rerun the Study** at [`/Anam/study/`](https://patrikzacek.github.io/Anam/study/), runs the ANAM-L2L-01 experiment itself. It uses the study's registered plan, its seeded task generator, its history runner and the frozen learner, all linked unchanged. A visitor steps through one history card by card: the practice tasks, the split into the three arms, and the new tasks side by side. At the first card where A and B disagree, both decisions replay instruction by instruction. The page then runs all 96 confirmation histories in the browser, checks each summary against its archived line and the whole file against the SHA-256 the study recorded. It also reruns the 12 development histories where keeping the byte hurt, and plays a seed of the visitor's own as labeled exploration.
+
+Live site: <https://patrikzacek.github.io/Anam/>, <https://patrikzacek.github.io/Anam/designer/> and <https://patrikzacek.github.io/Anam/study/>.
 
 ## Run locally
 
@@ -17,7 +19,7 @@ powershell -ExecutionPolicy Bypass -File playground/build.ps1    # tests, publis
 dotnet run --project playground/tools/Serve -c Release          # http://localhost:5310/Anam/
 ```
 
-`build.ps1` runs the playground tests first and stops if they fail. It also stamps the pages' own files (styles, modules and `_framework/dotnet.js`, in the site root and in `designer/`) with `?v=<content hash>`. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 5 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
+`build.ps1` runs the playground tests first and stops if they fail. It also stamps the pages' own files (styles, modules and `_framework/dotnet.js`, in the site root, `designer/` and `study/`) with `?v=<content hash>`. It copies the study's two plans and two archived `histories.jsonl` files into `study/data/` byte for byte, and the data URLs carry the same stamp. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 6.4 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
 
 To run only the tests:
 
@@ -29,8 +31,8 @@ dotnet run --project playground/tests/Anam.Playground.Tests -c Release
 
 | Path | Role |
 |---|---|
-| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing), `PlaygroundSession` (one Adam, or two copies from a kept checkpoint), `Trace.cs` (the bytecode decoder and the replay of recorded activations, shared by both pages) and `Circuit/` (the designer's compiler, session and examples). |
-| `src/Anam.Playground.Wasm` | Thin `[JSExport]` adapters that return JSON (`PlaygroundExports`, `CircuitExports`), plus the pages in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. `trace-player.js` is the instruction player both pages use. `designer/` is the Circuit Designer and shares the root's `_framework`. |
+| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing), `PlaygroundSession` (one Adam, or two copies from a kept checkpoint), `Trace.cs` (the bytecode decoder and the replay of recorded activations, shared by both pages) and `Circuit/` (the designer's compiler, session and examples). `Study/` reruns the study: `StudySession` loads the registered plans and archived runs, and `EvidenceWriter` replaces the study's file writer (see below). The study's `StudyPlan.cs` and `HistoryRunner.cs` are linked like the learner. |
+| `src/Anam.Playground.Wasm` | Thin `[JSExport]` adapters that return JSON (`PlaygroundExports`, `CircuitExports`, `StudyExports`), plus the pages in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. `trace-player.js` is the instruction player both pages use. `designer/` is the Circuit Designer and `study/` is Rerun the Study. Both share the root's `_framework`. |
 | `tests/Anam.Playground.Tests` | A dependency-free test runner, in the same style as `tests/Anam.Tests`. |
 | `tools/Serve` | A local static server that mimics GitHub Pages, including the `/Anam/` path. |
 | `../.github/workflows/playground-pages.yml` | Pages deployment. It only runs when started by hand. |
@@ -58,9 +60,17 @@ JavaScript owns the design (nodes, wires, positions, the editor) and the present
 - **Recordings keep their code.** Every rebuild is a revision. A replay is decoded against the bytecode and source of the revision that was live when it ran, so an old activation still shows its old program after an edit.
 - **Faults are shown, not hidden.** A program that loops is stopped at the instruction budget, and a sender that overfills the queue faults at the `SEND` that failed. Both appear as faulted recordings, never with a verified badge. Packets that were queued before the fault can still be stepped through and delivered, as the machine does. A fault blocks new inputs until a rebuild that actually changes a program or wire, or a reset. The registers after a faulted last step are shown as unknown when the audit cannot confirm them. Near a lifetime limit (160,000 recording rows, 8,192 deliveries, 2,000,000 instructions or 65,535 inputs) the session stops with a message and keeps its state until the visitor resets.
 
+## How Rerun the Study stays honest
+
+- **The study's own code runs.** `StudyPlan.cs` (the plan types and the seeded task generator) and `HistoryRunner.cs` are linked from the frozen study unchanged, next to the learner. The study's `Program.cs` is not linked, because it holds `Main` and an `EvidenceWriter` that writes gzip files. `Study/EvidenceWriter.cs` takes its place with the same three members. It counts the trace and audit rows, and for the one history on screen it keeps them in memory. The runner never reads anything back from it, so it cannot change a result.
+- **The inputs are the registered files.** The page fetches `confirmation-v1.json`, `round1.json` and the two archived `histories.jsonl` files. `StudySession` refuses each unless its SHA-256 equals the hash recorded in the study's manifests, and validates each plan with `StudyPlan.Validate` before running anything.
+- **Every history is compared, not trusted.** Each history's summary is serialized with the study's own JSON options and compared with its archived line. When all 96 confirmation histories are done, the concatenated file is hashed and compared with `a06b54bd…`. Partial results are labeled *n of 96* and never extrapolated. The 12 mismatched development histories run every development configuration, so their lines can be compared as a whole too.
+- **The cards come from the trace, the reasons from the machine.** The card-by-card view pairs the runner's own prediction and observation rows. Each explanation restates the program's comparison from the recorded votes and byte, and the page refuses one that would pick a different forecast than the machine did. *Why* replays both activations from the learner's VM audit with the shared `TraceBuilder` and shows only verified replays.
+- **A visitor's seed is exploration.** It runs the confirmation plan's configurations on a history the study never drew, and the page labels it as not part of the registered study.
+
 ## Verified behavior
 
-All of the following run against the real learner and the real VM (`Anam.Playground.Tests`, 42 tests):
+All of the following run against the real learner and the real VM (`Anam.Playground.Tests`, 48 tests):
 
 - The guided lesson (red circle → Stand, blue circle → Stand) leaves RAM[0] = −1. On the second card Adam is wrong, and that mistake is what teaches him.
 - The copy: A keeps −1 and B starts at 0. Both have their votes cleared, and the checkpoint is unchanged.
@@ -79,6 +89,11 @@ All of the following run against the real learner and the real VM (`Anam.Playgro
 - Source maps handle comments, blank lines, standalone labels and inline labels. Every example design round-trips through JSON and replays the same events.
 - Saved files: every example saves and reopens as the same design and replays the same events. A file contains only `version`, `title`, `nodes`, `edges`, `input` and `example`. Thirteen kinds of bad file are refused with a readable message. They are an empty file, a file that is not JSON, a truncated file, an array, an unknown field, missing nodes, a null neuron, a future version, a duplicate id, a bad program, a watched cell outside RAM, a missing input neuron and an oversized file. Saving a circuit whose comments are 39,500 Czech letters produces a file that reopens; one whose file would exceed the limit is refused before the page treats it as saved.
 - Editing the picture (renaming, moving, choosing the watched cell) keeps RAM and the revision. It works mid-round, ignores neurons that are not built yet and refuses an invalid watched cell. Duplicated and new neurons get clean slots, and deleted neurons stay unreachable.
+- Rerun the Study: all 96 confirmation histories reproduce their archived lines, and the rerun file's SHA-256 is `a06b54bd…`. The totals are 373, 570 and 574 errors of 3,072. By card position they are 196 for every arm first, then 31, 117 and 117, and 18, 22 and 22 at the eighth card. The strata are 179, 191 and 188 when color predicts, and 194, 379 and 386 when shape predicts. The panel takes about 2.2 s natively.
+- A tampered plan or archive is refused before anything runs.
+- In history 002, every new task starts with A holding the learned byte and B at 0. The three arms see the same cards and answers and make identical first predictions. At the first A/B disagreement the votes are equal and only RAM[0] differs, and both decisions, a fixed-rule decision and a practice card replay as verified.
+- The 12 mismatched development histories reproduce their archived lines with error rates of 33.59%, 16.15% and 15.89%, as the development decisions report. Each opens in the card view with only the three arms' learners shown.
+- A visitor's seed runs end to end, is deterministic, is not compared with anything, and switching the feature for the new tasks changes the target axis. An empty seed is refused. A plan with a lowered work ceiling stops a history with the study's registered message instead of skipping it.
 
 Checked in the browser (Chromium, desktop at 1024 px and phone at 375 px): the full guided lesson, free play with one Adam and with two copies, the confirmation dialogs, the inspector, the step-by-step player (stepping, jumping, switching copies at the same step, the "where they part" link), and no console errors. For the Circuit Designer: direct navigation and refresh at `/Anam/designer/`, the threshold first minute (send 7, *Show me*, edit, rebuild, send 7, *See why*), all four examples, an assembler error with its line marked, a looping program's fault, and the phone layout. For the editor:
 
@@ -93,11 +108,25 @@ Checked in the browser (Chromium, desktop at 1024 px and phone at 375 px): the f
 - pinch, pan and tap on a phone-sized screen
 - the guided Adam lesson, start to finish
 
+For Rerun the Study:
+
+- direct navigation and refresh at `/Anam/study/`
+- one version stamp on the page, its modules and the data files
+- stepping through history 002, jumping to the first A/B disagreement, and both verified replays under *Why*
+- the full 96-history panel in the browser: about 11 s at about 107 ms per history, with the page staying responsive (the longest pause between histories was 277 ms), reproduced byte for byte
+- the 12 development histories reproduced, and one opened in the card view
+- a seed of one's own, and an empty seed refused
+- the phone layout, with the step buttons kept on screen
+- navigation between all three pages, and no console errors
+
 ## Known limitations
+
+- Rerun the Study runs on the page's main thread, one history at a time. That keeps the page responsive on a desktop. On a slow phone a history may take noticeably longer, and it has not been measured on a real phone yet.
+- The card view shows the practice phase of the learner that A and B share. C's practice run is summarized, not shown card by card.
 
 - The step-by-step view shows the last card and the last lesson of each learner. Older activations stay in the audit but are not browsable yet.
 - Adam's program listing shows decoded instructions with byte addresses. The study's assembler labels are not kept in the bytecode, so jumps point to `@address`. (The Circuit Designer keeps its own source, so its listings show source lines and labels.)
 - The Circuit Designer's timeline keeps the latest 300 events, and undo keeps the latest 100 edits. Undo covers the design only and never rewinds the machine. Wires are made from the neuron panel, not by dragging between neurons.
-- The first visit downloads about 5 MB, because GitHub Pages serves the runtime uncompressed. Installing the `wasm-tools` workload would allow relinking and trimming further.
+- The first visit downloads about 5 MB (Rerun the Study fetches 0.5 MB of study data on top), because GitHub Pages serves the runtime uncompressed. Installing the `wasm-tools` workload would allow relinking and trimming further.
 - Only Chromium has been tested so far. Firefox and Safari still need checking.
 - Reduced motion turns off all animation. A held pose is then shown only by a change of visor color and by the text.
