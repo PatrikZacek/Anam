@@ -10,7 +10,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 const S = {
   api: null, view: null, listing: [], heart: '', smile: '',
-  side: 8, draft: [], paint: 1, cursor: 0, boardCursor: 9,
+  side: 8, draft: [], paint: 1, cursor: 0, boardCursor: 9, pinTarget: 'a',
   pins: { a: 9, b: 18 },
   round: 0,                 // 0 = the latest round
   follow: null, stage: 0, stages: [], timer: null, paused: false,
@@ -221,7 +221,8 @@ function wireBoard() {
     if (!cell) return;
     const i = Number(cell.dataset.i);
     S.boardCursor = i;
-    if (e.shiftKey) pin('b', i); else pin('a', i);
+    // A plain tap moves the light chosen below the board, so touch alone can set both lights. Shift-click moves light 2.
+    pin(e.shiftKey ? 'b' : S.pinTarget, i);
   });
   grid.addEventListener('keydown', e => {
     const moved = move(S.boardCursor, e.key);
@@ -229,16 +230,26 @@ function wireBoard() {
     if (e.key === 'Enter' || e.key === ' ') { pin('a', S.boardCursor); e.preventDefault(); }
     if (e.key === 'p' || e.key === 'P') { pin('b', S.boardCursor); e.preventDefault(); }
   });
-  $('dr-pin').addEventListener('click', () => pin('b', S.boardCursor));
+  for (const which of ['a', 'b']) $(`dr-pin-${which}`).addEventListener('click', () => { S.pinTarget = which; syncPinTarget(); });
+}
+
+function syncPinTarget() {
+  $('dr-pin-a').setAttribute('aria-pressed', String(S.pinTarget === 'a'));
+  $('dr-pin-b').setAttribute('aria-pressed', String(S.pinTarget === 'b'));
 }
 
 function pin(which, i) {
-  if (which === 'a' && i === S.pins.b) S.pins.b = S.pins.a;
-  if (which === 'b' && i === S.pins.a) return;
+  const other = which === 'a' ? 'b' : 'a';
+  if (i === S.pins[which]) return;
+  // Moving a light onto the other one swaps them, so the two lights stay different.
+  if (i === S.pins[other]) S.pins[other] = S.pins[which];
   S.pins[which] = i;
   paintDraft();
   loadFollow(false);
+  // Everything that names the two lights reads the new pair. The comparison is re-read from its recording: no new events.
+  syncInsideButtons();
   renderInside();
+  renderComparison();
 }
 
 // ── The lesson ───────────────────────────────────────────────────────────────────────────────────────────
@@ -274,7 +285,9 @@ function tick() {
   S.timer = setTimeout(() => { S.stage++; renderFollow(); redrawBoard(); renderControls(); tick(); }, 950);
 }
 function stopTimer() { if (S.timer) { clearTimeout(S.timer); S.timer = null; } }
-const playing = () => S.follow && S.stage < S.stages.length - 1;
+const playing = () => S.follow && S.stage < S.stages.length - 1;   // also true while paused mid-round
+// One guard for every way to start a lesson: the Show button and the shortcuts below the studio.
+const lessonBlocked = () => !S.api || S.busy || playing();
 const stageName = () => S.stages[S.stage] ?? 'done';
 const reached = name => { const at = S.stages.indexOf(name); return at < 0 || S.stage >= at; };
 
@@ -370,7 +383,13 @@ function moral(f) {
   if (!a.returnWire) text = `Both heard “wrong.” Neither can see its own light, so both moved on to another button.`;
   else if (tries.length === 1) text = `Both heard “wrong.” Only ${tries[0].cell} saw the wrong color, so only ${tries[0].cell} tried another button. ${keeps[0].cell} kept its own.`;
   else if (tries.length === 2) text = `Both heard “wrong,” and neither saw its target, so both tried another button.`;
-  else text = `Both heard “wrong,” but both already showed their target, so both kept their buttons. Other lights made the picture wrong.`;
+  else {
+    // Two kept buttons say nothing about the rest of the board; the machine's own count before this verdict does.
+    text = `Both heard “wrong,” but both already showed their target, so both kept their buttons.`;
+    const missed = f.pixels - f.matchedBefore;
+    text += missed === 0 ? ` Every light already matched your picture, so no light changed.`
+      : ` ${missed} of ${f.pixels} lights did not match before this verdict; those are the ones that try another button.`;
+  }
   if (tries.length) text += ' The new attempt can still be wrong.';
   if (S.prediction && S.predictRound === f.round) {
     const changed = tries.map(s => s.cell);
@@ -386,7 +405,9 @@ function renderControls() {
   const lesson = v?.lesson;
   const latest = !S.round;
   const busy = S.busy || playing();
-  $('dr-show').disabled = !S.api || busy;
+  $('dr-show').disabled = lessonBlocked();
+  $('dr-again').disabled = lessonBlocked() || !v?.lessons.length;
+  $('dr-teach-smile').disabled = $('dr-teach-heart').disabled = lessonBlocked();
   const awaiting = v?.awaitingVerdict;
   $('dr-verdict').hidden = !awaiting;
   $('dr-right').disabled = $('dr-wrong').disabled = busy || !latest;
@@ -437,6 +458,7 @@ function applyView(view) {
 }
 
 function show() {
+  if (lessonBlocked()) return;
   guarded(async () => {
     stopTimer();
     const name = $('dr-gallery').selectedOptions[0]?.dataset.name ?? '';
@@ -525,7 +547,6 @@ function mini(board) {
 
 function renderLessons() {
   const lessons = S.view?.lessons ?? [];
-  $('dr-again').disabled = !lessons.length;
   $('dr-lessons').innerHTML = lessons.slice().reverse().map(l => {
     const known = l.number > 1 ? `<p class="small">${l.knownCells} of ${P()} lights had met this same color in an earlier lesson; ${l.knownMatched} of them were right on the first attempt.</p>` : '';
     const attempts = l.attempts.map(a => `<div class="dr-attempt">${mini(a.board)}<div>Attempt ${a.n}: <b>${a.matches}/${P()}</b></div><div class="muted">${a.verdict ?? 'waiting'}</div></div>`).join('');
@@ -677,9 +698,10 @@ function wire() {
     $('dr-say').textContent = 'Draw or pick another picture, then show it once. Anam keeps the buttons it learned.';
     $('dr-draft').focus();
   });
-  $('dr-again').addEventListener('click', () => { S.draft = [...S.view.lessons.at(-1).reference].map(Number); paintDraft(); show(); scrollToStudio(); });
-  $('dr-teach-smile').addEventListener('click', () => { $('dr-gallery').value = 'smile'; S.draft = [...galleryPicture('smile')].map(Number); paintDraft(); show(); scrollToStudio(); });
-  $('dr-teach-heart').addEventListener('click', () => { $('dr-gallery').value = 'heart'; S.draft = [...galleryPicture('heart')].map(Number); paintDraft(); show(); scrollToStudio(); });
+  // Each shortcut checks the guard before it touches the gallery or the draft.
+  $('dr-again').addEventListener('click', () => { if (lessonBlocked()) return; S.draft = [...S.view.lessons.at(-1).reference].map(Number); paintDraft(); show(); scrollToStudio(); });
+  $('dr-teach-smile').addEventListener('click', () => { if (lessonBlocked()) return; $('dr-gallery').value = 'smile'; S.draft = [...galleryPicture('smile')].map(Number); paintDraft(); show(); scrollToStudio(); });
+  $('dr-teach-heart').addEventListener('click', () => { if (lessonBlocked()) return; $('dr-gallery').value = 'heart'; S.draft = [...galleryPicture('heart')].map(Number); paintDraft(); show(); scrollToStudio(); });
   $('dr-inside-a').addEventListener('click', () => { S.insideWhich = 'a'; syncInsideButtons(); renderInside(); });
   $('dr-inside-b').addEventListener('click', () => { S.insideWhich = 'b'; syncInsideButtons(); renderInside(); });
   $('dr-cmp-yours').addEventListener('click', () => compare('yours'));

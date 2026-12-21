@@ -14,7 +14,12 @@ public sealed record DrawingView(int Generation, int Side, int Pixels, bool Sigh
     string Board, bool Untouched, LessonView? Lesson, IReadOnlyList<LessonView> Lessons, IReadOnlyList<RoundView> Rounds,
     int? AwaitingVerdict, int RoundsLeft, string? Fault);
 
-public sealed record FollowView(string Run, int Round, LightStory A, LightStory B, int SharedVerdict, int VerdictRecipients);
+/// <summary>
+/// Two lights in one round. MatchedBefore counts the lights that already showed their own remembered target before the
+/// round, read from the machine's boundary snapshot (motor RAM[0] against controller RAM[0]), out of Pixels.
+/// </summary>
+public sealed record FollowView(string Run, int Round, LightStory A, LightStory B, int SharedVerdict, int VerdictRecipients,
+    int MatchedBefore, int Pixels);
 
 public sealed record WireView(int From, int To, string Kind);
 
@@ -174,7 +179,9 @@ public sealed class DrawingSession
         var relay = rec.Deliveries?.FirstOrDefault(d => d.Neuron == 0);
         int shared = relay is { Neuron: 0 } d0 && rec.Kind != "show" ? d0.Input : 0;
         int recipients = shared == 0 ? 0 : rec.Deliveries!.Count(d => d.Input == shared && r.Net.RoleOf(d.Neuron).Role == "controller");
-        return new FollowView(run, rec.Number, sa, sb, shared, recipients);
+        int matchedBefore = Enumerable.Range(0, r.Net.Pixels).Count(i =>
+            rec.BoardBefore[i] != 0 && rec.BoardBefore[i] - DrawingProgram.MotorBase + 1 == rec.ControllersBefore[i * DrawingNetwork.ControllerRam + DrawingProgram.TargetCell]);
+        return new FollowView(run, rec.Number, sa, sb, shared, recipients, matchedBefore, r.Net.Pixels);
     }
 
     /// <summary>Inside one light: its neurons, wires, recorded events, memory, programs and reconstructed path.</summary>

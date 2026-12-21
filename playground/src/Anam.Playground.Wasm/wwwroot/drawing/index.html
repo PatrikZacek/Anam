@@ -68,7 +68,11 @@
           </figcaption>
           <div class="dr-grid board" id="dr-board" role="grid" aria-label="Anam's board. Arrow keys move, Enter follows a light, P pins it as the second light."></div>
           <p class="dr-score" id="dr-score" aria-live="polite"></p>
-          <p class="small muted dr-pins-help">Tap a light to follow it. <button class="text-btn" id="dr-pin" type="button">Pin it as the second light</button></p>
+          <div class="dr-pins-help small" role="group" aria-label="Which light a tap moves">
+            <span class="muted">A tap moves</span>
+            <button class="chip" type="button" id="dr-pin-a" aria-pressed="true">light 1</button>
+            <button class="chip" type="button" id="dr-pin-b" aria-pressed="false">light 2</button>
+          </div>
         </figure>
         <div class="dr-tools" role="group" aria-label="Drawing tools">
           <div class="dr-palette" id="dr-palette" role="radiogroup" aria-label="Paint color"></div>

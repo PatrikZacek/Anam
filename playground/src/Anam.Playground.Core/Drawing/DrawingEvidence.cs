@@ -98,6 +98,26 @@ internal static class DrawingEvidence
             if (motorRam[0] != lightAfter) Fail("The reconstructed light differs from the motor's memory.");
             if (!net.Sight && mine.Any(d => d.Neuron == ctl && d.Input >= DrawingProgram.MotorBase && d.Input <= DrawingProgram.MotorBase + 3))
                 Fail("A controller without sight received a return signal.");
+
+            // The event that starts the round must be in the recording: a picture reaches the eye, a verdict reaches the relay.
+            // Without it an empty recording would agree with a light that did nothing.
+            var eyeRows = mine.Where(d => d.Neuron == eye).ToList();
+            var relayRows = mine.Where(d => d.Neuron == 0).ToList();
+            if (round.Kind == "show")
+            {
+                if (eyeRows.Count != 1 || eyeRows[0].Input is < 1 or > 4 || eyeRows[0].Tick != round.StartTick + 1)
+                    Fail("The recording does not show the picture reaching this light's eye exactly once.");
+                if (relayRows.Count != 0) Fail("A verdict was recorded in a round that only showed the picture.");
+            }
+            else
+            {
+                int signal = round.Kind == "right" ? DrawingProgram.Right : DrawingProgram.Wrong;
+                if (relayRows.Count != 1 || relayRows[0].Input != signal || relayRows[0].Tick != round.StartTick + 1)
+                    Fail($"The recording does not show the verdict {signal} reaching the relay exactly once.");
+                else if (!mine.Any(d => d.Neuron == ctl && d.Input == signal && d.Tick == relayRows[0].Tick + 1))
+                    Fail("The recording does not show the verdict reaching this light's controller.");
+                if (eyeRows.Count != 0) Fail("The picture was recorded again in a verdict round.");
+            }
         }
 
         bool verified = gap == null;

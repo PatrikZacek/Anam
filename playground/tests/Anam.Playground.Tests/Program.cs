@@ -1347,6 +1347,27 @@ Test("drawing: approving the first attempt changes nothing", () =>
     Throws("decided", () => s.Verdict(1, false));
 });
 
+Test("drawing: the follow view counts lights that already matched, so a Wrong on a perfect board blames no one", () =>
+{
+    var s = new DrawingSession();
+    s.Show(DrawingProgram.Heart);
+    var round2 = s.Verdict(1, false);
+    // A partial match: C3 and another light that was already right both keep their buttons.
+    var first = round2.Lessons[0].Attempts[0].Board;
+    int other = Enumerable.Range(0, 64).First(i => i != 18 && first[i] == DrawingProgram.Heart[i]);
+    var partial = s.Follow("live", 0, 18, other);
+    Equal("keep keep", $"{partial.A.Decision} {partial.B.Decision}", "both already-correct lights keep");
+    Equal("18 64", $"{partial.MatchedBefore} {partial.Pixels}", "18 of 64 matched before this Wrong");
+    s.Verdict(2, false);
+    var done = s.Verdict(3, false);
+    Equal(64, done.Lessons[0].Attempts[^1].Matches, "the heart is perfect");
+    var extra = s.Verdict(4, false);
+    var perfect = s.Follow("live", 0, 9, 18);
+    Equal("keep keep", $"{perfect.A.Decision} {perfect.B.Decision}", "both keep on a perfect board");
+    Equal(64, perfect.MatchedBefore, "every light already matched before the extra Wrong");
+    Equal(64, extra.Lessons[0].Attempts[^1].Matches, "the board stays perfect");
+});
+
 Test("drawing: heart, smile, heart", () =>
 {
     var s = new DrawingSession();
@@ -1389,6 +1410,15 @@ Test("drawing: evidence integrity, and a corrupted recording is not verified", (
     Equal(false, s.VerifiedWithTamper(0, 9, d => d.Select(x => x.Neuron == 1 + 128 + 9 ? x with { Input = 3 } : x).ToArray()), "a changed button");
     var i = s.Inspect("live", 0, 9);
     Equal(true, i.Events.Any(e => e.Role == "relay") && i.Events.Count(e => e.Role == "controller") == 2, "relay, verdict and observation events");
+    Equal(false, s.VerifiedWithTamper(1, 9, d => d.Where(x => x.Neuron != 1 + 9).ToArray()), "a show without the eye's picture");
+    Equal(false, s.VerifiedWithTamper(0, 9, d => d.Where(x => x.Neuron != 0 && x.Neuron != ctl).ToArray()), "a Wrong round with the verdict removed");
+
+    // An approval: removing the relay and the controller's row leaves nothing to contradict, so it must still fail.
+    s.Verdict(2, true);
+    Equal(true, s.VerifiedWithTamper(0, 9, d => d), "the untouched approval verifies");
+    Equal(false, s.VerifiedWithTamper(0, 9, d => d.Where(x => x.Neuron != 0 && x.Neuron != ctl).ToArray()), "an approval with the relay and controller rows removed");
+    Equal(false, s.VerifiedWithTamper(0, 9, d => d.Where(x => x.Neuron != ctl).ToArray()), "an approval that never reached the controller");
+    Equal(false, s.VerifiedWithTamper(0, 9, d => d.Select(x => x.Neuron == 0 ? x with { Input = 9 } : x).ToArray()), "an approval recorded as Wrong at the relay");
 });
 
 Test("drawing: unseen pictures, other seeds, blank and solid boards", () =>
