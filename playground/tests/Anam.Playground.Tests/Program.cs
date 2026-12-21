@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Anam.Playground;
 using Anam.Playground.Circuits;
+using Anam.Playground.Cookies;
 using Anam.Playground.Study;
 
 const int RedCircle = 0, RedSquare = 1, BlueCircle = 2, BlueSquare = 3;
@@ -894,6 +895,293 @@ Test("study: a registered work ceiling stops a history instead of being skipped"
         throw new Exception("expected the ceiling to stop the run");
     }
     catch (InvalidDataException e) { Equal(true, e.Message.Contains("ceiling", StringComparison.Ordinal), $"message: {e.Message}"); }
+});
+
+// ---- Pip's Cookie Orders -----------------------------------------------------------------------------------
+
+// Teaches one order the way a visitor would: say Wrong until the box is right, then Right. Returns the edits.
+List<EditRecord> TeachOrder(CookieSession s, string verb, int quantity, int tray)
+{
+    var v = s.Give(verb, quantity, tray);
+    var made = new List<EditRecord>();
+    while (true)
+    {
+        var o = v.Order!;
+        var last = o.Attempts[^1];
+        v = s.Verdict(o.Id, last.N, last.Output == o.Expected);
+        var edit = v.Edits[^1];
+        if (edit.Outcome != "approved") made.Add(edit);
+        if (v.Order!.Status != "waiting") return made;
+    }
+}
+
+CookieSession Trained(int addToken = 1, bool addFirst = true)
+{
+    var s = new CookieSession(addToken);
+    foreach (var verb in addFirst ? new[] { "add", "take" } : new[] { "take", "add" }) TeachOrder(s, verb, 3, 8);
+    return s;
+}
+
+Test("cookies: the builder reproduces the 157-byte reference fixture, and the verifier accepts every variant", () =>
+{
+    Equal(CookieProgram.ReferenceHex, Convert.ToHexString(CookieProgram.Factory), "factory bytes");
+    Equal(157, CookieProgram.Factory.Length, "length");
+    Equal("000000 000000", Convert.ToHexString(CookieProgram.Factory, 55, 3) + " " + Convert.ToHexString(CookieProgram.Factory, 49, 3), "both slots blank");
+    foreach (var a in Enum.GetValues<SlotOp>())
+        foreach (var b in Enum.GetValues<SlotOp>())
+            Equal((a, b), CookieProgram.Slots(CookieProgram.WithSlots(a, b)), $"slots {a}/{b} round-trip");
+    var diff = Enumerable.Range(0, 157).Where(i => CookieProgram.Factory[i] != CookieProgram.OneSlot[i]).ToArray();
+    Equal("45 46 47 91 92 93 132 133 134", string.Join(' ', diff), "the one-page control differs only in three jumps (each JZ becomes JMP and a NOP)");
+    var bad = CookieProgram.Factory.ToArray(); bad[12] = 0;
+    try { CookieProgram.Slots(bad); throw new Exception("accepted a changed byte outside the slots"); } catch (InvalidOperationException) { }
+    bad = CookieProgram.WithSlots(SlotOp.Add, SlotOp.Blank); bad[57] = 2;
+    try { CookieProgram.Slots(bad); throw new Exception("accepted an unknown slot encoding"); } catch (InvalidOperationException) { }
+});
+
+Test("cookies: the guided lesson writes three commits, exactly as the brief records them", () =>
+{
+    var s = new CookieSession(1);
+    var v = s.Give("add", 3, 8);
+    Equal(8, v.Order!.Attempts[0].Output, "Add 3 on 8 before any lesson");
+    Equal("verdict", v.Guide, "waiting for a verdict");
+    v = s.Verdict(1, 1, right: false);
+    var e1 = v.Edits[^1];
+    Equal("replaced", e1.Outcome, "first rejection");
+    Equal("131 147 151 155", $"{e1.BeginPc} {e1.Patches[0].Pc} {e1.Patches[1].Pc} {e1.CommitPc}", "BEGIN, PATCH, PATCH, COMMIT");
+    Equal("55 57", $"{e1.Patches[0].Address} {e1.Patches[1].Address}", "patched offsets");
+    Equal("000000 040001 040001", $"{e1.OldBytes} {e1.ProposedBytes} {e1.CommittedBytes}", "slot bytes");
+    Equal("55 57", string.Join(' ', e1.ChangedAddresses), "changed addresses");
+    var peek = ((dynamic)s.Inspect(e1.ActivationId)).reconstruction;
+    Equal(true, (bool)peek.Verified, "the rejection's path reconstructs");
+    Equal(true, ((IEnumerable<ReplayStep>)peek.Steps).Any(x => x.Pc == 102 && x.Text == "PEEK R3 @55"), "PEEK at 102 reads byte 55");
+    Equal(11, v.Order!.Attempts[1].Output, "the visible retry adds");
+    Equal(true, v.Order.Attempts[1].Retry, "marked as a retry");
+    v = s.Verdict(1, 2, right: true);
+    Equal("approved", v.Edits[^1].Outcome, "approval");
+    Equal(v.Edits[^1].ProgramBefore, v.Edits[^1].ProgramAfter, "approval writes nothing");
+
+    v = s.Give("take", 3, 8);
+    Equal(8, v.Order!.Attempts[0].Output, "Take away 3 on 8 before its lesson");
+    var addPage = v.Pages[0];
+    v = s.Verdict(2, 1, false);
+    var e2 = v.Edits[^1];
+    Equal("136 140 49", $"{e2.Patches[0].Pc} {e2.Patches[1].Pc} {e2.Slot}", "the other page's PATCHes");
+    Equal(true, ((IEnumerable<ReplayStep>)((dynamic)s.Inspect(e2.ActivationId)).reconstruction.Steps).Any(x => x.Pc == 95), "PEEK at 95");
+    Equal(11, v.Order!.Attempts[1].Output, "an unsuccessful edit is a real result");
+    Equal(addPage.Bytes + addPage.Op, v.Pages[0].Bytes + v.Pages[0].Op, "the Add page stays as it was");
+    v = s.Verdict(2, 2, false);
+    var e3 = v.Edits[^1];
+    Equal("040001 050001 050001", $"{e3.OldBytes} {e3.ProposedBytes} {e3.CommittedBytes}", "ADD replaced by SUB");
+    Equal("49", string.Join(' ', e3.ChangedAddresses), "only the opcode byte changed");
+    Equal("51 1 1", $"{e3.Patches[1].Address} {e3.Patches[1].Before} {e3.Patches[1].After}", "byte 51 was written with the value it already had");
+    Equal(1, v.Pages[1].History.Count, "the incorrect line is struck through");
+    Equal(5, v.Order!.Attempts[2].Output, "the next box contains 5");
+    v = s.Verdict(2, 3, true);
+    Equal("ready", v.Guide, "both pages learned");
+    Equal(3, v.Counters.Commits, "three changed commits");
+    Equal(3L, v.Counters.ProgramWrites, "the machine counted three program writes");
+    Equal(157, v.Program.Length / 2, "length stays 157");
+    Equal("49 51 55 57", string.Join(' ', v.ChangedFromFactory), "four bytes differ from factory");
+    foreach (var a in s.Robot.Activations)
+    {
+        CookieProgram.Slots(a.ProgramAfter);
+        Equal(true, CookieReplay.Rebuild(a).Verified, $"activation {a.Id} ({a.Kind}) reconstructs");
+    }
+    Equal(true, v.HasCheckpoint, "a checkpoint once both orders are learned");
+});
+
+Test("cookies: both encodings and both lesson orders learn the same two pages, and edits stay on their page", () =>
+{
+    foreach (int addToken in new[] { 1, 2 })
+        foreach (bool addFirst in new[] { true, false })
+        {
+            var s = new CookieSession(addToken);
+            foreach (var verb in addFirst ? new[] { "add", "take" } : new[] { "take", "add" })
+            {
+                var otherBefore = s.View().Pages.Single(p => p.Verb != verb);
+                foreach (var edit in TeachOrder(s, verb, 3, 8))
+                    Equal(true, edit.ChangedAddresses.All(x => x >= edit.Slot && x < edit.Slot + 3), "only the addressed slot changes");
+                var otherAfter = s.View().Pages.Single(p => p.Verb != verb);
+                Equal(otherBefore.Bytes, otherAfter.Bytes, "the other page survives");
+            }
+            var v = s.View();
+            Equal("add subtract", $"{v.Pages[0].Op} {v.Pages[1].Op}", $"pages, Add on token {addToken}, add first {addFirst}");
+            Equal(addToken, v.Pages[0].Token, "the moon badge's token");
+            Equal(addToken == 1 ? 55 : 49, v.Pages[0].Slot, "the moon page's slot");
+        }
+});
+
+Test("cookies: trained Pip serves 70 unseen orders in order and shuffled, with no feedback and no writes", () =>
+{
+    foreach (int addToken in new[] { 1, 2 })
+        foreach (bool addFirst in new[] { true, false })
+        {
+            var s = Trained(addToken, addFirst);
+            var before = s.Robot.Program;
+            long writes = s.Robot.Machine.GetStatistics().ProgramWrites;
+            int verdicts = s.View().Counters.Verdicts;
+            var orders = (from verb in new[] { Verb.Add, Verb.Take } from q in Enumerable.Range(1, 5) from t in Enumerable.Range(5, 7) select (verb, q, t)).ToList();
+            foreach (var pass in new[] { orders, orders.OrderBy(_ => Random.Shared.Next()).ToList() })
+            {
+                int right = 0;
+                foreach (var (verb, q, t) in pass)
+                {
+                    var (output, _) = CookieSession.Serve(s.Robot, s.TokenOf(verb), q, t);
+                    if (output == (verb == Verb.Add ? t + q : t - q)) right++;
+                }
+                Equal(70, right, $"first attempts, Add on token {addToken}");
+            }
+            Equal(0, CookieSession.Serve(s.Robot, s.TokenOf(Verb.Take), 5, 5).Output, "Take away 5 on 5 packs nothing");
+            Equal(verdicts, s.View().Counters.Verdicts, "no feedback");
+            Equal(writes, s.Robot.Machine.GetStatistics().ProgramWrites, "no writes");
+            Equal(Convert.ToHexString(before), Convert.ToHexString(s.Robot.Program), "byte-identical code");
+        }
+});
+
+Test("cookies: running the counter serves the shift 6/6 and refuses teaching until it ends", () =>
+{
+    var s = Trained();
+    var v = s.StartService();
+    Equal("service", v.Mode, "service mode");
+    Throws("service", () => s.Give("add", 3, 8));
+    Throws("service", () => s.Verdict(2, 3, false));
+    for (int i = 0; i < 6; i++) v = s.ServeNext();
+    Equal("14 8 11 7 5 10", string.Join(' ', v.Service!.Queue.Select(c => c.Output)), "boxes");
+    Equal("6 0 0 True True", $"{v.Service.FirstTry} {v.Service.Corrections} {v.Service.Edits} {v.Service.ProgramUnchanged} {v.Service.Done}", "first try, corrections, edits");
+    Throws("service-done", () => s.ServeNext());
+    v = s.EndService();
+    Equal("teach", v.Mode, "back to teaching");
+    Equal("add subtract", $"{v.Pages[0].Op} {v.Pages[1].Op}", "nothing was erased");
+
+    var half = new CookieSession();
+    TeachOrder(half, "add", 3, 8);
+    half.StartService();
+    for (int i = 0; i < 6; i++) half.ServeNext();
+    var hv = half.View().Service!;
+    Equal("3 0 0", $"{hv.FirstTry} {hv.Corrections} {hv.Edits}", "a partly trained Pip shows his misses and stays as he is");
+});
+
+Test("cookies: a one-page robot cannot keep both orders; Pip's two pages can", () =>
+{
+    Throws("no-checkpoint", () => CookieLab.Run(new CookieSession(), "erase"));
+    var r = CookieLab.Run(Trained(), "one-page");
+    Equal(true, r.Verified, "checks pass");
+    var one = r.Robots[0].Steps.Where(x => x.Kind == "order").ToArray();
+    Equal("8 11 11 5 8 8", string.Join(' ', one.Select(x => x.Output)), "one page: lesson, then Add 3 forgotten");
+    Equal("False True", $"{one[^2].Correct} {one[^1].Correct}", "Add 3 on 11 fails after learning Take away");
+    Equal("14 8", string.Join(' ', r.Robots[1].Steps.Select(x => x.Output)), "two pages keep both");
+});
+
+Test("cookies: the lab finds the habit in the program, not in memory", () =>
+{
+    var s = Trained();
+    string Boxes(LabRobot robot) => string.Join(' ', robot.Steps.Where(x => x.Kind == "order").Select(x => x.Output));
+    var erase = CookieLab.Run(s, "erase");
+    Equal(true, erase.Verified, "erase verified");
+    Equal("14 8", Boxes(erase.Robots[0]), "erased memory, learned code");
+    var restore = CookieLab.Run(s, "restore");
+    Equal(true, restore.Verified, "restore verified (RAM equal byte for byte)");
+    Equal("11 11", Boxes(restore.Robots[0]), "original code, kept memory");
+    var locked = CookieLab.Run(s, "lock");
+    Equal(true, locked.Verified, "lock verified");
+    Equal("8 11|8 8|14 8 11 7 5 10", string.Join('|', locked.Robots.Select(Boxes)), "unlocked, locked, trained and locked");
+    Equal("6/6 0/6", string.Join(' ', CookieLab.Run(s, "mia").Robots.Select(x => $"{x.FirstTry}/{x.Orders}")), "Mia with the book, Mia without");
+    Equal(s.Robot.Program.Length, CookieProgram.Factory.Length, "the visitor's Pip is untouched");
+    Throws("bad-experiment", () => CookieLab.Run(s, "nope"));
+});
+
+Test("cookies: flipping what the badges mean, with the machine unchanged, makes every order fail", () =>
+{
+    var s = Trained();
+    int right = 0;
+    foreach (var (verb, q, t) in CookieSession.Shift)
+    {
+        int flipped = 3 - s.TokenOf(verb);   // the customer now means the other operation by this badge
+        if (CookieSession.Serve(s.Robot, flipped, q, t).Output == (verb == Verb.Add ? t + q : t - q)) right++;
+    }
+    Equal(0, right, "the learned policy fails until retaught");
+});
+
+Test("cookies: misleading verdicts are kept, and the search ends in an explained stop", () =>
+{
+    var s = new CookieSession();
+    var v = s.Give("add", 3, 8);
+    v = s.Verdict(1, 1, right: true);                 // approves a wrong box
+    Equal("blank", v.Pages[0].Op, "approval cannot write a correct line");
+    Equal(true, v.Pages[0].Confirmed, "the verdict is kept as given");
+    Equal(8, s.Give("add", 3, 8).Order!.Attempts[0].Output, "the mistake shows on the next order");
+    s.SetAside();
+
+    var x = new CookieSession();
+    x.Give("add", 3, 8);
+    x.Verdict(1, 1, false);                            // blank -> ADD, retry 11
+    x.Verdict(1, 2, false);                            // ADD -> SUB, retry 5
+    v = x.Verdict(1, 3, false);                        // SUB: nothing left to try
+    Equal("exhausted", v.Edits[^1].Outcome, "the search is exhausted");
+    Equal("exhausted", v.Guide, "explained");
+    Equal(3, v.Order!.Attempts.Count, "no retry after the last candidate");
+    Equal("Nothing left to try", v.Pages[0].Margin!.Note, "margin note");
+    Equal(2, v.Counters.Commits, "no third commit");
+    Throws("no-order", () => x.Verdict(1, 3, false));
+});
+
+Test("cookies: broken input, crossed verdicts and bad books are refused", () =>
+{
+    var s = new CookieSession();
+    Throws("bad-order", () => s.Give("multiply", 3, 8));
+    Throws("bad-quantity", () => s.Give("add", 0, 8));
+    Throws("bad-quantity", () => s.Give("add", 6, 8));
+    Throws("bad-tray", () => s.Give("add", 3, 4));
+    Throws("bad-tray", () => s.Give("add", 3, 12));
+    Throws("no-order", () => s.Verdict(1, 1, true));
+    Throws("bad-mapping", () => new CookieSession(3));
+    Equal(0, s.View().Counters.Orders, "nothing reached the machine");
+    Equal(0, s.Robot.Activations.Count, "no activation");
+    s.Give("add", 3, 8);
+    Throws("verdict-pending", () => s.Give("take", 3, 8));
+    Throws("crossed", () => s.Verdict(1, 2, true));
+    Throws("crossed", () => s.Verdict(2, 1, true));
+    Throws("verdict-pending", () => s.StartService());
+    Throws("verdict-pending", () => s.SaveBook());
+    s.Verdict(1, 1, false);
+    Throws("crossed", () => s.Verdict(1, 1, false));   // a duplicate tap on the first box
+    s.SetAside();
+    Throws("no-order", () => s.SetAside());
+    Equal(0, s.Robot.Ram[CookieProgram.Phase], "no order is ever half delivered");
+
+    var t = Trained();
+    var book = t.SaveBook();
+    var opened = CookieSession.OpenBook(book);
+    var ov = opened.View();
+    Equal("add subtract True True", $"{ov.Pages[0].Op} {ov.Pages[1].Op} {ov.Pages[0].Confirmed} {ov.Pages[1].Confirmed}", "the book reopens");
+    Equal(true, opened.Robot.Ram.All(b => b == 0), "the next shift starts with empty memory");
+    Equal(true, ov.HasCheckpoint, "a reopened trained book can start experiments");
+    Equal(14, opened.Give("add", 3, 11).Order!.Attempts[0].Output, "and Pip still knows Add");
+    foreach (var bad in new[]
+    {
+        "", "not json", "[]", book.Replace("\"version\":1", "\"version\":2"), book.Replace("\"add\"", "\"multiply\""),
+        book.Replace("cookie-orders-v1:", "cookie-orders-v0:"), book.Replace("\"addToken\":1", "\"addToken\":3"),
+        book.Replace("}", ",\"program\":\"0D\"}"), book.Replace("\"addToken\":1,", ""), book.Replace("\"version\":1", "\"version\":\"1\""),
+    })
+        Throws("bad-book", () => CookieSession.OpenBook(bad));
+});
+
+Test("cookies: a new day keeps the program and clears memory; a reconstruction that disagrees is withheld", () =>
+{
+    var s = Trained();
+    var program = s.Robot.Program;
+    var v = s.NewDay();
+    Equal(Convert.ToHexString(program), v.Program, "same program");
+    Equal("0 0 0 0", string.Join(' ', v.Ram), "empty memory");
+    Equal("new day", v.Installs[^1].What[..7].ToLowerInvariant(), "an external installation, listed apart from edits");
+    Equal(3, v.Edits.Count(e => e.Outcome == "replaced"), "the edit history stays");
+
+    var a = s.Robot.Activations.First(x => x.Kind == "verdict" && x.Input == 0);
+    Equal(true, CookieReplay.Rebuild(a).Verified, "the real record reconstructs");
+    var tampered = a with { RamAfter = a.RamAfter.Select((b, i) => i == 9 ? (byte)1 : b).ToArray() };
+    Equal(false, CookieReplay.Rebuild(tampered).Verified, "a mismatched RAM fails closed");
+    Equal(false, CookieReplay.Rebuild(a with { Instructions = a.Instructions + 1 }).Verified, "a mismatched count fails closed");
+    Equal(0, CookieReplay.Rebuild(tampered).Steps.Count, "no steps are shown");
 });
 
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");

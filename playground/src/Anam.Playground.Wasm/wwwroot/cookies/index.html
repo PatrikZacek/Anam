@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pip's Cookie Orders · Anam Playground</title>
+  <meta name="description" content="Teach Pip two cookie orders once. Then watch him serve new customers without another lesson, and open his book to see the instruction he wrote.">
+  <link rel="stylesheet" href="../styles.css?v=dev">
+  <link rel="stylesheet" href="cookies.css?v=dev">
+</head>
+<body class="cookies">
+  <a class="skip" href="#bakery">Skip to the bakery</a>
+  <header class="top">
+    <a class="brand" href="../">Anam <span>Playground</span></a>
+    <nav><a href="../">Teach Adam</a><a href="../designer/">Circuit Designer</a><a href="../study/">Rerun the Study</a><a href="./" aria-current="page">Cookie Orders</a><a href="../#research">Research</a><a href="https://github.com/PatrikZacek/Anam">Source</a></nav>
+  </header>
+
+  <main>
+    <section class="ck-hero" aria-labelledby="ck-title">
+      <div>
+        <span class="badge">A lesson about keeping what you learn</span>
+        <h1 id="ck-title">Pip's Cookie Orders</h1>
+        <p class="lede">Pip can count. He hasn't learned what the two orders mean yet. Can you teach him once and then let him run the counter?</p>
+      </div>
+      <span class="runtime" id="ck-status" role="status">Starting the machine…</span>
+    </section>
+    <p class="notice" id="ck-failed" hidden></p>
+
+    <section class="ck-resume" id="ck-resume" hidden aria-labelledby="ck-resume-title">
+      <h2 id="ck-resume-title">Pip has a saved book</h2>
+      <p id="ck-resume-text"></p>
+      <div class="row">
+        <button class="primary" id="ck-resume-open" type="button">Next shift with this book</button>
+        <button id="ck-resume-new" type="button">Start a new lesson</button>
+      </div>
+    </section>
+
+    <section class="ck-bakery" id="bakery" aria-labelledby="bakery-title">
+      <h2 class="sr-only" id="bakery-title">The bakery</h2>
+      <div class="ck-counter">
+        <div class="ck-scene" id="ck-scene">
+          <div class="ck-pip" id="ck-pip"></div>
+          <div class="ck-flow">
+            <figure class="ck-tray"><figcaption>Tray</figcaption><div class="ck-cookies" id="ck-tray-view"></div><b id="ck-tray-count">8</b></figure>
+            <div class="ck-ticket" id="ck-ticket" aria-hidden="true"></div>
+            <figure class="ck-box"><figcaption>Box</figcaption><div class="ck-cookies" id="ck-box-view"></div><b id="ck-box-count">empty</b></figure>
+          </div>
+        </div>
+        <p class="ck-say" id="ck-say" aria-live="polite"></p>
+
+        <div class="ck-controls" id="ck-teach">
+          <fieldset class="ck-orders">
+            <legend>Order</legend>
+            <button class="ck-order" type="button" data-verb="add" aria-pressed="true"></button>
+            <button class="ck-order" type="button" data-verb="take" aria-pressed="false"></button>
+          </fieldset>
+          <div class="ck-numbers">
+            <div class="ck-step" data-field="quantity" data-min="1" data-max="5">
+              <span id="ck-q-label">Number on the card</span>
+              <div class="ck-step-row" role="group" aria-labelledby="ck-q-label">
+                <button type="button" class="ck-dec" aria-label="Fewer on the card">−</button>
+                <output id="ck-quantity" aria-live="polite">3</output>
+                <button type="button" class="ck-inc" aria-label="More on the card">+</button>
+              </div>
+            </div>
+            <div class="ck-step" data-field="tray" data-min="5" data-max="11">
+              <span id="ck-t-label">Cookies on the tray</span>
+              <div class="ck-step-row" role="group" aria-labelledby="ck-t-label">
+                <button type="button" class="ck-dec" aria-label="Fewer cookies on the tray">−</button>
+                <output id="ck-tray" aria-live="polite">8</output>
+                <button type="button" class="ck-inc" aria-label="More cookies on the tray">+</button>
+              </div>
+            </div>
+          </div>
+          <button class="primary big" id="ck-give" type="button" disabled>Hand Pip the order</button>
+        </div>
+
+        <div class="ck-controls ck-verdict" id="ck-verdict" hidden>
+          <p class="ck-expect" id="ck-expect"></p>
+          <div class="row">
+            <button class="big ck-right" id="ck-right" type="button">Right</button>
+            <button class="big ck-wrong" id="ck-wrong" type="button">Wrong</button>
+          </div>
+          <p class="small muted">Pip hears one bit: right or wrong. He never hears the number the customer wanted.</p>
+          <button class="text-btn" id="ck-aside" type="button">Set this order aside without a verdict</button>
+        </div>
+
+        <p class="ck-guide" id="ck-guide"></p>
+        <div class="row ck-ready" id="ck-ready" hidden>
+          <button class="primary big" id="ck-serve-open" type="button">Run the counter</button>
+          <span class="small muted">No more lessons. Six customers, no hints, no retries.</span>
+        </div>
+      </div>
+
+      <div class="ck-book">
+        <div class="ck-book-head">
+          <h2>Pip's instruction book</h2>
+          <span class="small muted" id="ck-revision"></span>
+        </div>
+        <div class="ck-pages" id="ck-pages"></div>
+        <details class="ck-program" id="ck-program">
+          <summary>The whole program, byte by byte</summary>
+          <p class="small muted">The book is a plain-language reading of this program. Only the two highlighted slots can change, and only Pip's own commits change them.</p>
+          <ol class="ck-listing" id="ck-listing"></ol>
+        </details>
+      </div>
+    </section>
+
+    <section class="ck-section ck-inspect" id="ck-inspect" hidden aria-labelledby="ck-inspect-title" tabindex="-1">
+      <header class="ck-sec-head">
+        <h2 id="ck-inspect-title">Inside the page</h2>
+        <button class="ghost" id="ck-inspect-close" type="button">Close</button>
+      </header>
+      <div id="ck-inspect-body"></div>
+    </section>
+
+    <section class="ck-section" id="counter" hidden aria-labelledby="counter-title">
+      <header class="ck-sec-head">
+        <div>
+          <h2 id="counter-title">Run the counter</h2>
+          <p class="muted">Teaching is over. Six customers bring orders Pip has never seen. Nobody tells him whether a box is right, and nobody gives him a second try.</p>
+        </div>
+      </header>
+      <div class="ck-predict" id="ck-predict">
+        <p><b id="ck-predict-q"></b></p>
+        <div class="row">
+          <label class="ck-guess">Your guess <input id="ck-guess" type="number" min="0" max="16" inputmode="numeric"></label>
+          <button id="ck-guess-lock" type="button">Lock in my guess</button>
+          <button class="text-btn" id="ck-guess-skip" type="button">Skip</button>
+        </div>
+        <p class="small muted">Your guess stays on this page. It never reaches Pip.</p>
+      </div>
+      <ol class="ck-queue" id="ck-queue"></ol>
+      <div class="row">
+        <button class="primary" id="ck-serve-next" type="button">Serve the next customer</button>
+        <button id="ck-serve-rest" type="button">Serve the rest</button>
+      </div>
+      <dl class="ck-score" id="ck-score"></dl>
+      <div class="ck-end" id="ck-end" hidden></div>
+      <div class="row">
+        <button class="ghost" id="ck-serve-close" type="button">Back to teaching</button>
+      </div>
+    </section>
+
+    <section class="ck-section" id="lab" aria-labelledby="lab-title">
+      <header class="ck-sec-head">
+        <div>
+          <h2 id="lab-title">Prove where the habit lives</h2>
+          <p class="muted" id="ck-lab-note">Teach Pip both orders first. Every experiment then starts from that moment, on fresh robots. Your Pip at the counter is never touched.</p>
+        </div>
+        <a class="designer-link" href="#bakery">Back to my trained Pip</a>
+      </header>
+      <div class="ck-experiments" id="ck-experiments"></div>
+    </section>
+
+    <section class="ck-section" id="shift" aria-labelledby="shift-title">
+      <h2 id="shift-title">Next shift</h2>
+      <p class="muted">A saved book keeps the badges and Pip's two pages, nothing else. It is stored in this browser only: it survives a refresh or closing the tab, but not clearing site data or a private window. Opening it gives Pip a fresh machine with empty memory and rebuilds his program from the factory program and the two saved lines. Saved bytes are never run.</p>
+      <div class="row">
+        <button class="primary" id="ck-save" type="button">Save Pip's book</button>
+        <button id="ck-open" type="button">Open the saved book</button>
+        <button id="ck-newday" type="button">New day (empty memory, same book)</button>
+        <button class="ghost" id="ck-newlesson" type="button">New lesson (blank pages)</button>
+        <button class="text-btn" id="ck-forget" type="button">Forget the saved book</button>
+      </div>
+      <p class="small" id="ck-shift-note" aria-live="polite"></p>
+      <h3 class="small-heading">Owner actions</h3>
+      <p class="small muted">Installing a program is something done to Pip, not by him. These are listed apart from his own edits.</p>
+      <ol class="ck-installs" id="ck-installs"></ol>
+    </section>
+
+    <section class="research" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">What this shows, and what it doesn't</h2>
+      <ul>
+        <li>Every box, every candidate and every commit comes from the Anam virtual machine, compiled to WebAssembly and running in this tab. The page only draws them.</li>
+        <li>Pip gets the badge as a token (1 or 2), the number on the card and the tray. He never gets the total the customer wanted, or which instruction to use. The words on the cards are for you. Pip does not read English.</li>
+        <li>His program already has the dispatch on the badge, two blank slots and a fixed order of candidates: blank, then Add, then Take away. What he learns is which of those operations each slot holds. Arithmetic is part of the virtual instruction set, and the number arrives already parsed.</li>
+        <li>This is a bounded example of changing and keeping executable instructions. It does not show a machine inventing arithmetic, writing an arbitrary new algorithm, or growing its program without limits.</li>
+        <li>This machine profile records each activation and each edit, not single instructions. The instruction paths shown here are reconstructed from the recorded program and memory, and are shown only when they match every recorded effect.</li>
+        <li>Pip's program is a fixture for this lesson, separate from the published research results.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a><a href="https://github.com/PatrikZacek/Anam/blob/main/docs/Experiment-004.md">Experiment 004</a><a href="../">Teach Adam</a></div>
+    </section>
+  </main>
+
+  <footer class="foot">Anam Playground · all computation runs locally in your browser. No account, no tracking.</footer>
+  <script type="module" src="cookies.js?v=dev"></script>
+</body>
+</html>
