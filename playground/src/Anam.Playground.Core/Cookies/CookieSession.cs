@@ -20,7 +20,8 @@ public sealed record PageHistory(string Op, string Line, int Revision, int EditI
 /// <summary>A candidate that stays in the margin: one the machine declined, or the end of the search.</summary>
 public sealed record PageMargin(string Op, string Line, string Note, int EditId);
 
-public sealed record PageRun(int OrderId, int Quantity, int Tray, int Output, string Example);
+/// <summary>The last tray served from a page, with the activation that packed it.</summary>
+public sealed record PageRun(int OrderId, int Quantity, int Tray, int Output, string Example, int ActivationId);
 
 public sealed record PageView(string Verb, string Badge, int Token, int Slot, string Bytes, string Op, string Line,
     bool Confirmed, bool Opened, IReadOnlyList<PageHistory> History, PageMargin? Margin, PageRun? LastRun);
@@ -214,7 +215,7 @@ public sealed class CookieSession
             output == Expected(order.Verb, order.Quantity, order.Tray)));
         order.Status = "waiting";
         var op = CookieProgram.Read(tray.ProgramBefore, CookieProgram.SlotOf(token)) ?? SlotOp.Blank;
-        pages[order.Verb].LastRun = new PageRun(order.Id, order.Quantity, order.Tray, output, Example(op, order.Quantity));
+        pages[order.Verb].LastRun = new PageRun(order.Id, order.Quantity, order.Tray, output, Example(op, order.Quantity), tray.Id);
     }
 
     /// <summary>
@@ -289,7 +290,7 @@ public sealed class CookieSession
         s.Queue[n] = c with { Output = output, Correct = output == c.Expected, ActivationId = tray.Id };
         var verb = VerbOf(c.Token);
         var op = CookieProgram.Read(tray.ProgramBefore, CookieProgram.SlotOf(c.Token)) ?? SlotOp.Blank;
-        pages[verb].LastRun = new PageRun(0, c.Quantity, c.Tray, output, Example(op, c.Quantity));
+        pages[verb].LastRun = new PageRun(0, c.Quantity, c.Tray, output, Example(op, c.Quantity), tray.Id);
         return View();
     }
 
@@ -420,7 +421,10 @@ public sealed class CookieSession
         var ram = robot.Ram;
         var factory = CookieProgram.Factory;
         var changed = Enumerable.Range(0, program.Length).Where(i => program[i] != factory[i]).ToArray();
-        var opened = current?.Verb ?? (service is { } sv && sv.Queue.LastOrDefault(c => c.Output is not null) is { } served ? VerbOf(served.Token) : null);
+        // The highlighted page is the one that packed the last box: the last served customer during a shift.
+        Verb? opened = service is { } sv
+            ? (sv.Queue.LastOrDefault(c => c.Output is not null) is { } served ? VerbOf(served.Token) : null)
+            : current?.Verb;
 
         var pageViews = new[] { Verb.Add, Verb.Take }.Select(v =>
         {

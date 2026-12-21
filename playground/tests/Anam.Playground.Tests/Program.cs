@@ -1184,5 +1184,41 @@ Test("cookies: a new day keeps the program and clears memory; a reconstruction t
     Equal(0, CookieReplay.Rebuild(tampered).Steps.Count, "no steps are shown");
 });
 
+Test("cookies: each page points at the activation that packed its box, and follows the shift", () =>
+{
+    var s = Trained();                                   // ends with Take away 3 on 8 -> 5
+    var v = s.StartService();
+    v = s.ServeNext();
+    Equal("add", v.Pages.Single(p => p.Opened).Verb, "customer 1 lights the moon page");
+    v = s.ServeNext();
+    Equal("take", v.Pages.Single(p => p.Opened).Verb, "customer 2 lights the leaf page");
+    v = s.EndService();
+    var leaf = v.Pages.Single(p => p.Verb == "take").LastRun!;
+    Equal("11 3 8", $"{leaf.Tray} {leaf.Quantity} {leaf.Output}", "the leaf page shows customer 2's box");
+    var rec = (Reconstruction)((dynamic)s.Inspect(leaf.ActivationId)).reconstruction;
+    Equal(true, rec.Verified, "its trace reconstructs");
+    Equal(true, rec.Steps.Any(x => x.Did == "R0 ← 11 − 3 = 8"), "and shows 11 − 3 = 8 after the shift closed");
+});
+
+Test("cookies: lab conclusions follow the results, not the checks", () =>
+{
+    CookieSession Book(Action<CookieSession> teach) { var s = new CookieSession(); teach(s); return s; }
+    void Answer(CookieSession s, params bool[] verdicts) { int n = 0; foreach (var r in verdicts) s.Verdict(s.View().Order!.Id, ++n, r); }
+    var reversed = Book(s => { s.Give("add", 3, 8); Answer(s, false, false, true); s.Give("take", 3, 8); Answer(s, false, true); });
+    var twoAdd = Book(s => { s.Give("add", 3, 8); Answer(s, false, true); s.Give("take", 3, 8); Answer(s, false, true); });
+    var right = Trained();
+    var cases = new[] { (reversed, "0/2"), (twoAdd, "1/2"), (right, "2/2") };
+    foreach (var (s, score) in cases)
+    {
+        var r = CookieLab.Run(s, "erase");
+        Equal(true, r.Verified, $"the {score} intervention is verified");
+        Equal(score, $"{r.Robots[0].FirstTry}/{r.Robots[0].Orders}", "score");
+        Equal(score == "2/2", r.Conclusion!.Contains("still knew how to fill", StringComparison.Ordinal), $"only a correct book claims success: {r.Conclusion}");
+        foreach (var name in CookieLab.Names) Equal(false, string.IsNullOrEmpty(CookieLab.Run(s, name).Conclusion), $"{name} has a conclusion");
+    }
+    Equal(true, CookieLab.Run(reversed, "mia").Conclusion!.Contains("mistakes included", StringComparison.Ordinal), "Mia inherits the mistakes");
+    Equal("subtract add", $"{reversed.View().Pages[0].Op} {reversed.View().Pages[1].Op}", "the visitor's approvals are kept");
+});
+
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");
 return failures == 0 ? 0 : 1;

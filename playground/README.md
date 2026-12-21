@@ -82,7 +82,7 @@ JavaScript owns the design (nodes, wires, positions, the editor) and the present
 
 ## Verified behavior
 
-All of the following run against the real learner and the real VM (`Anam.Playground.Tests`, 59 tests):
+All of the following run against the real learner and the real VM (`Anam.Playground.Tests`, 61 tests):
 
 - The guided lesson (red circle → Stand, blue circle → Stand) leaves RAM[0] = −1. On the second card Adam is wrong, and that mistake is what teaches him.
 - The copy: A keeps −1 and B starts at 0. Both have their votes cleared, and the checkpoint is unchanged.
@@ -110,8 +110,8 @@ All of the following run against the real learner and the real VM (`Anam.Playgro
 - The guided lesson: Add 3 on 8 packs 8, then 11 after *Wrong*. In that rejection `PEEK` at 102 reads byte 55, `BEGIN` is at 131, `PATCH` at 147 and 151 writes 55 and 57, and `COMMIT` at 155 is accepted. Take away 3 on 8 packs 8, 11 and 5. Its `PEEK` is at 95 and its `PATCH`es at 136 and 140. The second rejection changes only byte 49, from 04 to 05, while byte 51 is written with the 01 it already held. There are three changed commits, and the machine counts three program writes. The program stays 157 bytes and finally differs from the factory in exactly 49, 51, 55 and 57. Every byte outside the slots is unchanged after every activation, and every activation's instruction path reconstructs.
 - Both badge encodings × both lesson orders learn the same two pages. Each edit changes only its own slot, and the other page survives it.
 - Each of those four trained variants serves 2 verbs × 5 numbers × 7 trays, in order and shuffled: 70/70 on the first try both times, with no feedback, no writes and byte-identical code. Take away 5 on 5 packs 0.
-- The counter: the shift goes 14, 8, 11, 7, 5, 10, so 6/6 with 0 corrections and 0 edits. Teaching and verdicts are refused until the shift ends, and ending it erases nothing. A Pip taught only Add serves 3/6 and stays as he is.
-- The lab: erased memory with learned code gives 14 and 8, after checking that all 256 bytes are zero. Original code with all 256 bytes of memory restored gives 11 and 11. A fresh unlocked Pip goes 8 then 11 after *Wrong*. A fresh locked Pip makes a candidate, the machine declines it, and he goes 8 then 8. A trained, locked Pip serves 6/6. Mia with Pip's program serves 6/6, and Mia with the factory program 0/6. A one-page robot taught the same lesson then fails Add 3 on 11 (8), while Pip's two pages give 14 and 8.
+- The counter: the shift goes 14, 8, 11, 7, 5, 10, so 6/6 with 0 corrections and 0 edits. During the shift the highlighted page follows the last customer, and each page keeps the activation that packed its last box, so its trace survives the end of the shift. Teaching and verdicts are refused until the shift ends, and ending it erases nothing. A Pip taught only Add serves 3/6 and stays as he is.
+- The lab: erased memory with learned code gives 14 and 8, after checking that all 256 bytes are zero. Original code with all 256 bytes of memory restored gives 11 and 11. A fresh unlocked Pip goes 8 then 11 after *Wrong*. A fresh locked Pip makes a candidate, the machine declines it, and he goes 8 then 8. A trained, locked Pip serves 6/6. Mia with Pip's program serves 6/6, and Mia with the factory program 0/6. A one-page robot taught the same lesson then fails Add 3 on 11 (8), while Pip's two pages give 14 and 8. Each conclusion is derived from the scores, separately from the checks: a reversed book (0/2) and a book with two Add pages (1/2) pass every check, but only the correct book (2/2) is described as knowing both orders.
 - Flipping what the badges mean, with the machine unchanged, fails every order of the shift.
 - An approved wrong box is kept as given and shows on the next order. After *Wrong* on Take away, the search stops with no candidate and no retry, explained as exhausted.
 - Bad orders, out-of-range numbers and trays, verdicts with no box, crossed or duplicate verdicts, a second order while one waits, and ten kinds of bad saved book are refused without touching the machine. No order is ever half delivered. A saved book reopens on a fresh machine with empty memory and still knows both orders. A new day keeps the program and clears memory. A reconstruction whose RAM or instruction count disagrees with the record is withheld.
@@ -145,8 +145,9 @@ For Pip's Cookie Orders:
 - direct navigation and refresh at `/Anam/cookies/`, with the version stamp on the page and its module
 - the guided lesson with the buttons: 8, *Wrong*, the pencilled candidate, 11, *Right*; then 8, 11 and 5 on the leaf page while the moon page stays as it was, ending with 4 changed bytes
 - the inspector on the leaf page: old, proposed and committed bytes, each record with its address, the same-value write to byte 51, and the verified reconstructed path
-- running the counter: *Serve the rest* waits for the guess, then 6/6 with 0 corrections and 0 edits
+- running the counter: *Serve the rest* waits for the guess, then 6/6 with 0 corrections and 0 edits, and testing a book with only Add learned (3/6, 0, 0, and the same book back in teaching)
 - all five experiments, with their checks
+- Save is disabled until the resume choice is made, and a forced click leaves the saved book unchanged
 - saving the book, refreshing, the deliberate choice to open it, a first order of 11 after opening it, and refusing a tampered saved book
 - the phone layout at 375 px, with the two pages side by side and no horizontal scrolling
 - navigation between all four pages, and no console errors

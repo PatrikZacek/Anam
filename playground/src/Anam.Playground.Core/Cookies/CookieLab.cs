@@ -13,10 +13,10 @@ public sealed record LabRobot(string Name, string Detail, string Book, IReadOnly
 }
 
 /// <summary>
-/// One experiment. <see cref="Verified"/> is false when any check failed; the page then withholds the comparison
+/// One experiment. <see cref="Verified"/> is false when any check failed; the page then withholds the comparison and the conclusion
 /// and shows <see cref="Withheld"/> instead.
 /// </summary>
-public sealed record LabResult(string Name, bool Verified, string? Withheld, IReadOnlyList<LabRobot> Robots);
+public sealed record LabResult(string Name, bool Verified, string? Withheld, IReadOnlyList<LabRobot> Robots, string? Conclusion = null);
 
 /// <summary>
 /// Experiments on where Pip's habit lives. Each starts independently from the session's checkpoint on fresh,
@@ -42,13 +42,65 @@ public static class CookieLab
             _ => throw new PlaygroundRuleException("bad-experiment", "There is no such experiment."),
         };
         bool ok = result.Robots.All(r => r.Checks.All(c => c.Passed));
-        return ok ? result : result with
+        return ok ? result with { Conclusion = Conclude(name, result.Robots) } : result with
         {
             Verified = false,
             Withheld = "A check on the machine failed, so this comparison is withheld: " +
                 string.Join("; ", result.Robots.SelectMany(r => r.Checks).Where(c => !c.Passed).Select(c => c.Label)),
         };
     }
+
+
+    /// <summary>
+    /// The closing sentence, derived from what the robots actually did. A verified intervention says only that the
+    /// setup was what it claims; whether the orders came out right is a separate fact, and the sentence says which.
+    /// </summary>
+    private static string Conclude(string name, IReadOnlyList<LabRobot> robots)
+    {
+        string Score(LabRobot r) => $"{r.FirstTry} of {r.Orders}";
+        bool All(LabRobot r) => r.Orders > 0 && r.FirstTry == r.Orders;
+        switch (name)
+        {
+            case "erase":
+            {
+                var r = robots[0];
+                return All(r) ? "Pip forgot his last box. He still knew how to fill the next one."
+                    : r.FirstTry == 0 ? "Pip forgot his last box, and his program came through unchanged. Neither order was right: the mistakes are written in his book, and erasing memory did not touch them."
+                    : $"Pip forgot his last box, and his program came through unchanged. Only {Score(r)} orders were right: one page of his book holds the wrong operation, and erasing memory did not touch it.";
+            }
+            case "restore":
+                return robots[0].Steps.Where(s => s.Kind == "order").All(s => s.Output == Tray(s))
+                    ? "With the original code, every box came out exactly as the tray, though his memory was all there. Whatever Pip's pages say, memory alone did not carry it."
+                    : "With the original code and his memory restored, the boxes did not simply repeat the tray.";
+            case "lock":
+            {
+                bool unlockedLearned = robots[0].Steps.LastOrDefault(s => s.Kind == "order")?.Correct == true;
+                bool lockedStayed = robots[1].Steps.Where(s => s.Kind == "order").Select(s => s.Output).Distinct().Count() == 1;
+                var trained = robots[2];
+                string first = unlockedLearned && lockedStayed ? "Locking stopped the new edit: only the unlocked Pip learned." : "The locked and unlocked Pips did not differ as expected.";
+                return All(trained) ? $"{first} Locked, trained Pip still served {Score(trained)}: locking does not make him forget."
+                    : $"{first} Locked, trained Pip served {Score(trained)}, exactly as his book reads: locking keeps the book, mistakes included.";
+            }
+            case "mia":
+            {
+                var mia = robots[0];
+                return All(mia) ? $"Mia served {Score(mia)} with no lesson of her own. The habit is the book."
+                    : $"Mia served {Score(mia)}, the same boxes Pip's book gives. She inherited the book, mistakes included.";
+            }
+            case "one-page":
+            {
+                var one = robots[0].Steps.Where(s => s.Kind == "order").ToArray();
+                var pip = robots[1];
+                bool forgot = one.Length >= 2 && one[^2].Correct == false;
+                return forgot && All(pip) ? "With one page, the second lesson overwrote the first. Pip's two pages kept both."
+                    : forgot ? $"With one page, the second lesson overwrote the first. Pip's two pages served {Score(pip)}: both survive, as taught."
+                    : "The one-page robot kept its last lesson; compare its boxes with Pip's.";
+            }
+            default: return "";
+        }
+    }
+
+    private static int Tray(LabStep s) => int.Parse(s.Label[(s.Label.LastIndexOf(' ') + 1)..], System.Globalization.CultureInfo.InvariantCulture);
 
     private sealed record Context(byte[] Program, byte[] Ram, int AddToken)
     {

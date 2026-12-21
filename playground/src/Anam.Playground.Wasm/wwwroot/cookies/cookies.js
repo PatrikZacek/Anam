@@ -167,7 +167,13 @@ function drawControls() {
   for (const id of ['ck-right', 'ck-wrong', 'ck-aside']) $(id).disabled = S.busy;
   const guide = v.fault ? `${GUIDE.fault} ${v.fault}` : GUIDE[v.guide] ?? '';
   $('ck-guide').textContent = guide;
-  $('ck-ready').hidden = !(v.guide === 'ready' && v.mode === 'teach');
+  // The counter is always open to a ready session with nothing waiting: a partly trained Pip can be tested too.
+  const ready = v.guide === 'ready';
+  $('ck-ready').hidden = v.mode !== 'teach' || !!pending || !S.ready || v.counters.orders === 0;
+  $('ck-serve-open').textContent = ready ? 'Run the counter' : 'Test the book as it is';
+  $('ck-serve-open').className = ready ? 'primary big' : '';
+  $('ck-ready-note').textContent = ready ? 'No more lessons. Six customers, no hints, no retries.' : 'Pip has not learned and approved both pages yet. You can still run the shift: misses stay misses, and teaching resumes afterwards.';
+  $('ck-serve-open').disabled = S.busy;
 }
 
 function preview() {
@@ -265,6 +271,7 @@ function drawService() {
     <div><dt>Corrections during service</dt><dd>${s.corrections}</dd></div>
     <div><dt>Program edits during service</dt><dd>${s.edits}</dd></div>`;
   $('ck-serve-next').disabled = $('ck-serve-rest').disabled = S.busy || s.done || (s.next === 2 && S.guess === null);
+  $('ck-serve-close').disabled = S.busy;
   $('ck-end').hidden = !s.done;
   if (s.done) {
     $('ck-end').innerHTML = s.firstTry === s.queue.length
@@ -334,7 +341,7 @@ function inspect(verb) {
   } else html += '<p class="muted">Pip has not edited this page.</p>';
   const ran = page.lastRun;
   if (ran) {
-    const id = order && attempt ? attempt.activationId : (v.service?.queue.filter(c => c.verb === verb && c.activationId).at(-1)?.activationId);
+    const id = ran.activationId;   // the activation that packed the box shown on this page
     if (id) {
       const a = S.engine.inspect(id);
       if (a.ok) html += `<h4>The last tray on this page</h4><p>Tray ${ran.tray}, card number ${ran.quantity}: the box came out ${ran.output}. ${esc(ran.example)}. Changing the number on the card changes no byte of the program; the line reads it from memory each time.</p>${stepsHtml(a.activation.reconstruction, 'Which lines ran')}`;
@@ -350,16 +357,11 @@ function inspect(verb) {
 // ---- Lab ------------------------------------------------------------------------------------------------------
 
 const EXPERIMENTS = [
-  { name: 'erase', title: 'Erase memory', q: 'Clear all 256 bytes of Pip\'s memory, including his last box. Keep his program. Will Add 3 on 11 still give 14?', choices: ['Yes, 14', 'No, he forgot'],
-    close: 'Pip forgot his last box. He still knew how to fill the next one.' },
-  { name: 'restore', title: 'Restore original code', q: 'Put back Pip\'s original program but keep every byte of his memory, last box included. What does Add 3 on 11 give?', choices: ['14', '11, the tray unchanged'],
-    close: 'Memory alone did not carry the habit. The blank slots pass the tray straight through.' },
-  { name: 'lock', title: 'Disable self-modification', q: 'Take two fresh Pips, one allowed to edit and one locked. Both pack Add 3 on 8 and hear Wrong. What does each pack next?', choices: ['Both learn', 'Only the unlocked one learns'],
-    close: 'Locking stops new edits. It does not make a trained Pip forget.' },
-  { name: 'mia', title: 'Give Mia the book', q: 'Mia never had a lesson. Install only Pip\'s learned program on her, with writes frozen. How many of the six customers will she serve right?', choices: ['6 of 6', 'Fewer'],
-    close: 'The book is the habit. Mia needed no lesson history, only Pip\'s program.' },
-  { name: 'one-page', title: 'A robot with one page', q: 'A robot with the same program, except one page for both badges, gets the same lesson. Will it still know Add after learning Take away?', choices: ['Yes', 'No, it forgets Add'],
-    close: 'With one page, the second lesson overwrites the first. Two pages keep both.' },
+  { name: 'erase', title: 'Erase memory', q: 'Clear all 256 bytes of Pip\'s memory, including his last box. Keep his program. Will Add 3 on 11 still give 14?', choices: ['Yes, 14', 'No, he forgot'] },
+  { name: 'restore', title: 'Restore original code', q: 'Put back Pip\'s original program but keep every byte of his memory, last box included. What does Add 3 on 11 give?', choices: ['14', '11, the tray unchanged'] },
+  { name: 'lock', title: 'Disable self-modification', q: 'Take two fresh Pips, one allowed to edit and one locked. Both pack Add 3 on 8 and hear Wrong. What does each pack next?', choices: ['Both learn', 'Only the unlocked one learns'] },
+  { name: 'mia', title: 'Give Mia the book', q: 'Mia never had a lesson. Install only Pip\'s learned program on her, with writes frozen. How many of the six customers will she serve right?', choices: ['6 of 6', 'Fewer'] },
+  { name: 'one-page', title: 'A robot with one page', q: 'A robot with the same program, except one page for both badges, gets the same lesson. Will it still know Add after learning Take away?', choices: ['Yes', 'No, it forgets Add'] },
 ];
 
 function drawLab() {
@@ -403,7 +405,7 @@ const runExperiment = (card, choice) => guarded(async () => {
         <ol class="ck-lab-steps">${rb.steps.map(labStep).join('')}</ol>
         <ul class="ck-checks">${rb.checks.map(c => `<li class="${c.passed ? 'ok' : 'bad'}">${c.passed ? '✓' : '✗'} ${esc(c.label)}</li>`).join('')}</ul>
       </section>`).join('')}</div>
-    <p class="ck-close">${esc(e.close)}</p>`;
+    <p class="ck-close">${esc(res.conclusion ?? '')}</p>`;
 });
 
 // ---- Next shift -----------------------------------------------------------------------------------------------
@@ -418,7 +420,8 @@ function drawShift() {
   $('ck-open').disabled = !saved || S.busy;
   $('ck-forget').hidden = !saved;
   const pending = S.view.order?.pending || S.view.mode !== 'teach';
-  $('ck-save').disabled = $('ck-newday').disabled = pending || S.busy;
+  // Until the visitor chooses how to resume, the session holds a blank lesson: saving it would overwrite the saved book.
+  $('ck-save').disabled = $('ck-newday').disabled = pending || S.busy || !S.ready;
   $('ck-installs').innerHTML = S.view.installs.map(i => `<li><b>Revision ${i.revision}</b> · ${esc(i.what)}</li>`).join('');
 }
 
@@ -496,6 +499,7 @@ function wire() {
   });
 
   $('ck-save').addEventListener('click', () => guarded(async () => {
+    if (!S.ready) { $('ck-shift-note').textContent = 'Choose how to resume first: the saved book stays as it is.'; return; }
     const r = S.engine.saveBook();
     if (!r.ok) { $('ck-shift-note').textContent = r.message; return; }
     try {
