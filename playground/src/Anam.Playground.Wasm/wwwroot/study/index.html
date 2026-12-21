@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rerun the Study · Anam Playground</title>
+  <meta name="description" content="Rerun the ANAM-L2L-01 experiment in your browser: the frozen learner, the registered plan and all 96 histories, checked byte for byte against the archived run.">
+  <link rel="stylesheet" href="../styles.css?v=dev">
+  <link rel="stylesheet" href="study.css?v=dev">
+</head>
+<body class="study">
+  <a class="skip" href="#history">Skip to the experiment</a>
+  <header class="top">
+    <a class="brand" href="../">Anam <span>Playground</span></a>
+    <nav><a href="../">Teach Adam</a><a href="../designer/">Circuit Designer</a><a href="./" aria-current="page">Rerun the Study</a><a href="../#research">Research</a><a href="https://github.com/PatrikZacek/Anam">Source</a></nav>
+  </header>
+
+  <main>
+    <section class="st-hero" aria-labelledby="st-title">
+      <div>
+        <span class="badge published">Study ANAM-L2L-01</span>
+        <h1 id="st-title">Rerun the study</h1>
+        <p class="lede">One neuron practiced four tasks. Then it met four new ones. Three versions of it face the same new cards. Only one of them remembers what it learned about which feature matters.</p>
+      </div>
+      <span class="runtime" id="st-status" role="status">Starting the machine…</span>
+    </section>
+    <p class="notice" id="st-failed" hidden></p>
+
+    <section class="st-section" id="history" aria-labelledby="history-title">
+      <header class="st-head">
+        <div>
+          <h2 id="history-title">One history, up close</h2>
+          <p class="muted" id="st-history-note">Each history is a fresh sequence of tasks drawn by the study's own generator. Step through it card by card.</p>
+        </div>
+        <div class="st-pick">
+          <label>History <select id="st-history" disabled></select></label>
+          <span class="st-archive" id="st-archive" aria-live="polite"></span>
+        </div>
+      </header>
+
+      <ol class="st-phases" id="st-phases" aria-label="Phases of this history">
+        <li data-phase="source"><b>1 · Practice</b><span>4 tasks × 12 cards</span></li>
+        <li data-phase="split"><b>2 · Split</b><span>one checkpoint, three learners</span></li>
+        <li data-phase="target"><b>3 · New tasks</b><span>4 tasks × 8 cards</span></li>
+        <li data-phase="tally"><b>4 · Tally</b><span>errors per learner</span></li>
+      </ol>
+
+      <div class="st-stage" id="st-stage" aria-live="polite"></div>
+
+      <div class="st-controls" role="group" aria-label="Step through the history">
+        <button type="button" id="st-first" aria-label="Back to the start">⏮</button>
+        <button type="button" id="st-prev" aria-label="Previous card">◀</button>
+        <button type="button" class="primary" id="st-play">▶ Play</button>
+        <button type="button" id="st-next" aria-label="Next card">▶</button>
+        <button type="button" id="st-last" aria-label="Jump to the tally">⏭</button>
+        <input type="range" id="st-range" min="0" value="0" aria-label="Position in this history">
+        <span class="st-count" id="st-count"></span>
+        <button type="button" class="ghost" id="st-diverge">Next place A and B disagree</button>
+      </div>
+
+      <div class="st-grids" id="st-grids" aria-label="Errors on the new tasks so far"></div>
+
+      <details class="machine st-why" id="st-why">
+        <summary>Why did they disagree? <span class="muted">· both decisions, instruction by instruction</span></summary>
+        <div id="st-why-body"></div>
+      </details>
+    </section>
+
+    <section class="st-section" id="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title">The whole panel</h2>
+      <p>The registered confirmation ran 96 histories. Run them all here, one after another, with the same frozen code. Each history's summary is compared with its line in the archived run as it finishes. When all 96 are done, the page hashes the whole file and compares it with the SHA-256 the study recorded.</p>
+      <div class="row">
+        <button type="button" class="primary big" id="pn-run" disabled>Run all 96 histories</button>
+        <button type="button" id="pn-pause" hidden>Pause</button>
+        <button type="button" class="ghost" id="pn-reset" hidden>Clear the results</button>
+      </div>
+      <div class="pn-status" id="pn-status" aria-live="polite"></div>
+      <div class="pn-grid">
+        <figure class="pn-chart">
+          <figcaption>Errors at each opportunity on a new task, summed over the histories run so far</figcaption>
+          <div id="pn-chart"></div>
+        </figure>
+        <div class="table-wrap research-table" id="pn-table"></div>
+      </div>
+      <div class="pn-final" id="pn-final" hidden></div>
+    </section>
+
+    <section class="st-section" id="fresh" aria-labelledby="fresh-title">
+      <h2 id="fresh-title">A history nobody has seen</h2>
+      <p>The 96 histories were fixed before the confirmation ran. To check that nothing depends on them, give the same plan a seed of your own. The study's generator draws new tasks from it, and the frozen learners play them above. There is no archived line to compare with: the result is exploration, not evidence.</p>
+      <form class="fr-form" id="fr-form">
+        <label>Seed <input id="fr-seed" maxlength="128" autocomplete="off" spellcheck="false" required></label>
+        <button type="button" class="ghost" id="fr-random">New random seed</button>
+        <label>Predictive feature
+          <select id="fr-axis"><option value="1">Shape (low bit)</option><option value="0">Color (high bit)</option></select>
+        </label>
+        <label class="fr-check"><input type="checkbox" id="fr-mismatch"> The new tasks use the other feature</label>
+        <button type="submit" class="primary" id="fr-run" disabled>Play this history above</button>
+      </form>
+    </section>
+
+    <section class="st-section" id="hurts" aria-labelledby="hurts-title">
+      <h2 id="hurts-title">When it hurts</h2>
+      <p>Experience helps only if the new tasks resemble the old ones. In <strong>12 development histories</strong>, the predictive feature changed between practice and the new tasks. Keeping the byte then made the learner worse. This was measured in development, before the confirmation, and was not part of the registered claim. The development round's plan and its archived summaries are rerun here exactly like the confirmation.</p>
+      <div class="row">
+        <button type="button" class="primary" id="hu-run" disabled>Rerun the 12 mismatched histories</button>
+        <label class="hu-pick">or open one above <select id="hu-history" disabled></select></label>
+      </div>
+      <div class="pn-status" id="hu-status" aria-live="polite"></div>
+      <div class="table-wrap research-table" id="hu-table"></div>
+    </section>
+
+    <section class="research st-limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">What this does and does not show</h2>
+      <ul>
+        <li><strong>Every number on this page is computed live</strong> by the frozen learner compiled to WebAssembly, or read from an archived file the page has checked against the study's recorded SHA-256. The page says which.</li>
+        <li>The code is the study's own: its plan types, task generator, history runner and learner are linked unchanged. Only the evidence writer is replaced, because the original writes gzip files to disk. Its replacement counts the same rows and keeps them for the history you are looking at.</li>
+        <li>The experimenter wrote the update rule. The neuron learned a setting within that rule, a single signed byte. It did not discover a learning rule, a feature or a task boundary.</li>
+        <li>There was one registered task family: two binary features and one encoding. Acquiring the byte cost 48 practice observations per history.</li>
+        <li>The cards and the words Stand and Sit are the playground's pictures of the study's two input bits and one output bit.</li>
+      </ul>
+      <p class="links">
+        <a href="https://github.com/PatrikZacek/Anam/blob/main/research/learning-to-learn-v1/REPORT.md">Full report</a>
+        <a href="https://github.com/PatrikZacek/Anam/blob/main/research/learning-to-learn-v1/docs/confirmation-protocol.md">Frozen protocol</a>
+        <a href="https://github.com/PatrikZacek/Anam/blob/main/research/learning-to-learn-v1/runs/confirmation-main/histories.jsonl">Archived run</a>
+        <a href="https://github.com/PatrikZacek/Anam/blob/main/research/learning-to-learn-v1/docs/round1-decisions.md">Development decisions</a>
+        <a href="https://github.com/PatrikZacek/Anam/tree/main/playground">How the playground works</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Runs entirely in your browser: the frozen .NET learner, compiled to WebAssembly. No account, no server, no tracking.</p>
+  </footer>
+
+  <script type="module" src="study.js?v=dev"></script>
+</body>
+</html>

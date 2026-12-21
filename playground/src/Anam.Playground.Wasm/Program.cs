@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anam.Playground;
 using Anam.Playground.Circuits;
+using Anam.Playground.Study;
 
 // The page calls the exports below. Main only has to exist so the runtime starts.
 return 0;
@@ -175,6 +176,70 @@ public static partial class CircuitExports
         catch (JsonException error)
         {
             return JsonSerializer.Serialize(new { ok = false, code = "bad-json", message = $"The design could not be read: {error.Message}" }, Json);
+        }
+        catch (Exception error)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = "runtime", message = error.Message }, Json);
+        }
+    }
+}
+
+/// <summary>
+/// Thin JavaScript adapter over <see cref="StudySession"/> for Rerun the Study. Same JSON envelope as the others.
+/// The page fetches the registered plans and archived runs as text; C# checks their hashes before running anything.
+/// </summary>
+[SupportedOSPlatform("browser")]
+public static partial class StudyExports
+{
+    private static readonly StudySession session = new();
+
+    private static readonly JsonSerializerOptions Json = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
+    };
+
+    [JSExport]
+    public static string LoadConfirmation(string plan, string histories) => Run(() =>
+    {
+        session.LoadConfirmation(plan, histories);
+        return new { histories = session.Histories(StudySession.Confirmation).Select(h => new { h.Id, h.Axis, h.Mismatch }) };
+    });
+
+    [JSExport]
+    public static string LoadDevelopment(string plan, string histories) => Run(() =>
+    {
+        session.LoadDevelopment(plan, histories);
+        return new { histories = session.Histories(StudySession.Development).Select(h => new { h.Id, h.Axis, h.Mismatch }) };
+    });
+
+    [JSExport] public static string Step(string panel) => Run(() => new { progress = session.Step(panel) });
+    [JSExport] public static string Progress(string panel) => Run(() => new { progress = session.Progress(panel) });
+    [JSExport] public static string ResetPanel(string panel) => Run(() => { session.ResetPanel(panel); return new { progress = session.Progress(panel) }; });
+    [JSExport] public static string Detail(string panel, int position) => Run(() => new { detail = session.Detail(panel, position) });
+    [JSExport] public static string Fresh(string seed, int axis, bool mismatch) => Run(() => new { detail = session.Fresh(seed, axis, mismatch) });
+    [JSExport] public static string Trace(string run, int task, int position) => Run(() => new { trace = session.Trace(run, task, position) });
+
+    /// <summary>The decoded programs of the experienced learner (A and B) and the fixed rule (C).</summary>
+    [JSExport]
+    public static string Programs() => Run(() => new
+    {
+        adaptive = StudySession.Program("adaptive", 4),
+        symmetric = StudySession.Program("symmetric", 12),
+    });
+
+    private static string Run(Func<object> action)
+    {
+        try
+        {
+            var result = action();
+            var payload = JsonSerializer.SerializeToNode(result, result.GetType(), Json)!.AsObject();
+            payload["ok"] = true;
+            return payload.ToJsonString(Json);
+        }
+        catch (PlaygroundRuleException rule)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = rule.Code, message = rule.Message }, Json);
         }
         catch (Exception error)
         {

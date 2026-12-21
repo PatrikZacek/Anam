@@ -1,5 +1,6 @@
 // Replaceable adapter between the pages and the C# side, compiled to WebAssembly.
-// One runtime serves both pages: Adam (PlaygroundExports) and the Circuit Designer (CircuitExports).
+// One runtime serves every page: Adam (PlaygroundExports), the Circuit Designer (CircuitExports) and
+// Rerun the Study (StudyExports).
 // Every method returns a plain object: { ok: true, ... } or { ok: false, code, message }.
 // The runtime URL resolves from this module's own location, so pages in subfolders share /_framework/.
 
@@ -58,5 +59,24 @@ export async function startCircuitEngine() {
     snapshot: () => call('Snapshot'),
     trace: activationId => call('Trace', activationId),
     memory: nodeId => call('Memory', nodeId),
+  };
+}
+
+export async function startStudyEngine() {
+  const exports = await loadExports();
+  const api = exports.StudyExports;
+  const call = (fn, ...args) => JSON.parse(api[fn](...args));
+  const programs = call('Programs');
+  if (!programs.ok) throw new Error(programs.message);
+  return {
+    programs,
+    loadConfirmation: (plan, histories) => call('LoadConfirmation', plan, histories),
+    loadDevelopment: (plan, histories) => call('LoadDevelopment', plan, histories),
+    step: panel => call('Step', panel),
+    progress: panel => call('Progress', panel),
+    resetPanel: panel => call('ResetPanel', panel),
+    detail: (panel, position) => call('Detail', panel, position),
+    fresh: (seed, axis, mismatch) => call('Fresh', seed, axis, mismatch),
+    trace: (run, task, position) => call('Trace', run, task, position),
   };
 }

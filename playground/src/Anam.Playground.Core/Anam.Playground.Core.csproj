@@ -10,7 +10,7 @@
 
   <!--
     The learner is compiled from the frozen study sources, byte for byte, without copying or editing them.
-    research/learning-to-learn-v1 stays untouched; only its engine dependency and the two learner files are linked.
+    research/learning-to-learn-v1 stays untouched; only its engine dependency and a few study source files are linked.
   -->
   <PropertyGroup>
     <StudyRoot>$(MSBuildThisFileDirectory)../../../research/learning-to-learn-v1/</StudyRoot>
@@ -21,5 +21,9 @@
              Link="Frozen/Engine/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="$(StudyRoot)src/Anam.L2L/FeatureLearner.cs" Link="Frozen/FeatureLearner.cs" />
     <Compile Include="$(StudyRoot)src/Anam.L2L/FeatureProgram.cs" Link="Frozen/FeatureProgram.cs" />
+    <!-- The study's plan types, seeded task generator and history runner, for Rerun the Study. Its Program.cs is not
+         linked: it holds Main and the file-writing EvidenceWriter, replaced by Study/EvidenceWriter.cs. -->
+    <Compile Include="$(StudyRoot)src/Anam.L2L/StudyPlan.cs" Link="Frozen/StudyPlan.cs" />
+    <Compile Include="$(StudyRoot)src/Anam.L2L/HistoryRunner.cs" Link="Frozen/HistoryRunner.cs" />
   </ItemGroup>
 </Project>

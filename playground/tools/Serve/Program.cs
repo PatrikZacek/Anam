@@ -18,6 +18,7 @@ var app = builder.Build();
 var types = new FileExtensionContentTypeProvider();
 types.Mappings[".wasm"] = "application/wasm";
 types.Mappings[".dat"] = "application/octet-stream";
+types.Mappings[".jsonl"] = "application/x-ndjson";
 var files = new PhysicalFileProvider(site);
 
 app.MapGet("/", () => Results.Redirect("/Anam/"));
