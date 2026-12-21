@@ -137,3 +137,4 @@ select, .fr-form input:not([type="checkbox"]) {
   .st-cells { gap: 4px; }
   #st-diverge { flex: 1 1 100%; min-height: 36px; }
 }
+.pn-positions th, .pn-positions td { padding: 4px 8px; }

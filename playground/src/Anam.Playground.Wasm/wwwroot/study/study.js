@@ -50,7 +50,7 @@ function show(detail, label, source) {
   else { arch.className = 'st-archive explore'; arch.textContent = 'Exploratory: not part of the registered study'; }
   const strat = `${FEATURE[r.axis]} predicts in practice${r.mismatch ? `, ${FEATURE[1 - r.axis]} in the new tasks` : ''}`;
   $('st-history-note').textContent = `${label} · ${strat} · ${fmt(r.instructions)} VM instructions.`;
-  $('st-why').open = false;
+  S.history = (S.history ?? 0) + 1;   // a new history: any replay on screen belongs to the old one
   go(0);
 }
 
@@ -181,6 +181,7 @@ function go(pos) {
   $('st-prev').disabled = $('st-first').disabled = S.pos === 0;
   $('st-next').disabled = $('st-last').disabled = S.pos === S.frames.length - 1;
   renderGrids();
+  syncWhy();
 }
 
 function disagreesAt(i) {
@@ -214,15 +215,30 @@ function play() {
 // ---------- Why: both decisions replayed from the recording ----------
 
 const players = {};
+const whyKey = () => `${S.history}:${S.pos}`;
+
+// A replay belongs to one card of one history. Moving to another card or history clears it, and the disclosure is
+// offered only where A and B disagree.
+function syncWhy() {
+  const why = $('st-why');
+  if (S.whyKey !== whyKey()) {
+    Object.values(players).forEach(p => p.stop());
+    $('st-why-body').innerHTML = '';
+    S.whyKey = null;
+    why.open = false;
+  }
+  why.hidden = !disagreesAt(S.pos);
+}
 function cellClass(i) {
   return i === 0 ? 'g-pref' : i === 1 || i === 2 ? 'g-votes' : i === 7 || i === 8 ? 'g-fore' : i === 9 || i === 11 || i === 12 ? 'g-card' : '';
 }
 const NAMES = { 0: 'preference', 1: 'color votes', 2: 'shape votes', 7: 'color forecast', 8: 'shape forecast', 9: 'last card', 10: 'waiting flag', 11: 'color bit', 12: 'shape bit' };
 
-function openWhy() {
+function openWhy({ scroll = true } = {}) {
   const f = S.frames[S.pos];
-  if (f.kind !== 'target') return;
+  if (!disagreesAt(S.pos)) return;
   stopPlay();
+  S.whyKey = whyKey();
   const body = $('st-why-body');
   const arms = ['A', 'B'];
   const traces = arms.map(x => engine.trace(S.detail.targets.find(r => r.arm === x).key, f.task, f.pos));
@@ -242,7 +258,7 @@ function openWhy() {
     $(`why-sum-${x}`).innerHTML = `${t.verified ? '<span class="ok">✓ replay matches the machine</span>' : '<span class="bad">Not verified</span>'} · RAM[0] = ${t.ramBefore[0] > 127 ? t.ramBefore[0] - 256 : t.ramBefore[0]} · ${t.steps.length} instructions · sends ${ACTION[card(S.detail, x, 'target', f.task, f.pos).prediction]}`;
   });
   $('st-why').open = true;
-  $('st-why').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  if (scroll) $('st-why').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 
 // ---------- The whole panel ----------
@@ -257,7 +273,7 @@ function chart(progress) {
   const y = v => T + (H - T - B) * (1 - v / max);
   const ticks = [0, max / 2, max].map(v => Math.round(v));
   const cls = ['a', 'b', 'c'];
-  return `<svg class="pn-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Errors by card position for A, B and C. The table beside it has the same numbers.">
+  return `<svg class="pn-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Errors by card position for A, B and C. The table below it lists every value.">
     ${ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
     ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<text x="${x(i)}" y="${H - 12}" text-anchor="middle">${i + 1}</text>`).join('')}
     <text x="${(L + W - R) / 2}" y="${H - 0}" text-anchor="middle" class="axis">card position in a new task</text>
@@ -268,17 +284,24 @@ function chart(progress) {
 
 function panelTable(p, reference) {
   return `<table><caption>${p.completed} of ${p.total} histories${reference ? ' · reported values in brackets' : ''}</caption>
-    <thead><tr><th scope="col">Learner</th><th scope="col">Errors</th><th scope="col">Rate</th><th scope="col">1st card</th><th scope="col">2nd</th><th scope="col">8th</th><th scope="col">Color predicts</th><th scope="col">Shape predicts</th></tr></thead>
+    <thead><tr><th scope="col">Learner</th><th scope="col">Errors</th><th scope="col">Rate</th><th scope="col">Color predicts</th><th scope="col">Shape predicts</th></tr></thead>
     <tbody>${p.arms.map(a => `<tr class="${a.arm === 'A' ? 'row-a' : ''}"><th scope="row">${ARMS[a.arm].name}</th>
       <td>${fmt(a.errors)}${reference ? ` <span class="muted">[${reference.errors[a.arm]}]</span>` : ''}</td><td>${pct(a.errors, a.n)}</td>
-      <td>${a.positionErrors[0]}</td><td>${a.positionErrors[1]}</td><td>${a.positionErrors[7]}</td>
       <td>${a.errorsByAxis[0]} / ${fmt(a.nByAxis[0])}</td><td>${a.errorsByAxis[1]} / ${fmt(a.nByAxis[1])}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// The chart's numbers as text: every card position for every learner.
+function positionsTable(p) {
+  const n = p.arms[0]?.positionErrors.length ?? 8;
+  return `<table class="pn-positions"><caption>Errors by card position in a new task, ${p.completed} of ${p.total} histories</caption>
+    <thead><tr><th scope="col">Learner</th>${Array.from({ length: n }, (_, i) => `<th scope="col">${i + 1}</th>`).join('')}</tr></thead>
+    <tbody>${p.arms.map(a => `<tr class="${a.arm === 'A' ? 'row-a' : ''}"><th scope="row">${ARMS[a.arm].short}</th>${a.positionErrors.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
 const REPORTED = { errors: { A: 373, B: 570, C: 574 } };
 
 function drawPanel(p) {
-  $('pn-chart').innerHTML = chart(p);
+  $('pn-chart').innerHTML = chart(p) + `<div class="table-wrap research-table">${positionsTable(p)}</div>`;
   $('pn-table').innerHTML = panelTable(p, p.completed === p.total ? REPORTED : null);
   const avg = PANEL.times.length ? PANEL.times.reduce((a, b) => a + b, 0) / PANEL.times.length : 0;
   $('pn-status').innerHTML = p.completed === 0 ? '' :
@@ -300,54 +323,72 @@ async function runPanel() {
   PANEL.running = true; PANEL.stop = false;
   $('pn-run').hidden = true; $('pn-pause').hidden = false; $('pn-reset').hidden = true;
   let p = engine.progress('confirmation').progress;
-  while (!PANEL.stop && p.completed < p.total) {
-    const t0 = performance.now();
-    const r = engine.step('confirmation');
-    if (!r.ok) { $('pn-status').innerHTML = `<span class="bad">${esc(r.message)}</span>`; break; }
-    PANEL.times.push(performance.now() - t0);
-    p = r.progress;
-    drawPanel(p);
-    await pause();
+  try {
+    while (!PANEL.stop && p.completed < p.total) {
+      const t0 = performance.now();
+      const r = engine.step('confirmation');
+      if (!r.ok) throw new Error(r.message);
+      PANEL.times.push(performance.now() - t0);
+      p = r.progress;
+      drawPanel(p);
+      await pause();
+    }
+  } catch (err) {
+    $('pn-status').innerHTML = `<span class="bad">The panel stopped: ${esc(err.message)}</span> The histories run so far are kept; you can resume.`;
+  } finally {
+    PANEL.running = false;
+    $('pn-pause').hidden = true;
+    $('pn-run').hidden = p.completed === p.total;
+    $('pn-run').textContent = 'Resume';
+    $('pn-reset').hidden = p.completed === 0;
   }
-  PANEL.running = false;
-  $('pn-pause').hidden = true;
-  $('pn-run').hidden = p.completed === p.total;
-  $('pn-run').textContent = 'Resume';
-  $('pn-reset').hidden = p.completed === 0;
 }
 
 // ---------- Development: when it hurts ----------
 
-let devLoaded = false;
-async function loadDevelopment() {
-  if (devLoaded) return true;
-  $('hu-status').textContent = 'Loading the development round…';
-  const [plan, hist] = await Promise.all(['data/round1.json?v=dev', 'data/round1-histories.jsonl?v=dev'].map(fetchText));
-  const r = engine.loadDevelopment(plan, hist);
-  if (!r.ok) { $('hu-status').innerHTML = `<span class="bad">${esc(r.message)}</span>`; return false; }
-  $('hu-history').innerHTML = r.histories.map((h, i) => `<option value="${i}">${esc(h.id)} · ${FEATURE[h.axis]} → ${FEATURE[1 - h.axis]}</option>`).join('');
-  $('hu-history').insertAdjacentHTML('afterbegin', '<option value="" selected>choose a history</option>');
-  $('hu-history').disabled = false;
-  devLoaded = true;
-  $('hu-status').textContent = '';
-  return true;
+// Loading happens once; concurrent callers share the same attempt, and a failed attempt can be retried.
+let devLoading = null;
+function loadDevelopment() {
+  devLoading ??= (async () => {
+    $('hu-status').textContent = 'Loading the development round…';
+    const [plan, hist] = await Promise.all(['data/round1.json?v=dev', 'data/round1-histories.jsonl?v=dev'].map(fetchText));
+    const r = engine.loadDevelopment(plan, hist);
+    if (!r.ok) throw new Error(r.message);
+    $('hu-history').innerHTML = '<option value="" selected>choose a history</option>' +
+      r.histories.map((h, i) => `<option value="${i}">${esc(h.id)} · ${FEATURE[h.axis]} → ${FEATURE[1 - h.axis]}</option>`).join('');
+    $('hu-history').disabled = false;
+    $('hu-status').textContent = '';
+  })().catch(err => { devLoading = null; throw err; });
+  return devLoading;
 }
 
+const DEV = { running: false };
 async function runDevelopment() {
-  if (!await loadDevelopment()) return;
-  $('hu-run').disabled = true;
-  engine.resetPanel('development');
-  let p;
-  do {
-    const r = engine.step('development');
-    if (!r.ok) { $('hu-status').innerHTML = `<span class="bad">${esc(r.message)}</span>`; return; }
-    p = r.progress;
-    $('hu-status').innerHTML = `<b>${p.completed} of ${p.total}</b> mismatched histories · <b>${p.matching}</b> match their archived development lines`;
-    $('hu-table').innerHTML = devTable(p);
-    await pause();
-  } while (p.completed < p.total);
-  $('hu-run').disabled = false;
-  $('hu-run').textContent = 'Rerun them again';
+  if (DEV.running) return;
+  DEV.running = true;
+  $('hu-run').disabled = true;   // before the first await, so a second click cannot start another run
+  try {
+    await loadDevelopment();
+    let r = engine.resetPanel('development');
+    if (!r.ok) throw new Error(r.message);
+    let p = r.progress;
+    $('hu-table').innerHTML = '';
+    while (p.completed < p.total) {
+      r = engine.step('development');
+      if (!r.ok) throw new Error(r.message);
+      p = r.progress;
+      $('hu-status').innerHTML = `<b>${p.completed} of ${p.total}</b> mismatched histories · <b>${p.matching}</b> match their archived development lines`;
+      $('hu-table').innerHTML = devTable(p);
+      await pause();
+    }
+    $('hu-run').textContent = 'Rerun them again';
+  } catch (err) {
+    $('hu-status').innerHTML = `<span class="bad">The development rerun stopped: ${esc(err.message)}</span> You can try again.`;
+    $('hu-run').textContent = 'Try again';
+  } finally {
+    DEV.running = false;
+    $('hu-run').disabled = false;
+  }
 }
 
 function devTable(p) {
@@ -396,6 +437,8 @@ function bind() {
     go(i);
   };
   $('st-stage').addEventListener('click', e => { if (e.target.closest('[data-why]')) openWhy(); });
+  // Opening the summary directly loads the current pair too, never a replay left from another card.
+  $('st-why').addEventListener('toggle', () => { if ($('st-why').open && S.whyKey !== whyKey()) openWhy({ scroll: false }); });
   $('st-history').onchange = e => openHistory('confirmation', Number(e.target.value), `Confirmation history ${e.target.selectedOptions[0].dataset.id}`);
   document.addEventListener('keydown', e => {
     if (e.target.closest('input, select, textarea, .mx-player')) return;
@@ -429,7 +472,7 @@ function bind() {
 
   $('hu-run').onclick = runDevelopment;
   $('hu-history').onchange = async e => {
-    if (e.target.value === '' || !await loadDevelopment()) return;
+    if (e.target.value === '') return;
     openHistory('development', Number(e.target.value), `Development history ${e.target.selectedOptions[0].textContent.split(' ')[0]}`);
     $('st-history').value = '';
   };
