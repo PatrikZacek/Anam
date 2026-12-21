@@ -2,6 +2,7 @@ using System.Text.Json;
 using Anam.Playground;
 using Anam.Playground.Circuits;
 using Anam.Playground.Cookies;
+using Anam.Playground.Drawing;
 using Anam.Playground.Study;
 
 const int RedCircle = 0, RedSquare = 1, BlueCircle = 2, BlueSquare = 3;
@@ -1218,6 +1219,235 @@ Test("cookies: lab conclusions follow the results, not the checks", () =>
     }
     Equal(true, CookieLab.Run(reversed, "mia").Conclusion!.Contains("mistakes included", StringComparison.Ordinal), "Mia inherits the mistakes");
     Equal("subtract add", $"{reversed.View().Pages[0].Op} {reversed.View().Pages[1].Op}", "the visitor's approvals are kept");
+});
+
+// ── Teach Anam to Draw ─────────────────────────────────────────────────────────────────────────────────────
+
+List<int> Lesson(DrawingSession s, string picture, int wrongs)
+{
+    var counts = new List<int>();
+    var v = s.Show(picture);
+    counts.Add(v.Lesson!.Attempts[^1].Matches);
+    for (int k = 0; k < wrongs; k++) { v = s.Verdict(v.Lesson!.Attempts.Count, false); counts.Add(v.Lesson!.Attempts[^1].Matches); }
+    return counts;
+}
+string Counts(IEnumerable<int> c) => string.Join(",", c);
+
+Test("drawing: the controller builder reproduces the brief's 100 bytes, and the source map names its locations", () =>
+{
+    Equal(DrawingProgram.ReferenceHex, Convert.ToHexString(DrawingProgram.Controller), "controller bytes");
+    Equal(100, DrawingProgram.Controller.Length, "length");
+    new Anam.Engine.BytecodeVerifier().Verify(DrawingProgram.Controller);
+    var lines = DrawingProgram.ControllerListing();
+    Equal(33, lines.Count, "instructions");
+    Equal("wrong", lines.Single(l => l.Pc == 49).Label, "label at 49");
+    Equal("command", lines.Single(l => l.Pc == DrawingProgram.CommandPc).Label, "label at 88");
+    Equal("JZ R1 command @88", lines.Single(l => l.Pc == DrawingProgram.BranchPc).Text, "branch at 58");
+    Equal("STI RAM[R0] R2", lines.Single(l => l.Pc == DrawingProgram.StorePc).Text, "store at 85");
+    Equal("SEND R2", lines.Single(l => l.Pc == DrawingProgram.SendPc).Text, "send at 97");
+    Equal(true, lines.All(l => l.Plain.Length > 0), "every line has a plain reading");
+    Equal("010009000D", Convert.ToHexString(DrawingProgram.Relay), "relay: READ, SEND, HALT");
+    Equal(true, DrawingProgram.Controller.Contains((byte)0x21) && DrawingProgram.Controller.Contains((byte)0x22), "indirect load and store");
+});
+
+Test("drawing: motor tables, network sizes and the machine profile", () =>
+{
+    var t = DrawingProgram.MotorTables(64, 173);
+    Equal("0,2,3,1", string.Join(",", t[9]), "B2: off, yellow, green, red");
+    Equal("1,3,2,0", string.Join(",", t[18]), "C3: red, green, yellow, off");
+    Equal("B2 C3 AF32", $"{DrawingProgram.CellName(9, 8)} {DrawingProgram.CellName(18, 8)} {DrawingProgram.CellName(1023, 32)}", "cell names");
+    foreach (var (side, neurons, with, without) in new[] { (8, 193, 256, 192), (16, 769, 1024, 768), (32, 3073, 4096, 3072) })
+    {
+        var a = new DrawingNetwork(side, true, 173, audited: false);
+        var b = new DrawingNetwork(side, false, 173, audited: false);
+        Equal($"{neurons} {with} {without}", $"{a.Machine.Options.NeuronCount} {a.Wires} {b.Wires}", $"{side} × {side}");
+        Equal(neurons, a.Machine.GetStatistics().ProgrammedNeurons, "every neuron programmed");
+        var o = a.Machine.Options;
+        Equal(true, o.DecayPerTick == 0 && o.ReinforcementPerSpike == 0 && !o.StructuralPlasticityEnabled && !o.SelfModificationEnabled
+            && !o.LocalPlasticityV1 && !o.SpikeProtocolV2 && o.FrozenProgramsAndSynapses, "fixed synapses, no plasticity, legacy delivery");
+        Equal($"{4 * side * side + 8} {2 * side * side + 8} 128", $"{o.MaximumSynapses} {o.MaximumPendingEvents} {o.InstructionBudget}", "capacities");
+        Equal(true, a.Machine.Core.IsFrozen, "Core frozen");
+    }
+});
+
+Test("drawing: one shared Wrong; B2 tries button 2 and C3 keeps button 1, exactly as recorded", () =>
+{
+    var s = new DrawingSession();
+    var v = s.Show(DrawingProgram.Heart);
+    Equal(18, v.Lesson!.Attempts[0].Matches, "first drawing");
+    var f0 = s.Follow("live", 0, 9, 18);
+    Equal("1 0 1 1", $"{f0.A.Target} {f0.A.LightAfter} {f0.B.Target} {f0.B.LightAfter}", "both want red; B2 shows off, C3 red");
+    Equal("1 2", $"{f0.A.SeenStored} {f0.B.SeenStored}", "RAM[5]: 1 off, 2 red");
+    v = s.Verdict(1, false);
+    var f = s.Follow("live", 0, 9, 18);
+    Equal(9, f.SharedVerdict, "one Wrong");
+    Equal(64, f.VerdictRecipients, "it reached every controller");
+    Equal("wrong wrong", $"{f.A.Heard} {f.B.Heard}", "both heard it");
+    Equal("try 0 1 2 2", $"{f.A.Decision} {f.A.EntryBefore} {f.A.EntryAfter} {f.A.Button} {f.A.SeenAfter}", "B2: try button 2, sees yellow");
+    Equal("keep 0 0 1 1", $"{f.B.Decision} {f.B.EntryBefore} {f.B.EntryAfter} {f.B.Button} {f.B.SeenAfter}", "C3: keep button 1, sees red");
+    Equal("3 2", $"{f.A.SeenStored} {f.B.SeenStored}", "RAM[5]: 3 yellow, 2 red");
+    Equal(true, f.A.Verified && f.B.Verified, "both verified");
+
+    var b2 = s.Inspect("live", 0, 9);
+    var c3 = s.Inspect("live", 0, 18);
+    var b2Steps = b2.Events.Single(e => e.Role == "controller" && e.Input == 9).Steps;
+    var c3Steps = c3.Events.Single(e => e.Role == "controller" && e.Input == 9).Steps;
+    Equal("R1 ← 1 − 2 = 255 (wraps around)", b2Steps.Single(x => x.Pc == DrawingProgram.ComparePc).Did, "B2 compare");
+    Equal("R1 ← 2 − 2 = 0", c3Steps.Single(x => x.Pc == DrawingProgram.ComparePc).Did, "C3 compare");
+    Equal("R1 is 255: continue to @62", b2Steps.Single(x => x.Pc == DrawingProgram.BranchPc).Did, "B2 continues to 62");
+    Equal("R1 is 0: jump to command @88", c3Steps.Single(x => x.Pc == DrawingProgram.BranchPc).Did, "C3 jumps to 88");
+    Equal("RAM[2] ← 1 (was 0)", b2Steps.Single(x => x.Pc == DrawingProgram.StorePc).Did, "B2 stores at 85");
+    Equal(false, c3Steps.Any(x => x.Pc == DrawingProgram.StorePc), "C3 has no store at 85");
+    Equal("send 2 send 1", $"{b2Steps.Single(x => x.Pc == DrawingProgram.SendPc).Did} {c3Steps.Single(x => x.Pc == DrawingProgram.SendPc).Did}", "commands at 97");
+    Equal(true, b2.Verified && c3.Verified && b2.ProgramsUnchanged, "verified, programs unchanged");
+    Equal("Reconstructed from the recording", b2.Label, "labeled");
+
+    v = s.Verdict(2, false); v = s.Verdict(3, false);
+    Equal("18,34,52,64", Counts(v.Lesson!.Attempts.Select(a => a.Matches)), "counts");
+    var tried = s.Follow("live", 0, 9, 18).A.Tried.Select(x => $"{x.Button}:{x.Color}");
+    Equal("1:0,2:2,3:3,4:1", string.Join(",", tried), "B2 tried off, yellow, green, then red");
+});
+
+Test("drawing: without sight, every controller advances; the comparison changes only the return wires", () =>
+{
+    var blind = new DrawingSession(8, sight: false);
+    Equal("18,16,18,12", Counts(Lesson(blind, DrawingProgram.Heart, 3)), "blind counts");
+    var s = new DrawingSession();
+    s.Show(DrawingProgram.Heart);
+    var c = s.Compare("three-wrong");
+    Equal("18,34,52,64", Counts(c.Attempts.Select(a => a.SightedMatches)), "sighted replay");
+    Equal("18,16,18,12", Counts(c.Attempts.Select(a => a.BlindMatches)), "blind replay");
+    Equal(true, c.Verified, string.Join("; ", c.Checks.Where(k => !k.Passed).Select(k => k.Label)));
+    Equal(0L, c.BlindReturnEvents, "no delivered return events");
+    Equal("A preset replay: three rejections", c.Label, "labeled as a replay");
+    var f = s.Follow("blind", 0, 9, 18);
+    Equal("try try", $"{f.A.Decision} {f.B.Decision}", "both advance without sight");
+    Equal(false, f.A.ReturnWire, "no return wire");
+    Equal(true, f.A.SeenAfter is null && f.A.Verified, "nothing seen, verified");
+    Equal(1, s.View().Lesson!.Attempts.Count, "the visitor's lesson is untouched");
+    s.Verdict(1, false);
+    var yours = s.Compare("yours");
+    Equal("A replay of your recorded verdicts from lesson 1", yours.Label, "your verdicts");
+    Equal("18,34|18,16", $"{Counts(yours.Attempts.Select(a => a.SightedMatches))}|{Counts(yours.Attempts.Select(a => a.BlindMatches))}", "one Wrong replayed");
+});
+
+Test("drawing: approving the first attempt changes nothing", () =>
+{
+    var s = new DrawingSession();
+    s.Show(DrawingProgram.Heart);
+    var v = s.Verdict(1, true);
+    Equal(18, v.Lesson!.Attempts.Single().Matches, "still 18/64");
+    Equal(true, v.Lesson.Approved, "approved");
+    var f = s.Follow("live", 0, 9, 18);
+    Equal("quiet quiet", $"{f.A.Decision} {f.B.Decision}", "no decision");
+    Equal(true, f.A.Button is null && f.B.Button is null, "no motor command");
+    Equal(0L, v.Rounds[^1].Delivered - 1 - 64, "one relay event and 64 controller events, nothing else");
+    var i = s.Inspect("live", 0, 9);
+    Equal(i.RamBefore, i.RamAfter, "no learned write");
+    Throws("decided", () => s.Verdict(1, false));
+});
+
+Test("drawing: heart, smile, heart", () =>
+{
+    var s = new DrawingSession();
+    Equal("18,34,52,64", Counts(Lesson(s, DrawingProgram.Heart, 3)), "heart");
+    s.Verdict(4, true);
+    Equal("64", Counts(Lesson(s, DrawingProgram.Heart, 0)), "the same heart again");
+    s.Verdict(1, true);
+    Equal("29,42,52,64", Counts(Lesson(s, DrawingProgram.Smile, 3)), "smile");
+    s.Verdict(4, true);
+    var v = s.Show(DrawingProgram.Heart, "Heart");
+    Equal(64, v.Lesson!.Attempts[0].Matches, "the heart comes back on the first attempt");
+    Equal(64, v.Lesson.KnownCells, "every light had met this color here before");
+    Equal(4, v.Lessons.Count, "four lessons");
+});
+
+Test("drawing: the counts scale to 16 × 16 and 32 × 32", () =>
+{
+    foreach (var (side, expected) in new[] { (16, "73,148,197,256"), (32, "260,519,761,1024") })
+    {
+        var s = new DrawingSession(side);
+        Equal(expected, Counts(Lesson(s, DrawingProgram.Scale(DrawingProgram.Heart, side), 3)), $"{side} × {side}");
+        var f = s.Follow("live", 0, 0, side * side - 1);
+        Equal(true, f.A.Verified && f.B.Verified, "corner lights verified");
+    }
+});
+
+Test("drawing: evidence integrity, and a corrupted recording is not verified", () =>
+{
+    var s = new DrawingSession();
+    s.Show(DrawingProgram.Heart);
+    var v = s.Verdict(1, false);
+    var last = v.Rounds[^1];
+    Equal("0 0 4", $"{last.PendingAfter} {last.Faults} {last.Ticks}", "queue drained, no faults, four ticks");
+    Equal(true, v.Rounds.All(r => r.PendingAfter == 0), "every round drained");
+    Equal(true, s.VerifiedWithTamper(0, 9, d => d), "the untouched recording verifies");
+    int ctl = 1 + 64 + 9;
+    Equal(false, s.VerifiedWithTamper(0, 9, d => d.Select(x => x.Neuron == ctl && x.Input == 9 ? x with { Input = 10 } : x).ToArray()), "a changed verdict byte");
+    Equal(false, s.VerifiedWithTamper(0, 9, d => d.Select(x => x.Neuron == ctl && x.Input == 9 ? x with { Instructions = x.Instructions + 1 } : x).ToArray()), "a changed instruction count");
+    Equal(false, s.VerifiedWithTamper(0, 9, d => d.Where(x => x.Neuron != 1 + 128 + 9).ToArray()), "a missing motor delivery");
+    Equal(false, s.VerifiedWithTamper(0, 9, d => d.Select(x => x.Neuron == 1 + 128 + 9 ? x with { Input = 3 } : x).ToArray()), "a changed button");
+    var i = s.Inspect("live", 0, 9);
+    Equal(true, i.Events.Any(e => e.Role == "relay") && i.Events.Count(e => e.Role == "controller") == 2, "relay, verdict and observation events");
+});
+
+Test("drawing: unseen pictures, other seeds, blank and solid boards", () =>
+{
+    var rng = new Random(2026);
+    var pictures = new List<string> { new('0', 64), new('1', 64), new('2', 64), new('3', 64) };
+    for (int k = 0; k < 12; k++) pictures.Add(new string(Enumerable.Range(0, 64).Select(_ => (char)('0' + rng.Next(4))).ToArray()));
+    uint seed = 174;
+    foreach (var picture in pictures)
+    {
+        var chars = picture.ToCharArray();
+        var s = new DrawingSession(8, true, seed++);
+        var v = s.Show(new string(chars));
+        chars[0] = chars[0] == '0' ? '1' : '0';                        // the visitor edits the draft afterwards
+        int attempts = 1;
+        while (v.Lesson!.Attempts[^1].Matches < 64) { v = s.Verdict(attempts, false); attempts++; if (attempts > 4) break; }
+        Equal(64, v.Lesson!.Attempts[^1].Matches, $"learned within four attempts (seed {seed - 1})");
+        Equal(picture, v.Lesson.Reference, "the lesson's reference did not change");
+    }
+});
+
+Test("drawing: refusals leave the machine as it was, and a full record book stops before losing evidence", () =>
+{
+    var s = new DrawingSession();
+    Throws("no-lesson", () => s.Verdict(1, false));
+    Throws("no-verdicts", () => s.Compare("yours"));
+    Throws("bad-mode", () => s.Compare("other"));
+    Throws("bad-picture", () => s.Show(new string('4', 64)));
+    Throws("bad-picture", () => s.Show(new string('0', 63)));
+    Throws("bad-size", () => new DrawingSession(10));
+    s.Show(DrawingProgram.Heart);
+    Throws("stale-attempt", () => s.Verdict(2, false));
+    s.Verdict(1, false);
+    Throws("stale-attempt", () => s.Verdict(1, false));
+    Throws("bad-cell", () => s.Follow("live", 0, 64, 0));
+    Throws("no-comparison", () => s.Follow("blind", 0, 1, 2));
+    var before = s.View().Board;
+    Throws("bad-run", () => s.Inspect("other", 0, 0));
+    Equal(before, s.View().Board, "unchanged");
+    var full = new DrawingSession();
+    int shows = 0;
+    try { while (shows < 200) { full.Show(DrawingProgram.Heart); shows++; } } catch (PlaygroundRuleException e) when (e.Code == "record-full") { }
+    Equal(true, shows is > 20 and < 200, $"stopped after {shows} shows");
+    Equal(null, full.View().Fault, "not a fault");
+    Equal(new string('-', 0) + full.View().Lesson!.Attempts[0].Board, full.View().Board, "the last complete drawing is kept");
+});
+
+Test("drawing: the benchmark protocol runs on its own machines and reports compute time", () =>
+{
+    var b = new DrawingBenchmark(8, "test");
+    b.Episode(173, warmup: true);
+    for (uint seed = 173; seed < 176; seed++) Equal(true, b.Episode(seed, warmup: false).Attempts <= 4, "at most four attempts");
+    b.Redraws(4, warmup: true);
+    var r = b.Redraws(8, warmup: false);
+    Equal(true, r.All(x => x.Events == 256 && x.Ticks == 4 && x.Matches == 64), "a redraw is 256 events in four ticks");
+    var report = b.Report();
+    Equal("3 3 8", $"{report.Episodes!.Count} {report.FirstExposure!.Count} {report.Redraws!.Count}", "counts");
+    Equal(false, report.Metadata.Tracing, "untraced");
+    Equal(193, report.Metadata.Neurons, "neurons");
 });
 
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");

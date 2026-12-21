@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teach Anam to Draw · Anam Playground</title>
+  <meta name="description" content="Show Anam a picture once, then judge each whole attempt with one word. Follow two lights to see why one tries another button and its neighbor keeps the one it has.">
+  <link rel="stylesheet" href="../styles.css?v=dev">
+  <link rel="stylesheet" href="drawing.css?v=dev">
+</head>
+<body class="drawing">
+  <a class="skip" href="#studio">Skip to the drawing lesson</a>
+  <header class="top">
+    <a class="brand" href="../">Anam <span>Playground</span></a>
+    <nav><a href="../">Teach Adam</a><a href="../designer/">Circuit Designer</a><a href="../study/">Rerun the Study</a><a href="../cookies/">Cookie Orders</a><a href="./" aria-current="page">Drawing</a><a href="../#research">Research</a><a href="https://github.com/PatrikZacek/Anam">Source</a></nav>
+  </header>
+
+  <main>
+    <section class="dr-hero" aria-labelledby="dr-title">
+      <div>
+        <span class="badge">A lesson about one shared verdict</span>
+        <h1 id="dr-title">Teach Anam to Draw</h1>
+        <p class="lede">Show Anam your picture once. Then just tell it whether the whole drawing is right. Every light hears the same answer. Why do they do different things with it?</p>
+      </div>
+      <span class="runtime" id="dr-status" role="status">Starting the machine…</span>
+    </section>
+    <p class="notice" id="dr-failed" hidden></p>
+
+    <section class="dr-studio" id="studio" aria-labelledby="studio-title">
+      <h2 class="sr-only" id="studio-title">The drawing lesson</h2>
+
+      <div class="dr-pair">
+        <figure class="dr-panel" id="dr-draft-panel">
+          <figcaption>
+            <span class="dr-cap">Your picture</span>
+            <span class="small muted" id="dr-draft-state">A draft. Anam has not seen it.</span>
+          </figcaption>
+          <div class="dr-grid draft" id="dr-draft" role="grid" aria-label="Your picture. Arrow keys move, Space paints with the chosen color."></div>
+        </figure>
+
+        <section class="dr-follow" id="dr-follow" aria-labelledby="follow-title">
+          <header class="dr-follow-head">
+            <h3 id="follow-title">Follow a light</h3>
+            <span class="small muted" id="dr-follow-round"></span>
+          </header>
+          <div class="dr-ticket" id="dr-ticket" aria-live="polite"></div>
+          <div class="dr-lights" id="dr-lights"></div>
+          <p class="dr-moral" id="dr-moral" aria-live="polite"></p>
+          <div class="dr-player" role="group" aria-label="Explanation playback">
+            <button class="ghost" id="dr-step-back" type="button" aria-label="Step back">◀ Step</button>
+            <button class="ghost" id="dr-pause" type="button">Pause</button>
+            <button class="ghost" id="dr-step-next" type="button" aria-label="Step forward">Step ▶</button>
+            <button class="ghost" id="dr-jump" type="button">Jump to the result</button>
+            <label class="small dr-motion"><input type="checkbox" id="dr-motion"> Animate</label>
+          </div>
+          <div class="dr-history-nav small" role="group" aria-label="Recorded rounds">
+            <button class="text-btn" id="dr-round-prev" type="button">Earlier round</button>
+            <span id="dr-round-label"></span>
+            <button class="text-btn" id="dr-round-next" type="button">Later round</button>
+            <button class="text-btn" id="dr-round-latest" type="button">Back to the latest</button>
+          </div>
+        </section>
+
+        <figure class="dr-panel" id="dr-board-panel">
+          <figcaption>
+            <span class="dr-cap">Anam's board</span>
+            <span class="small muted" id="dr-board-state">Untouched. No light has run yet.</span>
+          </figcaption>
+          <div class="dr-grid board" id="dr-board" role="grid" aria-label="Anam's board. Arrow keys move, Enter follows a light, P pins it as the second light."></div>
+          <p class="dr-score" id="dr-score" aria-live="polite"></p>
+          <p class="small muted dr-pins-help">Tap a light to follow it. <button class="text-btn" id="dr-pin" type="button">Pin it as the second light</button></p>
+        </figure>
+        <div class="dr-tools" role="group" aria-label="Drawing tools">
+          <div class="dr-palette" id="dr-palette" role="radiogroup" aria-label="Paint color"></div>
+          <div class="row dr-tool-row">
+              <label class="small">Picture
+                <select id="dr-gallery">
+                  <option value="">Choose…</option>
+                  <option value="heart">Heart</option>
+                  <option value="smile">Smile</option>
+                  <option value="blank">Blank (all off)</option>
+                  <option value="solid">Solid red</option>
+                  <option value="stripes">Stripes</option>
+                </select>
+              </label>
+              <label class="small">Board
+                <select id="dr-size"><option value="8">8 × 8</option><option value="16">16 × 16</option><option value="32">32 × 32</option></select>
+              </label>
+              <button class="ghost" id="dr-clear" type="button">Clear</button>
+              <button class="ghost" id="dr-back" type="button" hidden>Back to the picture Anam saw</button>
+            </div>
+        </div>
+      </div>
+
+      <div class="dr-controls">
+        <div class="dr-invite" id="dr-invite">
+          <p class="prompt" id="dr-say">Show me your picture. Then just tell me if I got it right.</p>
+          <div class="row">
+            <button class="primary big" id="dr-show" type="button">Show picture once</button>
+            <span class="small muted" id="dr-show-note"></span>
+          </div>
+        </div>
+
+        <div class="dr-predict" id="dr-predict" hidden>
+          <p class="prompt" id="dr-predict-q">Which one should change?</p>
+          <div class="row" id="dr-predict-choices" role="group" aria-label="Your prediction"></div>
+          <p class="small muted">Your guess stays on this page. It never reaches the network.</p>
+        </div>
+
+        <div class="dr-verdict" id="dr-verdict" hidden>
+          <p class="prompt" id="dr-verdict-q">Is the whole picture right?</p>
+          <div class="row">
+            <button class="dr-right" id="dr-right" type="button">Right</button>
+            <button class="dr-wrong" id="dr-wrong" type="button">Wrong</button>
+          </div>
+          <p class="small muted">One answer for the whole picture. Anam never learns which lights were wrong.</p>
+        </div>
+
+        <div class="dr-next" id="dr-next" hidden>
+          <p class="prompt" id="dr-next-text"></p>
+          <div class="row">
+            <a class="designer-link" href="#sight">Take away its sight</a>
+            <button id="dr-another" type="button">Try another picture</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dr-section" id="inside" aria-labelledby="inside-title">
+      <header class="dr-sec-head">
+        <div>
+          <h2 id="inside-title">Inside this light</h2>
+          <p class="muted">Each light is three real neurons: an eye, a controller and a motor. A fourth, the verdict relay, is shared by every light. This view uses the same round and the same light as the lesson above.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Which light">
+          <button type="button" id="dr-inside-a" aria-pressed="true">First light</button>
+          <button type="button" id="dr-inside-b" aria-pressed="false">Second light</button>
+        </div>
+      </header>
+      <div id="dr-inside-body"><p class="muted">Show a picture to see inside a light.</p></div>
+    </section>
+
+    <section class="dr-section" id="remember" aria-labelledby="remember-title">
+      <h2 id="remember-title">What it remembers</h2>
+      <p class="muted">Every lesson keeps the same machine, so buttons learned for one picture stay learned. Anam never draws without being shown the picture: every attempt starts from the reference you showed. What carries over is which button each light presses for each color.</p>
+      <div class="row">
+        <button id="dr-again" type="button">Show the same picture again</button>
+        <button id="dr-teach-smile" type="button">Teach a smile</button>
+        <button id="dr-teach-heart" type="button">Show the heart</button>
+      </div>
+      <div class="dr-lessons" id="dr-lessons"></div>
+    </section>
+
+    <section class="dr-section" id="sight" aria-labelledby="sight-title">
+      <header class="dr-sec-head">
+        <div>
+          <h2 id="sight-title">Take away its sight</h2>
+          <p class="muted">Two clean machines with the same seed, the same picture and the same button wiring. One loses only the wires that let each controller see its own light. Both receive the same verdicts, one at a time. Your own Anam is not touched.</p>
+        </div>
+      </header>
+      <div class="row">
+        <button class="primary" id="dr-cmp-yours" type="button">Replay my verdicts</button>
+        <button id="dr-cmp-preset" type="button">Preset: three rejections</button>
+      </div>
+      <p class="small" id="dr-cmp-note" aria-live="polite"></p>
+      <div id="dr-cmp-body"></div>
+    </section>
+
+    <section class="dr-section" id="speed" aria-labelledby="speed-title">
+      <h2 id="speed-title">How fast is it?</h2>
+      <p class="muted">The numbers below are Anam.Engine compute time in this tab: delivering events and running neuron programs. Drawing the boards, the explanation, replays and the time you take to answer are not included.</p>
+      <h3 class="small-heading">Your rounds, as they ran</h3>
+      <div class="dr-table-wrap"><table class="dr-table" id="dr-rounds"></table></div>
+      <p class="small muted" id="dr-rounds-note"></p>
+      <h3 class="small-heading">Benchmark on this device</h3>
+      <p class="small muted">Optional. It builds its own machines without recording, so your lesson stays as it is. One run warms up 4 fresh lessons, times 24 (seeds 173 to 196), warms up 40 redraws and times 256. Building a machine is never timed.</p>
+      <div class="row">
+        <label class="small">Board
+          <select id="dr-bench-side"><option value="8">8 × 8</option><option value="16">16 × 16</option><option value="32">32 × 32</option></select>
+        </label>
+        <button id="dr-bench-run" type="button">Run the benchmark</button>
+        <button class="ghost" id="dr-bench-cancel" type="button" disabled>Cancel</button>
+        <span class="small" id="dr-bench-progress" aria-live="polite"></span>
+      </div>
+      <div id="dr-bench-body"></div>
+    </section>
+
+    <section class="research" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">What this shows, and what it doesn't</h2>
+      <ul>
+        <li>Every light, every decision and every learned button comes from the Anam virtual machine, compiled to WebAssembly and running in this tab. The page draws what the machine reports.</li>
+        <li>Your verdict is one signal for the whole picture. It goes to a single relay neuron, which passes the same byte to every controller. Anam never receives a score, a list of wrong pixels or the corrected image.</li>
+        <li>The lights can see themselves. Each motor sends the color it shows back to its own controller. That is what lets one controller keep its button and its neighbor try another after the same "wrong". Without those wires, every controller moves on.</li>
+        <li>Each controller searches four buttons in a fixed order, so with sight a picture needs at most four honest attempts. This shows learned control of lights and keeping it across pictures. It is not image understanding, and not learning from one bit alone.</li>
+        <li>This machine records each activation, not each instruction. The instruction paths are reconstructed from the recorded inputs and memory, and shown only when they match every recorded effect.</li>
+        <li>The drawing network is a fixture for this lesson, separate from the published research results.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a><a href="../">Teach Adam</a><a href="../designer/">Circuit Designer</a></div>
+    </section>
+  </main>
+
+  <footer class="foot">Anam Playground · all computation runs locally in your browser. No account, no tracking.</footer>
+  <script type="module" src="drawing.js?v=dev"></script>
+</body>
+</html>

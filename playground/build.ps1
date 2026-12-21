@@ -32,9 +32,9 @@ $hashes = Get-ChildItem $Output -Recurse -File | Sort-Object FullName | ForEach-
 $sha = [Security.Cryptography.SHA256]::Create()
 $version = ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::ASCII.GetBytes($hashes -join ''))) -replace '-', '').Substring(0, 12).ToLowerInvariant()
 $utf8 = New-Object Text.UTF8Encoding $false
-# First-party pages live in the site root, designer/, study/ and cookies/; _framework belongs to the .NET runtime.
+# First-party pages live in the site root, designer/, study/, cookies/ and drawing/; _framework belongs to the .NET runtime.
 $root = (Resolve-Path $Output).Path
-$pageDirs = @($root, (Join-Path $root 'designer'), (Join-Path $root 'study'), (Join-Path $root 'cookies'))
+$pageDirs = @($root, (Join-Path $root 'designer'), (Join-Path $root 'study'), (Join-Path $root 'cookies'), (Join-Path $root 'drawing'))
 foreach ($file in Get-ChildItem $Output -File -Include *.html, *.js -Recurse | Where-Object { $pageDirs -contains $_.DirectoryName }) {
   $text = [IO.File]::ReadAllText($file.FullName)
   if ($text.Contains('?v=dev')) { [IO.File]::WriteAllText($file.FullName, $text.Replace('?v=dev', "?v=$version"), $utf8) }
