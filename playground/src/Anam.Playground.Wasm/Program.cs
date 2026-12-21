@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anam.Playground;
 using Anam.Playground.Circuits;
+using Anam.Playground.Cookies;
 using Anam.Playground.Study;
 
 // The page calls the exports below. Main only has to exist so the runtime starts.
@@ -240,6 +241,60 @@ public static partial class StudyExports
         catch (PlaygroundRuleException rule)
         {
             return JsonSerializer.Serialize(new { ok = false, code = rule.Code, message = rule.Message }, Json);
+        }
+        catch (Exception error)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = "runtime", message = error.Message }, Json);
+        }
+    }
+}
+
+/// <summary>
+/// Thin JavaScript adapter over <see cref="CookieSession"/> for Pip's Cookie Orders. Every call returns JSON:
+/// { "ok": true, ... } or { "ok": false, "code": "...", "message": "..." }.
+/// </summary>
+[SupportedOSPlatform("browser")]
+public static partial class CookieExports
+{
+    private static CookieSession session = new();
+
+    private static readonly JsonSerializerOptions Json = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
+    };
+
+    [JSExport] public static string State() => Run(() => new { view = session.View(), listing = CookieSession.Listing(Convert.ToHexString(CookieProgram.Factory)), fixture = CookieProgram.FixtureId });
+    [JSExport] public static string NewLesson(int addToken) => Run(() => { session = new CookieSession(addToken); return new { view = session.View() }; });
+    [JSExport] public static string Give(string verb, int quantity, int tray) => Run(() => new { view = session.Give(verb, quantity, tray) });
+    [JSExport] public static string Verdict(int order, int attempt, bool right) => Run(() => new { view = session.Verdict(order, attempt, right) });
+    [JSExport] public static string SetAside() => Run(() => new { view = session.SetAside() });
+    [JSExport] public static string StartService() => Run(() => new { view = session.StartService() });
+    [JSExport] public static string ServeNext() => Run(() => new { view = session.ServeNext() });
+    [JSExport] public static string EndService() => Run(() => new { view = session.EndService() });
+    [JSExport] public static string NewDay() => Run(() => new { view = session.NewDay() });
+    [JSExport] public static string SaveBook() => Run(() => new { book = session.SaveBook() });
+    [JSExport] public static string OpenBook(string json) => Run(() => { session = CookieSession.OpenBook(json); return new { view = session.View() }; });
+    [JSExport] public static string Inspect(int activation) => Run(() => new { activation = session.Inspect(activation) });
+    [JSExport] public static string Listing(string hex) => Run(() => new { lines = CookieSession.Listing(hex) });
+    [JSExport] public static string Experiment(string name) => Run(() => new { result = CookieLab.Run(session, name) });
+
+    private static string Run(Func<object> action)
+    {
+        try
+        {
+            var result = action();
+            var payload = JsonSerializer.SerializeToNode(result, result.GetType(), Json)!.AsObject();
+            payload["ok"] = true;
+            return payload.ToJsonString(Json);
+        }
+        catch (PlaygroundRuleException rule)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = rule.Code, message = rule.Message }, Json);
+        }
+        catch (CookieFaultException fault)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = "fault", message = fault.Message }, Json);
         }
         catch (Exception error)
         {

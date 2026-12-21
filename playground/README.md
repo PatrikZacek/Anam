@@ -8,7 +8,9 @@ A second page, the **Circuit Designer** at [`/Anam/designer/`](https://patrikzac
 
 A third page, **Rerun the Study** at [`/Anam/study/`](https://patrikzacek.github.io/Anam/study/), runs the ANAM-L2L-01 experiment itself. It uses the study's registered plan, its seeded task generator, its history runner and the frozen learner, all linked unchanged. A visitor steps through one history card by card: the practice tasks, the split into the three arms, and the new tasks side by side. At the first card where A and B disagree, both decisions replay instruction by instruction. The page then runs all 96 confirmation histories in the browser, checks each summary against its archived line and the whole file against the SHA-256 the study recorded. It also reruns the 12 development histories where keeping the byte hurt, and plays a seed of the visitor's own as labeled exploration.
 
-Live site: <https://patrikzacek.github.io/Anam/>, <https://patrikzacek.github.io/Anam/designer/> and <https://patrikzacek.github.io/Anam/study/>.
+A fourth page, **Pip's Cookie Orders** at [`/Anam/cookies/`](https://patrikzacek.github.io/Anam/cookies/), shows a program that changes its own instructions and keeps them. Pip is one neuron running a 157-byte trusted program with two blank slots, one for each order badge. When a customer says *Wrong*, the program reads the slot of the last order with `PEEK` and rewrites it through `BEGIN`, `PATCH` and `COMMIT`: blank becomes Add, and Add becomes Take away. The visitor teaches both orders, then lets Pip serve six new customers with no feedback, and opens his book to see which bytes he wrote. Five experiments then start from the trained checkpoint on fresh machines: erase his memory, restore his original code, lock his edits, give his program to a robot that never had a lesson, and compare a robot with a single page.
+
+Live site: <https://patrikzacek.github.io/Anam/>, <https://patrikzacek.github.io/Anam/designer/> , <https://patrikzacek.github.io/Anam/study/> and <https://patrikzacek.github.io/Anam/cookies/>.
 
 ## Run locally
 
@@ -19,7 +21,7 @@ powershell -ExecutionPolicy Bypass -File playground/build.ps1    # tests, publis
 dotnet run --project playground/tools/Serve -c Release          # http://localhost:5310/Anam/
 ```
 
-`build.ps1` runs the playground tests first and stops if they fail. It also stamps the pages' own files (styles, modules and `_framework/dotnet.js`, in the site root, `designer/` and `study/`) with `?v=<content hash>`. It copies the study's two plans and two archived `histories.jsonl` files into `study/data/` byte for byte, and the data URLs carry the same stamp. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 6.4 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
+`build.ps1` runs the playground tests first and stops if they fail. It also stamps the pages' own files (styles, modules and `_framework/dotnet.js`, in the site root, `designer/`, `study/` and `cookies/`) with `?v=<content hash>`. It copies the study's two plans and two archived `histories.jsonl` files into `study/data/` byte for byte, and the data URLs carry the same stamp. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 6.6 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
 
 To run only the tests:
 
@@ -31,8 +33,8 @@ dotnet run --project playground/tests/Anam.Playground.Tests -c Release
 
 | Path | Role |
 |---|---|
-| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing), `PlaygroundSession` (one Adam, or two copies from a kept checkpoint), `Trace.cs` (the bytecode decoder and the replay of recorded activations, shared by both pages) and `Circuit/` (the designer's compiler, session and examples). `Study/` reruns the study: `StudySession` loads the registered plans and archived runs, and `EvidenceWriter` replaces the study's file writer (see below). The study's `StudyPlan.cs` and `HistoryRunner.cs` are linked like the learner. |
-| `src/Anam.Playground.Wasm` | Thin `[JSExport]` adapters that return JSON (`PlaygroundExports`, `CircuitExports`, `StudyExports`), plus the pages in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. `trace-player.js` is the instruction player both pages use. `designer/` is the Circuit Designer and `study/` is Rerun the Study. Both share the root's `_framework`. |
+| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing), `PlaygroundSession` (one Adam, or two copies from a kept checkpoint), `Trace.cs` (the bytecode decoder and the replay of recorded activations, shared by both pages) and `Circuit/` (the designer's compiler, session and examples). `Study/` reruns the study: `StudySession` loads the registered plans and archived runs, and `EvidenceWriter` replaces the study's file writer (see below). The study's `StudyPlan.cs` and `HistoryRunner.cs` are linked like the learner. `Cookies/` is Pip's bakery: `CookieProgram` builds his fixture with named labels, `CookieRobot` runs one isolated machine and classifies each verdict from its edit records, `CookieSession` is the lesson and the counter, and `CookieLab` runs the experiments. |
+| `src/Anam.Playground.Wasm` | Thin `[JSExport]` adapters that return JSON (`PlaygroundExports`, `CircuitExports`, `StudyExports`, `CookieExports`), plus the pages in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. `trace-player.js` is the instruction player both pages use. `designer/` is the Circuit Designer, `study/` is Rerun the Study and `cookies/` is Pip's Cookie Orders. All three share the root's `_framework`. |
 | `tests/Anam.Playground.Tests` | A dependency-free test runner, in the same style as `tests/Anam.Tests`. |
 | `tools/Serve` | A local static server that mimics GitHub Pages, including the `/Anam/` path. |
 | `../.github/workflows/playground-pages.yml` | Pages deployment. It only runs when started by hand. |
@@ -68,9 +70,19 @@ JavaScript owns the design (nodes, wires, positions, the editor) and the present
 - **The cards come from the trace, the reasons from the machine.** The card-by-card view pairs the runner's own prediction and observation rows. Each explanation restates the program's comparison from the recorded votes and byte, and the page refuses one that would pick a different forecast than the machine did. *Why* replays both activations from the learner's VM audit with the shared `TraceBuilder` and shows only verified replays.
 - **A visitor's seed is exploration.** It runs the confirmation plan's configurations on a history the study never drew, and the page labels it as not part of the registered study.
 
+## How Pip's Cookie Orders stays honest
+
+- **The VM does every step.** Each order is three data events (badge token, number on the card, tray), each delivered through the environment port and drained before the next. The box is read from RAM[0]. Each verdict is one feedback bit. Pip never receives the expected total or an operator. Every candidate and every commit is the program's own `PEEK`, `BEGIN`, `PATCH` and `COMMIT`. The machine profile: one neuron, 256 bytes of RAM, a 512-byte cap, 128 instructions per activation, legacy events, no decay, no reinforcement and no structural plasticity. Generalized editing is on, self-modification is on only for robots that may learn, and Core is frozen after the one installation.
+- **One trusted fixture.** `CookieProgram` builds the 157 bytes from named locations, and a test checks them against the brief's reference bytes. Only the two three-byte slots may ever differ from the factory program, and each must hold one of three encodings (blank, `ADD R0 R1`, `SUB R0 R1`). Anything else is refused. The Designer's instruction subset and validation are unchanged.
+- **Edits come from the records.** Each verdict is classified from the machine's `begin`, `patch` and `commit` rows. The proposed copy is rebuilt from the `begin` snapshot and the patches, and it must agree with the `commit` row and with the program the machine then runs. The page tells apart an approval, a replacement, an identical write, a declined commit and an exhausted search.
+- **Instruction paths are reconstructed and say so.** This profile records activations and edits but no instruction rows; those exist only under `LocalPlasticityV1`, which this lesson cannot use. The inspector re-runs the recorded program over the recorded RAM. It shows the path only if the path reproduces the instruction count, RAM afterwards and every edit row, and otherwise withholds it.
+- **Teaching and service are separate.** Running the counter refuses verdicts and teaching. A miss stays a miss, and the shift reports corrections and program writes from the machine's own counter.
+- **The lab never touches the visitor's Pip.** Each experiment installs the checkpoint's program (or the factory program) on fresh machines, as an owner action outside the lesson. It checks its preconditions first, for example all 256 RAM bytes against the checkpoint for the restored-code control, and withholds the comparison if a check fails. The restored-code control rebuilds RAM by replaying the last token, quantity and box through blank slots, and the page labels it as reconstructed.
+- **A saved book holds no bytes.** It is the version, the fixture id, the badge assignment, the two slot states and the two approvals. Opening it rebuilds the program from the factory bytes on a fresh machine with empty memory. Unknown fields, other versions, other fixtures and unknown lines are refused.
+
 ## Verified behavior
 
-All of the following run against the real learner and the real VM (`Anam.Playground.Tests`, 48 tests):
+All of the following run against the real learner and the real VM (`Anam.Playground.Tests`, 61 tests):
 
 - The guided lesson (red circle → Stand, blue circle → Stand) leaves RAM[0] = −1. On the second card Adam is wrong, and that mistake is what teaches him.
 - The copy: A keeps −1 and B starts at 0. Both have their votes cleared, and the checkpoint is unchanged.
@@ -94,6 +106,15 @@ All of the following run against the real learner and the real VM (`Anam.Playgro
 - In history 002, every new task starts with A holding the learned byte and B at 0. The three arms see the same cards and answers and make identical first predictions. At the first A/B disagreement the votes are equal and only RAM[0] differs, and both decisions, a fixed-rule decision and a practice card replay as verified.
 - The 12 mismatched development histories reproduce their archived lines with error rates of 33.59%, 16.15% and 15.89%, as the development decisions report. Each opens in the card view with only the three arms' learners shown.
 - A visitor's seed runs end to end, is deterministic, is not compared with anything, and switching the feature for the new tasks changes the target axis. An empty seed is refused. A plan with a lowered work ceiling stops a history with the study's registered message instead of skipping it.
+- Pip's fixture: the builder reproduces the brief's 157 reference bytes, the engine's verifier accepts all nine slot combinations, and a byte changed outside the slots or an unknown slot encoding is refused. The one-page control differs from it only in three jumps.
+- The guided lesson: Add 3 on 8 packs 8, then 11 after *Wrong*. In that rejection `PEEK` at 102 reads byte 55, `BEGIN` is at 131, `PATCH` at 147 and 151 writes 55 and 57, and `COMMIT` at 155 is accepted. Take away 3 on 8 packs 8, 11 and 5. Its `PEEK` is at 95 and its `PATCH`es at 136 and 140. The second rejection changes only byte 49, from 04 to 05, while byte 51 is written with the 01 it already held. There are three changed commits, and the machine counts three program writes. The program stays 157 bytes and finally differs from the factory in exactly 49, 51, 55 and 57. Every byte outside the slots is unchanged after every activation, and every activation's instruction path reconstructs.
+- Both badge encodings × both lesson orders learn the same two pages. Each edit changes only its own slot, and the other page survives it.
+- Each of those four trained variants serves 2 verbs × 5 numbers × 7 trays, in order and shuffled: 70/70 on the first try both times, with no feedback, no writes and byte-identical code. Take away 5 on 5 packs 0.
+- The counter: the shift goes 14, 8, 11, 7, 5, 10, so 6/6 with 0 corrections and 0 edits. During the shift the highlighted page follows the last customer, and each page keeps the activation that packed its last box, so its trace survives the end of the shift. Teaching and verdicts are refused until the shift ends, and ending it erases nothing. A Pip taught only Add serves 3/6 and stays as he is.
+- The lab: erased memory with learned code gives 14 and 8, after checking that all 256 bytes are zero. Original code with all 256 bytes of memory restored gives 11 and 11. A fresh unlocked Pip goes 8 then 11 after *Wrong*. A fresh locked Pip makes a candidate, the machine declines it, and he goes 8 then 8. A trained, locked Pip serves 6/6. Mia with Pip's program serves 6/6, and Mia with the factory program 0/6. A one-page robot taught the same lesson then fails Add 3 on 11 (8), while Pip's two pages give 14 and 8. Each conclusion is derived from the scores, separately from the checks: a reversed book (0/2) and a book with two Add pages (1/2) pass every check, but only the correct book (2/2) is described as knowing both orders.
+- Flipping what the badges mean, with the machine unchanged, fails every order of the shift.
+- An approved wrong box is kept as given and shows on the next order. After *Wrong* on Take away, the search stops with no candidate and no retry, explained as exhausted.
+- Bad orders, out-of-range numbers and trays, verdicts with no box, crossed or duplicate verdicts, a second order while one waits, and ten kinds of bad saved book are refused without touching the machine. No order is ever half delivered. A saved book reopens on a fresh machine with empty memory and still knows both orders. A new day keeps the program and clears memory. A reconstruction whose RAM or instruction count disagrees with the record is withheld.
 
 Checked in the browser (Chromium, desktop at 1024 px and phone at 375 px): the full guided lesson, free play with one Adam and with two copies, the confirmation dialogs, the inspector, the step-by-step player (stepping, jumping, switching copies at the same step, the "where they part" link), and no console errors. For the Circuit Designer: direct navigation and refresh at `/Anam/designer/`, the threshold first minute (send 7, *Show me*, edit, rebuild, send 7, *See why*), all four examples, an assembler error with its line marked, a looping program's fault, and the phone layout. For the editor:
 
@@ -119,10 +140,25 @@ For Rerun the Study:
 - the phone layout, with the step buttons kept on screen
 - navigation between all three pages, and no console errors
 
+For Pip's Cookie Orders:
+
+- direct navigation and refresh at `/Anam/cookies/`, with the version stamp on the page and its module
+- the guided lesson with the buttons: 8, *Wrong*, the pencilled candidate, 11, *Right*; then 8, 11 and 5 on the leaf page while the moon page stays as it was, ending with 4 changed bytes
+- the inspector on the leaf page: old, proposed and committed bytes, each record with its address, the same-value write to byte 51, and the verified reconstructed path
+- running the counter: *Serve the rest* waits for the guess, then 6/6 with 0 corrections and 0 edits, and testing a book with only Add learned (3/6, 0, 0, and the same book back in teaching)
+- all five experiments, with their checks
+- Save is disabled until the resume choice is made, and a forced click leaves the saved book unchanged
+- saving the book, refreshing, the deliberate choice to open it, a first order of 11 after opening it, and refusing a tampered saved book
+- the phone layout at 375 px, with the two pages side by side and no horizontal scrolling
+- navigation between all four pages, and no console errors
+
 ## Known limitations
 
 - Rerun the Study runs on the page's main thread, one history at a time. That keeps the page responsive on a desktop. On a slow phone a history may take noticeably longer, and it has not been measured on a real phone yet.
 - The card view shows the practice phase of the learner that A and B share. C's practice run is summarized, not shown card by card.
+- Pip's instruction paths are reconstructed, not recorded, because this machine profile has no instruction audit. Each is shown only when it matches the recorded effects.
+- Pip's saved book lives in this browser's local storage. There is no file export yet. A session in progress is lost on refresh unless it was saved.
+- Reduced motion turns off the cookie animations and the pencil stroke. This was set up in CSS and in the page's timing, but not checked with the browser's reduced-motion setting.
 
 - The step-by-step view shows the last card and the last lesson of each learner. Older activations stay in the audit but are not browsable yet.
 - Adam's program listing shows decoded instructions with byte addresses. The study's assembler labels are not kept in the bytecode, so jumps point to `@address`. (The Circuit Designer keeps its own source, so its listings show source lines and labels.)

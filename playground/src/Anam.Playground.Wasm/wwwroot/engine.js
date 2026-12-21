@@ -1,6 +1,6 @@
 // Replaceable adapter between the pages and the C# side, compiled to WebAssembly.
-// One runtime serves every page: Adam (PlaygroundExports), the Circuit Designer (CircuitExports) and
-// Rerun the Study (StudyExports).
+// One runtime serves every page: Adam (PlaygroundExports), the Circuit Designer (CircuitExports),
+// Rerun the Study (StudyExports) and Pip's Cookie Orders (CookieExports).
 // Every method returns a plain object: { ok: true, ... } or { ok: false, code, message }.
 // The runtime URL resolves from this module's own location, so pages in subfolders share /_framework/.
 
@@ -78,5 +78,30 @@ export async function startStudyEngine() {
     detail: (panel, position) => call('Detail', panel, position),
     fresh: (seed, axis, mismatch) => call('Fresh', seed, axis, mismatch),
     trace: (run, task, position) => call('Trace', run, task, position),
+  };
+}
+
+export async function startCookieEngine() {
+  const exports = await loadExports();
+  const api = exports.CookieExports;
+  const call = (fn, ...args) => JSON.parse(api[fn](...args));
+  const state = call('State');
+  if (!state.ok) throw new Error(state.message);
+  return {
+    state,
+    view: () => call('State'),
+    newLesson: addToken => call('NewLesson', addToken),
+    give: (verb, quantity, tray) => call('Give', verb, quantity, tray),
+    verdict: (order, attempt, right) => call('Verdict', order, attempt, right),
+    setAside: () => call('SetAside'),
+    startService: () => call('StartService'),
+    serveNext: () => call('ServeNext'),
+    endService: () => call('EndService'),
+    newDay: () => call('NewDay'),
+    saveBook: () => call('SaveBook'),
+    openBook: json => call('OpenBook', json),
+    inspect: activation => call('Inspect', activation),
+    listing: hex => call('Listing', hex),
+    experiment: name => call('Experiment', name),
   };
 }
