@@ -1,6 +1,6 @@
 // Replaceable adapter between the pages and the C# side, compiled to WebAssembly.
 // One runtime serves every page: Adam (PlaygroundExports), the Circuit Designer (CircuitExports),
-// Rerun the Study (StudyExports) and Pip's Cookie Orders (CookieExports).
+// Rerun the Study (StudyExports), Pip's Cookie Orders (CookieExports) and Teach Anam to Draw (DrawingExports).
 // Every method returns a plain object: { ok: true, ... } or { ok: false, code, message }.
 // The runtime URL resolves from this module's own location, so pages in subfolders share /_framework/.
 
@@ -103,5 +103,29 @@ export async function startCookieEngine() {
     inspect: activation => call('Inspect', activation),
     listing: hex => call('Listing', hex),
     experiment: name => call('Experiment', name),
+  };
+}
+
+export async function startDrawingEngine() {
+  const exports = await loadExports();
+  const api = exports.DrawingExports;
+  const call = (fn, ...args) => JSON.parse(api[fn](...args));
+  const state = call('State');
+  if (!state.ok) throw new Error(state.message);
+  return {
+    state,
+    view: () => call('State'),
+    fresh: (side, sight) => call('Fresh', side, sight),
+    show: (picture, name) => call('Show', picture, name),
+    verdict: (attempt, right) => call('Verdict', attempt, right),
+    follow: (run, round, a, b) => call('Follow', run, round, a, b),
+    inspect: (run, round, cell) => call('Inspect', run, round, cell),
+    compare: mode => call('Compare', mode),
+    scale: (picture, side) => call('Scale', picture, side),
+    benchStart: (side, device) => call('BenchStart', side, device),
+    benchEpisode: (seed, warmup) => call('BenchEpisode', seed, warmup),
+    benchRedraws: (count, warmup) => call('BenchRedraws', count, warmup),
+    benchReport: () => call('BenchReport'),
+    benchCancel: () => call('BenchCancel'),
   };
 }

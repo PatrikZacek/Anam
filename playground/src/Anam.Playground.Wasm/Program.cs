@@ -5,6 +5,7 @@ using System.Text.Json.Serialization;
 using Anam.Playground;
 using Anam.Playground.Circuits;
 using Anam.Playground.Cookies;
+using Anam.Playground.Drawing;
 using Anam.Playground.Study;
 
 // The page calls the exports below. Main only has to exist so the runtime starts.
@@ -293,6 +294,62 @@ public static partial class CookieExports
             return JsonSerializer.Serialize(new { ok = false, code = rule.Code, message = rule.Message }, Json);
         }
         catch (CookieFaultException fault)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = "fault", message = fault.Message }, Json);
+        }
+        catch (Exception error)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = "runtime", message = error.Message }, Json);
+        }
+    }
+}
+
+/// <summary>
+/// Teach Anam to Draw: a picture shown once, judged with one shared verdict, on a network of eyes, controllers and
+/// motors. The page owns the draft drawing; the network only ever receives a submitted picture or a verdict.
+/// </summary>
+[SupportedOSPlatform("browser")]
+public static partial class DrawingExports
+{
+    private static DrawingSession session = new();
+    private static DrawingBenchmark? bench;
+
+    private static readonly JsonSerializerOptions Json = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
+    };
+
+    [JSExport] public static string State() => Run(() => new { view = session.View(), listing = DrawingProgram.ControllerListing(), heart = DrawingProgram.Heart, smile = DrawingProgram.Smile });
+    [JSExport] public static string Fresh(int side, bool sight) => Run(() => { session = new DrawingSession(side, sight); return new { view = session.View() }; });
+    [JSExport] public static string Show(string picture, string name) => Run(() => new { view = session.Show(picture, name) });
+    [JSExport] public static string Verdict(int attempt, bool right) => Run(() => new { view = session.Verdict(attempt, right) });
+    [JSExport] public static string Follow(string run, int round, int a, int b) => Run(() => new { follow = session.Follow(run, round, a, b) });
+    [JSExport] public static string Inspect(string run, int round, int cell) => Run(() => new { inspect = session.Inspect(run, round, cell) });
+    [JSExport] public static string Compare(string mode) => Run(() => new { comparison = session.Compare(mode) });
+    [JSExport] public static string Scale(string picture, int side) => Run(() => new { picture = DrawingProgram.Scale(picture, side) });
+
+    // The opt-in benchmark runs in small steps so the page can cancel between them.
+    [JSExport] public static string BenchStart(int side, string device) => Run(() => { bench = new DrawingBenchmark(side, device); return new { started = true }; });
+    [JSExport] public static string BenchEpisode(int seed, bool warmup) => Run(() => new { sample = (bench ?? throw new PlaygroundRuleException("no-bench", "Start the benchmark first.")).Episode((uint)seed, warmup) });
+    [JSExport] public static string BenchRedraws(int count, bool warmup) => Run(() => new { samples = (bench ?? throw new PlaygroundRuleException("no-bench", "Start the benchmark first.")).Redraws(count, warmup).Count });
+    [JSExport] public static string BenchReport() => Run(() => new { report = (bench ?? throw new PlaygroundRuleException("no-bench", "Start the benchmark first.")).Report() });
+    [JSExport] public static string BenchCancel() => Run(() => { bench = null; return new { cancelled = true }; });
+
+    private static string Run(Func<object> action)
+    {
+        try
+        {
+            var result = action();
+            var payload = JsonSerializer.SerializeToNode(result, result.GetType(), Json)!.AsObject();
+            payload["ok"] = true;
+            return payload.ToJsonString(Json);
+        }
+        catch (PlaygroundRuleException rule)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = rule.Code, message = rule.Message }, Json);
+        }
+        catch (DrawingFaultException fault)
         {
             return JsonSerializer.Serialize(new { ok = false, code = "fault", message = fault.Message }, Json);
         }

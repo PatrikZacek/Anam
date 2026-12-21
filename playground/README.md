@@ -10,7 +10,9 @@ A third page, **Rerun the Study** at [`/Anam/study/`](https://patrikzacek.github
 
 A fourth page, **Pip's Cookie Orders** at [`/Anam/cookies/`](https://patrikzacek.github.io/Anam/cookies/), shows a program that changes its own instructions and keeps them. Pip is one neuron running a 157-byte trusted program with two blank slots, one for each order badge. When a customer says *Wrong*, the program reads the slot of the last order with `PEEK` and rewrites it through `BEGIN`, `PATCH` and `COMMIT`: blank becomes Add, and Add becomes Take away. The visitor teaches both orders, then lets Pip serve six new customers with no feedback, and opens his book to see which bytes he wrote. Five experiments then start from the trained checkpoint on fresh machines: erase his memory, restore his original code, lock his edits, give his program to a robot that never had a lesson, and compare a robot with a single page.
 
-Live site: <https://patrikzacek.github.io/Anam/>, <https://patrikzacek.github.io/Anam/designer/> , <https://patrikzacek.github.io/Anam/study/> and <https://patrikzacek.github.io/Anam/cookies/>.
+A fifth page, **Teach Anam to Draw** at [`/Anam/drawing/`](https://patrikzacek.github.io/Anam/drawing/), asks a single question: *I only said the picture was wrong. How did these two lights know to do different things?* The visitor shows a picture once, then judges each whole attempt with one word. Each pixel is three neurons, an eye, a controller and a motor, and one shared relay passes the verdict to every controller. A controller remembers its target and sees its own light, so after the same *Wrong* one light tries another button while its neighbor keeps its own. A *Follow a light* panel puts that comparison on the main screen. *Inside this light* opens the recorded events, the memory and the verified instruction path. A fair comparison removes only the wires that let the controllers see, and an opt-in benchmark measures the engine.
+
+Live site: <https://patrikzacek.github.io/Anam/>, <https://patrikzacek.github.io/Anam/designer/> , <https://patrikzacek.github.io/Anam/study/>, <https://patrikzacek.github.io/Anam/cookies/> and <https://patrikzacek.github.io/Anam/drawing/>.
 
 ## Run locally
 
@@ -21,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File playground/build.ps1    # tests, publis
 dotnet run --project playground/tools/Serve -c Release          # http://localhost:5310/Anam/
 ```
 
-`build.ps1` runs the playground tests first and stops if they fail. It also stamps the pages' own files (styles, modules and `_framework/dotnet.js`, in the site root, `designer/`, `study/` and `cookies/`) with `?v=<content hash>`. It copies the study's two plans and two archived `histories.jsonl` files into `study/data/` byte for byte, and the data URLs carry the same stamp. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 6.6 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
+`build.ps1` runs the playground tests first and stops if they fail. It also stamps the pages' own files (styles, modules and `_framework/dotnet.js`, in the site root, `designer/`, `study/`, `cookies/` and `drawing/`) with `?v=<content hash>`. It copies the study's two plans and two archived `histories.jsonl` files into `study/data/` byte for byte, and the data URLs carry the same stamp. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 6.8 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
 
 To run only the tests:
 
@@ -33,10 +35,11 @@ dotnet run --project playground/tests/Anam.Playground.Tests -c Release
 
 | Path | Role |
 |---|---|
-| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing), `PlaygroundSession` (one Adam, or two copies from a kept checkpoint), `Trace.cs` (the bytecode decoder and the replay of recorded activations, shared by both pages) and `Circuit/` (the designer's compiler, session and examples). `Study/` reruns the study: `StudySession` loads the registered plans and archived runs, and `EvidenceWriter` replaces the study's file writer (see below). The study's `StudyPlan.cs` and `HistoryRunner.cs` are linked like the learner. `Cookies/` is Pip's bakery: `CookieProgram` builds his fixture with named labels, `CookieRobot` runs one isolated machine and classifies each verdict from its edit records, `CookieSession` is the lesson and the counter, and `CookieLab` runs the experiments. |
-| `src/Anam.Playground.Wasm` | Thin `[JSExport]` adapters that return JSON (`PlaygroundExports`, `CircuitExports`, `StudyExports`, `CookieExports`), plus the pages in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. `trace-player.js` is the instruction player both pages use. `designer/` is the Circuit Designer, `study/` is Rerun the Study and `cookies/` is Pip's Cookie Orders. All three share the root's `_framework`. |
+| `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing), `PlaygroundSession` (one Adam, or two copies from a kept checkpoint), `Trace.cs` (the bytecode decoder and the replay of recorded activations, shared by both pages) and `Circuit/` (the designer's compiler, session and examples). `Study/` reruns the study: `StudySession` loads the registered plans and archived runs, and `EvidenceWriter` replaces the study's file writer (see below). The study's `StudyPlan.cs` and `HistoryRunner.cs` are linked like the learner. `Cookies/` is Pip's bakery: `CookieProgram` builds his fixture with named labels, `CookieRobot` runs one isolated machine and classifies each verdict from its edit records, `CookieSession` is the lesson and the counter, and `CookieLab` runs the experiments. `Drawing/` is the drawing lesson: `DrawingProgram` builds the controller and motor programs from labeled source, `DrawingNetwork` installs and runs one network, `DrawingEvidence` checks and reconstructs a light's recording, `DrawingSession` is the lesson and the fair comparison, and `DrawingBenchmark` is the timed protocol. |
+| `src/Anam.Playground.Wasm` | Thin `[JSExport]` adapters that return JSON (`PlaygroundExports`, `CircuitExports`, `StudyExports`, `CookieExports`, `DrawingExports`), plus the pages in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. `trace-player.js` is the instruction player both pages use. `designer/` is the Circuit Designer, `study/` is Rerun the Study, `cookies/` is Pip's Cookie Orders and `drawing/` is Teach Anam to Draw. They all share the root's `_framework`. |
 | `tests/Anam.Playground.Tests` | A dependency-free test runner, in the same style as `tests/Anam.Tests`. |
 | `tools/Serve` | A local static server that mimics GitHub Pages, including the `/Anam/` path. |
+| `tools/DrawingBench` | The opt-in drawing benchmark, with cancellation and JSON output. It is not part of the build or the tests. |
 | `../.github/workflows/playground-pages.yml` | Pages deployment. It only runs when started by hand. |
 
 The frozen study, its evidence and the CLI demo are unchanged. The repository root's `NuGet.Config` clears all package sources, so `playground/NuGet.Config` adds nuget.org back for the WebAssembly runtime pack.
@@ -80,9 +83,19 @@ JavaScript owns the design (nodes, wires, positions, the editor) and the present
 - **The lab never touches the visitor's Pip.** Each experiment installs the checkpoint's program (or the factory program) on fresh machines, as an owner action outside the lesson. It checks its preconditions first, for example all 256 RAM bytes against the checkpoint for the restored-code control, and withholds the comparison if a check fails. The restored-code control rebuilds RAM by replaying the last token, quantity and box through blank slots, and the page labels it as reconstructed.
 - **A saved book holds no bytes.** It is the version, the fixture id, the badge assignment, the two slot states and the two approvals. Opening it rebuilds the program from the factory bytes on a fresh machine with empty memory. Unknown fields, other versions, other fixtures and unknown lines are refused.
 
+## How Teach Anam to Draw stays honest
+
+- **The neurons do the work.** For a board of P pixels the machine has 3P + 1 neurons: the verdict relay (0), P eyes (1 + i), P controllers (1 + P + i) and P motors (1 + 2P + i). Wires go eye → controller, controller → motor, motor → controller and relay → every controller, at a fixed strength of 1.0. An 8 × 8 board has 193 neurons and 256 wires, 16 × 16 has 769 and 1,024, and 32 × 32 has 3,073 and 4,096. Without sight only the 64, 256 or 1,024 return wires are missing. The machine profile: legacy spike delivery, fixed synapses, no structural plasticity, no self-modification, no reinforcement or decay, 256 bytes of RAM, 128 instructions per activation, 4P + 8 synapses and 2P + 8 pending events. Core is frozen after one installation in a fixed order.
+- **One signal per answer.** *Show* stimulates every eye once with its pixel (1 to 4). A verdict stimulates only the relay, with 9 (Wrong) or 10 (Right), and the relay fans that one byte out. Nothing on a retry receives a score, a mask, an error count, the target again or a corrected image. Every transmitted symbol is nonzero, because legacy transmission drops zero.
+- **The programs are fixtures.** The 100-byte controller is built from labeled source and checked byte for byte against the brief's reference. Its two indirect operations are `0x21` and `0x22`; the Designer's opcode allowlist is unchanged. Each motor maps a button through its own fixed permutation, from one continuous 32-bit stream seeded at 173. The table lives only in that motor's code. Eyes and the relay run `READ`, `SEND`, `HALT`.
+- **Evidence comes from the machine.** Each round injects once and then advances one tick at a time until the queue drains. The page shows the machine's counters, its activation records (tick, neuron, input, instruction count, fault) and boundary snapshots of every controller's RAM[0..5] and every motor's RAM[0]. Missing deliveries are never filled in from the topology.
+- **Instruction paths are reconstructed and say so.** This profile has no instruction audit, which the engine only offers under `LocalPlasticityV1` with exactly eight neurons. A bounded interpreter re-runs a light's fixed programs over its recorded inputs and starting memory. The path is shown, labeled *Reconstructed from the recording*, only if it reproduces every recorded instruction count, every delivery between the light's neurons and the memory the machine reported afterwards. Otherwise the page shows the raw evidence and names the gap. Registers are never presented as observed.
+- **The fair comparison changes one thing.** Two clean machines get the same seed, picture and motor tables. One has no motor → controller wires. Both receive the same verdicts: the visitor's recorded verdicts from their latest judged lesson, or a preset of three rejections that is labeled as a replay. Eight checks run first, including identical first drawings and zero return deliveries without sight. The visitor's own machine is never touched.
+- **Bounded evidence.** The audit is on for the lesson and sized for 24 rounds of the largest board. Before each round the session checks that the round, with the engine's own reservations, fits. When it would not, it refuses before anything runs and keeps the last complete drawing. Overlapping requests, a verdict for an old attempt and a second verdict on the same attempt are refused. Stepping through a recording never sends anything.
+
 ## Verified behavior
 
-All of the following run against the real learner and the real VM (`Anam.Playground.Tests`, 61 tests):
+All of the following run against the real learner and the real VM (`Anam.Playground.Tests`, 72 tests):
 
 - The guided lesson (red circle → Stand, blue circle → Stand) leaves RAM[0] = −1. On the second card Adam is wrong, and that mistake is what teaches him.
 - The copy: A keeps −1 and B starts at 0. Both have their votes cleared, and the checkpoint is unchanged.
@@ -115,6 +128,17 @@ All of the following run against the real learner and the real VM (`Anam.Playgro
 - Flipping what the badges mean, with the machine unchanged, fails every order of the shift.
 - An approved wrong box is kept as given and shows on the next order. After *Wrong* on Take away, the search stops with no candidate and no retry, explained as exhausted.
 - Bad orders, out-of-range numbers and trays, verdicts with no box, crossed or duplicate verdicts, a second order while one waits, and ten kinds of bad saved book are refused without touching the machine. No order is ever half delivered. A saved book reopens on a fresh machine with empty memory and still knows both orders. A new day keeps the program and clears memory. A reconstruction whose RAM or instruction count disagrees with the record is withheld.
+- The drawing controller: the builder reproduces the brief's 100 bytes and the engine's verifier accepts them. The listing has 33 instructions with their labels and plain readings, the branch at PC 58, the store at PC 85 and the command at PC 97.
+- The motor tables from seed 173 give B2 (index 9) off, yellow, green, red and C3 (index 18) red, green, yellow, off. The network sizes are 193/256/192, 769/1,024/768 and 3,073/4,096/3,072, every neuron is programmed, Core is frozen, and the capacities are 4P + 8 synapses and 2P + 8 pending events.
+- The heart with seed 173 matches 18, 34, 52 and 64 of 64 after *Show* and three *Wrong*s. B2 and C3 both want red (stored as 2). After *Show*, RAM[5] holds 1 (off) for B2 and 2 (red) for C3. One relay event reaches all 64 controllers. B2 computes 1 − 2 = 255, continues to PC 62, writes RAM[2] from 0 to 1 at PC 85 and sends button 2, then sees yellow (3). C3 computes 2 − 2 = 0, jumps to PC 88, writes nothing and sends button 1, then sees red again. Two more *Wrong*s make B2 try green, then red.
+- Without sight: 18, 16, 18 and 12, with no return event delivered. The comparison reproduces both sequences from the preset and from a visitor's single *Wrong*, and all eight checks pass.
+- Approving the first attempt keeps 18/64, delivers only the relay event and 64 controller events, and writes nothing. A second verdict on the lesson is refused.
+- Heart, smile, heart: after the heart is learned, showing it again gives 64/64. The smile gives 29, 42, 52 and 64. The heart then returns at 64/64 on its first attempt, and all 64 lights had met their color before.
+- Scale: 73, 148, 197 and 256 at 16 × 16, and 260, 519, 761 and 1,024 at 32 × 32, with the corner lights verified.
+- Evidence integrity: queues drain, nothing faults, and the untouched recording verifies. A changed verdict byte, a changed instruction count, a missing motor delivery and a changed button each make the light unverified.
+- Sixteen other pictures (blank, three solid colors and twelve random ones) on seeds 174 to 189 are each learned within four attempts. Editing the draft afterwards leaves the lesson's reference unchanged.
+- Refusals for a verdict before *Show*, bad pictures, a bad size, stale and duplicate verdicts, bad cells, unknown recordings and comparisons, and a replay with no verdicts leave the machine as it was. A full record book stops after more than 20 shows with a refusal, not a fault, and keeps the last drawing.
+- The benchmark protocol runs on its own unaudited machines. Each episode takes at most four attempts, and a redraw is 256 events in four ticks.
 
 Checked in the browser (Chromium, desktop at 1024 px and phone at 375 px): the full guided lesson, free play with one Adam and with two copies, the confirmation dialogs, the inspector, the step-by-step player (stepping, jumping, switching copies at the same step, the "where they part" link), and no console errors. For the Circuit Designer: direct navigation and refresh at `/Anam/designer/`, the threshold first minute (send 7, *Show me*, edit, rebuild, send 7, *See why*), all four examples, an assembler error with its line marked, a looping program's fault, and the phone layout. For the editor:
 
@@ -152,6 +176,19 @@ For Pip's Cookie Orders:
 - the phone layout at 375 px, with the two pages side by side and no horizontal scrolling
 - navigation between all four pages, and no console errors
 
+For Teach Anam to Draw:
+
+- direct navigation and refresh at `/Anam/drawing/`, with the version stamp on the page and its module; the untouched board looks different from a board of lights that are off
+- the guided lesson: *Show picture once* (18/64), the prediction (B2), three *Wrong*s (34, 52, 64) and *Right*, with the follow panel telling B2's and C3's different choices after the same verdict; verdict buttons are disabled while an explanation plays, and a triple click sends one verdict
+- stepping back to an earlier round: the verdict is withheld there, and *Inside this light* shows the reconstructed path through PC 55, 58, 85 and 97
+- heart again (64/64), the smile (29, 42, 52, 64) and the heart back (64/64), with the lesson history
+- both comparisons (the three-rejection preset and the visitor's own verdicts) with all checks, and the light inside the machine without sight
+- 16 × 16 and 32 × 32 after a confirmed fresh machine (32 × 32: 260, 519, 761, 1,024, about 180 ms per round on the page), and a reset while an explanation was still playing
+- painting by keyboard (without scrolling the page) and by dragging, with a fast stroke filling every cell it crosses
+- the WebAssembly benchmark at 8 × 8 and 32 × 32, with the same event, instruction, tick and attempt counts as native, and cancelling it midway
+- the phone layout at 375 px, with the two boards side by side and no horizontal scrolling
+- navigation between all five pages, and no console errors
+
 ## Known limitations
 
 - Rerun the Study runs on the page's main thread, one history at a time. That keeps the page responsive on a desktop. On a slow phone a history may take noticeably longer, and it has not been measured on a real phone yet.
@@ -159,6 +196,9 @@ For Pip's Cookie Orders:
 - Pip's instruction paths are reconstructed, not recorded, because this machine profile has no instruction audit. Each is shown only when it matches the recorded effects.
 - Pip's saved book lives in this browser's local storage. There is no file export yet. A session in progress is lost on refresh unless it was saved.
 - Reduced motion turns off the cookie animations and the pencil stroke. This was set up in CSS and in the page's timing, but not checked with the browser's reduced-motion setting.
+- Teach Anam to Draw reconstructs instruction paths from the recording, because this machine profile has no instruction audit. Each path is shown only when it matches the recorded counts, deliveries and memory.
+- The drawing lesson lives only in the open tab; refreshing starts a new machine. Its record book holds about 24 rounds of a 32 × 32 board (more for smaller boards) and then refuses further rounds until a fresh machine is started.
+- The drawing benchmark in the page runs one repetition; the five-repetition medians come from `tools/DrawingBench`. Reduced motion turns off the playback animation; it was set up in CSS and in the page's timing, but not checked with the browser's reduced-motion setting.
 
 - The step-by-step view shows the last card and the last lesson of each learner. Older activations stay in the audit but are not browsable yet.
 - Adam's program listing shows decoded instructions with byte addresses. The study's assembler labels are not kept in the bytecode, so jumps point to `@address`. (The Circuit Designer keeps its own source, so its listings show source lines and labels.)
