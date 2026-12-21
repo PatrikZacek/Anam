@@ -139,7 +139,7 @@ public sealed class CircuitSession
         foreach (var n in design.Nodes.Where(n => !slots.ContainsKey(n.Id)))
         {
             if (free.Count == 0)
-                return new(false, null, revisions.Count, [new(n.Id, null, "Every physical slot of this machine has been used. A fresh build (Reset) is needed to add this neuron; it clears all memory.")], "slots");
+                return new(false, null, revisions.Count, [new(n.Id, null, "Every physical slot of this machine has been used. A fresh build is needed to add this neuron; it clears all memory.")], "slots");
             slots[n.Id] = free.Dequeue();
         }
 
@@ -180,6 +180,30 @@ public sealed class CircuitSession
         if (!Idle) return (false, "busy", "Messages are still traveling. Let the round finish before changing the input.");
         if (!slotOf.ContainsKey(nodeId) || Design.Nodes.All(n => n.Id != nodeId)) return (false, "missing", "That neuron is not part of the running circuit. Rebuild first.");
         revisions[^1] = revisions[^1] with { Design = Design with { Input = nodeId } };
+        return (true, null, null);
+    }
+
+    /// <summary>
+    /// Copies names, positions, watched cells, displays, cell labels and the title from <paramref name="draft"/> onto the
+    /// running revision, for the nodes it already has. Programs, wires, the input and all machine state stay as they
+    /// are, so this is allowed at any time, also mid-round. Unbuilt nodes and edits in the draft are ignored.
+    /// </summary>
+    public (bool Ok, string? Code, string? Message) UpdatePresentation(CircuitDesign draft)
+    {
+        if (machine is null || Design is null) return (false, "empty", "Build the circuit first.");
+        if (draft?.Nodes is null || draft.Nodes.Any(n => n is null)) return (false, "invalid", "The design has no usable node list.");
+        var byId = draft.Nodes.Where(n => n.Id is not null).GroupBy(n => n.Id).ToDictionary(g => g.Key, g => g.First());
+        var current = Design;
+        var candidate = current with
+        {
+            Title = draft.Title ?? current.Title,
+            Nodes = current.Nodes.Select(n => byId.TryGetValue(n.Id, out var d)
+                ? n with { Name = d.Name, X = d.X, Y = d.Y, Watch = d.Watch, Display = d.Display, Cells = d.Cells } : n).ToArray(),
+        };
+        var errors = new List<BuildError>();
+        Validate(candidate, errors);
+        if (errors.Count > 0) return (false, "invalid", errors[0].Message);
+        revisions[^1] = revisions[^1] with { Design = candidate };
         return (true, null, null);
     }
 
@@ -228,6 +252,13 @@ public sealed class CircuitSession
     {
         if (design.Version != CircuitDesign.CurrentVersion) errors.Add(new(null, null, $"Unsupported design version {design.Version}."));
         if (design.Nodes is null || design.Edges is null) { errors.Add(new(null, null, "A design needs a node list and an edge list.")); return null; }
+        if (design.Nodes.Any(n => n is null) || design.Edges.Any(e => e is null)) { errors.Add(new(null, null, "The node and edge lists cannot contain empty entries.")); return null; }
+        if (design.Title is null || design.Title.Length > 80) errors.Add(new(null, null, "Give the circuit a title of at most 80 characters."));
+        if (design.Edges.Count > MaxNodes * (MaxNodes - 1)) errors.Add(new(null, null, "Too many wires."));
+        if (design.Example is { } ex && (ex.Key is null || ex.Key.Length > 40 || ex.Question is null || ex.Question.Length > 400
+            || ex.SuggestedInputs is null || ex.SuggestedInputs.Length > 16 || ex.SuggestedInputs.Any(v => v is < 0 or > 255)
+            || ex.Note?.Length > 600 || ex.InputHelp?.Length > 600))
+            errors.Add(new(null, null, "The example details are invalid: suggested inputs must be at most 16 bytes from 0 to 255."));
         if (design.Nodes.Count == 0) errors.Add(new(null, null, "Add at least one neuron."));
         if (design.Nodes.Count > MaxNodes) errors.Add(new(null, null, $"A circuit can have at most {MaxNodes} neurons."));
         var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -239,7 +270,8 @@ public sealed class CircuitSession
             if (n.Source is null || n.Source.Length > MaxSourceLength) errors.Add(new(n.Id, null, $"The source must be at most {MaxSourceLength} characters."));
             if (n.Watch is < 0 or > 255) errors.Add(new(n.Id, null, "The watched cell must be between 0 and 255."));
             if (n.Display is not ("lamp" or "number" or "none")) errors.Add(new(n.Id, null, "Unknown display."));
-            if (n.Cells is not null && n.Cells.Keys.Any(k => k is < 0 or > 255)) errors.Add(new(n.Id, null, "Cell labels must name cells 0–255."));
+            if (n.Cells is not null && (n.Cells.Count > 256 || n.Cells.Any(c => c.Key is < 0 or > 255 || c.Value is null || c.Value.Length > 40)))
+                errors.Add(new(n.Id, null, "Cell labels must name cells 0–255, with at most 40 characters each."));
             if (!double.IsFinite(n.X) || !double.IsFinite(n.Y)) errors.Add(new(n.Id, null, "Invalid position."));
         }
         var seen = new HashSet<(string, string)>();
