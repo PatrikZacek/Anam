@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.Json;
 using Anam.Playground;
 using Anam.Playground.Motion.Joints;
@@ -53,6 +54,33 @@ internal static class JointsTests
             for (int i = 0; i < 3; i++) { var a = s.Report(false); events += $"{a.True} {Did(a.Joints[0])} {Did(a.Joints[1])}|"; s.Next(0); }
             Equal("False count 8D>8D 1 count B1>B1 1|False count 8D>8D 0 count B1>B1 0|False restore 8D>75 - restore B1>BA -|", events, "three false noes throw a good pair away");
             Equal("75 BA False", $"{string.Join(" ", s.Next(0).Command)} {s.Next(0).Hit}", "the old pair is back");
+        });
+
+        test("joints: a report is about the attempt on show and runs nothing else", () =>
+        {
+            var s = new JointsSession();
+            Agent Robot() => (Agent)typeof(JointsSession).GetField("judged", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(s)!;
+            s.StartJudging();
+            foreach (var (target, good) in new[] { (0, false), (1, true), (1, false), (0, true), (0, true), (0, true) })
+            {
+                var shown = s.Next(target);
+                var control = Robot().Copy();
+                control.Reward(good, good);
+                var answer = s.Report(good);
+                Equal(control.Image(), Robot().Image(), "only the report reached the machine");
+                Equal(shown.Hit == good, answer.True, "truth of the shown attempt");
+                Refused("not-ready", () => s.Report(good));
+            }
+        });
+
+        test("joints: an exam names the place, also after the targets switched", () =>
+        {
+            var s = new JointsSession();
+            s.StartPractice("01", "D");
+            string Exams() => string.Join("|", Practice(s).Sides.Select(x => $"{x.Exam!.Left} {x.Exam.Right}"));
+            Equal("True True|True False", Exams(), "first part");
+            Equal("True True|True False", Exams(), "second part");
+            Equal("(True, False) (False, True) (False, True) (True, False)", $"{JointsSession.Places([true, false], 0)} {JointsSession.Places([false, true], 0)} {JointsSession.Places([true, false], 1)} {JointsSession.Places([false, true], 1)}", "either place alone");
         });
 
         test("joints: practice repeats the recorded machines under every wiring", () =>

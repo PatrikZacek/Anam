@@ -2,6 +2,7 @@
 // hand and names what each joint did. This module shows it, passes on the visitor's report and schedules practice.
 import { startMotionEngine } from '../engine.js?v=dev';
 import { Player, label, num, stage } from './stage.js?v=dev';
+import { reached, stake } from './words.js?v=dev';
 
 const $ = id => document.getElementById(id);
 const SIDES = ['left', 'right'], BANDS = ['high', 'low'], JOINTS = ['Shoulder', 'Elbow'];
@@ -135,7 +136,7 @@ function next(target) {
 function say() {
   if (S.mode === 'own') {
     const r = S.answer?.joints[0];
-    if (!r) return S.attempt.cue === 1 ? 'The right target still uses the old pair. A report about it does not count for the pair under test.' : player.busy ? 'The same robot, right before trial 15. Its new pair leads by two.' : 'Be the judge. One more yes and both joints keep this pair. Three times no and it is gone.';
+    if (!r) return player.busy ? 'The same robot. This time only you report.' : stake(S.attempt);
     const what = { keep: 'Both keep what they have.', try: 'Both try a new byte.', count: `Both count it. The lead is ${r.after.lead}.`, wait: 'Both wait. They are testing bytes for the other target.', accept: 'Both keep their new byte.', restore: 'Both bring their old byte back.' }[r.event];
     return `You said ${S.answer.said ? 'yes' : 'no'}${S.answer.true ? '' : `, but the hand had ${S.answer.said ? 'missed' : 'landed'}`}. ${what}`;
   }
@@ -187,7 +188,7 @@ function practiceView() {
   practiceButtons(false);
   if (!p) { $('jo-practice-body').innerHTML = $('jo-trace').innerHTML = ''; return; }
   const names = ['Same report for both', WIRING[S.wiring][0]], part = p.partEnd / 2 ** (p.switched ? 1 : 0);
-  const exam = e => e ? `${e.targets.map((t, i) => `${SIDES[i]} ${yes(t, 'reached', 'missed')}`).join(', ')}` : 'At the end';
+  const exam = e => e ? reached(e, ok => yes(ok, 'reached', 'missed')) : 'At the end';
   const row = (s, i) => `<tr><th scope="row">${names[i]}</th><td>${s.window ? Math.round(100 * s.hits / s.window) + '%' : '–'}</td><td>${num(s.onlyOneTesting)}</td><td>${exam(s.exam)}</td><td>${s.exam ? `<code>${s.exam.shoulder.join(' ')}</code> / <code>${s.exam.elbow.join(' ')}</code>` : '–'}</td></tr>`;
   const match = !p.partDone ? '' : p.sides.every(s => s.exam.matchesRecord) ? 'Both machines equal the recorded ones, byte for byte.' : 'These machines differ from the recorded ones. Please report this.';
   $('jo-practice-body').innerHTML = `<p class="small"><span class="badge guided">Live run</span> ANAM-038 · start ${$('jo-start').value}${p.switched ? ' · targets switched' : ''} · trial ${num(p.trial)} of ${num(p.partEnd)}</p>
@@ -265,7 +266,7 @@ $('jo-retry').onclick = () => S.api ? begin() : location.reload();
 $('jo-main').onclick = free(main);
 $('jo-yes').onclick = free(() => report(true));
 $('jo-no').onclick = free(() => report(false));
-$('jo-target').onclick = free(() => { next(1 - S.attempt.cue); });
+$('jo-target').onclick = free(() => { S.answer = null; next(1 - S.attempt.cue); });
 $('jo-reset').onclick = free(own);
 $('jo-wirings').onclick = e => { const b = e.target.closest('button'); if (b) choose(b.dataset.wiring); };
 $('jo-start').onchange = () => choose(S.wiring);

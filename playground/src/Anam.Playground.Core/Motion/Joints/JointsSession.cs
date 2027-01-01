@@ -14,7 +14,8 @@ public sealed record JointsStart(JointPoint[] Goals, double Radius, int[] Bands,
 public sealed record JointsAnswer(bool Said, bool True, JointReport[] Joints);
 
 public sealed record PracticeTrace(int Number, int Cue, string[] Command, bool Hit, JointReport[] Joints);
-public sealed record PracticeExam(bool[] Targets, string[] Shoulder, string[] Elbow, bool MatchesRecord);
+/// <summary>Targets and the stored bytes are in the order of the cues. Left and Right are the places, which trade cues after the switch.</summary>
+public sealed record PracticeExam(bool[] Targets, bool Left, bool Right, string[] Shoulder, string[] Elbow, bool MatchesRecord);
 public sealed record PracticeSide(string Wiring, int Hits, int Window, int OnlyOneTesting, PracticeTrace[]? Trace, PracticeExam? Exam);
 public sealed record JointsPractice(int Trial, int PartEnd, bool Switched, bool PartDone, bool Finished, PracticeSide[] Sides);
 
@@ -92,6 +93,8 @@ public sealed class JointsSession
     // ── The visitor as the judge ────────────────────────────────────────────────────────────────────────
 
     Agent? judged;
+    // The attempt on show. A report is about this one and uses it up.
+    JointsAttempt? pending;
     int next, cue;
 
     /// <summary>A copy of the robot after trial 14. The pair for target 1 has a lead of two. From here on only the visitor reports.</summary>
@@ -109,15 +112,16 @@ public sealed class JointsSession
         var a = Judged();
         a.Random(Draw.Byte(PairSalt + "01", "fresh10", next), Draw.Byte(PairSalt + "01", "fresh11", next));
         var (x, y) = Body.Ask(a, cue);
-        return Show(next + 1, cue, x, y, Body.Hit(Body.Play(x, y), cue, 0), cue, Look(a, 2));
+        return pending = Show(next + 1, cue, x, y, Body.Hit(Body.Play(x, y), cue, 0), cue, Look(a, 2));
     }
-    /// <summary>One report, heard by both joints alike.</summary>
+    /// <summary>One report about the attempt on show, heard by both joints alike. Nothing runs again.</summary>
     public JointsAnswer Report(bool good)
     {
-        var now = Attempt();
+        var now = pending ?? throw new PlaygroundRuleException("not-ready", judged == null ? "Start your own test first." : "Watch the next attempt first.");
+        pending = null;
         Judged().Reward(good, good);
         next++;
-        return new(good, good == now.Hit, React(now.Joints, Look(Judged(), 2), [good, good], cue));
+        return new(good, good == now.Hit, React(now.Joints, Look(Judged(), 2), [good, good], now.Cue));
     }
     public JointsAttempt Next(int target)
     {
@@ -171,6 +175,9 @@ public sealed class JointsSession
     }
     public void StopPractice() => sides = [];
 
+    // Cue 0 asks for the left target at first and for the right one after the switch.
+    internal static (bool Left, bool Right) Places(bool[] byCue, int world) => (byCue[world], byCue[1 - world]);
+
     JointsPractice Progress()
     {
         int t = sides[0].Life.T, part = t <= Life.Half ? 0 : 1;
@@ -181,7 +188,9 @@ public sealed class JointsSession
             if (done)
             {
                 var e = s.Life.Test("now", part);
-                exam = new([e.Hits0 > 0, e.Hits1 > 0], e.Commands.Take(2).Select(Hex).ToArray(), e.Commands.Skip(2).Select(Hex).ToArray(), s.Life.Digest() == Record[(practiced, s.Wiring)][part]);
+                bool[] hits = [e.Hits0 > 0, e.Hits1 > 0];
+                var (left, right) = Places(hits, part);
+                exam = new(hits, left, right, e.Commands.Take(2).Select(Hex).ToArray(), e.Commands.Skip(2).Select(Hex).ToArray(), s.Life.Digest() == Record[(practiced, s.Wiring)][part]);
             }
             return new PracticeSide(s.Wiring.ToString(), s.Recent.Count(h => h), s.Recent.Count, s.Life.OneTesting, t >= Traced ? [.. s.Trace] : null, exam);
         }).ToArray());

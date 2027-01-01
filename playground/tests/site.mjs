@@ -10,7 +10,7 @@ const site = resolve(process.argv[2] ?? resolve(dirname(fileURLToPath(import.met
 const load = file => import(pathToFileURL(resolve(site, file)).href);
 const data = name => readFileSync(resolve(site, 'motion/data', name), 'utf8');
 const { startMotionEngine } = await load('engine.js');
-const { change } = await load('motion/words.js');
+const { change, reached, stake } = await load('motion/words.js');
 const api = await startMotionEngine();
 const ok = res => { assert.equal(res.ok, true, res.message); return res; };
 const MOVES = ['Cross', 'Open'];
@@ -51,6 +51,24 @@ const checks = {
     before = ok(api.feedbackStart()).round;
     ok(api.feedbackReport(false));
     assert.equal(change(before, ok(api.feedbackNext(0, false)).round, MOVES), 'The quick robot changed its byte and still picks Cross.');
+  },
+  'joints: the exam names the place before and after the switch'() {
+    const word = hit => hit ? 'reached' : 'missed';
+    ok(api.jointsPracticeStart('01', 'D'));
+    for (let part = 0; part < 2; part++) {
+      let p;
+      do p = ok(api.jointsPractice(200)).practice; while (!p.partDone);
+      assert.deepEqual(p.sides.map(s => reached(s.exam, word)), ['left reached, right reached', 'left reached, right missed'], `part ${part + 1}`);
+      assert.deepEqual(p.sides[1].exam.targets, part ? [false, true] : [true, false], 'the order of the cues');
+    }
+    assert.equal(reached({ left: false, right: true }, word), 'left missed, right reached');
+  },
+  'joints: the prompt knows which pair is on trial'() {
+    assert.match(stake(ok(api.jointsJudge()).attempt), /yes once more .* no three times/);
+    ok(api.jointsReport(false));
+    assert.equal(api.jointsReport(false).code, 'not-ready');
+    assert.match(stake(ok(api.jointsNext(1)).attempt), /other target/);
+    assert.match(stake(ok(api.jointsNext(0)).attempt), /yes two more times .* no twice/);
   },
 };
 let failed = 0;
