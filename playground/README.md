@@ -12,18 +12,20 @@ A fourth page, **Pip's Cookie Orders** at [`/Anam/cookies/`](https://patrikzacek
 
 A fifth page, **Teach Anam to Draw** at [`/Anam/drawing/`](https://patrikzacek.github.io/Anam/drawing/), asks a single question: *I only said the picture was wrong. How did these two lights know to do different things?* The visitor shows a picture once, then judges each whole attempt with one word. Each pixel is three neurons, an eye, a controller and a motor, and one shared relay passes the verdict to every controller. A controller remembers its target and sees its own light, so after the same *Wrong* one light tries another button while its neighbor keeps its own. A *Follow a light* panel puts that comparison on the main screen. *Inside this light* opens the recorded events, the memory and the verified instruction path. A fair comparison removes only the wires that let the controllers see, and an opt-in benchmark measures the engine.
 
-Live site: <https://patrikzacek.github.io/Anam/>, <https://patrikzacek.github.io/Anam/designer/> , <https://patrikzacek.github.io/Anam/study/>, <https://patrikzacek.github.io/Anam/cookies/> and <https://patrikzacek.github.io/Anam/drawing/>.
+A sixth page, **Motion Lab** at [`/Anam/motion/`](https://patrikzacek.github.io/Anam/motion/), moves a simulated four-legged body with two arms. Its first lesson, *Six Moves, Two Slots*, opens a robot that finished the ANAM-040 training. Every joint neuron has room for two commands, yet the robot knows six moves. The visitor asks for move 1, skips the memory for one answer, sees move 5 come out instead, and brings move 1 back without any practice. Below, the same robot answers at four points of its training, and two machines, one with memory and one without, can be trained live from their first random commands.
+
+Live site: <https://patrikzacek.github.io/Anam/>, <https://patrikzacek.github.io/Anam/designer/> , <https://patrikzacek.github.io/Anam/study/>, <https://patrikzacek.github.io/Anam/cookies/>, <https://patrikzacek.github.io/Anam/drawing/> and <https://patrikzacek.github.io/Anam/motion/>.
 
 ## Run locally
 
-You need the .NET 10 SDK. Node.js and the `wasm-tools` workload are not needed.
+You need the .NET 10 SDK. The `wasm-tools` workload is not needed. Node.js is optional: with it on the path, the build also checks the finished site.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File playground/build.ps1    # tests, publish, artifacts/site
 dotnet run --project playground/tools/Serve -c Release          # http://localhost:5310/Anam/
 ```
 
-`build.ps1` runs the playground tests first and stops if they fail. It also stamps the pages' own files (styles, modules and `_framework/dotnet.js`, in the site root, `designer/`, `study/`, `cookies/` and `drawing/`) with `?v=<content hash>`. It copies the study's two plans and two archived `histories.jsonl` files into `study/data/` byte for byte, and the data URLs carry the same stamp. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 6.8 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
+`build.ps1` runs the playground tests first and stops if they fail. It also stamps the pages' own files (styles, modules and `_framework/dotnet.js`, in the site root, `designer/`, `study/`, `cookies/`, `drawing/` and `motion/`) with `?v=<content hash>`. It copies the study's two plans and two archived `histories.jsonl` files into `study/data/` byte for byte, and the data URLs carry the same stamp. GitHub Pages lets browsers cache every file for 10 minutes, and without the stamp a new deployment could be mixed with stale copies. The Pages workflow runs the same script. The site in `artifacts/site` is about 6.8 MB. It is a static folder that GitHub Pages can serve under `/Anam/`.
 
 To run only the tests:
 
@@ -36,10 +38,12 @@ dotnet run --project playground/tests/Anam.Playground.Tests -c Release
 | Path | Role |
 |---|---|
 | `src/Anam.Playground.Core` | Compiles `FeatureLearner.cs`, `FeatureProgram.cs` and the frozen engine **by linking the study's source files**. It does not copy or edit them. Adds `Adam` (one learner, with the rules for predicting and observing), `PlaygroundSession` (one Adam, or two copies from a kept checkpoint), `Trace.cs` (the bytecode decoder and the replay of recorded activations, shared by both pages) and `Circuit/` (the designer's compiler, session and examples). `Study/` reruns the study: `StudySession` loads the registered plans and archived runs, and `EvidenceWriter` replaces the study's file writer (see below). The study's `StudyPlan.cs` and `HistoryRunner.cs` are linked like the learner. `Cookies/` is Pip's bakery: `CookieProgram` builds his fixture with named labels, `CookieRobot` runs one isolated machine and classifies each verdict from its edit records, `CookieSession` is the lesson and the counter, and `CookieLab` runs the experiments. `Drawing/` is the drawing lesson: `DrawingProgram` builds the controller and motor programs from labeled source, `DrawingNetwork` installs and runs one network, `DrawingEvidence` checks and reconstructs a light's recording, `DrawingSession` is the lesson and the fair comparison, and `DrawingBenchmark` is the timed protocol. |
-| `src/Anam.Playground.Wasm` | Thin `[JSExport]` adapters that return JSON (`PlaygroundExports`, `CircuitExports`, `StudyExports`, `CookieExports`, `DrawingExports`), plus the pages in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. `trace-player.js` is the instruction player both pages use. `designer/` is the Circuit Designer, `study/` is Rerun the Study, `cookies/` is Pip's Cookie Orders and `drawing/` is Teach Anam to Draw. They all share the root's `_framework`. |
+| `src/Anam.Playground.Wasm` | Thin `[JSExport]` adapters that return JSON (`PlaygroundExports`, `CircuitExports`, `StudyExports`, `CookieExports`, `DrawingExports`, `MotionExports`), plus the pages in `wwwroot/`: plain HTML, CSS and ES modules, with no bundler. `trace-player.js` is the instruction player both pages use. `designer/` is the Circuit Designer, `study/` is Rerun the Study, `cookies/` is Pip's Cookie Orders and `drawing/` is Teach Anam to Draw. They all share the root's `_framework`. |
 | `tests/Anam.Playground.Tests` | A dependency-free test runner, in the same style as `tests/Anam.Tests`. |
+| `tests/site.mjs` | Checks of the built site in Node.js: the exported WebAssembly of Motion Lab. `build.ps1` runs it if Node.js is installed. |
 | `tools/Serve` | A local static server that mimics GitHub Pages, including the `/Anam/` path. |
 | `tools/DrawingBench` | The opt-in drawing benchmark, with cancellation and JSON output. It is not part of the build or the tests. |
+| `tools/MotionData` | Regenerates Motion Lab's recorded examples by running the training from the beginning. It is not part of the build or the tests. |
 | `../.github/workflows/playground-pages.yml` | Pages deployment. It only runs when started by hand. |
 
 The frozen study, its evidence and the CLI demo are unchanged. The repository root's `NuGet.Config` clears all package sources, so `playground/NuGet.Config` adds nuget.org back for the WebAssembly runtime pack.
@@ -92,6 +96,15 @@ JavaScript owns the design (nodes, wires, positions, the editor) and the present
 - **Instruction paths are reconstructed and say so.** This profile has no instruction audit, which the engine only offers under `LocalPlasticityV1` with exactly eight neurons. A bounded interpreter re-runs a light's fixed programs over its recorded inputs and starting memory. The path is shown, labeled *Reconstructed from the recording*, only if it reproduces every recorded instruction count, every delivery between the light's neurons and the memory the machine reported afterwards. Otherwise the page shows the raw evidence and names the gap. Registers are never presented as observed.
 - **The fair comparison changes one thing.** Two clean machines get the same seed, picture and motor tables. One has no motor → controller wires. Both receive the same verdicts: the visitor's recorded verdicts from their latest judged lesson, or a preset of three rejections that is labeled as a replay. Eight checks run first, including identical first drawings and zero return deliveries without sight. The visitor's own machine is never touched.
 - **Bounded evidence.** The audit is on for the lesson and sized for 24 rounds of the largest board. Before each round the session checks that the round, with the engine's own reservations, fits. When it would not, it refuses before anything runs and keeps the last complete drawing. Overlapping requests, a verdict for an old attempt and a second verdict on the same attempt are refused. Stepping through a recording never sends anything.
+
+## How Motion Lab stays honest
+
+- **The study's own machine.** `Motion/` in the core holds adapted copies of the ANAM-040 study code: the joint programs, the patient memory, the body physics and the seeded draws. The changes are namespaces, a bounded cache of landings, the recorded poses, saving and restoring a machine, and the joints' own answer. They run on the frozen engine the other pages already link. ANAM-040 is not archived in this repository. Before release the port was compared with the study's record: all 442,368 trials of the 24 starts with memory, their exams and their final machine fingerprints were identical.
+- **Recorded examples are whole machines.** `motion/data/` holds two starts, 01 and 08, after 3,072, 9,216 and 18,432 trials, with every cell's program and memory. A file is opened only if its SHA-256 matches the one in the code, which also covers the exams of the machine trained without memory. Each machine has to match its own SHA-256 and repeat its recorded exam. A restored machine continues exactly like one that never stopped, which a test checks for 512 trials.
+- **Skipping memory changes one thing.** The same machine gets the same request. The memory's proposals are left out for that answer and the joints' stored commands are used. Nothing is learned and nothing is drawn. The page checks the machine's fingerprint after every request.
+- **Skipping is not the study's comparison.** The study trained machines without memory from the beginning. Skipping it once after training was added for this page, is labeled as such, and is listed apart from the study results.
+- **Live training is the real schedule.** Both machines start from the recorded birth bytes and use the same requests, sensing errors and random candidates. After each part both exams are compared with the recorded ones. A stopped run says it was not finished.
+- **Poses come from the physics.** The body is drawn from the 21 recorded poses of each one-second attempt, with straight-line smoothing between neighbors. Hits are scored in C# from the last pose, in whole centimeters, within 7 cm on each axis.
 
 ## Verified behavior
 
@@ -189,7 +202,18 @@ For Teach Anam to Draw:
 - the phone layout at 375 px, with the two boards side by side and no horizontal scrolling
 - navigation between all five pages, and no console errors
 
+For Motion Lab:
+
+- the guided lesson with mouse, keyboard and a narrow screen: move 1 hits, skipping memory gives move 5, memory brings move 1 back
+- all six requests with and without memory for start 01, and start 08 with move 4 recalled by the left arm only
+- live training through all three parts for start 01, equal to the recorded exams (2, 4 and 6 moves with memory; 2, 1 and 0 without)
+- stopping a run, changing the start during a run, a changed data file, a missing data file and recovery from both
+- the still view for reduced motion, checked by overriding the page's media query, not with the system setting
+- the phone layout at 375 px without horizontal scrolling, and the link from all five earlier pages
+
 ## Known limitations
+
+- Motion Lab has one lesson so far. Its live training runs on the main thread in short batches: about 11, 22 and 35 seconds for the three parts on a desktop. It has not been measured on a real phone.
 
 - Rerun the Study runs on the page's main thread, one history at a time. That keeps the page responsive on a desktop. On a slow phone a history may take noticeably longer, and it has not been measured on a real phone yet.
 - The card view shows the practice phase of the learner that A and B share. C's practice run is summarized, not shown card by card.

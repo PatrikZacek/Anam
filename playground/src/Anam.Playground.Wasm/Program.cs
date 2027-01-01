@@ -6,6 +6,7 @@ using Anam.Playground;
 using Anam.Playground.Circuits;
 using Anam.Playground.Cookies;
 using Anam.Playground.Drawing;
+using Anam.Playground.Motion.SixMoves;
 using Anam.Playground.Study;
 
 // The page calls the exports below. Main only has to exist so the runtime starts.
@@ -352,6 +353,40 @@ public static partial class DrawingExports
         catch (DrawingFaultException fault)
         {
             return JsonSerializer.Serialize(new { ok = false, code = "fault", message = fault.Message }, Json);
+        }
+        catch (Exception error)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = "runtime", message = error.Message }, Json);
+        }
+    }
+}
+
+/// <summary>Motion Lab: recorded ANAM-040 machines answer requests, and the same training runs live in short batches.</summary>
+[SupportedOSPlatform("browser")]
+public static partial class MotionExports
+{
+    private static readonly SixMovesSession six = new();
+
+    private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+
+    [JSExport] public static string SixOpen(string id, string file) => Run(() => new { start = six.Open(id, file) });
+    [JSExport] public static string SixProbe(int stage, int move, bool bypass) => Run(() => new { probe = six.Probe(stage, move, bypass) });
+    [JSExport] public static string SixTrainStart() => Run(() => new { training = six.StartTraining() });
+    [JSExport] public static string SixTrain(int milliseconds) => Run(() => new { training = six.Train(milliseconds) });
+    [JSExport] public static string SixTrainStop() => Run(() => { six.StopTraining(); return new { stopped = true }; });
+
+    private static string Run(Func<object> action)
+    {
+        try
+        {
+            var result = action();
+            var payload = JsonSerializer.SerializeToNode(result, result.GetType(), Json)!.AsObject();
+            payload["ok"] = true;
+            return payload.ToJsonString(Json);
+        }
+        catch (PlaygroundRuleException rule)
+        {
+            return JsonSerializer.Serialize(new { ok = false, code = rule.Code, message = rule.Message }, Json);
         }
         catch (Exception error)
         {

@@ -1480,5 +1480,7 @@ Test("drawing: the benchmark protocol runs on its own machines and reports compu
     Equal(193, report.Metadata.Neurons, "neurons");
 });
 
+MotionTests.Run(Test);
+
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");
 return failures == 0 ? 0 : 1;

@@ -32,9 +32,9 @@ $hashes = Get-ChildItem $Output -Recurse -File | Sort-Object FullName | ForEach-
 $sha = [Security.Cryptography.SHA256]::Create()
 $version = ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::ASCII.GetBytes($hashes -join ''))) -replace '-', '').Substring(0, 12).ToLowerInvariant()
 $utf8 = New-Object Text.UTF8Encoding $false
-# First-party pages live in the site root, designer/, study/, cookies/ and drawing/; _framework belongs to the .NET runtime.
+# First-party pages live in the site root, designer/, study/, cookies/, drawing/ and motion/; _framework belongs to the .NET runtime.
 $root = (Resolve-Path $Output).Path
-$pageDirs = @($root, (Join-Path $root 'designer'), (Join-Path $root 'study'), (Join-Path $root 'cookies'), (Join-Path $root 'drawing'))
+$pageDirs = @($root, (Join-Path $root 'designer'), (Join-Path $root 'study'), (Join-Path $root 'cookies'), (Join-Path $root 'drawing'), (Join-Path $root 'motion'))
 foreach ($file in Get-ChildItem $Output -File -Include *.html, *.js -Recurse | Where-Object { $pageDirs -contains $_.DirectoryName }) {
   $text = [IO.File]::ReadAllText($file.FullName)
   if ($text.Contains('?v=dev')) { [IO.File]::WriteAllText($file.FullName, $text.Replace('?v=dev', "?v=$version"), $utf8) }
@@ -44,3 +44,8 @@ New-Item -ItemType File (Join-Path $Output '.nojekyll') -Force | Out-Null
 
 $size = (Get-ChildItem $Output -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
 Write-Host ("Site ready: {0} ({1:N1} MB, version {2})" -f $Output, $size, $version)
+# The exported WebAssembly and the sentences on the Motion Lab pages are checked in Node.js. A local build works without it.
+if (Get-Command node -ErrorAction SilentlyContinue) {
+  node (Join-Path $PSScriptRoot 'tests/site.mjs') $root
+  if ($LASTEXITCODE) { throw 'Site checks failed.' }
+} else { Write-Host 'Node.js was not found, so the site checks were skipped.' }

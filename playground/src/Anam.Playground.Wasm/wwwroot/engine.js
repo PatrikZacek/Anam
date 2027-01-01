@@ -1,6 +1,7 @@
 // Replaceable adapter between the pages and the C# side, compiled to WebAssembly.
 // One runtime serves every page: Adam (PlaygroundExports), the Circuit Designer (CircuitExports),
-// Rerun the Study (StudyExports), Pip's Cookie Orders (CookieExports) and Teach Anam to Draw (DrawingExports).
+// Rerun the Study (StudyExports), Pip's Cookie Orders (CookieExports), Teach Anam to Draw (DrawingExports) and
+// Motion Lab (MotionExports).
 // Every method returns a plain object: { ok: true, ... } or { ok: false, code, message }.
 // The runtime URL resolves from this module's own location, so pages in subfolders share /_framework/.
 
@@ -127,5 +128,18 @@ export async function startDrawingEngine() {
     benchRedraws: (count, warmup) => call('BenchRedraws', count, warmup),
     benchReport: () => call('BenchReport'),
     benchCancel: () => call('BenchCancel'),
+  };
+}
+
+export async function startMotionEngine() {
+  const exports = await loadExports();
+  const api = exports.MotionExports;
+  const call = (fn, ...args) => JSON.parse(api[fn](...args));
+  return {
+    sixOpen: (id, file) => call('SixOpen', id, file),
+    sixProbe: (stage, move, bypass) => call('SixProbe', stage, move, bypass),
+    sixTrainStart: () => call('SixTrainStart'),
+    sixTrain: milliseconds => call('SixTrain', milliseconds),
+    sixTrainStop: () => call('SixTrainStop'),
   };
 }
