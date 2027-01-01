@@ -1,4 +1,4 @@
-// Checks of the built site: the exported WebAssembly of Motion Lab.
+// Checks of the built site: the exported WebAssembly of Motion Lab and the sentences its pages make from it.
 //   node playground/tests/site.mjs [SITE_DIR]
 // build.ps1 runs this after the site is built when Node.js is installed.
 import assert from 'node:assert/strict';
@@ -10,8 +10,10 @@ const site = resolve(process.argv[2] ?? resolve(dirname(fileURLToPath(import.met
 const load = file => import(pathToFileURL(resolve(site, file)).href);
 const data = name => readFileSync(resolve(site, 'motion/data', name), 'utf8');
 const { startMotionEngine } = await load('engine.js');
+const { change } = await load('motion/words.js');
 const api = await startMotionEngine();
 const ok = res => { assert.equal(res.ok, true, res.message); return res; };
+const MOVES = ['Cross', 'Open'];
 
 const checks = {
   'six: an edited comparison is refused and the open start stays usable'() {
@@ -35,6 +37,20 @@ const checks = {
       for (const practiced of [false, true]) for (const k of [0, 1])
         assert.ok(ok(api.signsAsk(k, true, practiced)).probe.stateUnchanged && ok(api.signsDirect(k, practiced)).probe.stateUnchanged);
     }
+  },
+  'feedback: the prompt names the move that was really chosen'() {
+    ok(api.feedbackOpen('02', data('feedback-02.json')));
+    ok(api.feedbackStart());
+    let before = ok(api.feedbackNext(0, true)).round;
+    assert.equal(ok(api.feedbackReport(false)).answer.reactions[0].to, '0D');
+    assert.equal(api.feedbackReport(false).code, 'not-ready');
+    assert.equal(change(before, ok(api.feedbackNext(0, true)).round, MOVES), 'The quick robot switched from Cross to Open.');
+    assert.equal(change(before, ok(api.feedbackNext(1, true)).round, MOVES), '', 'another sign');
+    assert.equal(change(before, ok(api.feedbackNext(0, false)).round, MOVES), '', 'another rule');
+    ok(api.feedbackOpen('01', data('feedback-01.json')));
+    before = ok(api.feedbackStart()).round;
+    ok(api.feedbackReport(false));
+    assert.equal(change(before, ok(api.feedbackNext(0, false)).round, MOVES), 'The quick robot changed its byte and still picks Cross.');
   },
 };
 let failed = 0;
