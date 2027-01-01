@@ -30,15 +30,16 @@ public sealed class SixMovesSession
     static readonly string[] JointNames = ["left shoulder", "left elbow", "right shoulder", "right elbow"];
     static readonly string[] At = ["birth", "phase1", "phase2", "phase3"];
 
-    // The recorded starts this lesson can open, with the SHA-256 of each machine after 3,072, 9,216 and 18,432 trials.
-    // The last one of each start is the digest the study itself stored.
-    internal static readonly Dictionary<string, (string Start, string[] Images)> Starts = new()
+    // The recorded starts this lesson can open, with the SHA-256 of the whole file and of each machine after
+    // 3,072, 9,216 and 18,432 trials. The file digest also covers the exams of the machine trained without memory.
+    // The last machine digest of each start is the one the study itself stored.
+    internal static readonly Dictionary<string, (string Start, string File, string[] Images)> Starts = new()
     {
-        ["01"] = ("BB917B9E1C2F7A314996CBA73959D869-01", [
+        ["01"] = ("BB917B9E1C2F7A314996CBA73959D869-01", "1C38AFF7C8074E566FB64A3AC156D49108566F0582FD7E4FED6CF6454B93CD81", [
             "4C0AACF679D7A9BAB581234CEE2509CA3A3931406FAD250CB3178AFAD7180514",
             "67A12DC58065BC0456643B1275B138CC00016429BC67EF11C5DACFCDC1A9B219",
             "95F30CAE7EAB30B1641FC3B602448DC0EB7A874694B02C80FAE8742E0CB078DA"]),
-        ["08"] = ("BB917B9E1C2F7A314996CBA73959D869-08", [
+        ["08"] = ("BB917B9E1C2F7A314996CBA73959D869-08", "6E62A9D51C0155269ECC55EC4E50490DB973B5E04AF8334A323F51858E2E1587", [
             "6571F609BE9C513E6E28083A9296C6AA6236BECB982378ED669133A01692B222",
             "69CDBC185338BD9F2F49DD3C2B7E312FC8288AE912F80080926980CF04920A51",
             "C87A7E6657EF8702D792C7CF6CDBB61A2B908CB9090CEEBF62059D95A85A263E"]),
@@ -59,37 +60,36 @@ public sealed class SixMovesSession
     static int Bits(int v) => System.Numerics.BitOperations.PopCount((uint)v);
     static SixPoint Point((byte X, byte Y) p) => new(p.X - 128, p.Y);
 
-    /// <summary>Opens a start and refuses it unless every machine has the expected digest and repeats its recorded exam.</summary>
+    /// <summary>Opens a start and refuses it unless the file and every machine have the expected digest and every machine repeats its recorded exam. A start that is already open then stays open.</summary>
     public SixStart Open(string id, string json)
     {
         if (!Starts.TryGetValue(id, out var expected)) throw new PlaygroundRuleException("unknown-start", "This lesson has no such start.");
-        StartFile file;
-        Agent[] agents;
+        Opened start;
+        SixStart view;
         try
         {
-            file = JsonSerializer.Deserialize<StartFile>(json) ?? throw new InvalidDataException();
+            if (Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(json))) != expected.File) throw new InvalidDataException();
+            var file = JsonSerializer.Deserialize<StartFile>(json) ?? throw new InvalidDataException();
             if (file is not { Study: "ANAM-040", Variant: "A", Stages.Length: 3, WithMemory.Length: 4, WithoutMemory.Length: 4 } ||
                 file.Start != expected.Start || !file.Stages.Select(s => s.Trials).SequenceEqual(Trials.Ends)) throw new InvalidDataException();
-            agents = [new Agent(Arm.A, Trials.Birth(file.Start)), .. file.Stages.Select(s => Agent.Restore(Arm.A, s.Image))];
+            Agent[] agents = [new Agent(Arm.A, Trials.Birth(file.Start)), .. file.Stages.Select(s => Agent.Restore(Arm.A, s.Image))];
+            start = new(id, file, agents);
+            if (!start.Digests.Skip(1).SequenceEqual(expected.Images) ||
+                !Enumerable.Range(0, 4).All(i => Trials.Test(agents[i], At[i]) == file.WithMemory[i])) throw new InvalidDataException();
+            view = new(id, Enumerable.Range(0, 4).Select(i => View(start, i)).ToArray(),
+                file.WithoutMemory.Select((e, i) => Bits(e.Known & (1 << 2 * i) - 1)).ToArray(),
+                Body.Goals.Select(g => new[] { Point(g.Arm(0)), Point(g.Arm(1)) }).ToArray());
         }
         catch (Exception e) when (e is not PlaygroundRuleException)
         {
-            throw new PlaygroundRuleException("damaged", "The recorded example could not be read, so it is not shown.");
+            throw new PlaygroundRuleException("damaged", "The recorded example does not match its fingerprint, so it is not shown.");
         }
-        var start = new Opened(id, file, agents);
-        bool same = start.Digests.Skip(1).SequenceEqual(expected.Images) &&
-            Enumerable.Range(0, 4).All(i => Trials.Test(agents[i], At[i]) == file.WithMemory[i]);
-        if (!same) throw new PlaygroundRuleException("damaged", "The recorded example does not match its fingerprint, so it is not shown.");
-        opened = start;
-        training = null;
-        return new(id, Enumerable.Range(0, 4).Select(View).ToArray(),
-            file.WithoutMemory.Select((e, i) => Bits(e.Known & (1 << 2 * i) - 1)).ToArray(),
-            Body.Goals.Select(g => new[] { Point(g.Arm(0)), Point(g.Arm(1)) }).ToArray());
+        (opened, training) = (start, null);
+        return view;
     }
 
-    SixStage View(int stage)
+    static SixStage View(Opened s, int stage)
     {
-        var s = Need();
         var agent = s.Agents[stage];
         var exam = s.File.WithMemory[stage];
         byte[] stored = agent.Group(0).Accepted();

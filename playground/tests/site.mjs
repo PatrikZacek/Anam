@@ -1,0 +1,36 @@
+// Checks of the built site: the exported WebAssembly of Motion Lab.
+//   node playground/tests/site.mjs [SITE_DIR]
+// build.ps1 runs this after the site is built when Node.js is installed.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const site = resolve(process.argv[2] ?? resolve(dirname(fileURLToPath(import.meta.url)), '../artifacts/site'));
+const load = file => import(pathToFileURL(resolve(site, file)).href);
+const data = name => readFileSync(resolve(site, 'motion/data', name), 'utf8');
+const { startMotionEngine } = await load('engine.js');
+const api = await startMotionEngine();
+const ok = res => { assert.equal(res.ok, true, res.message); return res; };
+
+const checks = {
+  'six: an edited comparison is refused and the open start stays usable'() {
+    for (const id of ['01', '08']) {
+      const text = data(`six-${id}.json`);
+      ok(api.sixOpen(id, text));
+      const answer = JSON.stringify(ok(api.sixProbe(3, 0, false)));
+      for (const edit of [f => { f.WithoutMemory[3].Known = 63; }, f => { f.WithoutMemory[2] = null; }]) {
+        const file = JSON.parse(text);
+        edit(file);
+        assert.equal(api.sixOpen(id, JSON.stringify(file)).code, 'damaged');
+        assert.equal(JSON.stringify(api.sixProbe(3, 0, false)), answer);
+      }
+    }
+  },
+};
+let failed = 0;
+for (const [name, run] of Object.entries(checks)) {
+  try { run(); console.log('PASS ' + name); } catch (e) { failed++; console.error(`FAIL ${name}\n${e.message}`); }
+}
+console.log(failed ? `${failed} site checks failed.` : 'All site checks passed.');
+process.exit(failed ? 1 : 0);
