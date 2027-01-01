@@ -7,9 +7,11 @@ using Anam.Playground.Motion.SixMoves.Patient;
 namespace Anam.Playground.Motion.Signs;
 
 internal enum Arm { A, B, C, D, E, F, G }
+// ANAM-039b: which neurons tolerate three negative reports after a success before they try a change.
+internal enum Shield { None, Planner, Arms, Both }
 
 // Cell 0 chooses the plan, cells 1-4 learn the commands of M8-M11. All five run the
-// unchanged 037 firmware. Cells 5-9 relay independent random bytes. Learners are not connected.
+// unchanged 037 firmware, or the protected one of 039b where a shield covers them. Cells 5-9 relay independent random bytes. Learners are not connected.
 internal sealed class Agent
 {
     internal const int Units = 5;
@@ -17,13 +19,17 @@ internal sealed class Agent
     CellNetwork net;
     Agent(CellNetwork n, int[][] s) { net = n; sites = s; }
 
-    internal static Agent Create(byte[] birth)
+    static int[] Sites(int k, Shield s) => Code(k, 0, 0, s).Sites;
+    static (byte[] Code, int[] Sites) Code(int k, byte a, byte b, Shield s) =>
+        s == Shield.Both || s == (k == 0 ? Shield.Planner : Shield.Arms) ? ProtectedFirmware.Build(a, b) : Firmware.Build(a, b, Variant.A);
+
+    internal static Agent Create(byte[] birth, Shield shield = Shield.None)
     {
         var n = new CellNetwork(instructionBudget: 64, fixedWiring: true);
         var sites = new int[Units][];
         for (int k = 0; k < Units; k++)
         {
-            var (code, s) = Firmware.Build(birth[2 * k], birth[2 * k + 1], Variant.A);
+            var (code, s) = Code(k, birth[2 * k], birth[2 * k + 1], shield);
             sites[k] = s;
             n.Add(CellKind.Neuron, code, 1L << 40, k);
         }
@@ -65,10 +71,16 @@ internal sealed class Agent
 
     internal string Image() => JsonSerializer.Serialize(net.Capture());
     internal NetworkState Capture() => net.Capture();
-    internal static Agent Restore(NetworkState image) => new(CellNetwork.Restore(image), Enumerable.Range(0, Units).Select(_ => Firmware.Build(0, 0, Variant.A).Sites).ToArray());
+    internal static Agent Restore(NetworkState image, Shield shield = Shield.None) =>
+        new(CellNetwork.Restore(image), Enumerable.Range(0, Units).Select(k => Sites(k, shield)).ToArray());
     // What each position holds right now, a change under test included.
     internal byte Current(int k, int input) => net.Inspect(k).Program[sites[k][input]];
     internal int Lead(int k) => net.Inspect(k).Ram[35];
+    internal int Allowance(int k, int input) => net.Inspect(k).Ram[ProtectedFirmware.Counter + input];
+    // The input whose change is under test, and the byte that change displaced.
+    internal (int Input, byte Old) Test(int k) { var ram = net.Inspect(k).Ram; return (ram[Firmware.Cue], ram[Firmware.Displaced]); }
+    // A report for the planner alone. The joints hear nothing and keep their commands.
+    internal void TellPlanner(bool success) => Step(new CellInput(0, success ? (byte)1 : (byte)0, Feedback: true));
     internal Agent Copy() => new(CellNetwork.Restore(JsonSerializer.Deserialize<NetworkState>(Image())!), sites);
     internal bool Pending(int k) => net.Inspect(k).Ram[Firmware.Pending] != 0;
     // Two bytes per neuron: input 0, input 1.

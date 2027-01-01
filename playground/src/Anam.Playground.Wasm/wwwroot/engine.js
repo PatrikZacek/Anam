@@ -147,5 +147,9 @@ export async function startMotionEngine() {
     signsPracticeStart: () => call('SignsPracticeStart'),
     signsPractice: milliseconds => call('SignsPractice', milliseconds),
     signsPracticeStop: () => call('SignsPracticeStop'),
+    feedbackOpen: (id, file) => call('FeedbackOpen', id, file),
+    feedbackStart: () => call('FeedbackStart'),
+    feedbackReport: success => call('FeedbackReport', success),
+    feedbackNext: (cue, switched) => call('FeedbackNext', cue, switched),
   };
 }

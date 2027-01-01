@@ -22,11 +22,11 @@ internal sealed class Life
     internal Senses? Senses { get; private set; }
     internal int T { get; private set; }
 
-    internal Life(string start, Arm arm)
+    internal Life(string start, Arm arm, Shield shield = Shield.None)
     {
         if (arm == Arm.F) throw new ArgumentException("The shuffled condition needs its reward history.");
         (Start, Arm) = (start, arm);
-        Agent = Agent.Create(Birth(start));
+        Agent = Agent.Create(Birth(start), shield);
         Senses = arm is Arm.B or Arm.C ? null : new Senses();
     }
     internal Life(string start, Arm arm, int t, Agent agent, Senses? senses) => (Start, Arm, T, Agent, Senses) = (start, arm, t, agent, senses);
@@ -93,9 +93,9 @@ internal sealed class Life
 
     internal string Digest() => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Agent.Image() + Senses?.Image())));
 
-    internal static Row Run(string start, Arm arm)
+    internal static Row Run(string start, Arm arm, Shield? shield = null)
     {
-        var life = new Life(start, arm);
+        var life = new Life(start, arm, shield ?? Shield.None);
         string first = life.Agent.Programs();
         var exams = new List<Exam> { life.Test("birth", 0) };
         int n = 2 * Half, falls = 0;
@@ -111,7 +111,7 @@ internal sealed class Life
             if (x.Fell) falls++;
         }
         exams.Add(life.Test("end", 1));
-        return new(start, arm.ToString(), Convert.ToHexString(commands), Convert.ToHexString(plans), Convert.ToHexString(marks),
+        return new(start, shield switch { null => arm.ToString(), Shield.None => "Baseline", _ => shield.ToString()! }, Convert.ToHexString(commands), Convert.ToHexString(plans), Convert.ToHexString(marks),
             exams.ToArray(), falls, first, life.Agent.Programs(), life.Digest());
     }
 }
