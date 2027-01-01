@@ -151,5 +151,12 @@ export async function startMotionEngine() {
     feedbackStart: () => call('FeedbackStart'),
     feedbackReport: success => call('FeedbackReport', success),
     feedbackNext: (cue, switched) => call('FeedbackNext', cue, switched),
+    jointsOpen: () => call('JointsOpen'),
+    jointsJudge: () => call('JointsJudge'),
+    jointsReport: good => call('JointsReport', good),
+    jointsNext: target => call('JointsNext', target),
+    jointsPracticeStart: (start, other) => call('JointsPracticeStart', start, other),
+    jointsPractice: milliseconds => call('JointsPractice', milliseconds),
+    jointsPracticeStop: () => call('JointsPracticeStop'),
   };
 }

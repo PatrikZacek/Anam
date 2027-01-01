@@ -7,6 +7,7 @@ using Anam.Playground.Circuits;
 using Anam.Playground.Cookies;
 using Anam.Playground.Drawing;
 using Anam.Playground.Motion.Feedback;
+using Anam.Playground.Motion.Joints;
 using Anam.Playground.Motion.Signs;
 using Anam.Playground.Motion.SixMoves;
 using Anam.Playground.Study;
@@ -363,13 +364,14 @@ public static partial class DrawingExports
     }
 }
 
-/// <summary>Motion Lab: recorded ANAM-039, 039b and 040 machines answer requests, and their training runs live in short batches.</summary>
+/// <summary>Motion Lab: recorded ANAM-037 to 040 machines answer requests, and their training runs live in short batches.</summary>
 [SupportedOSPlatform("browser")]
 public static partial class MotionExports
 {
     private static readonly SixMovesSession six = new();
     private static readonly SignsSession signs = new();
     private static readonly FeedbackSession feedback = new();
+    private static readonly JointsSession joints = new();
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
@@ -390,6 +392,14 @@ public static partial class MotionExports
     [JSExport] public static string FeedbackStart() => Run(() => new { round = feedback.StartVerdicts() });
     [JSExport] public static string FeedbackReport(bool success) => Run(() => new { answer = feedback.Report(success) });
     [JSExport] public static string FeedbackNext(int cue, bool switched) => Run(() => new { round = feedback.Next(cue, switched) });
+
+    [JSExport] public static string JointsOpen() => Run(() => new { start = joints.Open() });
+    [JSExport] public static string JointsJudge() => Run(() => new { attempt = joints.StartJudging() });
+    [JSExport] public static string JointsReport(bool good) => Run(() => new { answer = joints.Report(good) });
+    [JSExport] public static string JointsNext(int target) => Run(() => new { attempt = joints.Next(target) });
+    [JSExport] public static string JointsPracticeStart(string start, string other) => Run(() => new { practice = joints.StartPractice(start, other) });
+    [JSExport] public static string JointsPractice(int milliseconds) => Run(() => new { practice = joints.Practice(milliseconds) });
+    [JSExport] public static string JointsPracticeStop() => Run(() => { joints.StopPractice(); return new { stopped = true }; });
 
     private static string Run(Func<object> action)
     {

@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Anam.Playground.Motion.SixMoves;
 using Feedback = Anam.Playground.Motion.Feedback;
+using Joints = Anam.Playground.Motion.Joints;
 using Signs = Anam.Playground.Motion.Signs;
 
 // Regenerates the recorded examples of Motion Lab by running the training from the beginning.
@@ -79,3 +80,11 @@ Parallel.ForEach(Feedback.FeedbackSession.Starts, entry =>
     File.WriteAllText(Path.Combine(output, $"feedback-{entry.Key}.json"), json);
     Console.WriteLine($"feedback {entry.Key} after {after}: {Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(json)))}");
 });
+// One Reward, Two Joints starts from birth, so it needs no file. These lines are its table of fingerprints.
+string[] prints = (from start in new[] { "01", "02" } from wiring in new[] { Joints.Wiring.A, Joints.Wiring.D, Joints.Wiring.F, Joints.Wiring.G } select (start, wiring)).AsParallel().AsOrdered().Select(x =>
+{
+    var life = new Joints.Life(Joints.JointsSession.PairSalt + x.start, x.wiring);
+    string Until(int t) { while (life.T < t) life.Step(); return life.Digest(); }
+    return $"        [(\"{x.start}\", Wiring.{x.wiring})] = [\"{Until(Joints.Life.Half)}\", \"{Until(2 * Joints.Life.Half)}\"],";
+}).ToArray();
+Console.WriteLine(string.Join('\n', prints));
