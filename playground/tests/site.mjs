@@ -27,6 +27,15 @@ const checks = {
       }
     }
   },
+  'signs: probes before and after practice leave their machine alone'() {
+    for (const id of ['01', '02']) {
+      ok(api.signsOpen(id, data(`signs-${id}.json`)));
+      ok(api.signsPracticeStart());
+      while (!ok(api.signsPractice(200)).practice.finished);
+      for (const practiced of [false, true]) for (const k of [0, 1])
+        assert.ok(ok(api.signsAsk(k, true, practiced)).probe.stateUnchanged && ok(api.signsDirect(k, practiced)).probe.stateUnchanged);
+    }
+  },
 };
 let failed = 0;
 for (const [name, run] of Object.entries(checks)) {

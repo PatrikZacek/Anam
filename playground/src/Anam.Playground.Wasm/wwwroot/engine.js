@@ -141,5 +141,11 @@ export async function startMotionEngine() {
     sixTrainStart: () => call('SixTrainStart'),
     sixTrain: milliseconds => call('SixTrain', milliseconds),
     sixTrainStop: () => call('SixTrainStop'),
+    signsOpen: (id, file) => call('SignsOpen', id, file),
+    signsAsk: (cue, switched, practiced) => call('SignsAsk', cue, switched, practiced),
+    signsDirect: (plan, practiced) => call('SignsDirect', plan, practiced),
+    signsPracticeStart: () => call('SignsPracticeStart'),
+    signsPractice: milliseconds => call('SignsPractice', milliseconds),
+    signsPracticeStop: () => call('SignsPracticeStop'),
   };
 }

@@ -53,8 +53,8 @@ body.motion [hidden] { display: none !important; }
 
 .mo-player { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .mo-player input { flex: 1; min-width: 60px; accent-color: var(--ink); min-height: 44px; }
-.mo-player button { padding: 6px 14px; min-width: 48px; } #mo-play { min-width: 92px; }
-#mo-clock { font-family: var(--mono); min-width: 4.5em; text-align: right; }
+.mo-player button { padding: 6px 14px; min-width: 48px; } #mo-play, .mo-player .play { min-width: 92px; }
+#mo-clock, .mo-player .clock { font-family: var(--mono); min-width: 4.5em; text-align: right; }
 
 /* ---- Tables and training points ---- */
 details.mo-box summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; min-height: 32px; }
@@ -90,10 +90,10 @@ details.mo-box summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; m
   .mo-moves { gap: 4px; } .mo-moves button { padding: 2px 1px; border-radius: 9px; }
   .mo-do .prompt { min-height: 4.6em; }
   .mo-stages.two { grid-template-columns: 1fr; }
-  .mo-stages.two[data-side="with"] #mo-without, .mo-stages.two[data-side="without"] #mo-with { display: none; }
+  .mo-stages.two[data-side="with"] :is(#mo-without, .other), .mo-stages.two[data-side="without"] :is(#mo-with, .one) { display: none; }
   .mo-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
   .mo-steps { grid-template-columns: 1fr 1fr; }
-  .mo-player { gap: 5px; } .mo-player button { padding: 6px 8px; min-width: 44px; } #mo-play { min-width: 76px; } #mo-clock { min-width: 3.8em; font-size: .78rem; }
+  .mo-player { gap: 5px; } .mo-player button { padding: 6px 8px; min-width: 44px; } #mo-play, .mo-player .play { min-width: 76px; } #mo-clock, .mo-player .clock { min-width: 3.8em; font-size: .78rem; }
   .mo-how, .mo-train { grid-template-columns: minmax(0, 1fr); }
   .mo-table th, .mo-table td { padding: 6px; }
 }
@@ -111,3 +111,31 @@ details.mo-box summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; m
   .mo-label { min-height: 1.6em; } .mo-stages.two .mo-label { min-height: 4.2em; }
 }
 .motion button[aria-disabled="true"] { opacity: .45; cursor: default; }
+
+/* ---- Lessons ---- */
+.mo-lessons { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 8px; }
+.mo-lessons a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.mo-lessons a[aria-current] { border-color: var(--accent); background: var(--accent-soft); }
+
+/* ---- Switch the Signs ---- */
+.si-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.si-signs button { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-color: var(--line); text-align: left; }
+.si-signs button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px rgba(224,162,27,.3); }
+.si-signs button[aria-disabled="true"] { opacity: 1; }
+.si-icon svg { display: block; width: 38px; height: 38px; fill: var(--accent); stroke: var(--accent-ink); stroke-width: 1.2; stroke-linejoin: round; } .si-icon .rays { fill: none; stroke-width: 2; stroke-linecap: round; }
+.si-name { font-size: 1.1rem; font-weight: 700; line-height: 1.25; } .si-name small { display: block; font-size: .85rem; font-weight: 400; color: var(--muted); } .si-name small b { color: var(--ink); }
+.si-signs .to { margin-left: auto; width: 96px; } .si-signs .switched .to { outline: 2px dashed var(--accent); outline-offset: 2px; border-radius: 6px; }
+.bot .planned { fill: none; stroke-width: 1.5; stroke-dasharray: 3.2 2.2; }
+.si-legend { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 6px 0 0; } .si-legend .box { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--ink); border-radius: 3px; background: #fff; vertical-align: -2px; margin-right: 5px; } .si-legend .plan { border-style: dashed; background: none; }
+.si-bits { font-family: var(--mono); font-size: .82em; color: var(--muted); white-space: nowrap; } .si-bits b { color: var(--ink); background: var(--accent); border-radius: 3px; padding: 0 3px; margin-left: 1px; }
+.si-ticks { list-style: none; margin: 0; padding: 0; } .si-ticks .yes span, .si-trial .yes { color: var(--right); } .si-ticks .no, .si-trial .no { color: var(--wrong); } .si-ticks .no, .si-ticks span { font-weight: 700; }
+#signs .mo-result { min-height: 4.8em; }
+.si-more { display: grid; gap: 8px; margin-top: 10px; } .si-age { gap: 6px; } .si-age button { flex: 1; border-color: var(--line); padding: 6px 8px; font-size: .88rem; } .si-age button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.si-step { align-items: center; gap: 8px; } .si-step b { min-width: 9.5em; text-align: center; }
+.si-trial { min-height: 19em; margin-top: 8px; }
+@media (max-width: 760px) { .si-signs button { padding: 5px 7px; gap: 6px; } .si-icon svg { width: 28px; height: 28px; } .si-signs .to { width: 54px; } .mo-lessons a { padding: 4px 11px; font-size: .85rem; } }
+/* A lesson's address shows the page from the top, with the lesson links in view. */
+#moves, #signs { scroll-margin-top: 400px; }
+@media (min-width: 761px) { .si-signs { grid-column: 1 / -1; } }
+/* On a phone the robot follows the main button, and the extra buttons follow the robot. */
+@media (max-width: 760px) { #signs-lab { display: flex; flex-direction: column; } #signs-lab .mo-do { display: contents; } #signs-lab .prompt { margin: 10px 0; } #signs-lab .mo-watch { margin-top: 12px; } #signs-lab .si-more { order: 2; } }

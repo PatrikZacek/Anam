@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Motion Lab · Anam Playground</title>
-  <meta name="description" content="Each joint has room for two commands. This robot knows six moves. Skip its memory for one request and see which move comes out instead.">
+  <meta name="description" content="Each joint has room for two commands. This robot knows six moves. Skip its memory and see what comes out. Then switch two signs and find out which part of a robot has to learn again.">
   <link rel="stylesheet" href="../styles.css?v=dev">
   <link rel="stylesheet" href="motion.css?v=dev">
 </head>
 <body class="motion">
-  <a class="skip" href="#moves">Skip to the experiment</a>
+  <a class="skip" href="#moves-lab">Skip to the experiment</a>
   <header class="top">
     <a class="brand" href="../">Anam <span>Playground</span></a>
     <nav><a href="../">Teach Adam</a><a href="../designer/">Circuit Designer</a><a href="../study/">Rerun the Study</a><a href="../cookies/">Cookie Orders</a><a href="../drawing/">Drawing</a><a href="./" aria-current="page">Motion Lab</a><a href="../#research">Research</a><a href="https://github.com/PatrikZacek/Anam">Source</a></nav>
   </header>
 
   <main>
+    <nav class="mo-lessons" id="mo-lessons" aria-label="Motion Lab lessons"><a href="#moves">Six Moves, Two Slots</a><a href="#signs">Switch the Signs</a></nav>
+
+    <div data-lesson="moves">
     <section id="moves" aria-labelledby="mo-title">
       <header class="mo-head">
         <div>
@@ -26,7 +29,7 @@
       </header>
       <div class="notice" id="mo-failed" role="alert" hidden><p id="mo-failed-text"></p><button type="button" id="mo-retry">Try again</button></div>
 
-      <div class="mo-lab" id="mo-lab" aria-busy="true">
+      <div class="mo-lab" id="moves-lab" tabindex="-1" aria-busy="true">
         <div class="mo-moves" id="mo-moves" role="group" aria-label="Ask for a move"></div>
 
         <div class="mo-do">
@@ -123,9 +126,103 @@
       </ul>
       <div class="links"><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a><a href="../drawing/">Drawing</a><a href="../cookies/">Cookie Orders</a></div>
     </section>
+    </div>
+    <div data-lesson="signs" hidden>
+    <section id="signs" aria-labelledby="si-title">
+      <header class="mo-head">
+        <div>
+          <h1 id="si-title">Switch the Signs</h1>
+          <p class="lede">This robot learned what two signs ask for. Show it both, then switch them.</p>
+        </div>
+        <span class="runtime" id="si-status" role="status">Starting the machine…</span>
+      </header>
+      <div class="notice" id="si-failed" role="alert" hidden><p id="si-failed-text"></p><button type="button" id="si-retry">Try again</button></div>
+
+      <div class="mo-lab" id="signs-lab" tabindex="-1" aria-busy="true">
+        <div class="si-signs" id="si-signs" role="group" aria-label="Show a sign"></div>
+
+        <div class="mo-do">
+          <p class="prompt" id="si-say" aria-live="polite">Loading a robot that learned two signs.</p>
+          <div class="row mo-guess" id="si-guess" role="group" aria-label="Your guess, optional" hidden></div>
+          <div class="row"><button class="primary big" id="si-main" type="button" disabled>Show Moon</button></div>
+          <progress id="si-progress" max="128" value="0" aria-label="Practice trials" hidden></progress>
+          <div class="si-more" id="si-more" hidden>
+            <div class="row si-age" role="group" aria-label="Which robot to ask">
+              <button type="button" data-after="">Before practice</button><button type="button" data-after="1">After practice</button>
+            </div>
+            <button class="ghost" id="si-switch" type="button">Switch the signs</button>
+            <button class="ghost" id="si-direct" type="button">Test the moves directly</button>
+            <button class="ghost" id="si-reset" type="button">Start over</button>
+          </div>
+        </div>
+
+        <div class="mo-watch">
+          <div class="mo-tabs" id="si-tabs" role="group" aria-label="Which move to show" hidden>
+            <button type="button" data-side="with">Cross</button><button type="button" data-side="without">Open</button>
+          </div>
+          <div class="mo-stages" id="si-stages">
+            <figure class="mo-stage one" id="si-one"></figure>
+            <figure class="mo-stage other" id="si-other" hidden></figure>
+          </div>
+          <p class="small muted si-legend" id="si-legend"><span><i class="box" aria-hidden="true"></i>where the sign needs the hand</span> <span><i class="box plan" aria-hidden="true"></i>where the robot planned to put it</span></p>
+          <div class="mo-player" id="si-player" role="group" aria-label="Playback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mo-box" id="changed" aria-labelledby="changed-title">
+      <h2 id="changed-title">What did practice change?</h2>
+      <p id="si-changed-empty" class="muted">Practice 128 times above, and the robot's stored bytes appear here, before and after.</p>
+      <div id="si-changed" hidden></div>
+    </section>
+
+    <section class="mo-box" id="trial" aria-labelledby="trial-title" hidden>
+      <h2 id="trial-title">One trial, three different messages</h2>
+      <p class="muted">After every attempt the planner hears whether the task worked. Each arm hears something else: whether its own hand went where the plan wanted it.</p>
+      <div class="row si-step">
+        <button class="ghost" type="button" id="si-prev" aria-label="Previous trial">◀</button>
+        <b id="si-count" aria-live="polite"></b>
+        <button class="ghost" type="button" id="si-following" aria-label="Next trial">▶</button>
+        <button type="button" id="si-disagree">Next one where they disagree</button>
+      </div>
+      <div class="si-trial" id="si-trial"></div>
+      <p class="small muted">Reports are noisy on purpose. A real success is reported as a miss 15% of the time, and a miss as a success 5% of the time.</p>
+    </section>
+
+    <section class="research" id="signs-evidence" aria-labelledby="signs-evidence-title">
+      <h2 id="signs-evidence-title">What the study found</h2>
+      <p><span class="badge published">Study results</span> ANAM-039, 24 independent starts per condition. The signs switched after 3,072 of 6,144 training trials. The table counts starts that solved both signs in an exam with learning off. A sign is solved only if both hands land within 7 cm sideways and 7 cm in height.</p>
+      <div class="mo-scroll"><table class="mo-table">
+        <thead><tr><th scope="col">Condition during the whole training</th><th scope="col">Before the switch</th><th scope="col">Right after</th><th scope="col">128 trials later</th><th scope="col">At the end</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A planner, and a separate signal for each arm (the robot above)</th><td><b>24 of 24</b></td><td>0 of 24</td><td><b>24 of 24</b></td><td><b>24 of 24</b></td></tr>
+          <tr><th scope="row">No planner, each arm compared with the correct target</th><td>24 of 24</td><td>0 of 24</td><td>1 of 24</td><td>23 of 24</td></tr>
+          <tr><th scope="row">A planner, one shared success signal for everything</th><td>1 of 24</td><td>0 of 24</td><td>1 of 24</td><td>4 of 24</td></tr>
+          <tr><th scope="row">No planner, one shared success signal</th><td>5 of 24</td><td>0 of 24</td><td>0 of 24</td><td>5 of 24</td></tr>
+        </tbody>
+      </table></div>
+      <h3 class="mo-h3">The movements survive. The bytes don't have to.</h3>
+      <p>In 11 of the 24 starts the eight joint bytes were exactly the same before the switch and 128 trials later. In the others some bytes changed and both movements still worked. Start 02 is one of those. This counts two snapshots. It does not say nothing was tried in between.</p>
+      <label class="small mo-start">Recorded start <select id="si-start"><option value="01">01</option><option value="02">02</option></select></label>
+      <h3 class="mo-h3">What this doesn't show</h3>
+      <ul>
+        <li>The comparison is not about equal information. The robot above gets a separate signal for each arm, which is more specific than one shared signal.</li>
+        <li>People supplied the two plans and decided which signal goes where. The robot did not invent the split between choosing and moving.</li>
+        <li>There are only two signs and two movements, and the switch is a plain swap.</li>
+      </ul>
+      <h3 class="mo-h3">What runs here</h3>
+      <ul>
+        <li>The planner and the four joints are programs on the Anam virtual machine. Four small circuits compare each hand with the plan. They are never asked for a stored command here.</li>
+        <li>Each request goes to a copy of the recorded machine, with changes still under test rolled back. It gets no feedback. Switching the signs changes only the scoring.</li>
+        <li>Practice is a live run. It continues the recorded machine with the study's own signs, noise and random candidates, and its exam is compared with the recorded one.</li>
+      </ul>
+      <div class="links"><a href="#moves">Six Moves, Two Slots</a><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a></div>
+    </section>
+    </div>
+
   </main>
 
   <footer class="foot">Anam Playground · all computation runs locally in your browser. No account, no tracking.</footer>
-  <script type="module" src="motion.js?v=dev"></script>
+  <script type="module" src="lessons.js?v=dev"></script>
 </body>
 </html>

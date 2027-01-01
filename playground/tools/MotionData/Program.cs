@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Anam.Playground.Motion.SixMoves;
+using Signs = Anam.Playground.Motion.Signs;
 
 // Regenerates the recorded examples of Motion Lab by running the training from the beginning.
 // Usage: dotnet run --project playground/tools/MotionData -c Release -- [OUTPUT_DIR]
@@ -26,7 +27,7 @@ Parallel.ForEach(SixMovesSession.Starts, entry =>
             exams.Add(Trials.Test(agent, "phase" + (phase + 1)));
             if (arm != Arm.A) continue;
             stages.Add(new(t, agent.Capture()));
-            Console.WriteLine($"{entry.Key} after {t}: {Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(agent.Image())))}");
+            Console.WriteLine($"six {entry.Key} after {t}: {Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(agent.Image())))}");
         }
         return exams.ToArray();
     }
@@ -35,4 +36,19 @@ Parallel.ForEach(SixMovesSession.Starts, entry =>
     string json = JsonSerializer.Serialize(file);
     File.WriteAllText(Path.Combine(output, $"six-{entry.Key}.json"), json);
     Console.WriteLine($"six {entry.Key} file: {Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(json)))}");
+});
+Parallel.ForEach(Signs.SignsSession.Starts, entry =>
+{
+    string start = entry.Value.Start;
+    var machines = new[] { Signs.Arm.A, Signs.Arm.G, Signs.Arm.C }.Select(arm =>
+    {
+        var life = new Signs.Life(start, arm);
+        while (life.T < Signs.Life.Half) life.Step();
+        Console.WriteLine($"signs {entry.Key} {arm}: {life.Digest()}");
+        var (network, senses) = (life.Agent.Capture(), life.Senses?.Capture());
+        var (first, swap) = (life.Test("first", 0), life.Test("swap", 1));
+        while (life.T < Signs.Life.Half + Signs.Life.Early) life.Step();
+        return new Signs.MachineImage(arm.ToString(), network, senses, first, swap, life.Test("early", 1));
+    }).ToArray();
+    File.WriteAllText(Path.Combine(output, $"signs-{entry.Key}.json"), JsonSerializer.Serialize(new Signs.SignsFile("ANAM-039", start, machines)));
 });

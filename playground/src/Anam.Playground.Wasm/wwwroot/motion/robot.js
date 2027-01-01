@@ -39,6 +39,7 @@ export class Robot {
     make('circle', { cx: 3.6, cy: 0, r: 1.5, class: 'eye' }, this.visor);
     // Targets sit in front of the legs and behind the arms, so a near miss stays visible.
     this.targets = make('g', {}, body);
+    this.planned = make('g', {}, body);
     this.ghost = make('g', { class: 'ghost' }, body);
     this.arms = [0, 1].map(j => make('polyline', { class: 'arm a' + j }, body));
     this.elbows = [0, 1].map(j => make('circle', { r: 2.4, class: 'elbow a' + j }, body));
@@ -50,8 +51,14 @@ export class Robot {
     targets?.forEach((t, hand) => {
       make('rect', { x: t.x - TOL, y: -t.y - TOL, width: 2 * TOL, height: 2 * TOL, rx: 1.5, class: 'target a' + hand }, this.targets);
       mark(hand, t.x, -t.y, 2.4, 'bull a' + hand, this.targets);
-      if (!this.small) make('text', { x: t.x, y: -t.y - TOL - 2, class: 'tag a' + hand }, this.targets).textContent = hand ? 'R' : 'L';
+      if (!this.small) make('text', { x: t.x, y: -t.y - TOL - 3.6, class: 'tag a' + hand }, this.targets).textContent = hand ? 'R' : 'L';
     });
+  }
+  // Where the robot meant to put its hands. Drawn larger, so it stays visible around a target in the same place.
+  plan(spots) {
+    this.planned.replaceChildren();
+    const r = TOL + 2;
+    spots?.forEach((t, hand) => make('rect', { x: t.x - r, y: -t.y - r, width: 2 * r, height: 2 * r, rx: 3, class: 'planned a' + hand }, this.planned));
   }
   outline(frame) {
     this.ghost.replaceChildren();

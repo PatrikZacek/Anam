@@ -6,6 +6,7 @@ using Anam.Playground;
 using Anam.Playground.Circuits;
 using Anam.Playground.Cookies;
 using Anam.Playground.Drawing;
+using Anam.Playground.Motion.Signs;
 using Anam.Playground.Motion.SixMoves;
 using Anam.Playground.Study;
 
@@ -361,11 +362,12 @@ public static partial class DrawingExports
     }
 }
 
-/// <summary>Motion Lab: recorded ANAM-040 machines answer requests, and the same training runs live in short batches.</summary>
+/// <summary>Motion Lab: recorded ANAM-040 and ANAM-039 machines answer requests, and their training runs live in short batches.</summary>
 [SupportedOSPlatform("browser")]
 public static partial class MotionExports
 {
     private static readonly SixMovesSession six = new();
+    private static readonly SignsSession signs = new();
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
@@ -374,6 +376,13 @@ public static partial class MotionExports
     [JSExport] public static string SixTrainStart() => Run(() => new { training = six.StartTraining() });
     [JSExport] public static string SixTrain(int milliseconds) => Run(() => new { training = six.Train(milliseconds) });
     [JSExport] public static string SixTrainStop() => Run(() => { six.StopTraining(); return new { stopped = true }; });
+
+    [JSExport] public static string SignsOpen(string id, string file) => Run(() => new { start = signs.Open(id, file) });
+    [JSExport] public static string SignsAsk(int cue, bool switched, bool practiced) => Run(() => new { probe = signs.Ask(cue, switched, practiced) });
+    [JSExport] public static string SignsDirect(int plan, bool practiced) => Run(() => new { probe = signs.Direct(plan, practiced) });
+    [JSExport] public static string SignsPracticeStart() => Run(() => new { practice = signs.StartPractice() });
+    [JSExport] public static string SignsPractice(int milliseconds) => Run(() => new { practice = signs.Practice(milliseconds) });
+    [JSExport] public static string SignsPracticeStop() => Run(() => { signs.StopPractice(); return new { stopped = true }; });
 
     private static string Run(Func<object> action)
     {
