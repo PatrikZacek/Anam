@@ -1,0 +1,113 @@
+/* Motion Lab. Builds on the shared styles. Left hand: blue circle. Right hand: plum diamond. */
+body.motion { --left: #2f68c9; --right-hand: #8a3f8f; }
+body.motion [hidden] { display: none !important; }
+.motion .top nav { flex-wrap: wrap; row-gap: 4px; }
+
+.mo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 16px; margin: 6px 0 12px; }
+.mo-head h1 { font-size: clamp(1.6rem, 4.2vw, 2.4rem); letter-spacing: -.015em; margin: 0 0 .15em; }
+.mo-lab, .mo-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 20px; }
+.mo-h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+.mo-scroll { overflow-x: auto; }
+
+/* ---- Six requests ---- */
+.mo-moves { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; scroll-margin-top: 12px; }
+.mo-moves button { padding: 4px 4px 2px; border-color: var(--line); display: flex; flex-direction: column; align-items: center; line-height: 1.3; }
+.mo-moves button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px rgba(224,162,27,.3); }
+.mo-moves .bot { max-height: 84px; }
+.mo-do { margin: 10px 0 12px; }
+.mo-do .prompt { margin-top: 0; min-height: 3.1em; max-width: 74ch; }
+.mo-guess { margin: 8px 0; gap: 6px; }
+
+/* ---- Stages ---- */
+.mo-stages { display: grid; gap: 14px; }
+.mo-stages.two { grid-template-columns: 1fr 1fr; }
+.mo-stage { margin: 0 auto; width: 100%; max-width: 560px; }
+.mo-stage figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-bottom: 6px; }
+.mo-label { font-size: .8rem; color: var(--muted); min-height: 2.9em; }
+.mo-label .badge { font-size: .68rem; padding: 2px 8px; }
+.mo-view { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); }
+.mo-sources { min-height: 32px; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.mo-source { font-size: .84rem; border: 1.5px dashed var(--muted); border-radius: 9px; padding: 3px 9px; background: var(--panel); }
+.mo-source.memory { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+.mo-source i { font-style: normal; } .mo-source.a0 i { color: var(--left); } .mo-source.a1 i { color: var(--right-hand); }
+.motion code { font-family: var(--mono); font-size: .88em; white-space: nowrap; }
+.mo-result { min-height: 3.2em; margin: 4px 0 0; font-size: .9rem; }
+.mo-result.right b { color: var(--right); } .mo-result.wrong b { color: var(--wrong); }
+.mo-result b { font-size: 1rem; }
+.mo-tabs { display: none; }
+
+.bot { display: block; width: 100%; height: auto; }
+.bot .floor { fill: var(--paper-2); }
+.bot polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bot .leg { stroke: #6e7890; stroke-width: 4.6; }
+.bot .trunk { stroke: #3a4458; stroke-width: 11; }
+.bot .visor { fill: #11151e; } .bot .eye { fill: #6fe3c8; }
+.bot .arm { stroke-width: 4.2; }
+.bot .a0 { stroke: var(--left); } .bot .a1 { stroke: var(--right-hand); }
+.bot .elbow { fill: var(--panel); stroke-width: 1.4; }
+.bot .hand { stroke: #fff; stroke-width: 1; } .bot .hand.a0, .bot .bull.a0, .bot .tag.a0 { fill: var(--left); } .bot .hand.a1, .bot .bull.a1, .bot .tag.a1 { fill: var(--right-hand); }
+.bot .target { fill: rgba(255,255,255,.75); stroke-width: 1.1; }
+.bot .bull { stroke: none; opacity: .55; }
+.bot .tag { stroke: none; font: 700 6px var(--font); text-anchor: middle; }
+.bot .ghost { fill: none; stroke: var(--accent-ink); stroke-width: 1.2; stroke-dasharray: 3 2; }
+
+.mo-player { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.mo-player input { flex: 1; min-width: 60px; accent-color: var(--ink); min-height: 44px; }
+.mo-player button { padding: 6px 14px; min-width: 48px; } #mo-play { min-width: 92px; }
+#mo-clock { font-family: var(--mono); min-width: 4.5em; text-align: right; }
+
+/* ---- Tables and training points ---- */
+details.mo-box summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; min-height: 32px; }
+.mo-table { font-size: .92rem; margin: 10px 0; }
+.mo-table th, .mo-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mo-table thead th { font-size: .8rem; color: var(--muted); }
+.mo-table td.right b { color: var(--right); } .mo-table td.wrong b { color: var(--wrong); }
+.mo-table code.changed { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); border-radius: 4px; padding: 0 3px; }
+.mo-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.mo-steps button { border-color: var(--line); padding: 8px 6px; line-height: 1.25; font-size: .92rem; }
+.mo-steps small { display: block; font-weight: 400; color: var(--muted); }
+.mo-steps button[aria-pressed="true"], .mo-pick button[aria-pressed="true"], .mo-tabs button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mo-how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; }
+.mo-pick { margin: 0 0 12px; gap: 6px; } .motion .chip { min-width: 44px; min-height: 44px; }
+.mo-who p { margin: 0 0 .5em; }
+.mo-known span { display: inline-block; border-radius: 8px; padding: 1px 8px; border: 1px solid var(--line); }
+.mo-known .yes { color: var(--right); } .mo-known .no { color: var(--wrong); }
+
+/* ---- Training ---- */
+.motion progress { width: 100%; height: 10px; accent-color: var(--accent); }
+.mo-train { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+.mo-chart { width: 100%; }
+.mo-chart line { stroke: var(--line); } .mo-chart .split { stroke-dasharray: 2 3; stroke: var(--muted); }
+.mo-chart text { font: 9px var(--font); fill: var(--muted); }
+.mo-chart polyline { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+.mo-chart .with { stroke: var(--accent-ink); } .mo-chart .without { stroke: var(--muted); stroke-dasharray: 4 3; }
+.mo-chart circle.with { fill: var(--accent-ink); } .mo-chart circle.without { fill: var(--muted); stroke-dasharray: none; }
+.key { display: inline-block; width: 20px; border-top: 3px solid var(--accent-ink); margin-right: 7px; vertical-align: middle; } .key.without { border-top: 3px dashed var(--muted); }
+.mo-start select { font: inherit; min-height: 40px; padding: 4px 8px; border-radius: 9px; border: 1.5px solid var(--ink); background: var(--panel); margin-left: 6px; }
+
+@media (max-width: 760px) {
+  .mo-lab, .mo-box { padding: 12px; }
+  .mo-moves { gap: 4px; } .mo-moves button { padding: 2px 1px; border-radius: 9px; }
+  .mo-do .prompt { min-height: 4.6em; }
+  .mo-stages.two { grid-template-columns: 1fr; }
+  .mo-stages.two[data-side="with"] #mo-without, .mo-stages.two[data-side="without"] #mo-with { display: none; }
+  .mo-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .mo-steps { grid-template-columns: 1fr 1fr; }
+  .mo-player { gap: 5px; } .mo-player button { padding: 6px 8px; min-width: 44px; } #mo-play { min-width: 76px; } #mo-clock { min-width: 3.8em; font-size: .78rem; }
+  .mo-how, .mo-train { grid-template-columns: minmax(0, 1fr); }
+  .mo-table th, .mo-table td { padding: 6px; }
+}
+
+/* Wide screens keep the robot and the next action side by side. */
+@media (min-width: 761px) {
+  .mo-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 270px); gap: 12px 20px; }
+  .mo-moves { grid-column: 1 / -1; }
+  .mo-moves .bot { max-height: 70px; }
+  .mo-do { grid-column: 2; grid-row: 2; margin: 0; }
+  .mo-do .prompt { min-height: 0; margin-bottom: 14px; }
+  .mo-do button.big { width: 100%; }
+  .mo-watch { grid-column: 1; grid-row: 2; min-width: 0; }
+  .mo-stages:not(.two) .mo-stage { max-width: 470px; }
+  .mo-label { min-height: 1.6em; } .mo-stages.two .mo-label { min-height: 4.2em; }
+}
+.motion button[aria-disabled="true"] { opacity: .45; cursor: default; }

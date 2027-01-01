@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion Lab · Anam Playground</title>
+  <meta name="description" content="Each joint has room for two commands. This robot knows six moves. Skip its memory for one request and see which move comes out instead.">
+  <link rel="stylesheet" href="../styles.css?v=dev">
+  <link rel="stylesheet" href="motion.css?v=dev">
+</head>
+<body class="motion">
+  <a class="skip" href="#moves">Skip to the experiment</a>
+  <header class="top">
+    <a class="brand" href="../">Anam <span>Playground</span></a>
+    <nav><a href="../">Teach Adam</a><a href="../designer/">Circuit Designer</a><a href="../study/">Rerun the Study</a><a href="../cookies/">Cookie Orders</a><a href="../drawing/">Drawing</a><a href="./" aria-current="page">Motion Lab</a><a href="../#research">Research</a><a href="https://github.com/PatrikZacek/Anam">Source</a></nav>
+  </header>
+
+  <main>
+    <section id="moves" aria-labelledby="mo-title">
+      <header class="mo-head">
+        <div>
+          <h1 id="mo-title">Six Moves, Two Slots</h1>
+          <p class="lede">Each joint can keep two commands. This robot knows six moves. Ask for the first one.</p>
+        </div>
+        <span class="runtime" id="mo-status" role="status">Starting the machine…</span>
+      </header>
+      <div class="notice" id="mo-failed" role="alert" hidden><p id="mo-failed-text"></p><button type="button" id="mo-retry">Try again</button></div>
+
+      <div class="mo-lab" id="mo-lab" aria-busy="true">
+        <div class="mo-moves" id="mo-moves" role="group" aria-label="Ask for a move"></div>
+
+        <div class="mo-do">
+          <p class="prompt" id="mo-say" aria-live="polite">Loading a robot that finished its training.</p>
+          <div class="row mo-guess" id="mo-guess" role="group" aria-label="Your guess, optional" hidden></div>
+          <div class="row">
+            <button class="primary big" id="mo-main" type="button" disabled>Try move 1</button>
+            <button class="ghost" id="mo-skip" type="button" hidden>Skip memory once</button>
+          </div>
+        </div>
+
+        <div class="mo-watch">
+        <div class="mo-tabs" id="mo-tabs" role="group" aria-label="Which robot to show" hidden>
+          <button type="button" data-side="with" aria-pressed="false">With memory</button>
+          <button type="button" data-side="without" aria-pressed="true">Memory skipped</button>
+        </div>
+        <div class="mo-stages" id="mo-stages">
+          <figure class="mo-stage" id="mo-with"></figure>
+          <figure class="mo-stage" id="mo-without" hidden></figure>
+        </div>
+
+        <div class="mo-player" role="group" aria-label="Playback">
+          <button class="ghost" id="mo-play" type="button">Replay</button>
+          <button class="ghost" id="mo-back" type="button" aria-label="One step back">◀</button>
+          <input id="mo-time" type="range" min="0" max="20" value="0" step="1" aria-label="Time within the one-second attempt">
+          <button class="ghost" id="mo-next" type="button" aria-label="One step forward">▶</button>
+          <span class="small muted" id="mo-clock">0.00 s</span>
+        </div>
+        </div>
+      </div>
+
+      <details class="mo-box" id="mo-all-box">
+        <summary>Try all six</summary>
+        <p class="muted">The same six requests, once with memory and once without. Each joint only hears whether a move is odd or even, so without memory three different requests get the same four bytes.</p>
+        <button id="mo-all" type="button">Run all twelve</button>
+        <div class="mo-scroll" id="mo-all-body"></div>
+      </details>
+    </section>
+
+    <section class="mo-box" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How did it get there?</h2>
+      <p class="muted">The same robot at four points in its training. New moves arrived two at a time, and the old ones stayed in practice. Watch the two positions in each joint get reused.</p>
+      <div class="mo-steps" id="mo-points" role="group" aria-label="Point in training"></div>
+      <div class="mo-how">
+        <figure class="mo-stage" id="mo-then"></figure>
+        <div>
+          <div class="row mo-pick" role="group" aria-label="Move to test at this point" id="mo-pick"></div>
+          <div class="mo-who" id="mo-who"></div>
+          <h3 class="mo-h3">Inside the four joints</h3>
+          <div class="mo-scroll"><table class="mo-table" id="mo-joints"></table></div>
+          <p class="small muted">Two-digit values are bytes in hexadecimal. A highlighted one changed since the previous point. A change still under test is shown as the command it would go back to.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mo-box" id="train" aria-labelledby="train-title">
+      <h2 id="train-title">Train from the beginning</h2>
+      <p class="muted">Two machines start from the same random commands and live through the same requests and the same sensing errors. One has memory, the other has none for its whole life. That is a different question from skipping memory once after training.</p>
+      <div class="row">
+        <button class="primary" id="mo-train" type="button" disabled>Train on moves 1 and 2</button>
+        <button class="ghost" id="mo-stop" type="button" hidden>Stop</button>
+      </div>
+      <p class="small" id="mo-train-note" aria-live="polite"></p>
+      <div id="mo-train-body"></div>
+    </section>
+
+    <section class="research" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">What the study found</h2>
+      <p><span class="badge published">Study results</span> ANAM-040, 24 independent starts per condition, 18,432 training trials each. These are exams with learning off, and a move counts only if both hands land within 7 cm sideways and 7 cm in height.</p>
+      <div class="mo-scroll"><table class="mo-table">
+        <thead><tr><th scope="col">Condition during the whole training</th><th scope="col">Learning neurons</th><th scope="col">Starts that knew all six moves</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">With a patient memory (the robot above)</th><td>4, plus four memory circuits of 7 cells</td><td><b>24 of 24</b></td></tr>
+          <tr><th scope="row">Without memory</th><td>4</td><td>0 of 24</td></tr>
+          <tr><th scope="row">With the original memory rule, which drops a move after one reported miss</th><td>4, plus four memory circuits of 7 cells</td><td>0 of 24</td></tr>
+          <tr><th scope="row">Without memory, separate neurons for every pair of moves</th><td>12</td><td>24 of 24</td></tr>
+        </tbody>
+      </table></div>
+      <p>With the patient memory, all 144 correct answers in the final exam came from memory on both arms. The joints were the searchers, the memory was the store.</p>
+      <h3 class="mo-h3">An extra check made for this page</h3>
+      <p>Skipping memory once was not part of the study. We repeated it on the final machine of all 24 starts. In 23 of them only moves 5 and 6 still worked. In start 08 only move 5 did. You can open start 08 here:</p>
+      <label class="small mo-start">Recorded start <select id="mo-start"><option value="01">01</option><option value="08">08</option></select></label>
+      <h3 class="mo-h3">What this doesn't show</h3>
+      <ul>
+        <li>The memory is a lookup table for places it has practiced. It was not asked for a new place, and it cannot work one out from its neighbors.</li>
+        <li>The robot is told which move is wanted. People designed the learning rule, the wiring, and when memory takes over.</li>
+        <li>Practice never paused, so this says nothing about long breaks. The body stands on four still legs. This is not walking.</li>
+      </ul>
+      <h3 class="mo-h3">What runs here</h3>
+      <ul>
+        <li>The joints and the memory are programs on the Anam virtual machine, compiled to WebAssembly. The movement comes from the study's physics: 300 steps for one second, with the same four commands sent 20 times.</li>
+        <li>The robot above is the recorded machine itself, restored with its full state and checked against its fingerprint before use. Your requests go to copies. They give no feedback, so nothing is learned from a click.</li>
+        <li>The body is drawn from 20 recorded poses per second, smoothed between them. Scoring uses the last pose, rounded to whole centimeters.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a><a href="../drawing/">Drawing</a><a href="../cookies/">Cookie Orders</a></div>
+    </section>
+  </main>
+
+  <footer class="foot">Anam Playground · all computation runs locally in your browser. No account, no tracking.</footer>
+  <script type="module" src="motion.js?v=dev"></script>
+</body>
+</html>
