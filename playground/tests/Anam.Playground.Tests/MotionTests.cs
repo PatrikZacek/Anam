@@ -126,6 +126,29 @@ internal static class MotionTests
             throw new Exception("stopped training continued");
         });
 
+        test("motion: an edited comparison is refused and the open start stays usable", () =>
+        {
+            foreach (string id in new[] { "01", "08" })
+            {
+                var (s, _) = Open(id);
+                string json = Data(id), answer = JsonSerializer.Serialize(s.Probe(3, 0, false));
+                s.StartTraining();
+                s.Train(0);
+                StartFile Copy() => JsonSerializer.Deserialize<StartFile>(json)!;
+                var (known, missing) = (Copy(), Copy());
+                known.WithoutMemory[3] = known.WithoutMemory[3] with { Known = 63 };
+                missing.WithoutMemory[2] = null!;
+                foreach (var bad in new[] { known, missing })
+                {
+                    try { s.Open(id, JsonSerializer.Serialize(bad)); }
+                    catch (PlaygroundRuleException e) when (e.Code == "damaged") { continue; }
+                    throw new Exception("an edited comparison was accepted, start " + id);
+                }
+                Equal(answer, JsonSerializer.Serialize(s.Probe(3, 0, false)), "the open start still answers");
+                Equal(2, s.Train(0).Trial, "its training goes on");
+            }
+        });
+
         test("motion: a damaged example is refused", () =>
         {
             string json = Data("01");

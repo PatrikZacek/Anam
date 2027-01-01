@@ -32,5 +32,7 @@ Parallel.ForEach(SixMovesSession.Starts, entry =>
     }
     var with = Life(Arm.A);
     var file = new StartFile("ANAM-040", "A", start, stages.ToArray(), with, Life(Arm.B));
-    File.WriteAllText(Path.Combine(output, $"six-{entry.Key}.json"), JsonSerializer.Serialize(file));
+    string json = JsonSerializer.Serialize(file);
+    File.WriteAllText(Path.Combine(output, $"six-{entry.Key}.json"), json);
+    Console.WriteLine($"six {entry.Key} file: {Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(json)))}");
 });
