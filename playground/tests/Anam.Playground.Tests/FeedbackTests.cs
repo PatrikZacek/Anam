@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Anam.Playground;
@@ -93,6 +94,37 @@ internal static class FeedbackTests
             Equal(a, JsonSerializer.Serialize(s.Next(0, false)), "same attempt again");
             s.Report(false);
             Equal(a, JsonSerializer.Serialize(s.StartVerdicts()), "reset");
+        });
+
+        test("feedback: a report is about the attempt on show and runs nothing else", () =>
+        {
+            var s = Open("01").Session;
+            Agent[] Robots() => (Agent[])typeof(FeedbackSession).GetField("judged", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(s)!;
+            var shown = s.StartVerdicts();
+            foreach (var (cue, rule, good) in new[] { (0, false, false), (0, true, false), (1, true, true), (1, false, false), (0, false, true) })
+            {
+                shown = s.Next(cue, rule);
+                var control = Robots().Select((a, i) => Agent.Restore(a.Capture(), FeedbackSession.Pair[i])).ToArray();
+                foreach (var a in control) a.TellPlanner(good);
+                var answer = s.Report(good);
+                Equal(string.Join("|", control.Select(a => a.Image())), string.Join("|", Robots().Select(a => a.Image())), "only the report reached the machines");
+                Equal(string.Join(" ", shown.Robots.Select(r => r.Hit == good)), string.Join(" ", answer.True), "truth of the shown attempt");
+                try { s.Report(good); } catch (PlaygroundRuleException e) when (e.Code == "not-ready") { continue; }
+                throw new Exception("one attempt took two reports");
+            }
+            s.StartVerdicts();
+            Equal("try", s.Report(false).Reactions[0].Event, "a reset brings a new attempt");
+        });
+
+        test("feedback: start 02 switches from Cross to Open after a true miss", () =>
+        {
+            var s = Open("02").Session;
+            s.StartVerdicts();
+            var before = s.Next(0, true).Robots;
+            Equal("True True", string.Join(" ", s.Report(false).True), "both really missed");
+            var after = s.Next(0, true).Robots;
+            Equal("0E 0 False > 0D 1 True", $"{before[0].PlannerByte} {before[0].Plan} {before[0].Hit} > {after[0].PlannerByte} {after[0].Plan} {after[0].Hit}", "quick robot");
+            Equal("0E 0 False", $"{after[1].PlannerByte} {after[1].Plan} {after[1].Hit}", "careful robot");
         });
 
         test("feedback: only the covered neurons tolerate a miss", () =>

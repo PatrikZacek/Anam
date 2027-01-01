@@ -27,7 +27,16 @@ function check(res) {
 }
 function probe(res) {
   const p = check(res).probe;
-  if (!p.stateUnchanged) { fail('The recorded machine changed during a test, so the result is not shown.'); throw new Error('state'); }
+  if (!p.stateUnchanged) {
+    // Nothing on the page can be trusted now. The lesson closes, and "Try again" or coming back opens it anew.
+    S.start = S.last = S.direct = null;
+    $('si-main').disabled = true;
+    $('si-more').hidden = true;
+    $('si-status').textContent = 'Not running';
+    $('si-status').className = 'runtime failed';
+    fail('The recorded machine changed during a test, so the result is not shown.');
+    throw new Error('state');
+  }
   return p;
 }
 

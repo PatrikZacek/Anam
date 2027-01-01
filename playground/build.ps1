@@ -44,3 +44,8 @@ New-Item -ItemType File (Join-Path $Output '.nojekyll') -Force | Out-Null
 
 $size = (Get-ChildItem $Output -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
 Write-Host ("Site ready: {0} ({1:N1} MB, version {2})" -f $Output, $size, $version)
+# The exported WebAssembly and the sentences on the Motion Lab pages are checked in Node.js. A local build works without it.
+if (Get-Command node -ErrorAction SilentlyContinue) {
+  node (Join-Path $PSScriptRoot 'tests/site.mjs') $root
+  if ($LASTEXITCODE) { throw 'Site checks failed.' }
+} else { Write-Host 'Node.js was not found, so the site checks were skipped.' }

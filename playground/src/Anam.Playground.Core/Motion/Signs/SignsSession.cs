@@ -41,7 +41,8 @@ public sealed class SignsSession
     };
 
     SignsFile? file;
-    string id = "", digest = "";
+    // What the robot looked like before the rule change and right after its own practice. Every probe is checked against the one it used.
+    string id = "", beforeDigest = "", afterDigest = "";
     Life? before, after;
     Life[]? running;
     readonly List<SignsTrial> trials = [];
@@ -63,7 +64,7 @@ public sealed class SignsSession
             for (int i = 0; i < lives.Length; i++)
                 if (lives[i].Digest() != expected.Images[i] || !Same(lives[i].Test("first", 0), file.Machines[i].First) || !Same(lives[i].Test("swap", 1), file.Machines[i].Swap))
                     throw new InvalidDataException();
-            (id, before, after, running, digest) = (name, lives[0], null, null, expected.Images[0]);
+            (id, before, beforeDigest, after, afterDigest, running) = (name, lives[0], expected.Images[0], null, "", null);
             trials.Clear();
         }
         catch (Exception e) when (e is not PlaygroundRuleException)
@@ -102,14 +103,14 @@ public sealed class SignsSession
         SignsHand Hand(int a) => new(Point(ride.Hands.Arm(a)), Point(Body.Goals[plan].Arm(a)), required is int r ? Point(Body.Goals[r].Arm(a)) : null,
             Body.At(ride.Hands.Arm(a), a, plan), required is int q ? Body.At(ride.Hands.Arm(a), a, q) : null);
         return new(cue, plan, output, Hex(c.M8) + Hex(c.M9) + Hex(c.M10) + Hex(c.M11), Hand(0), Hand(1),
-            required is int g ? Body.Hit(ride.Hands, g) : null, ride.Frames, practiced || life.Digest() == digest);
+            required is int g ? Body.Hit(ride.Hands, g) : null, ride.Frames, life.Digest() == (practiced ? afterDigest : beforeDigest));
     }
 
     public SignsPractice StartPractice()
     {
         Need(false);
         running = file!.Machines.Select(Revive).ToArray();
-        after = null;
+        (after, afterDigest) = (null, "");
         trials.Clear();
         return new(0, Life.Early, false, null, null);
     }
@@ -129,7 +130,7 @@ public sealed class SignsSession
         while (trials.Count < Life.Early && clock.ElapsedMilliseconds < milliseconds);
         if (trials.Count < Life.Early) return new(trials.Count, Life.Early, false, null, null);
         running = null;
-        after = lives[0];
+        (after, afterDigest) = (lives[0], lives[0].Digest());
         return new(Life.Early, Life.Early, true, [.. trials], lives.Select((life, i) =>
         {
             var m = file!.Machines[i];

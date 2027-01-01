@@ -47,6 +47,8 @@ public sealed class FeedbackSession
     Agent[] judged = [];
     int round, cue;
     bool switched;
+    // The attempt on show. A report is about this one and uses it up.
+    VerdictRound? pending;
 
     static string Hex(byte b) => b.ToString("X2");
     internal static PlannerState Look(Agent a, bool guarded)
@@ -94,6 +96,7 @@ public sealed class FeedbackSession
         }
         file = opened;
         judged = [];
+        pending = null;
         var plans = Enumerable.Range(0, 2).Select(p => new[] { Hand(Body.Goals[p], 0, p, p), Hand(Body.Goals[p], 1, p, p) }).ToArray();
         return new(name, plans, trials);
     }
@@ -129,7 +132,7 @@ public sealed class FeedbackSession
     Agent[] Judged() => judged.Length > 0 ? judged : throw new PlaygroundRuleException("not-ready", "Start your own test first.");
 
     // The planner gets its next random byte, then the sign. Only a report moves on to the following byte.
-    VerdictRound Attempt() => new(round + 1, cue, switched, Judged().Select((a, i) =>
+    VerdictRound Attempt() => pending = new(round + 1, cue, switched, Judged().Select((a, i) =>
     {
         a.Random(Enumerable.Repeat(Draw.Byte(file!.Start, "fresh0", round), Agent.Units).ToArray());
         byte output = a.Plan(cue);
@@ -137,14 +140,15 @@ public sealed class FeedbackSession
         return Show(cue, switched ? 1 - cue : cue, output, c, Look(a, i == 1));
     }).ToArray());
 
-    /// <summary>Gives both planners the same report about the attempt they just made. The joints hear nothing.</summary>
+    /// <summary>Gives both planners the same report about the attempt they just made. The joints hear nothing. Nothing runs again.</summary>
     public VerdictAnswer Report(bool success)
     {
-        var now = Attempt();
+        var now = pending ?? throw new PlaygroundRuleException("not-ready", "Watch the next attempt first.");
+        pending = null;
         var reactions = Judged().Select((a, i) =>
         {
             a.TellPlanner(success);
-            return React(now.Robots[i].Planner, Look(a, i == 1), cue, success);
+            return React(now.Robots[i].Planner, Look(a, i == 1), now.Cue, success);
         }).ToArray();
         round++;
         return new(success, now.Robots.Select(r => r.Hit == success).ToArray(), reactions);

@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Anam.Playground;
@@ -72,6 +73,41 @@ internal static class SignsTests
                 Equal(expected, t.Event, "trial " + t.Number);
                 if (expected == "try") (open, lead) = (t.Cue, 0);
                 if (expected is "accept" or "restore") open = -1;
+            }
+        });
+
+        test("signs: a probe is checked against the machine it used, before and after practice", () =>
+        {
+            static Life Machine(SignsSession s, string field) => (Life)typeof(SignsSession).GetField(field, BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(s)!;
+            static string Checks(SignsSession s, bool practiced) => string.Join(" ", s.Ask(0, true, practiced).StateUnchanged, s.Ask(1, false, practiced).StateUnchanged, s.Direct(0, practiced).StateUnchanged, s.Direct(1, practiced).StateUnchanged);
+            const string good = "True True True True", bad = "False False False False";
+            static void NotReady(SignsSession s)
+            {
+                try { s.Ask(0, true, true); } catch (PlaygroundRuleException e) when (e.Code == "not-ready") { return; }
+                throw new Exception("a discarded machine still answered");
+            }
+            foreach (string id in new[] { "01", "02" })
+            {
+                var (s, _) = Open(id);
+                Equal(good, Checks(s, false), "before practice");
+                Practice(s);
+                Equal(good + "|" + good, Checks(s, false) + "|" + Checks(s, true), "after practice");
+                Machine(s, "after").Step();
+                Equal(good + "|" + bad, Checks(s, false) + "|" + Checks(s, true), "the practiced machine was changed");
+                s.StartPractice();
+                NotReady(s);
+                s.Practice(0);
+                s.StopPractice();
+                NotReady(s);
+                Practice(s);
+                Equal(good, Checks(s, true), "a new practice has its own check");
+                Machine(s, "before").Step();
+                Equal(bad + "|" + good, Checks(s, false) + "|" + Checks(s, true), "the first machine was changed");
+                string other = id == "01" ? "02" : "01";
+                s.Open(other, Data(other));
+                NotReady(s);
+                Practice(s);
+                Equal(good + "|" + good, Checks(s, false) + "|" + Checks(s, true), "another start");
             }
         });
 

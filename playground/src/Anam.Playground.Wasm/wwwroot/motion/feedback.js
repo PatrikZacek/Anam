@@ -2,6 +2,7 @@
 // planner did. This module delivers the visitor's report and explains. It never decides what a planner changes.
 import { startMotionEngine } from '../engine.js?v=dev';
 import { ICON, MOVES, Player, SIGNS, bits, label, stage, tick } from './stage.js?v=dev';
+import { change, follows } from './words.js?v=dev';
 
 const $ = id => document.getElementById(id);
 const DATA = { '01': 'data/feedback-01.json?v=dev', '02': 'data/feedback-02.json?v=dev' };
@@ -58,7 +59,7 @@ function results() {
       v.sources.innerHTML = planner(a, r.reaction.planner);
       lines.push(`<li class="fb-told">The planner hears: ${said(r.heard.planner)}</li>`, `<li class="fb-did">${reaction(r.reaction)}</li>`);
     }
-    if (!trial && S.last) lines.push(`<li class="fb-told">Your last report: ${said(S.last.said)}</li>`, `<li class="fb-did">${reaction(S.last.reactions[i])}</li>`);
+    if (!trial && follows(S.log.at(-1)?.round, S.round)) lines.push(`<li class="fb-told">Your last report: ${said(S.last.said)}</li>`, `<li class="fb-did">${reaction(S.last.reactions[i])}</li>`);
     v.result.innerHTML = `<ul class="si-ticks">${lines.join('')}</ul>`;
   });
 }
@@ -154,11 +155,11 @@ function both(list) {
 }
 function say() {
   if (S.mode === 'own') {
-    if (player.busy) return S.last ? 'Both planners heard you. Here is what they do next.' : 'Two robots with the same planner bytes. Same sign, same try.';
+    if (player.busy) return S.last && follows(S.log.at(-1).round, S.round) ? 'Both planners heard you. Here is what they do next.' : S.last ? `Both robots see ${SIGNS[S.round.cue]}. It asks for ${MOVES[needed(S.round)]} now.` : 'Two robots with the same planner bytes. Same sign, same try.';
     if (!S.moved) return 'Play to the end, then give your report.';
     if (!S.last && S.round.robots.every(a => a.hit)) return 'Both hands landed, on both robots. Now report a miss and see who believes you.';
-    const [a, b] = S.round.robots, tested = S.last && a.planner.testing === a.cue && a.hit && S.last.reactions[0].event === 'try';
-    return both([a, b]) + (tested ? ' The quick one is testing a new byte, but it picks the same move.' : ' Report whatever you like. Both planners hear the same.');
+    const what = change(S.log.at(-1)?.round, S.round, MOVES);
+    return `${both(S.round.robots)} ${what || 'Report whatever you like. Both planners hear the same.'}`;
   }
   const t = S.start.trials[S.trial], [a, b] = t.robots;
   if (player.busy) return `Trial ${t.number}. Both robots see ${SIGNS[t.cue]}.`;
