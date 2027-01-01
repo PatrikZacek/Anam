@@ -2,16 +2,12 @@
 // This module asks, draws and explains. It never decides whether a hand or a task counts.
 import { startMotionEngine } from '../engine.js?v=dev';
 import { Robot } from './robot.js?v=dev';
-import { Player, label, stage } from './stage.js?v=dev';
+import { ICON, MOVES, Player, SIGNS, bits, label, stage, tick } from './stage.js?v=dev';
 
 const $ = id => document.getElementById(id);
 const DATA = { '01': 'data/signs-01.json?v=dev', '02': 'data/signs-02.json?v=dev' };
-const SIGNS = ['Moon', 'Sun'], MOVES = ['Cross', 'Open'], JOINTS = ['Left shoulder', 'Left elbow', 'Right shoulder', 'Right elbow'];
+const JOINTS = ['Left shoulder', 'Left elbow', 'Right shoulder', 'Right elbow'];
 const PARTS = ['Choosing the move', 'The movements', 'Both'];
-const ICON = [
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15.5A8.5 8.5 0 0 1 9 4.5a8 8 0 1 0 10 11Z"/></svg>',
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path class="rays" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>',
-];
 
 const S = { api: null, start: null, step: 'first', cue: 0, switched: false, after: false, side: 'with', guess: null, last: null, direct: null, practice: null, trial: 0, practicing: false, load: 0, run: 0, moves: [] };
 const view = { one: stage($('si-one'), 'Robot answering a sign'), other: stage($('si-other'), 'The same robot doing the other move') };
@@ -19,8 +15,6 @@ const player = new Player($('si-player'), { settled: pairs => pairs.forEach(([v,
 
 const needed = cue => S.switched ? 1 - cue : cue;
 const targets = plan => [S.moves[plan].left.planned, S.moves[plan].right.planned];
-const bits = hex => { const b = parseInt(hex, 16).toString(2).padStart(8, '0'); return `<span class="si-bits" aria-label="bits ${b}">${b.slice(0, 4)} ${b.slice(4, 7)}<b>${b[7]}</b></span>`; };
-const tick = (ok, text) => `<li class="${ok ? 'yes' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${text}</li>`;
 
 function fail(message) {
   $('si-failed-text').textContent = message;

@@ -135,7 +135,20 @@ details.mo-box summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; m
 .si-trial { min-height: 19em; margin-top: 8px; }
 @media (max-width: 760px) { .si-signs button { padding: 5px 7px; gap: 6px; } .si-icon svg { width: 28px; height: 28px; } .si-signs .to { width: 54px; } .mo-lessons a { padding: 4px 11px; font-size: .85rem; } }
 /* A lesson's address shows the page from the top, with the lesson links in view. */
-#moves, #signs { scroll-margin-top: 400px; }
+#moves, #signs, #feedback { scroll-margin-top: 400px; }
 @media (min-width: 761px) { .si-signs { grid-column: 1 / -1; } }
 /* On a phone the robot follows the main button, and the extra buttons follow the robot. */
-@media (max-width: 760px) { #signs-lab { display: flex; flex-direction: column; } #signs-lab .mo-do { display: contents; } #signs-lab .prompt { margin: 10px 0; } #signs-lab .mo-watch { margin-top: 12px; } #signs-lab .si-more { order: 2; } }
+@media (max-width: 760px) { .mo-flow { display: flex; flex-direction: column; } .mo-flow .mo-do { display: contents; } .mo-flow .prompt { margin: 10px 0; } .mo-flow .mo-watch { margin-top: 12px; } .mo-flow .si-more { order: 2; } }
+
+/* ---- That Was a Hit! ---- */
+.fb-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .fb-sign { display: flex; align-items: center; gap: 8px; margin-right: 10px; min-width: 9.5em; }
+.fb-path button { border-color: var(--line); padding: 6px 12px; font-size: .9rem; min-height: 44px; } .fb-path button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.fb-left span { color: var(--accent-ink); letter-spacing: 1px; }
+#feedback .mo-sources { min-height: 72px; align-content: flex-start; } #feedback .mo-result { min-height: 7.6em; }
+.si-ticks .fb-told { margin-top: 4px; } .si-ticks .fb-did { padding-left: 10px; border-left: 3px solid var(--accent); margin-top: 3px; } .fb-told .yes, .fb-table .yes { color: var(--right); } .fb-told .no, .fb-table .no, #fb-heard .no { color: var(--wrong); } #fb-heard .yes { color: var(--right); }
+.fb-verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .fb-verdict button { min-height: 52px; }
+.fb-table td { min-width: 11em; } .fb-table td:nth-child(2) { min-width: 6em; }
+#feedback-lab .si-more button[aria-disabled="true"], .fb-path button[aria-disabled="true"] { opacity: 1; }
+@media (min-width: 761px) { .fb-path { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .fb-path { gap: 5px; } .fb-sign { flex-basis: 100%; } .fb-path button { padding: 4px 8px; font-size: .8rem; } .fb-sign .si-icon svg { width: 28px; height: 28px; } #feedback .mo-result { min-height: 6.5em; } }
+#feedback .mo-stages .mo-label { min-height: 1.8em; }

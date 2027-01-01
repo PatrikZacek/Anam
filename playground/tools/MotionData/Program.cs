@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Anam.Playground.Motion.SixMoves;
+using Feedback = Anam.Playground.Motion.Feedback;
 using Signs = Anam.Playground.Motion.Signs;
 
 // Regenerates the recorded examples of Motion Lab by running the training from the beginning.
@@ -49,4 +50,32 @@ Parallel.ForEach(Signs.SignsSession.Starts, entry =>
         return new Signs.MachineImage(arm.ToString(), network, senses, first, swap, life.Test("early", 1));
     }).ToArray();
     File.WriteAllText(Path.Combine(output, $"signs-{entry.Key}.json"), JsonSerializer.Serialize(new Signs.SignsFile("ANAM-039", start, machines)));
+});
+// The shown trials start at the first one where both robots hit, both planners were told they missed, neither
+// planner had a change under test, and the protected one had its full allowance.
+Parallel.ForEach(Feedback.FeedbackSession.Starts, entry =>
+{
+    string start = entry.Value.Start;
+    var shields = Feedback.FeedbackSession.Pair;
+    Signs.Life Live(Signs.Shield s, int until) { var x = new Signs.Life(start, Signs.Arm.A, s); while (x.T < until) x.Step(); return x; }
+    var (plain, guarded) = (Live(shields[0], 0), Live(shields[1], 0));
+    int after = -1;
+    while (after < 0)
+    {
+        bool idle = !plain.Agent.Pending(0) && !guarded.Agent.Pending(0);
+        int[] left = [guarded.Agent.Allowance(0, 0), guarded.Agent.Allowance(0, 1)];
+        var (x, y) = (plain.Step(), guarded.Step());
+        if (idle && left[x.Cue] == 3 && (x.Marks & 3) == 1 && (y.Marks & 3) == 1) after = plain.T - 1;
+    }
+    var robots = shields.Select(s =>
+    {
+        var life = Live(s, after);
+        var (network, senses) = (life.Agent.Capture(), life.Senses!.Capture());
+        return new Feedback.RobotImage(s.ToString(), network, senses, Enumerable.Range(0, Feedback.FeedbackSession.Shown).Select(_ => life.Step().Marks).ToArray());
+    }).ToArray();
+    var exam = Live(shields[1], Signs.Life.Half).Test("first", 0);
+    if (exam.Hits != 4) throw new InvalidDataException("This start had not solved both signs.");
+    string json = JsonSerializer.Serialize(new Feedback.FeedbackFile("ANAM-039b", start, after, robots, exam.Commands));
+    File.WriteAllText(Path.Combine(output, $"feedback-{entry.Key}.json"), json);
+    Console.WriteLine($"feedback {entry.Key} after {after}: {Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(json)))}");
 });

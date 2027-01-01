@@ -9,6 +9,16 @@ export const bytes = hex => hex.match(/../g).join(' ');
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const label = (kind, text) => `<span class="badge ${kind === 'Your test' ? 'guided' : 'published'}">${kind}</span> ${text}`;
 
+// The two signs and the two movements of ANAM-039 and 039b.
+export const SIGNS = ['Moon', 'Sun'], MOVES = ['Cross', 'Open'];
+export const ICON = [
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15.5A8.5 8.5 0 0 1 9 4.5a8 8 0 1 0 10 11Z"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path class="rays" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>',
+];
+// A planner byte, bit by bit. Only the last bit picks the move.
+export const bits = hex => { const b = parseInt(hex, 16).toString(2).padStart(8, '0'); return `<span class="si-bits" aria-label="bits ${b}">${b.slice(0, 4)} ${b.slice(4, 7)}<b>${b[7]}</b></span>`; };
+export const tick = (ok, text) => `<li class="${ok ? 'yes' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${text}</li>`;
+
 export function stage(el, name) {
   const bot = new Robot(name);
   el.innerHTML = '<figcaption><b></b><span class="mo-label"></span></figcaption><div class="mo-view"></div><div class="mo-sources"></div><p class="mo-result"></p>';

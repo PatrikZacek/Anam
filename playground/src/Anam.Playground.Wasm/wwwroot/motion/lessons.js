@@ -1,8 +1,9 @@
-// Shows one lesson at a time. The address decides which: #moves, #signs, or any place inside them.
+// Shows one lesson at a time. The address decides which: #moves, #signs, #feedback, or any place inside them.
 import { lesson as moves } from './motion.js?v=dev';
 import { lesson as signs } from './signs.js?v=dev';
+import { lesson as feedback } from './feedback.js?v=dev';
 
-const lessons = { moves, signs };
+const lessons = { moves, signs, feedback };
 const panels = [...document.querySelectorAll('[data-lesson]')];
 let current = null;
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Motion Lab · Anam Playground</title>
-  <meta name="description" content="Each joint has room for two commands. This robot knows six moves. Skip its memory and see what comes out. Then switch two signs and find out which part of a robot has to learn again.">
+  <meta name="description" content="Each joint has room for two commands. This robot knows six moves. Skip its memory and see what comes out. Then switch two signs and find out which part of a robot has to learn again. Or tell two robots they missed when they didn't.">
   <link rel="stylesheet" href="../styles.css?v=dev">
   <link rel="stylesheet" href="motion.css?v=dev">
 </head>
@@ -16,7 +16,7 @@
   </header>
 
   <main>
-    <nav class="mo-lessons" id="mo-lessons" aria-label="Motion Lab lessons"><a href="#moves">Six Moves, Two Slots</a><a href="#signs">Switch the Signs</a></nav>
+    <nav class="mo-lessons" id="mo-lessons" aria-label="Motion Lab lessons"><a href="#moves">Six Moves, Two Slots</a><a href="#signs">Switch the Signs</a><a href="#feedback">That Was a Hit!</a></nav>
 
     <div data-lesson="moves">
     <section id="moves" aria-labelledby="mo-title">
@@ -138,7 +138,7 @@
       </header>
       <div class="notice" id="si-failed" role="alert" hidden><p id="si-failed-text"></p><button type="button" id="si-retry">Try again</button></div>
 
-      <div class="mo-lab" id="signs-lab" tabindex="-1" aria-busy="true">
+      <div class="mo-lab mo-flow" id="signs-lab" tabindex="-1" aria-busy="true">
         <div class="si-signs" id="si-signs" role="group" aria-label="Show a sign"></div>
 
         <div class="mo-do">
@@ -217,6 +217,92 @@
         <li>Practice is a live run. It continues the recorded machine with the study's own signs, noise and random candidates, and its exam is compared with the recorded one.</li>
       </ul>
       <div class="links"><a href="#moves">Six Moves, Two Slots</a><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a></div>
+    </section>
+    </div>
+
+    <div data-lesson="feedback" hidden>
+    <section id="feedback" aria-labelledby="fb-title">
+      <header class="mo-head">
+        <div>
+          <h1 id="fb-title">That Was a Hit!</h1>
+          <p class="lede">You will see both hands land. Then the robot is told it missed. What does it do next?</p>
+        </div>
+        <span class="runtime" id="fb-status" role="status">Starting the machine…</span>
+      </header>
+      <div class="notice" id="fb-failed" role="alert" hidden><p id="fb-failed-text"></p><button type="button" id="fb-retry">Try again</button></div>
+
+      <div class="mo-lab mo-flow" id="feedback-lab" tabindex="-1" aria-busy="true">
+        <div class="fb-path" id="fb-path" role="group" aria-label="Trials"></div>
+
+        <div class="mo-do">
+          <p class="prompt" id="fb-say" aria-live="polite">Loading two robots in the middle of their training.</p>
+          <div class="row"><button class="primary big" id="fb-main" type="button" disabled>Watch the trial</button></div>
+          <div class="fb-verdict" id="fb-verdict" role="group" aria-label="Your report to both planners" hidden>
+            <button class="primary" type="button" id="fb-hit">Report hit</button><button class="primary" type="button" id="fb-miss">Report miss</button>
+          </div>
+          <div class="si-more" id="fb-more" hidden>
+            <button class="ghost" id="fb-sign" type="button">Try the other sign</button>
+            <button class="ghost" id="fb-rule" type="button">Switch the rule</button>
+            <button class="ghost" id="fb-reset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="mo-watch">
+          <div class="mo-tabs" id="fb-tabs" role="group" aria-label="Which robot to show">
+            <button type="button" data-side="with">Quick robot</button><button type="button" data-side="without">Careful robot</button>
+          </div>
+          <div class="mo-stages two" id="fb-stages" data-side="with">
+            <figure class="mo-stage one" id="fb-quick"></figure>
+            <figure class="mo-stage other" id="fb-careful"></figure>
+          </div>
+          <div class="mo-player" id="fb-player" role="group" aria-label="Playback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mo-box" id="heard" aria-labelledby="heard-title" hidden>
+      <h2 id="heard-title">Who heard what</h2>
+      <p class="muted" id="fb-heard-note"></p>
+      <div class="mo-scroll" id="fb-heard"></div>
+    </section>
+
+    <section class="mo-box" id="verdicts" aria-labelledby="verdicts-title" hidden>
+      <h2 id="verdicts-title">Your reports so far</h2>
+      <div class="mo-scroll" id="fb-log"></div>
+      <p class="small muted">This test isolates the planner. Both robots start with the same stored bytes, hear the same reports and get the same random bytes to try. Their joints hear nothing, so the two movements stay as they are. The stored bytes come from the careful robot after 3,072 trials, when it solved both signs. Before your first report both planners heard one success for Moon and nothing about Sun.</p>
+    </section>
+
+    <section class="mo-box" id="rule" aria-labelledby="rule-title">
+      <h2 id="rule-title">One rule is different</h2>
+      <p>Both robots learn the same way. After a bad report a neuron tries a random byte in place of the stored one. If good reports lead by three, the new byte stays. If bad ones take the lead, the old byte comes back.</p>
+      <p>They differ in when they dare to start. The quick robot starts after any bad report. The careful one gives each stored command an allowance: after a success it can let three bad reports go, and the fourth starts a change. The next success refills it. A command that has never worked gets no allowance, so it can change right away.</p>
+    </section>
+
+    <section class="research" id="feedback-evidence" aria-labelledby="feedback-evidence-title">
+      <h2 id="feedback-evidence-title">What the study found</h2>
+      <p><span class="badge published">Study results</span> ANAM-039b, 24 independent starts per condition, 6,144 training trials each, with the signs switched halfway. The first two columns count real hits during training, with every change under test active. The last column is an exam with learning off.</p>
+      <div class="mo-scroll"><table class="mo-table">
+        <thead><tr><th scope="col">Which neurons have the allowance</th><th scope="col">Misses in the last 384 trials of every start</th><th scope="col">Hits in the first 128 after the switch</th><th scope="col">Starts that solved both signs before the switch</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">None (the quick robot)</th><td>2,693 of 9,216</td><td>55.27%</td><td>24 of 24</td></tr>
+          <tr><th scope="row">Only the planner</th><td>2,233 of 9,216</td><td>61.07%</td><td>24 of 24</td></tr>
+          <tr><th scope="row">Only the four joints</th><td>482 of 9,216</td><td><b>85.48%</b></td><td>24 of 24</td></tr>
+          <tr><th scope="row">Planner and joints (the careful robot)</th><td><b>10 of 9,216</b></td><td>82.03%</td><td>22 of 24</td></tr>
+        </tbody>
+      </table></div>
+      <p>In hits, that is 70.78% for the quick robot and 99.89% for the careful one.</p>
+      <h3 class="mo-h3">Patience has a price</h3>
+      <p>Waiting also delays changes that are needed. Right after the signs switched, protecting only the joints did better than protecting everything. In starts 09 and 17 the careful robot clung to one plan for most of the first half, and had not solved both signs by the switch. By the end it had.</p>
+      <h3 class="mo-h3">How the three trials were chosen</h3>
+      <p>They begin at the first trial where both robots hit, both planners were told they missed, neither planner had a change under test, and the careful one had its full allowance. What follows is simply the next two trials. Start 02 is picked by the same rule:</p>
+      <label class="small mo-start">Recorded start <select id="fb-start"><option value="01">01</option><option value="02">02</option></select></label>
+      <h3 class="mo-h3">What this doesn't show</h3>
+      <ul>
+        <li>Three was picked in a small pilot. The study does not say it is the best number, and it holds for this amount of noise: 15% of hits reported as misses, 5% of misses reported as hits.</li>
+        <li>This allowance belongs to a neuron that may rewrite itself. It is not the memory of Six Moves, Two Slots, which has its own rule and lets seven reported misses go.</li>
+        <li>By the recorded trials the two robots had already lived different lives. Your own test is the one that starts them equal.</li>
+      </ul>
+      <div class="links"><a href="#moves">Six Moves, Two Slots</a><a href="#signs">Switch the Signs</a><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a></div>
     </section>
     </div>
 
