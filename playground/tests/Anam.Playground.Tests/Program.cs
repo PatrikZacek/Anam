@@ -1483,6 +1483,7 @@ Test("drawing: the benchmark protocol runs on its own machines and reports compu
 MotionTests.Run(Test);
 SignsTests.Run(Test);
 FeedbackTests.Run(Test);
+JointsTests.Run(Test);
 
 Console.WriteLine(failures == 0 ? "All playground tests passed." : $"{failures} test(s) failed.");
 return failures == 0 ? 0 : 1;

@@ -54,6 +54,13 @@ export class Robot {
       if (!this.small) make('text', { x: t.x, y: -t.y - TOL - 3.6, class: 'tag a' + hand }, this.targets).textContent = hand ? 'R' : 'L';
     });
   }
+  // One round target for the right hand, in centimeters. ANAM-038 scores the distance to its center.
+  ring(p, r) {
+    this.targets.replaceChildren();
+    if (!p) return;
+    make('circle', { cx: p.x, cy: -p.y, r, class: 'target a1' }, this.targets);
+    make('circle', { cx: p.x, cy: -p.y, r: 1.2, class: 'bull a1' }, this.targets);
+  }
   // Where the robot meant to put its hands. Drawn larger, so it stays visible around a target in the same place.
   plan(spots) {
     this.planned.replaceChildren();

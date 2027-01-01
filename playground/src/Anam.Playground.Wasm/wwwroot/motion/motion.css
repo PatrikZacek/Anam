@@ -135,7 +135,7 @@ details.mo-box summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; m
 .si-trial { min-height: 19em; margin-top: 8px; }
 @media (max-width: 760px) { .si-signs button { padding: 5px 7px; gap: 6px; } .si-icon svg { width: 28px; height: 28px; } .si-signs .to { width: 54px; } .mo-lessons a { padding: 4px 11px; font-size: .85rem; } }
 /* A lesson's address shows the page from the top, with the lesson links in view. */
-#moves, #signs, #feedback { scroll-margin-top: 400px; }
+#moves, #signs, #feedback, #joints { scroll-margin-top: 400px; }
 @media (min-width: 761px) { .si-signs { grid-column: 1 / -1; } }
 /* On a phone the robot follows the main button, and the extra buttons follow the robot. */
 @media (max-width: 760px) { .mo-flow { display: flex; flex-direction: column; } .mo-flow .mo-do { display: contents; } .mo-flow .prompt { margin: 10px 0; } .mo-flow .mo-watch { margin-top: 12px; } .mo-flow .si-more { order: 2; } }
@@ -152,3 +152,16 @@ details.mo-box summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; m
 @media (min-width: 761px) { .fb-path { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .fb-path { gap: 5px; } .fb-sign { flex-basis: 100%; } .fb-path button { padding: 4px 8px; font-size: .8rem; } .fb-sign .si-icon svg { width: 28px; height: 28px; } #feedback .mo-result { min-height: 6.5em; } }
 #feedback .mo-stages .mo-label { min-height: 1.8em; }
+
+/* ---- One Reward, Two Joints ---- */
+.jo-stage .bot .a0 { opacity: .22; } .jo-stage .mo-sources { display: none; } .jo-stage .mo-result { min-height: 2.9em; margin-top: 6px; }
+.jo-stage .mo-result .yes, .jo-split .yes, #wiring .yes { color: var(--right); } .jo-stage .mo-result .no, .jo-split .no, #wiring .no { color: var(--wrong); }
+.jo-gauge svg { display: block; width: 100%; max-width: 470px; margin: 4px auto 0; } .jo-gauge line { stroke: var(--muted); stroke-width: 2; } .jo-gauge rect { fill: var(--paper-2); stroke: var(--line); } .jo-gauge rect.on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; } .jo-gauge path { fill: var(--right-hand); } .jo-gauge .mark { stroke: var(--right-hand); } .jo-gauge text { font: 9px var(--font); fill: var(--muted); text-anchor: middle; }
+.jo-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; margin: 4px 0 0; min-height: 216px; align-content: start; } .jo-split.n1 { grid-template-columns: minmax(0, 274px); justify-content: center; }
+.jo-said { grid-column: 1 / -1; justify-self: center; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 16px; background: var(--panel); }
+.jo-wires { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 14px; } .jo-wires i { border-left: 2px solid var(--ink); justify-self: center; } .n2 .jo-wires i { width: 50%; border-top: 2px solid var(--ink); } .n2 .jo-wires i:first-child { justify-self: end; } .n2 .jo-wires i:last-child { justify-self: start; border-left: 0; border-right: 2px solid var(--ink); }
+.jo-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 11px; background: var(--paper); font-size: .9rem; min-width: 0; } .jo-card dl { display: grid; gap: 1px 10px; margin: 4px 0; } .jo-card dl div { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; } .jo-card dt { color: var(--muted); font-size: .8rem; } .jo-card dd { margin: 0; } .jo-card small { color: var(--muted); } .jo-card p { margin: 4px 0 0; font-weight: 600; } .jo-card span { color: var(--accent-ink); letter-spacing: 1px; }
+#jo-wirings button { border-color: var(--line); min-height: 44px; } .jo-table td { min-width: 9.5em; }
+#joints-lab .si-more button[aria-disabled="true"] { opacity: 1; }
+@media (max-width: 760px) { .jo-card { padding: 6px 8px; font-size: .84rem; } .jo-split { gap: 0 6px; min-height: 210px; } }
+@media (min-width: 761px) { #joints-lab { grid-template-columns: minmax(0, 1fr) minmax(300px, 350px); grid-template-rows: auto auto auto 1fr; } #joints-lab .mo-watch { grid-row: 2 / 5; } #joints-lab .jo-gauge { grid-column: 2; grid-row: 3; } #joints-lab .jo-split { grid-column: 2; grid-row: 4; } }

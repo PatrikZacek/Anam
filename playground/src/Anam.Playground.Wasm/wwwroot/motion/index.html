@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Motion Lab · Anam Playground</title>
-  <meta name="description" content="Each joint has room for two commands. This robot knows six moves. Skip its memory and see what comes out. Then switch two signs and find out which part of a robot has to learn again. Or tell two robots they missed when they didn't.">
+  <meta name="description" content="Each joint has room for two commands. This robot knows six moves. Skip its memory and see what comes out. Then switch two signs and find out which part of a robot has to learn again. Tell two robots they missed when they didn't. Or teach two joints with a single yes or no.">
   <link rel="stylesheet" href="../styles.css?v=dev">
   <link rel="stylesheet" href="motion.css?v=dev">
 </head>
@@ -16,7 +16,7 @@
   </header>
 
   <main>
-    <nav class="mo-lessons" id="mo-lessons" aria-label="Motion Lab lessons"><a href="#moves">Six Moves, Two Slots</a><a href="#signs">Switch the Signs</a><a href="#feedback">That Was a Hit!</a></nav>
+    <nav class="mo-lessons" id="mo-lessons" aria-label="Motion Lab lessons"><a href="#moves">Six Moves, Two Slots</a><a href="#signs">Switch the Signs</a><a href="#feedback">That Was a Hit!</a><a href="#joints">One Reward, Two Joints</a></nav>
 
     <div data-lesson="moves">
     <section id="moves" aria-labelledby="mo-title">
@@ -303,6 +303,88 @@
         <li>By the recorded trials the two robots had already lived different lives. Your own test is the one that starts them equal.</li>
       </ul>
       <div class="links"><a href="#moves">Six Moves, Two Slots</a><a href="#signs">Switch the Signs</a><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a></div>
+    </section>
+    </div>
+
+    <div data-lesson="joints" hidden>
+    <section id="joints" aria-labelledby="jo-title">
+      <header class="mo-head">
+        <div>
+          <h1 id="jo-title">One Reward, Two Joints</h1>
+          <p class="lede">The shoulder and the elbow cannot talk to each other. Can they learn to reach from the same yes or no?</p>
+        </div>
+        <span class="runtime" id="jo-status" role="status">Starting the machine…</span>
+      </header>
+      <div class="notice" id="jo-failed" role="alert" hidden><p id="jo-failed-text"></p><button type="button" id="jo-retry">Try again</button></div>
+
+      <div class="mo-lab mo-flow" id="joints-lab" tabindex="-1" aria-busy="true">
+        <div class="fb-path" id="jo-path" role="group" aria-label="Parts of this lesson"></div>
+
+        <div class="mo-do">
+          <p class="prompt" id="jo-say" aria-live="polite">Loading the first attempts of a new robot.</p>
+          <div class="row"><button class="primary big" id="jo-main" type="button" disabled>Watch attempt 1</button></div>
+          <div class="fb-verdict" id="jo-verdict" role="group" aria-label="Your report to both joints" hidden>
+            <button class="primary" type="button" id="jo-yes">Say yes</button><button class="primary" type="button" id="jo-no">Say no</button>
+          </div>
+          <div class="si-more" id="jo-more" hidden>
+            <button class="ghost" id="jo-target" type="button">Ask for the other target</button>
+            <button class="ghost" id="jo-reset" type="button">Start over</button>
+          </div>
+        </div>
+
+        <div class="mo-watch">
+          <figure class="mo-stage jo-stage" id="jo-stage"></figure>
+          <div class="mo-player" id="jo-player" role="group" aria-label="Playback"></div>
+        </div>
+        <div id="jo-gauge" class="jo-gauge" hidden></div>
+        <div class="jo-split" id="jo-split"></div>
+      </div>
+    </section>
+
+    <section class="mo-box" id="wiring" aria-labelledby="wiring-title">
+      <h2 id="wiring-title">What if they don’t hear the same?</h2>
+      <p class="muted">Two robots start with the same four random bytes. They see the same targets and get the same random bytes to try. One gives both joints the same report. Change what happens in the other.</p>
+      <div class="row mo-pick" id="jo-wirings" role="group" aria-label="What to change">
+        <button type="button" data-wiring="D">Mute the elbow’s feedback</button><button type="button" data-wiring="F">Scramble the elbow’s feedback</button><button type="button" data-wiring="G">Stop rolling back</button>
+      </div>
+      <p id="jo-wiring-note"></p>
+      <div class="row">
+        <button class="primary" id="jo-practice" type="button" disabled>Practice 1,536 times</button>
+        <button class="ghost" id="jo-stop" type="button" hidden>Stop</button>
+        <label class="small mo-start">Recorded start <select id="jo-start"><option value="01">01</option><option value="02">02</option></select></label>
+      </div>
+      <p class="small" id="jo-practice-note" aria-live="polite"></p>
+      <div id="jo-practice-body"></div>
+      <div id="jo-trace"></div>
+    </section>
+
+    <section class="research" id="joints-evidence" aria-labelledby="joints-evidence-title">
+      <h2 id="joints-evidence-title">What the studies found</h2>
+      <p><span class="badge published">Study results</span> ANAM-038, 24 independent starts per condition. The targets switched after 1,536 of 3,072 training trials. The table counts starts that reached both targets in an exam with learning off. A target counts if the hand ends within 8 cm of its center.</p>
+      <div class="mo-scroll"><table class="mo-table">
+        <thead><tr><th scope="col">Condition during the whole training</th><th scope="col">After 1,536 trials</th><th scope="col">Targets switched, 1,536 more</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Both joints hear the same report</th><td><b>24 of 24</b></td><td><b>24 of 24</b></td></tr>
+          <tr><th scope="row">The elbow hears nothing</th><td>1 of 24</td><td>2 of 24</td></tr>
+          <tr><th scope="row">The elbow hears a scrambled report</th><td>1 of 24</td><td>0 of 24</td></tr>
+          <tr><th scope="row">Same report, but a lost test leaves the new byte in place</th><td>0 of 24</td><td>1 of 24</td></tr>
+        </tbody>
+      </table></div>
+      <p>The single joint comes from ANAM-037, a separate task with its own 24 starts and a band for the shoulder’s angle instead of a place for the hand. There, 24 of 24 starts solved both bands in the final exam. Without rolling back, 2 of 24 did.</p>
+      <h3 class="mo-h3">Two joints, one test</h3>
+      <p>With the same report for both, there was not a single training trial in which only one joint had a change under test. They start together, count together and decide together. So they act like one tester with two bytes. Nothing here shows that either joint found out which of them caused a miss.</p>
+      <h3 class="mo-h3">What this doesn’t show</h3>
+      <ul>
+        <li>This does not scale to a whole body. In a simple model made before the study, every further joint took about four to five times more practice.</li>
+        <li>The joints are never told where the target is or how far off the hand was. People designed the rule they follow: try, count to three, or go back.</li>
+        <li>Reports are noisy on purpose: 15% of hits are reported as a no, and 5% of misses as a yes.</li>
+      </ul>
+      <h3 class="mo-h3">What runs here</h3>
+      <ul>
+        <li>Each joint is one program on the Anam virtual machine. There is no wire between them. The recorded trials run again from birth each time you open this lesson, and are shown only if they equal the record.</li>
+        <li>Your own reports go to a copy. Practice uses the study’s targets, noise and random bytes, and its machines are compared with the recorded ones by fingerprint.</li>
+      </ul>
+      <div class="links"><a href="#moves">Six Moves, Two Slots</a><a href="#signs">Switch the Signs</a><a href="#feedback">That Was a Hit!</a><a href="https://github.com/PatrikZacek/Anam/blob/main/playground/README.md">How the playground works</a></div>
     </section>
     </div>
 

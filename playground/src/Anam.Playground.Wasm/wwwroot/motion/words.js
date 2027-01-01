@@ -15,3 +15,15 @@ export function change(before, now, moves) {
   });
   return [...said].map(([text, who]) => who.length > 1 ? `Both robots ${text.replace('its byte', 'their byte').replace('picks', 'pick')}.` : `The ${who[0]} robot ${text}.`).join(' ');
 }
+
+/** One Reward, Two Joints: what a report about this attempt would do. Both joints are always in the same state. */
+export function stake(attempt) {
+  const { testing, lead } = attempt.joints[0];
+  if (testing == null) return 'No pair is on trial. A no makes both joints try a new byte.';
+  if (testing !== attempt.cue) return 'The pair on trial belongs to the other target. A report about this one does not count for it.';
+  const yes = ['three more times', 'two more times', 'once more'], no = ['once', 'twice', 'three times'];
+  return `Say yes ${yes[lead]} and both joints keep this pair. Say no ${no[lead]} and it is gone.`;
+}
+
+/** The exam of one robot, by place and not by cue. */
+export const reached = (exam, word) => `left ${word(exam.left)}, right ${word(exam.right)}`;
