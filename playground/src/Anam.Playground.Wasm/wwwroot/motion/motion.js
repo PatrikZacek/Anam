@@ -2,15 +2,13 @@
 // draws the recorded poses and schedules training batches. It never works out a command or a hit itself.
 import { startMotionEngine } from '../engine.js?v=dev';
 import { Robot } from './robot.js?v=dev';
+import { bytes, esc, label, num, stage } from './stage.js?v=dev';
 
 const $ = id => document.getElementById(id);
 const DATA = { '01': 'data/six-01.json?v=dev', '08': 'data/six-08.json?v=dev' };
 const SLOW = 2;            // one second of motion takes two on screen
 const LAST = 3;            // the fully trained machine
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const num = n => n.toLocaleString('en-US');
-const bytes = hex => hex.match(/../g).join(' ');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const WHEN = ['Before practice', 'After moves 1–2', 'After moves 1–4', 'After moves 1–6'];
 
 const S = {
@@ -21,13 +19,6 @@ const S = {
 
 // ── Stages ───────────────────────────────────────────────────────────────────────────────────────────────
 
-function stage(el, label) {
-  const bot = new Robot(label);
-  el.innerHTML = '<figcaption><b></b><span class="mo-label"></span></figcaption><div class="mo-view"></div><div class="mo-sources"></div><p class="mo-result"></p>';
-  el.querySelector('.mo-view').append(bot.svg);
-  const part = c => el.querySelector(c);
-  return { el, bot, title: part('b'), label: part('.mo-label'), sources: part('.mo-sources'), result: part('.mo-result') };
-}
 const view = { with: stage($('mo-with'), 'Robot using memory'), without: stage($('mo-without'), 'Robot with memory skipped'), then: stage($('mo-then'), 'Robot at an earlier point in training') };
 
 const where = h => {
@@ -108,7 +99,6 @@ const probe = (point, move, bypass) => {
   if (!p.stateUnchanged) { fail('The recorded machine changed during a test, so the result is not shown.'); throw new Error('state'); }
   return p;
 };
-const label = (kind, text) => `<span class="badge ${kind === 'Your test' ? 'guided' : 'published'}">${kind}</span> ${text}`;
 const origin = point => `ANAM-040 · with memory · start ${S.start.id} · ${point ? `after ${num(S.start.stages[point].trials)} trials` : 'before practice'}`;
 
 function ask(move, bypass) {
@@ -299,7 +289,7 @@ async function open(id) {
   cancelAnimationFrame(S.playing);
   S.playing = 0;
   S.start = null;
-  $('mo-lab').setAttribute('aria-busy', 'true');
+  $('moves-lab').setAttribute('aria-busy', 'true');
   $('mo-main').disabled = $('mo-train').disabled = true;
   const answer = await fetch(new URL(DATA[id], import.meta.url));
   if (!answer.ok) throw new Error('The recorded example could not be downloaded.');
@@ -324,7 +314,7 @@ async function open(id) {
   trainControls(false);
   $('mo-train-note').textContent = '';
   controls();
-  $('mo-lab').removeAttribute('aria-busy');
+  $('moves-lab').removeAttribute('aria-busy');
   $('mo-start').value = id;
 }
 async function begin(id = $('mo-start').value) {
@@ -378,4 +368,11 @@ $('mo-train').onclick = () => train().catch(e => { console.error(e); stop('The r
 $('mo-stop').onclick = () => stop(`Stopped at trial ${num(training.trial)}. It was not finished. The robot above is the recorded one.`);
 $('mo-start').onchange = async e => { await begin(e.target.value); $('moves').scrollIntoView({ block: 'start' }); };
 
-begin();
+// Leaving stops the animation and the training. Coming back keeps what was on the page.
+export const lesson = {
+  enter() { if (!S.start) begin(); },
+  leave() {
+    if (S.playing) finish();
+    if (training && !$('mo-stop').hidden) stop(`Stopped at trial ${num(training.trial)}, when you left this lesson.`);
+  },
+};
